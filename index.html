@@ -159,6 +159,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #journal td:first-child{white-space:nowrap}
 .act{font-weight:700}
 .a-imp{color:var(--slate)}.a-del{color:var(--bad)}.a-ref{color:var(--mid)}
+.upd{position:fixed;top:0;left:0;right:0;z-index:30;background:#ffd84a;color:#101418;font-weight:700;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.upd button{min-height:36px;padding:4px 14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}input[type=search]{min-width:0;width:100%}}
 </style>
@@ -273,6 +275,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
     <button type="button" class="ghost" id="gCancel" hidden>Annuler</button>
   </form>
 </div>
+<div class="upd" id="upd" hidden>Une nouvelle version du site est disponible. <button type="button" id="updBtn">Recharger</button></div>
 <div class="toast" id="toast" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -561,6 +564,10 @@ $("#delNo").addEventListener("click",()=>{$("#delStep1").hidden=false;$("#delSte
 $("#delWord").addEventListener("input",e=>$("#delGo").disabled=e.target.value.trim().toUpperCase()!=="SUPPRIMER");
 $("#delGo").addEventListener("click",async()=>{$("#delGo").disabled=true;try{const r=await rpc("amicale_vider",{p_token:TOKEN});if(r.erreur)throw new Error(r.erreur);
  D={general:[],participant:[],reponses:[],fiches:{},source:{}};store.set("am.data",D);refresh();$("#preview").innerHTML="";["#rGeneral","#rParticipant","#rPdf"].forEach(x=>$(x).innerHTML="");$("#delStep1").hidden=false;$("#delStep2").hidden=true;sync("Toutes les données ont été supprimées","var(--bad)");toast("Toutes les données ont été supprimées")}catch(e){toast("Suppression impossible : "+e.message);$("#delGo").disabled=false}});
+const VERSION="2026-11-29.5";
+async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
+$("#updBtn").addEventListener("click",()=>location.reload());
+checkVersion();setInterval(checkVersion,300000);
 if(TOKEN)load();else{refresh();gate("login")}
 }
 </script>
