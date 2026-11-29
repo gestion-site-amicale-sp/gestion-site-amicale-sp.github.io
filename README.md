@@ -16,3 +16,9 @@ Onglets : Tableau de bord · Tableau des prestations · Import de données · Pa
 Dans **Import de données**, dépose un ou plusieurs PDF « Export fiches individuelles dossiers » : les réponses aux questions (activités, goûter, repas…) sont rattachées à chaque participant.
 
 Dans **Tableau des prestations**, chaque prestation affiche une répartition réglable : regrouper par tranche d'âge, adultes/enfants, lien, tarif ou réponse, et filtrer sur les enfants ou les adultes. Le choix est mémorisé par prestation. Les tranches d'âge se règlent dans **Paramétrage**.
+
+## Connexion et sauvegarde en ligne
+
+Chaque personne a son identifiant (ex. `loubet.j`, `ollivier.a`). À la première connexion, elle choisit son mot de passe (6 caractères minimum), modifiable ensuite avec « Changer le mot de passe ».
+
+Chaque import et chaque paramétrage est sauvegardé dans une base Supabase protégée : les données ne sont lisibles qu'après connexion, et toutes les personnes connectées voient la même version.

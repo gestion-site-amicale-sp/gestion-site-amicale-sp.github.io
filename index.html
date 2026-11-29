@@ -66,7 +66,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .old td:first-child{box-shadow:inset 3px 0 var(--bad)}
 .ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:16px}
 label.f{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:600}
-input[type=search],input[type=text],input[type=number],select{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+input[type=search],input[type=text],input[type=number],input[type=password],select{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
 input[type=search]{min-width:16em}
 .chk{display:flex;gap:8px;align-items:center;font-size:14px;min-height:44px}
 .chk input{width:18px;height:18px}
@@ -137,13 +137,23 @@ td.warn{color:var(--bad);font-weight:800}
 .ag tbody tr:nth-child(4n+3) td{background:light-dark(#e1f5fe,#14303d);color:light-dark(#0277bd,#81d4fa)}
 .ag tbody tr:nth-child(4n+4) td{background:light-dark(#ede7f6,#271d38);color:light-dark(#6a1b9a,#ce93d8)}
 .ag td{font-weight:700}
+.gate{position:fixed;inset:0;z-index:20;background:light-dark(#dce6f2,#0d1520);display:grid;place-items:center;padding:16px}
+.gate[hidden],label[hidden],button[hidden]{display:none}
+.gate form{background:var(--bg);border:1.5px solid light-dark(#1f3864,#3d5f99);border-radius:12px;padding:24px;width:min(100%,380px);display:grid;gap:12px}
+.gate h2{color:light-dark(#1f3864,#a9c1e8);margin:0}
+.gate input{width:100%}
+.gate .msg{min-height:1.5em;font-size:14px;font-weight:600}
+.msg.e{color:var(--bad)}.msg.g{color:var(--ok)}
+.who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.who button{min-height:32px;padding:4px 10px;font-size:13px}
+.sync{font-weight:700}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}input[type=search]{min-width:0;width:100%}}
 </style>
 </head>
 <body>
 <header>
-  <div class="top"><h1>Gestion Site Amicale SP</h1><span class="src" id="src"></span></div>
+  <div class="top"><h1>Gestion Site Amicale SP</h1><div class="who"><span id="whoName"></span><span class="sync" id="sync"></span><button class="ghost" type="button" id="btnMdp">Changer le mot de passe</button><button class="ghost" type="button" id="btnOut">Déconnexion</button></div></div><div class="src" id="src"></div>
   <nav aria-label="Onglets">
     <a href="#tableau-de-bord" data-t="tableau-de-bord">Tableau de bord</a>
     <a href="#prestations" data-t="prestations">Tableau des prestations</a>
@@ -223,6 +233,19 @@ td.warn{color:var(--bad);font-weight:800}
   <div class="ctrl"><button id="pSave" type="button">Enregistrer</button><button class="ghost" id="pReset" type="button">Rétablir les valeurs d'origine</button></div>
 </section>
 </main>
+<div class="gate" id="gate">
+  <form id="fLogin" autocomplete="on">
+    <h2>Gestion Site Amicale SP</h2>
+    <p class="nb" id="gTxt" style="margin:0">Connecte-toi pour voir les données de l'Amicale.</p>
+    <label class="f">Identifiant<input type="text" id="gLogin" autocomplete="username" required></label>
+    <label class="f" id="gL1">Mot de passe<input type="password" id="gPass" autocomplete="current-password"></label>
+    <label class="f" id="gL2" hidden>Nouveau mot de passe (6 caractères minimum)<input type="password" id="gNew" autocomplete="new-password"></label>
+    <label class="f" id="gL3" hidden>Confirmer le nouveau mot de passe<input type="password" id="gNew2" autocomplete="new-password"></label>
+    <div class="msg" id="gMsg" role="status"></div>
+    <button type="submit" id="gBtn">Se connecter</button>
+    <button type="button" class="ghost" id="gCancel" hidden>Annuler</button>
+  </form>
+</div>
 <div class="toast" id="toast" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -241,6 +264,9 @@ const int=v=>new Intl.NumberFormat("fr-FR").format(v||0);
 const norm=s=>String(s??"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ").trim().toLowerCase();
 const fdate=s=>s?s.split("-").reverse().join("/"):"";
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const API="https://zvrwiafminlzofoxsumf.supabase.co/rest/v1/rpc/",KEY="sb_publishable_KubiLJhcR8LWM_li0DGDtQ_YwBkDvgc";
+const rpc=(fn,args)=>fetch(API+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(args)}).then(r=>r.json());
+let TOKEN=store.get("am.token"),LOGIN=store.get("am.login"),gateMode="login";
 let P=Object.assign(structuredClone(DEF),store.get("am.params")||{});P.views=P.views||{};
 let D={general:[],participant:[],reponses:[],source:{}},BASE=null,GROUPS=[],ANS=new Map();
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2600)};
@@ -338,7 +364,7 @@ function pivot(box){
  <div class="scroll"><table><thead><tr><th>${esc({age:"Tranche d'âge",type:"Groupe",lien:"Lien",tarif:"Tarif"}[v.rows]||"Réponse")}</th><th class="num">Personnes</th>${qs.map(q=>`<th class="num">${esc((t=>t.charAt(0).toUpperCase()+t.slice(1))(q.replace(/^Participation (aux?|au) /i,"").replace(/\s*\?$/,"")))} (oui)</th>`).join("")}</tr></thead>
  <tbody>${keys.map(k=>`<tr><td>${esc(k)}</td>${cell(rows[k].length)}${qs.map(q=>cell(yes(rows[k],q),rows[k].length)).join("")}</tr>`).join("")}</tbody>
  <tfoot><tr><td>Total</td>${cell(pop.length)}${qs.map(q=>cell(yes(pop,q),pop.length)).join("")}</tr></tfoot></table></div>`;
- box.querySelectorAll("select").forEach(s=>s.addEventListener("change",()=>{P.views[g.l]={...v,[s.dataset.k]:s.value};store.set("am.params",P);pivot(box)}));
+ box.querySelectorAll("select").forEach(s=>s.addEventListener("change",()=>{P.views[g.l]={...v,[s.dataset.k]:s.value};store.set("am.params",P);pushParams();pivot(box)}));
 }
 
 async function readPdfs(files){
@@ -367,7 +393,7 @@ async function readPdfs(files){
  }}catch(err){rep.innerHTML=`<span class="e">PDF illisible : ${esc(err.message)}</span>`;return}
  if(!fiches.size){rep.innerHTML=`<span class="e">Aucune fiche « Dossier d'inscription ou d'attribution » trouvée dans ce PDF.</span>`;return}
  D.reponses=(D.reponses||[]).filter(r=>!fiches.has(r.n)).concat(found);
- D.source={...D.source,pdf:files.map(f=>f.name).join(", ")};store.set("am.data",D);buildAns();
+ D.source={...D.source,pdf:files.map(f=>f.name).join(", ")};store.set("am.data",D);buildAns();pushData();
  const pk=new Set(D.participant.map(p=>p.n+"|"+norm(p.nomP+" "+p.prenomP)));
  const people=new Set(found.map(r=>r.n+"|"+norm(r.nom))),miss=[...people].filter(k=>!pk.has(k)).length;
  rep.innerHTML=`<span class="g">${int(fiches.size)} fiches lues (${pages} pages) : ${int(people.size)} personnes, ${int(found.length)} réponses.</span><span>${[...prest].map(esc).join(" · ")}</span>`+(miss?`<span class="w">${miss} personne${miss>1?"s":""} absente${miss>1?"s":""} de l'export par participant : leurs réponses comptent, sans âge ni lien.</span>`:"")+(found.some(r=>!r.reponse)?`<span class="w">${found.filter(r=>!r.reponse).length} question${found.filter(r=>!r.reponse).length>1?"s":""} sans réponse dans les fiches.</span>`:"");
@@ -394,7 +420,7 @@ function readFile(file,kind){
     else if(t==="date"){let dt=v instanceof Date?v:typeof v==="number"?new Date(Math.round((v-25569)*864e5)):/^\d{2}\/\d{2}\/\d{4}/.test(v)?new Date(v.slice(6,10)+"-"+v.slice(3,5)+"-"+v.slice(0,2)):new Date(v);if(isNaN(dt)){bad++;v=null}else v=new Date(dt.getTime()-dt.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
     else v=String(v).trim();o[k]=v}
    if(o.n==null){bad++;continue}rows.push(o)}
-  D[kind]=rows;D.source={...D.source,[kind]:file.name,date:new Date().toISOString().slice(0,10)};store.set("am.data",D);
+  D[kind]=rows;D.source={...D.source,[kind]:file.name,date:new Date().toISOString().slice(0,10)};store.set("am.data",D);pushData();
   const opt=spec.filter(c=>!(c[0] in idx)).map(c=>c[1]);
   rep.innerHTML=`<span class="g">Import réussi : ${int(rows.length)} lignes de ${esc(file.name)}.</span>`+(opt.length?`<span class="w">Colonnes facultatives absentes : ${opt.map(esc).join(", ")}.</span>`:"")+(bad?`<span class="w">${bad} valeur${bad>1?"s":""} illisible${bad>1?"s":""} laissée${bad>1?"s":""} vide${bad>1?"s":""}.</span>`:"")+(empty?`<span class="w">${empty} case${empty>1?"s":""} obligatoire${empty>1?"s":""} vide${empty>1?"s":""}.</span>`:"");
   preview(kind);refresh();toast(LBL[kind]+" importé");
@@ -410,7 +436,7 @@ function params(){
 function saveParams(){
  P.old=Math.max(0,+$("#pOld").value||0);P.min=Math.max(0,+$("#pMin").value||0);P.remb=$("#pRemb").value;P.zero=$("#pZero").checked;P.ages=$("#pAges").value;P.kids=$("#pKids").value;
  for(const kind of Object.keys(P.cols))P.cols[kind]=P.cols[kind].map((c,i)=>[c[0],$(`#c-${kind}-${i}`).value.trim()||c[1],$(`#t-${kind}-${i}`).value,c[0]==="n"?1:+$(`#r-${kind}-${i}`).checked,$(`#a-${kind}-${i}`).value]);
- store.set("am.params",P);refresh();toast("Paramétrage enregistré");
+ store.set("am.params",P);pushParams();refresh();toast("Paramétrage enregistré pour tout le monde");
 }
 function csv(){const H=["N° dossier","Prestation","Modèle","État","Date","Nom","Prénom","Inscrits","Total","Réglé","Reste","Statut","Règlement"];const q=v=>{v=String(v??"");return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
  return[H,...lastRows.map(d=>[d.n,d.libelle,d.modele,d.etat,fdate(d.date),d.nom,d.prenom,d.inscrits,String(d.total??"").replace(".",","),String(d.regle??"").replace(".",","),String(d.reste??"").replace(".",","),statut(d)[0],d.mode])].map(r=>r.map(q).join(";")).join("\n")}
@@ -429,11 +455,36 @@ for(const z of document.querySelectorAll(".drop")){const kind=z.dataset.kind,inp
  z.addEventListener("dragover",e=>{e.preventDefault();z.classList.add("over")});z.addEventListener("dragleave",()=>z.classList.remove("over"));
  z.addEventListener("drop",e=>{e.preventDefault();z.classList.remove("over");take(e.dataTransfer.files,kind)})}
 $("#pSave").addEventListener("click",saveParams);
-$("#pReset").addEventListener("click",()=>{P=structuredClone(DEF);store.set("am.params",P);params();refresh();toast("Valeurs d'origine rétablies")});
+$("#pReset").addEventListener("click",()=>{P=structuredClone(DEF);store.set("am.params",P);pushParams();params();refresh();toast("Valeurs d'origine rétablies")});
 $("#resetData").addEventListener("click",()=>{if(!BASE){toast("Exports d'origine indisponibles ici");return}D=structuredClone(BASE);store.set("am.data",null);refresh();preview("general");toast("Exports du 29/11/2026 rechargés")});
 route();params();
-const saved=store.get("am.data");
-fetch("data.json").then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{BASE=j;$("#resetData").hidden=!j;D=saved&&saved.general?saved:(j||D);D.reponses=D.reponses||[];if(!D.general.length){$("#finding").textContent="Importe tes exports pour commencer";$("#findsub").textContent="Va dans l'onglet Import de données et dépose les deux fichiers du site.";}refresh();if(D.general.length)preview("general")});
+const sync=(t,c)=>{const e=$("#sync");e.textContent=t;e.style.color=c||""};
+async function pushData(){if(!TOKEN)return;sync("Sauvegarde en ligne…");try{const r=await rpc("amicale_ecrire",{p_token:TOKEN,p_contenu:D,p_parametres:null});if(r.erreur)throw new Error(r.erreur);D.source={...D.source,maj:r.maj,par:r.par};sync("✓ Sauvegardé en ligne","var(--ok)");toast("Import sauvegardé : visible par tes collègues")}catch(e){sync("Sauvegarde en ligne impossible","var(--bad)");toast("Sauvegarde en ligne impossible : "+e.message)}}
+let pTimer;function pushParams(){if(!TOKEN)return;clearTimeout(pTimer);pTimer=setTimeout(()=>rpc("amicale_ecrire",{p_token:TOKEN,p_contenu:null,p_parametres:P}).catch(()=>{}),600)}
+function gate(mode,msg,cls){gateMode=mode;$("#gate").hidden=false;$("#gL1").hidden=mode!=="login"&&mode!=="change";$("#gL2").hidden=$("#gL3").hidden=mode==="login";$("#gLogin").closest("label").hidden=mode==="change";$("#gCancel").hidden=mode!=="change";
+ $("#gL1").firstChild.textContent=mode==="change"?"Mot de passe actuel":"Mot de passe";
+ $("#gTxt").textContent={login:"Connecte-toi pour voir les données de l'Amicale.",define:"Première connexion : choisis ton mot de passe personnel.",change:"Change ton mot de passe."}[mode];
+ $("#gBtn").textContent=mode==="login"?"Se connecter":"Enregistrer le mot de passe";const g=$("#gMsg");g.textContent=msg||"";g.className="msg "+(cls||"e");(mode==="change"?$("#gPass"):mode==="define"?$("#gNew"):$("#gLogin")).focus()}
+async function load(){sync("Chargement…");try{const r=await rpc("amicale_lire",{p_token:TOKEN});if(r.erreur){TOKEN=null;store.set("am.token",null);gate("login",r.erreur);return}
+ LOGIN=r.login;$("#whoName").textContent="Connecté : "+LOGIN;$("#gate").hidden=true;
+ if(r.parametres)P=Object.assign(structuredClone(DEF),r.parametres,{views:r.parametres.views||{}});store.set("am.params",P);params();
+ D=r.contenu&&r.contenu.general?r.contenu:{general:[],participant:[],reponses:[],source:{}};D.reponses=D.reponses||[];D.participant=D.participant||[];
+ if(r.maj)D.source={...D.source,maj:r.maj,par:r.par};store.set("am.data",D);
+ sync(r.maj?`Données du ${new Date(r.maj).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})} par ${r.par}`:"Aucune donnée en ligne : importe les exports","");
+ if(!D.general.length){location.hash="#import"}refresh();if(D.general.length)preview("general")}catch(e){sync("Hors ligne : données de ce navigateur","var(--bad)");const s=store.get("am.data");if(s&&s.general){D=s;D.reponses=D.reponses||[]}$("#gate").hidden=true;refresh()}}
+$("#fLogin").addEventListener("submit",async e=>{e.preventDefault();const l=$("#gLogin").value.trim().toLowerCase(),p=$("#gPass").value,n=$("#gNew").value,n2=$("#gNew2").value;
+ try{let r;
+  if(gateMode==="login"){r=await rpc("amicale_connexion",{p_login:l,p_mdp:p});if(r.a_definir){gate("define");return}}
+  else{if(n.length<6)return gate(gateMode,"Le mot de passe doit faire au moins 6 caractères.");if(n!==n2)return gate(gateMode,"Les deux mots de passe ne sont pas identiques.");
+   r=gateMode==="define"?await rpc("amicale_definir_mdp",{p_login:l,p_mdp:n}):await rpc("amicale_changer_mdp",{p_token:TOKEN,p_ancien:p,p_nouveau:n});
+   if(gateMode==="change"&&r.ok){$("#gate").hidden=true;$("#fLogin").reset();toast("Mot de passe changé");return}}
+  if(r.erreur)return gate(gateMode,r.erreur);
+  TOKEN=r.token;store.set("am.token",TOKEN);$("#fLogin").reset();await load();
+ }catch(err){gate(gateMode,"Connexion au serveur impossible. Vérifie internet.")}});
+$("#gCancel").addEventListener("click",()=>{$("#gate").hidden=true;$("#fLogin").reset()});
+$("#btnMdp").addEventListener("click",()=>gate("change"));
+$("#btnOut").addEventListener("click",async()=>{try{await rpc("amicale_deconnexion",{p_token:TOKEN})}catch(e){}TOKEN=null;store.set("am.token",null);store.set("am.data",null);D={general:[],participant:[],reponses:[],source:{}};refresh();$("#whoName").textContent="";sync("");gate("login","Tu es déconnecté.","g")});
+if(TOKEN)load();else{refresh();gate("login")}
 }
 </script>
 </body>
