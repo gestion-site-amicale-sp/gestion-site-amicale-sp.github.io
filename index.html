@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestion Site Amicale SP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an association treasurer's ledger, dense and exact
+   IDEA the bound accounts register of the Amicale, one tab per section
+   PICTURE the prestations chart: collected vs outstanding per prestation
+   COLOUR white, ink #101418, warm yellow slab on the key figure, slate, status green/orange/red
+   TYPE Manrope 800 titles + Manrope text
+   LAYOUT tabs on top, finding + figures, main chart full width, relance list beside a second chart; stacks under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6672,#9aa6b2);--line:light-dark(#e3e7eb,#26303a);--panel:light-dark(#f5f7f9,#161d24);--slate:light-dark(#2e4a62,#8fb3d1);--yel:#ffd84a;--ok:light-dark(#2f7d32,#6fcf73);--okb:light-dark(#e6f4e6,#173321);--mid:light-dark(#b45f06,#f2a654);--midb:light-dark(#fdf0dc,#3a2a14);--bad:light-dark(#b3261e,#ff8a80);--badb:light-dark(#fbe4e2,#3d1b19);--free:light-dark(#5b6672,#9aa6b2);--freeb:light-dark(#eef1f4,#1d252e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+header{border-bottom:1px solid var(--line);padding:18px max(4vw,16px) 0;position:sticky;top:0;background:var(--bg);z-index:5}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+h1{font-size:clamp(24px,3vw,32px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+.src{color:var(--mute);font-size:13px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:14px}
+nav a{flex:none;padding:10px 14px;border-radius:8px 8px 0 0;color:var(--mute);text-decoration:none;font-weight:600;border:1px solid transparent;border-bottom:0}
+nav a[aria-current=page]{color:var(--ink);background:var(--panel);border-color:var(--line)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+main{padding:24px max(4vw,16px) 56px;max-width:1320px;margin:0 auto}
+section[hidden]{display:none}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;font-weight:800;text-wrap:balance}
+h3{font-size:16px;margin:0 0 12px;font-weight:700}
+.lede{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:24px}
+.kpi{background:var(--bg);padding:14px 16px}
+.kpi b{display:block;font-size:clamp(20px,2.4vw,28px);font-weight:800;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mute);font-size:13px}
+.kpi.key{background:var(--yel);color:#101418}
+.kpi.key span{color:#3b3420}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:24px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(8em,15em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{height:16px;background:var(--panel);border-radius:3px;display:flex;overflow:hidden}
+.track i{display:block;height:100%}
+.track .r{background:var(--slate)}
+.track .o{background:var(--yel)}
+.val{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-size:13px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-bottom:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.cols{display:flex;align-items:flex-end;gap:4px;height:150px;border-bottom:1px solid var(--line)}
+.cols div{flex:1;background:var(--slate);border-radius:3px 3px 0 0;position:relative;min-height:2px}
+.cols div span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mute)}
+.colx{display:flex;gap:4px;font-size:12px;color:var(--mute)}
+.colx span{flex:1;text-align:center;white-space:nowrap;overflow:hidden}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:700;font-size:13px;color:var(--mute);border-bottom:1px solid var(--ink);padding:8px 8px}
+td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.s-ok{background:var(--okb);color:var(--ok)}.s-mid{background:var(--midb);color:var(--mid)}.s-bad{background:var(--badb);color:var(--bad)}.s-free{background:var(--freeb);color:var(--free)}.s-pay{background:light-dark(#e6eef6,#1b2a38);color:var(--slate)}
+.old td:first-child{box-shadow:inset 3px 0 var(--bad)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:16px}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:600}
+input[type=search],input[type=text],input[type=number],select{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+input[type=search]{min-width:16em}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;min-height:44px}
+.chk input{width:18px;height:18px}
+button{font:inherit;font-weight:700;font-size:14px;padding:10px 16px;min-height:44px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:hover{opacity:.88}
+.prest{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.prest summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,2fr) repeat(5,minmax(0,1fr));gap:8px;padding:12px 14px;align-items:center}
+.prest summary::-webkit-details-marker{display:none}
+.prest[open] summary{background:var(--panel);border-bottom:1px solid var(--line)}
+.prest .nm{font-weight:700}
+.prest .nm small{display:block;color:var(--mute);font-weight:500;font-size:12px}
+.prest .m{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+.prest .m small{display:block;color:var(--mute);font-size:12px}
+.prest .in{padding:8px 14px 14px}
+tr.pp td{color:var(--mute);font-size:13px;padding-top:3px;padding-bottom:3px;border-bottom-style:dashed}
+tr.pp td:nth-child(2){padding-left:24px}
+@media(max-width:700px){.prest summary{grid-template-columns:minmax(0,1fr) auto}.prest .m.x{display:none}.bar{grid-template-columns:minmax(0,1fr) auto}.bar .track{grid-column:1/-1;grid-row:2}}
+.drops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:20px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:20px;display:grid;gap:10px;transition:border-color .15s,background .15s}
+.drop.over{border-color:var(--slate);background:var(--panel)}
+.drop .zone{display:grid;place-items:center;text-align:center;padding:22px 10px;border-radius:8px;background:var(--panel);color:var(--mute);gap:6px}
+.drop .zone b{color:var(--ink);font-size:16px}
+.rep{font-size:14px;display:grid;gap:4px}
+.rep .e{color:var(--bad)}.rep .w{color:var(--mid)}.rep .g{color:var(--ok)}
+.empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:10px}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.pset td input[type=text]{width:100%;min-width:12em}
+.piv{border:1px solid var(--line);border-radius:10px;padding:12px;margin:6px 0 14px;background:var(--panel)}
+.piv .ctrl{margin-bottom:10px}
+.piv table{background:var(--bg);border-radius:6px}
+.piv td.num b{font-size:15px}
+.piv tfoot td{font-weight:800;border-top:1px solid var(--ink)}
+.piv .pct{color:var(--mute);font-size:12px;margin-left:4px}
+.nb{font-size:12px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}input[type=search]{min-width:0;width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1>Gestion Site Amicale SP</h1><span class="src" id="src"></span></div>
+  <nav aria-label="Onglets">
+    <a href="#tableau-de-bord" data-t="tableau-de-bord">Tableau de bord</a>
+    <a href="#prestations" data-t="prestations">Tableau des prestations</a>
+    <a href="#import" data-t="import">Import de données</a>
+    <a href="#parametrage" data-t="parametrage">Paramétrage</a>
+  </nav>
+</header>
+<main>
+<section id="v-tableau-de-bord">
+  <h2 id="finding">Chargement…</h2>
+  <p class="lede" id="findsub"></p>
+  <div class="ctrl">
+    <label class="f">Année du dossier<select id="dYear"></select></label>
+    <label class="f">Modèle<select id="dModel"></select></label>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="panel">
+    <h3 id="chartT">Part réglée de chaque prestation payante, les plus en retard en haut</h3>
+    <div class="legend"><span><i style="background:var(--slate)"></i>Réglé</span><span><i style="background:var(--yel)"></i>Reste à encaisser</span></div>
+    <div class="bars" id="chart"></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3>Dossiers à relancer</h3><p class="src" style="margin:-6px 0 10px">Trait rouge : dossier plus ancien que le seuil de relance.</p><div class="scroll"><table id="relance"></table></div></div>
+    <div style="display:grid;gap:24px;align-content:start">
+      <div class="panel"><h3>Dossiers créés par mois</h3><div class="cols" id="months"></div><div class="colx" id="monthx"></div></div>
+      <div class="panel"><h3>État des dossiers</h3><div class="bars" id="etats"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-prestations" hidden>
+  <h2>Tableau des prestations</h2>
+  <p class="lede">Chaque prestation se déplie sur ses dossiers, avec les participants sous chaque dossier.</p>
+  <div class="ctrl">
+    <label class="f">Rechercher<input type="search" id="q" placeholder="Nom, prestation, n° de dossier"></label>
+    <label class="f">Modèle<select id="tModel"></select></label>
+    <label class="f">État<select id="tEtat"></select></label>
+    <label class="chk"><input type="checkbox" id="tReste">Seulement avec un reste</label>
+    <button class="ghost" id="copyCsv" type="button">Copier en CSV</button>
+  </div>
+  <div id="plist"></div>
+</section>
+
+<section id="v-import" hidden>
+  <h2>Import de données</h2>
+  <p class="lede">Dépose les exports du site : les deux fichiers Excel, et les fiches individuelles en PDF pour récupérer les réponses aux questions (activités, goûter, repas…). Les colonnes sont contrôlées selon l'onglet Paramétrage ; un import qui manque une colonne obligatoire est refusé et les données actuelles sont gardées.</p>
+  <div class="drops">
+    <div class="drop" data-kind="general">
+      <h3>Export général des dossiers</h3>
+      <label class="zone" for="fGeneral"><b>Déposer le fichier ici</b>ou cliquer pour choisir · une ligne par dossier</label>
+      <input type="file" id="fGeneral" accept=".xlsx,.xls,.csv" hidden>
+      <div class="rep" id="rGeneral"></div>
+    </div>
+    <div class="drop" data-kind="participant">
+      <h3>Export général par participant</h3>
+      <label class="zone" for="fParticipant"><b>Déposer le fichier ici</b>ou cliquer pour choisir · une ligne par participant</label>
+      <input type="file" id="fParticipant" accept=".xlsx,.xls,.csv" hidden>
+      <div class="rep" id="rParticipant"></div>
+    </div>
+    <div class="drop" data-kind="pdf">
+      <h3>Fiches individuelles (PDF)</h3>
+      <label class="zone" for="fPdf"><b>Déposer un ou plusieurs PDF ici</b>ou cliquer pour choisir · « Export fiches individuelles dossiers »</label>
+      <input type="file" id="fPdf" accept=".pdf" multiple hidden>
+      <div class="rep" id="rPdf"></div>
+    </div>
+  </div>
+  <div class="ctrl" style="margin-top:20px"><button class="ghost" id="resetData" type="button">Revenir aux exports du 29/11/2026</button></div>
+  <h3 style="margin-top:12px">Aperçu du dernier import</h3>
+  <div class="scroll"><table id="preview"></table></div>
+</section>
+
+<section id="v-parametrage" hidden>
+  <h2>Paramétrage</h2>
+  <p class="lede">Les noms de colonnes sont comparés sans tenir compte des majuscules, des accents ni des espaces en trop. Ajoute d'autres noms acceptés dans « Alias », séparés par des virgules.</p>
+  <div class="ctrl">
+    <label class="f">Seuil de relance (jours)<input type="number" id="pOld" min="0" step="1"></label>
+    <label class="f">Montant minimum à relancer (€)<input type="number" id="pMin" min="0" step="0.5"></label>
+    <label class="f">Modèles de remboursement (versés par l'Amicale)<input type="text" id="pRemb"></label>
+    <label class="f">Tranches d'âge<input type="text" id="pAges"></label>
+    <label class="f">Liens comptés comme enfants<input type="text" id="pKids"></label>
+    <label class="chk"><input type="checkbox" id="pZero">Masquer les prestations à 0 € dans le graphique</label>
+  </div>
+  <div id="pTables"></div>
+  <div class="ctrl"><button id="pSave" type="button">Enregistrer</button><button class="ghost" id="pReset" type="button">Rétablir les valeurs d'origine</button></div>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script>
+{
+const COLS={
+ general:[["n","N° dossier","nombre",1,""],["modele","Modèle","texte",1,""],["categorie","Catégorie","texte",0,""],["code","Code court prestation","texte",0,""],["libelle","Libellé prestation","texte",1,"Prestation"],["etat","Etat dossier","texte",1,"État dossier"],["date","Date dossier","date",1,""],["nom","Nom OD","texte",1,""],["prenom","Prénom OD","texte",1,""],["quantite","Quantite du dossier","nombre",0,"Quantité"],["inscrits","Nombre d'inscrits","nombre",1,"Inscrits"],["partOD","Part OD","nombre",0,""],["partCE","Part CE","nombre",0,""],["total","Montant total","nombre",1,""],["reste","Reste à payer","nombre",1,""],["regle","Montant réglé","nombre",1,"Réglé"],["mode","Mode de règlement","texte",0,""],["dateVal","Date de validation du dossier","date",0,""]],
+ participant:[["n","N° dossier","nombre",1,""],["libelle","Libellé prestation","texte",1,""],["etat","Etat dossier","texte",0,""],["nomOD","Nom OD","texte",0,""],["prenomOD","Prénom OD","texte",0,""],["nomP","Nom participant","texte",1,""],["prenomP","Prénom participant","texte",1,""],["naissance","Date de naissance participant","date",0,""],["lien","Lien participant","texte",1,""],["age","Age participant","nombre",0,"Âge"],["tarif","Tarif/Article","texte",0,"Tarif"],["quantite","Quantité","nombre",0,""],["montant","Montant total","nombre",0,""]]};
+const DEF={cols:COLS,old:30,min:0.01,remb:"REMBOURSEMENT",zero:true,ages:"0-5, 6-10, 11-14, 15-18",kids:"Enfant",views:{}};
+const LBL={general:"Export général des dossiers",participant:"Export général par participant"};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur=v=>new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR",maximumFractionDigits:v%1?2:0}).format(v||0);
+const int=v=>new Intl.NumberFormat("fr-FR").format(v||0);
+const norm=s=>String(s??"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ").trim().toLowerCase();
+const fdate=s=>s?s.split("-").reverse().join("/"):"";
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let P=Object.assign(structuredClone(DEF),store.get("am.params")||{});P.views=P.views||{};
+let D={general:[],participant:[],reponses:[],source:{}},BASE=null,GROUPS=[],ANS=new Map();
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2600)};
+const rembSet=()=>new Set(P.remb.split(",").map(norm).filter(Boolean));
+function statut(d){if(rembSet().has(norm(d.modele)))return d.reste>0?["À verser","s-pay"]:["Versé","s-ok"];if(!d.total)return["Gratuit","s-free"];if(d.reste<=0)return["Réglé","s-ok"];if(d.regle>0)return["Partiel","s-mid"];return["À régler","s-bad"]}
+const isOld=d=>d.date&&(Date.now()-new Date(d.date))/864e5>P.old;
+const isRemb=d=>rembSet().has(norm(d.modele));
+const opts=(el,vals,all)=>{const cur=el.value;el.innerHTML=`<option value="">${all}</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join("");if(vals.includes(cur))el.value=cur};
+const uniq=a=>[...new Set(a.filter(v=>v!=null&&v!==""))].sort((a,b)=>String(a).localeCompare(String(b),"fr"));
+
+function filtersInit(){const G=D.general;opts($("#dYear"),uniq(G.map(d=>d.date?.slice(0,4))).reverse(),"Toutes");opts($("#dModel"),uniq(G.map(d=>d.modele)),"Tous");opts($("#tModel"),uniq(G.map(d=>d.modele)),"Tous");opts($("#tEtat"),uniq(G.map(d=>d.etat)),"Tous");
+ const s=D.source||{};$("#src").textContent=`Données : ${s.general||"—"} · ${s.participant||"—"}${s.pdf?" · "+s.pdf:""}${s.date?" · importées le "+fdate(s.date):""}`}
+
+function dash(){
+ const y=$("#dYear").value,m=$("#dModel").value;
+ const G=D.general.filter(d=>(!y||d.date?.startsWith(y))&&(!m||d.modele===m));
+ const enc=G.filter(d=>!isRemb(d)),rb=G.filter(isRemb);
+ const sum=(a,k)=>a.reduce((s,d)=>s+(+d[k]||0),0);
+ const tot=sum(enc,"total"),reg=sum(enc,"regle"),res=sum(enc,"reste");
+ const rel=enc.filter(d=>d.reste>=P.min&&d.reste>0).sort((a,b)=>b.reste-a.reste);
+ const nP=D.participant.filter(p=>G.some(d=>d.n===p.n)).length;
+ const pres=new Set(G.map(d=>d.libelle)).size;
+ $("#finding").textContent=G.length?`${eur(res)} restent à encaisser sur ${rel.length} dossier${rel.length>1?"s":""}`:"Aucun dossier pour ce filtre";
+ $("#findsub").textContent=G.length?`${int(G.length)} dossiers sur ${pres} prestations · ${tot?Math.round(reg/tot*100):0} % des montants dus sont réglés${rb.length?` · ${eur(sum(rb,"reste"))} de remboursements restent à verser`:""}.`:"";
+ $("#kpis").innerHTML=[[int(G.length),"dossiers"],[int(nP||sum(G,"inscrits")),nP?"participants":"inscrits"],[eur(tot),"montant total dû"],[eur(reg),"réglé"],[eur(res),"reste à encaisser","key"],[int(rel.length),"dossiers à relancer"]].map(([v,l,c])=>`<div class="kpi ${c||""}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+ const by={};for(const d of enc){const k=d.libelle||"—";(by[k]??={t:0,r:0,o:0,n:0});by[k].t+=+d.total||0;by[k].r+=+d.regle||0;by[k].o+=+d.reste||0;by[k].n++}
+ let rows=Object.entries(by).filter(([,v])=>!P.zero||v.t>0).sort((a,b)=>b[1].o-a[1].o||b[1].t-a[1].t);
+ $("#chart").innerHTML=rows.length?rows.map(([k,v])=>{const t=Math.max(v.t,v.r+v.o,0.01);return`<div class="bar" title="${esc(k)} · ${v.n} dossiers"><span class="lab">${esc(k)}</span><span class="track"><i class="r" style="width:${v.r/t*100}%"></i><i class="o" style="width:${v.o/t*100}%"></i></span><span class="val">${v.o>0?`<b>${eur(v.o)}</b> dû sur ${eur(v.t)}`:`${eur(v.t)} réglés`}</span></div>`}).join(""):`<div class="empty">Aucune prestation payante pour ce filtre.</div>`;
+ $("#relance").innerHTML=rel.length?`<thead><tr><th>Agent</th><th>Prestation</th><th>Date</th><th class="num">Reste</th><th>Statut</th></tr></thead><tbody>`+rel.slice(0,40).map(d=>{const s=statut(d);return`<tr class="${isOld(d)?"old":""}"><td>${esc(d.nom)} ${esc(d.prenom)}<br><small class="src">n° ${esc(d.n)}</small></td><td>${esc(d.libelle)}</td><td style="white-space:nowrap">${fdate(d.date)}</td><td class="num"><b>${eur(d.reste)}</b></td><td><span class="tag ${s[1]}">${s[0]}</span></td></tr>`}).join("")+"</tbody>":`<tbody><tr><td class="empty">Rien à relancer.</td></tr></tbody>`;
+ const mo={};for(const d of G)if(d.date){const k=d.date.slice(0,7);mo[k]=(mo[k]||0)+1}
+ const ks=Object.keys(mo).sort().slice(-14),mm=Math.max(1,...ks.map(k=>mo[k])),M=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+ $("#months").innerHTML=ks.map(k=>`<div style="height:${mo[k]/mm*100}%" title="${mo[k]} dossiers"><span>${mo[k]}</span></div>`).join("");
+ $("#monthx").innerHTML=ks.map(k=>`<span>${M[+k.slice(5)-1]}${k.endsWith("-01")?" "+k.slice(2,4):""}</span>`).join("");
+ const et={};for(const d of G)et[d.etat||"—"]=(et[d.etat||"—"]||0)+1;const em=Math.max(1,...Object.values(et));
+ $("#etats").innerHTML=Object.entries(et).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar"><span class="lab">${esc(k)}</span><span class="track"><i class="r" style="width:${v/em*100}%"></i></span><span class="val">${int(v)}</span></div>`).join("");
+}
+
+let lastRows=[];
+function table(){
+ const q=norm($("#q").value),m=$("#tModel").value,e=$("#tEtat").value,r=$("#tReste").checked;
+ const parts={};for(const p of D.participant)(parts[p.n]??=[]).push(p);
+ const G=D.general.filter(d=>(!m||d.modele===m)&&(!e||d.etat===e)&&(!r||d.reste>0)&&(!q||norm([d.n,d.nom,d.prenom,d.libelle,...(parts[d.n]||[]).map(p=>p.nomP+" "+p.prenomP)].join(" ")).includes(q)));
+ lastRows=G;
+ const by={};for(const d of G)(by[d.libelle||"—"]??={l:d.libelle||"—",m:d.modele,c:d.categorie,a:[]}).a.push(d);
+ const L=Object.values(by).sort((a,b)=>(b.a.map(d=>d.date).sort().pop()||"").localeCompare(a.a.map(d=>d.date).sort().pop()||""));
+ const s=(a,k)=>a.reduce((x,d)=>x+(+d[k]||0),0);
+ GROUPS=L;
+ $("#plist").innerHTML=L.length?L.map((g,gi)=>{const t=s(g.a,"total"),o=s(g.a,"reste"),ins=s(g.a,"inscrits");
+  const body=g.a.sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr")).map(d=>{const st=statut(d);const pp=(parts[d.n]||[]).sort((a,b)=>({OD:0}[a.lien]??1)-({OD:0}[b.lien]??1));
+   return`<tr class="${d.reste>0&&isOld(d)&&!isRemb(d)?"old":""}"><td>${esc(d.n)}</td><td><b>${esc(d.nom)} ${esc(d.prenom)}</b></td><td>${esc(d.etat)}</td><td style="white-space:nowrap">${fdate(d.date)}</td><td class="num">${int(d.inscrits)}</td><td class="num">${eur(d.total)}</td><td class="num">${eur(d.regle)}</td><td class="num">${d.reste?`<b>${eur(d.reste)}</b>`:eur(0)}</td><td><span class="tag ${st[1]}">${st[0]}</span></td><td>${esc(d.mode||"")}</td></tr>`+pp.map(p=>`<tr class="pp"><td></td><td>${esc(p.nomP)} ${esc(p.prenomP)}</td><td>${esc(p.lien)}</td><td>${p.age!=null?esc(p.age)+" ans":""}</td><td colspan="3">${esc(p.tarif||"")}</td><td class="num">${p.montant?eur(p.montant):""}</td><td colspan="2"></td></tr>`).join("")}).join("");
+  return`<details class="prest"><summary><span class="nm">${esc(g.l)}<small>${esc([g.m,g.c].filter(Boolean).join(" · "))}</small></span><span class="m">${int(g.a.length)}<small>dossiers</small></span><span class="m x">${int(ins)}<small>inscrits</small></span><span class="m x">${eur(t)}<small>total</small></span><span class="m x">${eur(t-o)}<small>réglé</small></span><span class="m">${o>0?`<span class="tag s-bad">${eur(o)}</span>`:`<span class="tag s-ok">soldé</span>`}<small>reste</small></span></summary><div class="in"><div class="piv" data-g="${gi}"></div><div class="scroll"><table><thead><tr><th>N°</th><th>Agent · participants</th><th>État · lien</th><th>Date · âge</th><th class="num">Inscrits</th><th class="num">Total</th><th class="num">Réglé</th><th class="num">Reste</th><th>Statut</th><th>Règlement</th></tr></thead><tbody>${body}</tbody></table></div></div></details>`}).join(""):`<div class="empty">Aucun dossier ne correspond. Modifie la recherche ou les filtres.</div>`;
+ document.querySelectorAll("#plist .piv").forEach(pivot);
+}
+
+const kidSet=()=>new Set(P.kids.split(",").map(norm).filter(Boolean));
+const tranches=()=>P.ages.split(",").map(t=>t.match(/(\d+)\D+(\d+)/)).filter(Boolean).map(m=>[+m[1],+m[2]]);
+function personsOf(g){
+ const ns=new Set(g.a.map(d=>d.n)),seen=new Set(),out=[];
+ for(const p of D.participant)if(ns.has(p.n)){const k=p.n+"|"+norm(p.nomP+" "+p.prenomP);seen.add(k);out.push({...p,ans:ANS.get(k)||{}})}
+ for(const [k,ans] of ANS){const n=+k.split("|")[0];if(ns.has(n)&&!seen.has(k)){out.push({n,nomP:ans.__nom||"",prenomP:"",lien:"",age:null,tarif:"",ans})}}
+ return out}
+function pivot(box){
+ const g=GROUPS[+box.dataset.g];if(!g)return;
+ const ps=personsOf(g);
+ if(!ps.length){box.innerHTML=`<span class="nb">Pas de participants pour cette prestation : importe l'export par participant ou les fiches PDF pour voir la répartition.</span>`;return}
+ const qs=[...new Set(ps.flatMap(p=>Object.keys(p.ans).filter(k=>k!=="__nom")))];
+ const v=Object.assign({rows:"age",pop:"",q:""},P.views[g.l]||{});
+ const K=kidSet(),T=tranches(),isKid=p=>K.has(norm(p.lien));
+ const pop=ps.filter(p=>!v.pop||(v.pop==="e"?isKid(p):!isKid(p)));
+ const lab=p=>{if(v.rows==="age"){if(p.age==null||p.age==="")return"Âge inconnu";const t=T.find(([a,b])=>p.age>=a&&p.age<=b);return t?`${t[0]} à ${t[1]} ans`:"Autres âges"}
+  if(v.rows==="type")return isKid(p)?"Enfants":"Adultes";if(v.rows==="lien")return p.lien||"Non renseigné";if(v.rows==="tarif")return p.tarif||"Non renseigné";if(v.rows.startsWith("q:"))return p.ans[v.rows.slice(2)]||"Sans réponse";return"Tous"};
+ const rows={};for(const p of pop)(rows[lab(p)]??=[]).push(p);
+ const order=v.rows==="age"?[...T.map(([a,b])=>`${a} à ${b} ans`),"Autres âges","Âge inconnu"]:Object.keys(rows).sort((a,b)=>rows[b].length-rows[a].length);
+ const keys=order.filter(k=>rows[k]);
+ const yes=(arr,q)=>arr.filter(p=>norm(p.ans[q])==="oui").length;
+ const cell=(n,t)=>`<td class="num"><b>${int(n)}</b>${t?`<span class="pct">${Math.round(n/t*100)} %</span>`:""}</td>`;
+ const sel=(id,val,o)=>`<select data-k="${id}" aria-label="${id}">${o.map(([k,l])=>`<option value="${esc(k)}"${k===val?" selected":""}>${esc(l)}</option>`).join("")}</select>`;
+ box.innerHTML=`<div class="ctrl"><label class="f">Regrouper par${sel("rows",v.rows,[["age","Tranche d'âge"],["type","Adultes / enfants"],["lien","Lien"],["tarif","Tarif"],...qs.map(q=>["q:"+q,"Réponse : "+q])])}</label><label class="f">Personnes${sel("pop",v.pop,[["","Tout le monde"],["e","Enfants seulement"],["a","Adultes seulement"]])}</label><span class="nb">${qs.length?`Réponses issues des fiches PDF pour ${int(ps.filter(p=>Object.keys(p.ans).length>1||Object.keys(p.ans).length&&!p.ans.__nom).length)} personnes.`:"Importe les fiches PDF pour compter les réponses (activités, goûter, repas…)."}</span></div>
+ <div class="scroll"><table><thead><tr><th>${esc({age:"Tranche d'âge",type:"Groupe",lien:"Lien",tarif:"Tarif"}[v.rows]||"Réponse")}</th><th class="num">Personnes</th>${qs.map(q=>`<th class="num">${esc((t=>t.charAt(0).toUpperCase()+t.slice(1))(q.replace(/^Participation (aux?|au) /i,"").replace(/\s*\?$/,"")))} (oui)</th>`).join("")}</tr></thead>
+ <tbody>${keys.map(k=>`<tr><td>${esc(k)}</td>${cell(rows[k].length)}${qs.map(q=>cell(yes(rows[k],q),rows[k].length)).join("")}</tr>`).join("")}</tbody>
+ <tfoot><tr><td>Total</td>${cell(pop.length)}${qs.map(q=>cell(yes(pop,q),pop.length)).join("")}</tr></tfoot></table></div>`;
+ box.querySelectorAll("select").forEach(s=>s.addEventListener("change",()=>{P.views[g.l]={...v,[s.dataset.k]:s.value};store.set("am.params",P);pivot(box)}));
+}
+
+async function readPdfs(files){
+ const rep=$("#rPdf");
+ if(!window.pdfjsLib){rep.innerHTML=`<span class="e">La bibliothèque de lecture PDF n'a pas pu se charger. Vérifie la connexion puis recharge la page.</span>`;return}
+ rep.innerHTML=`<span>Lecture de ${files.length} fichier${files.length>1?"s":""}…</span>`;
+ const found=[];let fiches=new Set(),pages=0,prest=new Set();
+ try{for(const f of files){
+  const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
+  let cur=null,who=null;
+  for(let i=1;i<=pdf.numPages;i++){pages++;
+   const tc=await (await pdf.getPage(i)).getTextContent();
+   const lines={};for(const it of tc.items){if(!it.str.trim())continue;const y=Math.round(it.transform[5]/2);(lines[y]??=[]).push(it)}
+   for(const y of Object.keys(lines).sort((a,b)=>b-a)){
+    const its=lines[y].sort((a,b)=>a.transform[4]-b.transform[4]).map(t=>t.str.trim()).filter(Boolean),txt=its.join(" ");
+    let m;
+    if(m=txt.match(/attribution N°\s*(\d+)/i)){if(+m[1]!==cur){cur=+m[1];who=null}fiches.add(cur);continue}
+    if(m=txt.match(/^Prestation\s*:\s*N°\s*:\s*\d+\s*-\s*[^-]+-\s*(.+)$/i)){prest.add(m[1].trim());continue}
+    if(m=txt.match(/R[ée]ponses aux questions pour\s+(.+)$/i)){who=m[1].trim();continue}
+    if(cur==null||!who)continue;
+    const qi=its.findIndex(t=>/\?$/.test(t));
+    if(qi<0||/^Question/i.test(its[0]))continue;
+    const q=its.slice(0,qi+1).join(" ").replace(/\s+\?$/," ?"),a=its.slice(qi+1).join(" ").trim();
+    found.push({n:cur,nom:who,question:q,reponse:a});
+   }}
+ }}catch(err){rep.innerHTML=`<span class="e">PDF illisible : ${esc(err.message)}</span>`;return}
+ if(!fiches.size){rep.innerHTML=`<span class="e">Aucune fiche « Dossier d'inscription ou d'attribution » trouvée dans ce PDF.</span>`;return}
+ D.reponses=(D.reponses||[]).filter(r=>!fiches.has(r.n)).concat(found);
+ D.source={...D.source,pdf:files.map(f=>f.name).join(", ")};store.set("am.data",D);buildAns();
+ const pk=new Set(D.participant.map(p=>p.n+"|"+norm(p.nomP+" "+p.prenomP)));
+ const people=new Set(found.map(r=>r.n+"|"+norm(r.nom))),miss=[...people].filter(k=>!pk.has(k)).length;
+ rep.innerHTML=`<span class="g">${int(fiches.size)} fiches lues (${pages} pages) : ${int(people.size)} personnes, ${int(found.length)} réponses.</span><span>${[...prest].map(esc).join(" · ")}</span>`+(miss?`<span class="w">${miss} personne${miss>1?"s":""} absente${miss>1?"s":""} de l'export par participant : leurs réponses comptent, sans âge ni lien.</span>`:"")+(found.some(r=>!r.reponse)?`<span class="w">${found.filter(r=>!r.reponse).length} question${found.filter(r=>!r.reponse).length>1?"s":""} sans réponse dans les fiches.</span>`:"");
+ refresh();toast("Fiches PDF importées");
+}
+function buildAns(){ANS=new Map();for(const r of D.reponses||[]){const k=r.n+"|"+norm(r.nom);const o=ANS.get(k)||{__nom:r.nom};o[r.question]=r.reponse;ANS.set(k,o)}}
+
+function readFile(file,kind){
+ const rep=$(kind==="general"?"#rGeneral":"#rParticipant");
+ rep.innerHTML=`<span>Lecture de ${esc(file.name)}…</span>`;
+ if(!window.XLSX){rep.innerHTML=`<span class="e">La bibliothèque de lecture Excel n'a pas pu se charger. Vérifie la connexion puis recharge la page.</span>`;return}
+ const fr=new FileReader();
+ fr.onload=()=>{try{
+  const wb=XLSX.read(fr.result,{type:"array",cellDates:true});const ws=wb.Sheets[wb.SheetNames[0]];
+  const A=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:null});
+  const hdr=(A[0]||[]).map(norm),spec=P.cols[kind],idx={},miss=[],warn=[];
+  for(const [k,l,t,req,al] of spec){const names=[l,...String(al||"").split(",")].map(norm).filter(Boolean);const i=hdr.findIndex(h=>names.includes(h));if(i<0){if(req)miss.push(l)}else idx[k]=i}
+  if(miss.length){rep.innerHTML=`<span class="e">Import refusé : colonne${miss.length>1?"s":""} obligatoire${miss.length>1?"s":""} manquante${miss.length>1?"s":""} : ${miss.map(esc).join(", ")}.</span><span>Vérifie que c'est bien le fichier « ${LBL[kind]} », ou ajoute un alias dans Paramétrage.</span>`;return}
+  const rows=[];let bad=0,empty=0;
+  for(const r of A.slice(1)){if(!r||r.every(v=>v==null||v===""))continue;const o={};
+   for(const [k,l,t,req] of spec){if(!(k in idx)){o[k]=null;continue}let v=r[idx[k]];
+    if(v==null||v===""){v=null;if(req&&t!=="nombre")empty++}
+    else if(t==="nombre"){const x=typeof v==="number"?v:parseFloat(String(v).replace(/\s/g,"").replace(",","."));if(isNaN(x)){bad++;v=null}else v=x}
+    else if(t==="date"){let dt=v instanceof Date?v:typeof v==="number"?new Date(Math.round((v-25569)*864e5)):/^\d{2}\/\d{2}\/\d{4}/.test(v)?new Date(v.slice(6,10)+"-"+v.slice(3,5)+"-"+v.slice(0,2)):new Date(v);if(isNaN(dt)){bad++;v=null}else v=new Date(dt.getTime()-dt.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+    else v=String(v).trim();o[k]=v}
+   if(o.n==null){bad++;continue}rows.push(o)}
+  D[kind]=rows;D.source={...D.source,[kind]:file.name,date:new Date().toISOString().slice(0,10)};store.set("am.data",D);
+  const opt=spec.filter(c=>!(c[0] in idx)).map(c=>c[1]);
+  rep.innerHTML=`<span class="g">Import réussi : ${int(rows.length)} lignes de ${esc(file.name)}.</span>`+(opt.length?`<span class="w">Colonnes facultatives absentes : ${opt.map(esc).join(", ")}.</span>`:"")+(bad?`<span class="w">${bad} valeur${bad>1?"s":""} illisible${bad>1?"s":""} laissée${bad>1?"s":""} vide${bad>1?"s":""}.</span>`:"")+(empty?`<span class="w">${empty} case${empty>1?"s":""} obligatoire${empty>1?"s":""} vide${empty>1?"s":""}.</span>`:"");
+  preview(kind);refresh();toast(LBL[kind]+" importé");
+ }catch(err){rep.innerHTML=`<span class="e">Fichier illisible : ${esc(err.message)}</span>`}};
+ fr.readAsArrayBuffer(file);
+}
+function preview(kind){const spec=P.cols[kind],r=D[kind].slice(0,6);$("#preview").innerHTML=`<caption style="text-align:left;color:var(--mute);font-size:13px;padding-bottom:6px">${esc(LBL[kind])} · ${int(D[kind].length)} lignes (6 premières)</caption><thead><tr>${spec.map(c=>`<th>${esc(c[1])}</th>`).join("")}</tr></thead><tbody>${r.map(o=>`<tr>${spec.map(c=>`<td${c[2]==="nombre"?' class="num"':""}>${esc(c[2]==="date"?fdate(o[c[0]]):o[c[0]])}</td>`).join("")}</tr>`).join("")}</tbody>`}
+
+function params(){
+ $("#pAges").value=P.ages;$("#pKids").value=P.kids;$("#pOld").value=P.old;$("#pMin").value=P.min;$("#pRemb").value=P.remb;$("#pZero").checked=P.zero;
+ $("#pTables").innerHTML=Object.keys(P.cols).map(kind=>`<div class="panel" style="margin-bottom:20px"><h3>${esc(LBL[kind])}</h3><div class="scroll"><table class="pset" data-kind="${kind}"><thead><tr><th>Colonne attendue</th><th>Alias acceptés</th><th>Type</th><th>Obligatoire</th></tr></thead><tbody>${P.cols[kind].map((c,i)=>`<tr data-i="${i}"><td><input type="text" id="c-${kind}-${i}" value="${esc(c[1])}" aria-label="Colonne ${esc(c[1])}"></td><td><input type="text" id="a-${kind}-${i}" value="${esc(c[4])}" aria-label="Alias ${esc(c[1])}"></td><td><select id="t-${kind}-${i}">${["texte","nombre","date"].map(t=>`<option${t===c[2]?" selected":""}>${t}</option>`).join("")}</select></td><td><label class="chk"><input type="checkbox" id="r-${kind}-${i}"${c[3]?" checked":""}${c[0]==="n"?" disabled":""}>obligatoire</label></td></tr>`).join("")}</tbody></table></div></div>`).join("");
+}
+function saveParams(){
+ P.old=Math.max(0,+$("#pOld").value||0);P.min=Math.max(0,+$("#pMin").value||0);P.remb=$("#pRemb").value;P.zero=$("#pZero").checked;P.ages=$("#pAges").value;P.kids=$("#pKids").value;
+ for(const kind of Object.keys(P.cols))P.cols[kind]=P.cols[kind].map((c,i)=>[c[0],$(`#c-${kind}-${i}`).value.trim()||c[1],$(`#t-${kind}-${i}`).value,c[0]==="n"?1:+$(`#r-${kind}-${i}`).checked,$(`#a-${kind}-${i}`).value]);
+ store.set("am.params",P);refresh();toast("Paramétrage enregistré");
+}
+function csv(){const H=["N° dossier","Prestation","Modèle","État","Date","Nom","Prénom","Inscrits","Total","Réglé","Reste","Statut","Règlement"];const q=v=>{v=String(v??"");return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ return[H,...lastRows.map(d=>[d.n,d.libelle,d.modele,d.etat,fdate(d.date),d.nom,d.prenom,d.inscrits,String(d.total??"").replace(".",","),String(d.regle??"").replace(".",","),String(d.reste??"").replace(".",","),statut(d)[0],d.mode])].map(r=>r.map(q).join(";")).join("\n")}
+
+function refresh(){buildAns();filtersInit();dash();table()}
+const TABS=["tableau-de-bord","prestations","import","parametrage"];
+function route(){window.scrollTo(0,0);const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tableau-de-bord";for(const id of TABS)$("#v-"+id).hidden=id!==t;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.t===t)&&a.setAttribute("aria-current","page"))}
+window.addEventListener("hashchange",route);
+for(const id of["dYear","dModel"])$("#"+id).addEventListener("change",dash);
+for(const id of["q","tModel","tEtat","tReste"])$("#"+id).addEventListener("input",table);
+$("#copyCsv").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(csv());toast(`${lastRows.length} dossiers copiés, à coller dans Excel ou Sheets`)}catch(e){toast("Copie refusée par le navigateur")}});
+const take=(fl,kind)=>{const a=[...fl];if(!a.length)return;kind==="pdf"?readPdfs(a.filter(f=>/\.pdf$/i.test(f.name))):readFile(a[0],kind)};
+for(const z of document.querySelectorAll(".drop")){const kind=z.dataset.kind,inp=z.querySelector("input");
+ inp.addEventListener("change",()=>take(inp.files,kind));
+ z.addEventListener("dragover",e=>{e.preventDefault();z.classList.add("over")});z.addEventListener("dragleave",()=>z.classList.remove("over"));
+ z.addEventListener("drop",e=>{e.preventDefault();z.classList.remove("over");take(e.dataTransfer.files,kind)})}
+$("#pSave").addEventListener("click",saveParams);
+$("#pReset").addEventListener("click",()=>{P=structuredClone(DEF);store.set("am.params",P);params();refresh();toast("Valeurs d'origine rétablies")});
+$("#resetData").addEventListener("click",()=>{if(!BASE){toast("Exports d'origine indisponibles ici");return}D=structuredClone(BASE);store.set("am.data",null);refresh();preview("general");toast("Exports du 29/11/2026 rechargés")});
+route();params();
+const saved=store.get("am.data");
+fetch("data.json").then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{BASE=j;$("#resetData").hidden=!j;D=saved&&saved.general?saved:(j||D);D.reponses=D.reponses||[];if(!D.general.length){$("#finding").textContent="Importe tes exports pour commencer";$("#findsub").textContent="Va dans l'onglet Import de données et dépose les deux fichiers du site.";}refresh();if(D.general.length)preview("general")});
+}
+</script>
+</body>
+</html>
