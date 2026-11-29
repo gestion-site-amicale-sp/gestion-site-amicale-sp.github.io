@@ -311,8 +311,8 @@ function focusInit(G){
  sel.innerHTML=libs.map(l=>`<option>${esc(l)}</option>`).join("");sel.value=libs.includes(cur)?cur:def||"";
  const g={l:sel.value,a:G.filter(d=>d.libelle===sel.value)};
  if(!g.a.length){$("#focus").innerHTML=`<div class="empty">Aucune prestation.</div>`;return}
- const ps=personsOf(g),K=kidSet(),kid=p=>K.has(norm(p.lien)),qs=[...new Set(ps.flatMap(p=>Object.keys(p.ans).filter(k=>k!=="__nom")))];
- const yes=(arr,q)=>arr.filter(p=>norm(p.ans[q])==="oui").length,short=q=>{const t=q.replace(/^Participation (aux?|au) /i,"").replace(/\s*\?$/,"");return t.charAt(0).toUpperCase()+t.slice(1)};
+ const ps=personsOf(g),K=kidSet(),kid=p=>K.has(norm(p.lien)),qs=[...new Set(ps.flatMap(p=>Object.keys(p.ans).filter(k=>k!=="__nom")))].filter(q=>isYN(ps,q));
+ const yes=(arr,q)=>arr.filter(p=>isYes(p.ans[q])).length,short=q=>{const t=q.replace(/^Participation (aux?|au) /i,"").replace(/\s*\?$/,"");return t.charAt(0).toUpperCase()+t.slice(1)};
  const kids=ps.filter(kid),QC=["#8e24aa","#fb8c00","#1e88e5","#00897b","#6d4c41"];
  const tiles=[["Familles",g.a.length,"#2e7d32"],["Inscrits",ps.length||g.a.reduce((s,d)=>s+(+d.inscrits||0),0),"#2e7d32"],["Adultes",ps.length-kids.length,"#2e7d32"],["Enfants",kids.length,"#e53935"],...qs.map((q,i)=>[short(q),yes(ps,q),QC[i%QC.length]])];
  const T=tranches();
@@ -331,75 +331,103 @@ function table(){
  const s=(a,k)=>a.reduce((x,d)=>x+(+d[k]||0),0);
  GROUPS=L;
  $("#plist").innerHTML=L.length?L.map((g,gi)=>{const t=s(g.a,"total"),o=s(g.a,"reste"),ins=s(g.a,"inscrits");
-  const body=g.a.sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr")).map(d=>{const st=statut(d);const pp=(parts[d.n]||[]).sort((a,b)=>({OD:0}[a.lien]??1)-({OD:0}[b.lien]??1));
-   return`<tr class="${d.reste>0&&isOld(d)&&!isRemb(d)?"old":""}"><td>${esc(d.n)}</td><td><b>${esc(d.nom)} ${esc(d.prenom)}</b></td><td>${esc(d.etat)}</td><td style="white-space:nowrap">${fdate(d.date)}</td><td class="num">${int(d.inscrits)}</td><td class="num">${eur(d.total)}</td><td class="num">${eur(d.regle)}</td><td class="num">${d.reste?`<b>${eur(d.reste)}</b>`:eur(0)}</td><td><span class="tag ${st[1]}">${st[0]}</span></td><td>${esc(d.mode||"")}</td></tr>`+pp.map(p=>`<tr class="pp"><td></td><td>${esc(p.nomP)} ${esc(p.prenomP)}</td><td>${esc(p.lien)}</td><td>${p.age!=null?esc(p.age)+" ans":""}</td><td colspan="3">${esc(p.tarif||"")}</td><td class="num">${p.montant?eur(p.montant):""}</td><td colspan="2"></td></tr>`).join("")}).join("");
+  const body=g.a.sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr")).map(d=>{const st=statut(d);const pp=(parts[d.n]||(D.fiches?.[d.n]?.participants||[]).map(fp=>({nomP:fp.nom,prenomP:"",lien:"",age:null,tarif:"",montant:fp.total}))).sort((a,b)=>({OD:0}[a.lien]??1)-({OD:0}[b.lien]??1));
+   return`<tr class="${d.reste>0&&isOld(d)&&!isRemb(d)?"old":""}"><td>${esc(d.n)}</td><td><b>${esc(d.nom)} ${esc(d.prenom)}</b></td><td>${esc(d.etat)}</td><td style="white-space:nowrap">${fdate(d.date)}</td><td class="num">${int(d.inscrits)}</td><td class="num">${eur(d.total)}</td><td class="num">${eur(d.regle)}</td><td class="num">${d.reste?`<b>${eur(d.reste)}</b>`:eur(0)}</td><td><span class="tag ${st[1]}">${st[0]}</span></td><td>${esc(d.mode||"")}</td></tr>`+ficheLine(d.n)+pp.map(p=>`<tr class="pp"><td></td><td>${esc(p.nomP)} ${esc(p.prenomP)}</td><td>${esc(p.lien)}</td><td>${p.age!=null?esc(p.age)+" ans":""}</td><td colspan="3">${esc(p.tarif||"")}</td><td class="num">${p.montant?eur(p.montant):""}</td><td colspan="2"></td></tr>`).join("")}).join("");
   return`<details class="prest"><summary><span class="nm">${esc(g.l)}<small>${esc([g.m,g.c].filter(Boolean).join(" · "))}</small></span><span class="m">${int(g.a.length)}<small>dossiers</small></span><span class="m x">${int(ins)}<small>inscrits</small></span><span class="m x">${eur(t)}<small>total</small></span><span class="m x">${eur(t-o)}<small>réglé</small></span><span class="m">${o>0?`<span class="tag s-bad">${eur(o)}</span>`:`<span class="tag s-ok">soldé</span>`}<small>reste</small></span></summary><div class="in"><div class="piv" data-g="${gi}"></div><div class="scroll"><table><thead><tr><th>N°</th><th>Agent · participants</th><th>État · lien</th><th>Date · âge</th><th class="num">Inscrits</th><th class="num">Total</th><th class="num">Réglé</th><th class="num">Reste</th><th>Statut</th><th>Règlement</th></tr></thead><tbody>${body}</tbody></table></div></div></details>`}).join(""):`<div class="empty">Aucun dossier ne correspond. Modifie la recherche ou les filtres.</div>`;
  document.querySelectorAll("#plist .piv").forEach(pivot);
 }
 
 const kidSet=()=>new Set(P.kids.split(",").map(norm).filter(Boolean));
 const tranches=()=>P.ages.split(",").map(t=>t.match(/(\d+)\D+(\d+)/)).filter(Boolean).map(m=>[+m[1],+m[2]]);
+function ficheLine(n){const f=D.fiches?.[n],a=ANSD.get(n);if(!f&&!a)return"";const bits=[];
+ if(f?.choix)bits.push("Choix : "+f.choix);if(a)for(const [q,r] of Object.entries(a))bits.push(q.replace(/\s*\?$/,"")+" : "+(r||"—"));
+ if(f?.commentaires?.length)bits.push("Commentaire : "+f.commentaires.join(" "));if(f?.limite)bits.push("Paiement avant le "+fdate(f.limite));if(f?.modif)bits.push("Modifié le "+fdate(f.modif)+(f.modifPar?" par "+f.modifPar:""));
+ return bits.length?`<tr class="pp"><td></td><td colspan="9">${bits.map(esc).join(" · ")}</td></tr>`:""}
 function personsOf(g){
  const ns=new Set(g.a.map(d=>d.n)),seen=new Set(),out=[];
- for(const p of D.participant)if(ns.has(p.n)){const k=p.n+"|"+norm(p.nomP+" "+p.prenomP);seen.add(k);out.push({...p,ans:ANS.get(k)||{}})}
- for(const [k,ans] of ANS){const n=+k.split("|")[0];if(ns.has(n)&&!seen.has(k)){out.push({n,nomP:ans.__nom||"",prenomP:"",lien:"",age:null,tarif:"",ans})}}
+ const withD=(n,o)=>({...(ANSD.get(n)||{}),...o});
+ for(const p of D.participant)if(ns.has(p.n)){const k=p.n+"|"+norm(p.nomP+" "+p.prenomP);seen.add(k);out.push({...p,ans:withD(p.n,ANS.get(k)||{})})}
+ for(const [k,ans] of ANS){const n=+k.split("|")[0];if(ns.has(n)&&!seen.has(k)){seen.add(k);out.push({n,nomP:ans.__nom||"",prenomP:"",lien:"",age:null,tarif:"",ans:withD(n,ans)})}}
+ for(const n of ns){const f=D.fiches?.[n];if(!f)continue;for(const fp of f.participants){const k=n+"|"+norm(fp.nom);if(!seen.has(k)){seen.add(k);out.push({n,nomP:fp.nom,prenomP:"",lien:"",age:null,tarif:"",montant:fp.total,ans:withD(n,{})})}}}
  return out}
 function pivot(box){
  const g=GROUPS[+box.dataset.g];if(!g)return;
  const ps=personsOf(g);
  if(!ps.length){box.innerHTML=`<span class="nb">Pas de participants pour cette prestation : importe l'export par participant ou les fiches PDF pour voir la répartition.</span>`;return}
- const qs=[...new Set(ps.flatMap(p=>Object.keys(p.ans).filter(k=>k!=="__nom")))];
+ const qa=[...new Set(ps.flatMap(p=>Object.keys(p.ans).filter(k=>k!=="__nom")))],qs=qa.filter(q=>isYN(ps,q));
  const v=Object.assign({rows:"age",pop:"",q:""},P.views[g.l]||{});
  const K=kidSet(),T=tranches(),isKid=p=>K.has(norm(p.lien));
  const pop=ps.filter(p=>!v.pop||(v.pop==="e"?isKid(p):!isKid(p)));
- const lab=p=>{if(v.rows==="age"){if(p.age==null||p.age==="")return"Âge inconnu";const t=T.find(([a,b])=>p.age>=a&&p.age<=b);return t?`${t[0]} à ${t[1]} ans`:"Autres âges"}
+ const lab=p=>{if(v.rows==="age"){if(p.age==null||p.age==="")return"Âge inconnu";const t=T.find(([a,b])=>p.age>=a&&p.age<=b);return t?`${t[0]} à ${t[1]} ans`:"Adultes et autres âges"}
   if(v.rows==="type")return isKid(p)?"Enfants":"Adultes";if(v.rows==="lien")return p.lien||"Non renseigné";if(v.rows==="tarif")return p.tarif||"Non renseigné";if(v.rows.startsWith("q:"))return p.ans[v.rows.slice(2)]||"Sans réponse";return"Tous"};
  const rows={};for(const p of pop)(rows[lab(p)]??=[]).push(p);
- const order=v.rows==="age"?[...T.map(([a,b])=>`${a} à ${b} ans`),"Autres âges","Âge inconnu"]:Object.keys(rows).sort((a,b)=>rows[b].length-rows[a].length);
+ const order=v.rows==="age"?[...T.map(([a,b])=>`${a} à ${b} ans`),"Adultes et autres âges","Âge inconnu"]:Object.keys(rows).sort((a,b)=>rows[b].length-rows[a].length);
  const keys=order.filter(k=>rows[k]);
- const yes=(arr,q)=>arr.filter(p=>norm(p.ans[q])==="oui").length;
+ const yes=(arr,q)=>arr.filter(p=>isYes(p.ans[q])).length;
  const cell=(n,t)=>`<td class="num"><b>${int(n)}</b>${t?`<span class="pct">${Math.round(n/t*100)} %</span>`:""}</td>`;
  const sel=(id,val,o)=>`<select data-k="${id}" aria-label="${id}">${o.map(([k,l])=>`<option value="${esc(k)}"${k===val?" selected":""}>${esc(l)}</option>`).join("")}</select>`;
- box.innerHTML=`<div class="ctrl"><label class="f">Regrouper par${sel("rows",v.rows,[["age","Tranche d'âge"],["type","Adultes / enfants"],["lien","Lien"],["tarif","Tarif"],...qs.map(q=>["q:"+q,"Réponse : "+q])])}</label><label class="f">Personnes${sel("pop",v.pop,[["","Tout le monde"],["e","Enfants seulement"],["a","Adultes seulement"]])}</label><span class="nb">${qs.length?`Réponses issues des fiches PDF pour ${int(ps.filter(p=>Object.keys(p.ans).length>1||Object.keys(p.ans).length&&!p.ans.__nom).length)} personnes.`:"Importe les fiches PDF pour compter les réponses (activités, goûter, repas…)."}</span></div>
+ box.innerHTML=`<div class="ctrl"><label class="f">Regrouper par${sel("rows",v.rows,[["age","Tranche d'âge"],["type","Adultes / enfants"],["lien","Lien"],["tarif","Tarif"],...qa.map(q=>["q:"+q,"Réponse : "+q])])}</label><label class="f">Personnes${sel("pop",v.pop,[["","Tout le monde"],["e","Enfants seulement"],["a","Adultes seulement"]])}</label><span class="nb">${!qs.length&&qa.length?"Ces réponses ne sont pas des oui/non : choisis « Réponse : … » dans Regrouper par pour les compter.":qs.length?`Réponses issues des fiches PDF pour ${int(ps.filter(p=>Object.keys(p.ans).length>1||Object.keys(p.ans).length&&!p.ans.__nom).length)} personnes.`:"Importe les fiches PDF pour compter les réponses (activités, goûter, repas…)."}</span></div>
  <div class="scroll"><table><thead><tr><th>${esc({age:"Tranche d'âge",type:"Groupe",lien:"Lien",tarif:"Tarif"}[v.rows]||"Réponse")}</th><th class="num">Personnes</th>${qs.map(q=>`<th class="num">${esc((t=>t.charAt(0).toUpperCase()+t.slice(1))(q.replace(/^Participation (aux?|au) /i,"").replace(/\s*\?$/,"")))} (oui)</th>`).join("")}</tr></thead>
  <tbody>${keys.map(k=>`<tr><td>${esc(k)}</td>${cell(rows[k].length)}${qs.map(q=>cell(yes(rows[k],q),rows[k].length)).join("")}</tr>`).join("")}</tbody>
  <tfoot><tr><td>Total</td>${cell(pop.length)}${qs.map(q=>cell(yes(pop,q),pop.length)).join("")}</tr></tfoot></table></div>`;
  box.querySelectorAll("select").forEach(s=>s.addEventListener("change",()=>{P.views[g.l]={...v,[s.dataset.k]:s.value};store.set("am.params",P);pushParams();pivot(box)}));
 }
 
+const isYN=(ps,q)=>ps.some(p=>p.ans[q])&&ps.every(p=>!p.ans[q]||["o","n","oui","non","yes","no"].includes(norm(p.ans[q])));
+const isYes=v=>["oui","o","yes","y"].includes(norm(v));
+const num=t=>{const x=parseFloat(String(t).replace(/[\s€]/g,"").replace(",","."));return isNaN(x)?null:x};
+const isoD=t=>{const m=String(t||"").match(/(\d{2})-(\d{2})-(\d{4})/);return m&&m[3]!=="0000"?`${m[3]}-${m[2]}-${m[1]}`:null};
 async function readPdfs(files){
  const rep=$("#rPdf");
  if(!window.pdfjsLib){rep.innerHTML=`<span class="e">La bibliothèque de lecture PDF n'a pas pu se charger. Vérifie la connexion puis recharge la page.</span>`;return}
- rep.innerHTML=`<span>Lecture de ${files.length} fichier${files.length>1?"s":""}…</span>`;
- const found=[];let fiches=new Set(),pages=0,prest=new Set();
+ const F={},R=[];let pages=0;
  try{for(const f of files){
   const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
-  let cur=null,who=null;
+  let fi=null,mode="",who=null,ax=242,px=394;
   for(let i=1;i<=pdf.numPages;i++){pages++;
+   if(i%15===1){rep.innerHTML=`<span>Lecture de ${esc(f.name)} : page ${i} / ${pdf.numPages}…</span>`;await new Promise(r=>setTimeout(r))}
    const tc=await (await pdf.getPage(i)).getTextContent();
-   const lines={};for(const it of tc.items){if(!it.str.trim())continue;const y=Math.round(it.transform[5]/2);(lines[y]??=[]).push(it)}
-   for(const y of Object.keys(lines).sort((a,b)=>b-a)){
-    const its=lines[y].sort((a,b)=>a.transform[4]-b.transform[4]).map(t=>t.str.trim()).filter(Boolean),txt=its.join(" ");
-    let m;
-    if(m=txt.match(/attribution N°\s*(\d+)/i)){if(+m[1]!==cur){cur=+m[1];who=null}fiches.add(cur);continue}
-    if(m=txt.match(/^Prestation\s*:\s*N°\s*:\s*\d+\s*-\s*[^-]+-\s*(.+)$/i)){prest.add(m[1].trim());continue}
-    if(m=txt.match(/R[ée]ponses aux questions pour\s+(.+)$/i)){who=m[1].trim();continue}
-    if(cur==null||!who)continue;
-    const qi=its.findIndex(t=>/\?$/.test(t));
-    if(qi<0||/^Question/i.test(its[0]))continue;
-    const q=its.slice(0,qi+1).join(" ").replace(/\s+\?$/," ?"),a=its.slice(qi+1).join(" ").trim();
-    found.push({n:cur,nom:who,question:q,reponse:a});
+   const L={};for(const it of tc.items){const t=it.str.trim();if(!t)continue;const y=Math.round(it.transform[5]/2);(L[y]??=[]).push({x:it.transform[4],t})}
+   for(const y of Object.keys(L).sort((a,b)=>b-a)){
+    const its=L[y].sort((a,b)=>a.x-b.x),txt=its.map(o=>o.t).join(" ");let m;
+    if(/^\d{2}-\d{2}-\d{4} \d{2}:\d{2}$/.test(txt)||/^V\d+\.\d/.test(txt))continue;
+    if(m=txt.match(/attribution N°\s*(\d+)/i)){const n=+m[1];if(!fi||fi.n!==n){fi=F[n]={n,participants:[],commentaires:[]};mode="";who=null}continue}
+    if(!fi)continue;
+    if(m=txt.match(/^Derni[eè]re modification le (\S+) par (.+)$/i)){fi.modif=isoD(m[1]);fi.modifPar=m[2];continue}
+    if(/^Commentaires$/i.test(txt)){mode="comm";continue}
+    if(/^Montant par participant$/i.test(txt)){mode="mt";continue}
+    if(/^Total dossier$/i.test(txt)){mode="";continue}
+    if(m=txt.match(/^R[ée]ponses aux questions (du dossier|pour (.+))$/i)){mode="q";who=m[2]?m[2].trim():"__dossier";continue}
+    if(/R[ée]ponse saisie/i.test(txt)){const s1=its.find(o=>/saisie/i.test(o.t)),s2=its.find(o=>/plafonn/i.test(o.t));if(s1)ax=s1.x-50;if(s2)px=s2.x-30;continue}
+    if(/^Nom et pr[ée]nom/i.test(txt))continue;
+    if(its[0].x<60&&/:$/.test(its[0].t)&&mode!=="q"){
+     for(let k=0;k<its.length;k++){const lab=its[k].t;if(!/:$/.test(lab))continue;const val=its[k+1]&&!/:$/.test(its[k+1].t)?its[k+1].t:"";const l=norm(lab.replace(/:$/,""));
+      if(l==="prestation"){const p=val.match(/N°\s*:\s*\d+\s*-\s*(.+?)\s+-\s+(.+)$/);fi.code=p?p[1]:"";fi.libelle=p?p[2].trim():val}
+      else if(l==="ouvrant droit"){const p=val.match(/N°\s*:\s*\d+\s*-\s*(.+?)\s*-\s*Matricule/i);fi.od=p?p[1].trim():val}
+      else if(l==="etat du dossier")fi.etat=val;else if(l==="date du dossier")fi.date=isoD(val);else if(l==="reference dossier")fi.reference=val;
+      else if(l==="choix")fi.choix=val&&val!=="0"?val:"";else if(l==="periode"){const d=val.match(/du (\S+) au (\S+)/);fi.debut=d&&isoD(d[1]);fi.fin=d&&isoD(d[2])}
+      else if(l==="date limite de paiement")fi.limite=isoD(val);else if(l==="montant participation cse")fi.partCSE=num(val);else if(l==="montant participation od")fi.partOD=num(val)}
+     continue}
+    if(mode==="comm"){fi.commentaires.push(txt);continue}
+    if(mode==="mt"){const name=its.filter(o=>o.x<250).map(o=>o.t).join(" "),vals=its.filter(o=>o.x>=250).map(o=>num(o.t));
+     if(/^Totaux$/i.test(name)){fi.totCSE=vals[0];fi.totOD=vals[1];fi.total=vals[2];mode=""}else if(name)fi.participants.push({nom:name,cse:vals[0],od:vals[1],total:vals[2]});continue}
+    if(mode==="q"&&who){const q=its.filter(o=>o.x<ax).map(o=>o.t).join(" ").replace(/\s*\?$/," ?"),a=its.filter(o=>o.x>=ax&&o.x<px).map(o=>o.t).join(" ").trim();
+     if(q)R.push({n:fi.n,nom:who,question:q,reponse:a})}
    }}
  }}catch(err){rep.innerHTML=`<span class="e">PDF illisible : ${esc(err.message)}</span>`;return}
- if(!fiches.size){rep.innerHTML=`<span class="e">Aucune fiche « Dossier d'inscription ou d'attribution » trouvée dans ce PDF.</span>`;return}
- D.reponses=(D.reponses||[]).filter(r=>!fiches.has(r.n)).concat(found);
- D.source={...D.source,pdf:files.map(f=>f.name).join(", ")};store.set("am.data",D);buildAns();pushData();
- const pk=new Set(D.participant.map(p=>p.n+"|"+norm(p.nomP+" "+p.prenomP)));
- const people=new Set(found.map(r=>r.n+"|"+norm(r.nom))),miss=[...people].filter(k=>!pk.has(k)).length;
- rep.innerHTML=`<span class="g">${int(fiches.size)} fiches lues (${pages} pages) : ${int(people.size)} personnes, ${int(found.length)} réponses.</span><span>${[...prest].map(esc).join(" · ")}</span>`+(miss?`<span class="w">${miss} personne${miss>1?"s":""} absente${miss>1?"s":""} de l'export par participant : leurs réponses comptent, sans âge ni lien.</span>`:"")+(found.some(r=>!r.reponse)?`<span class="w">${found.filter(r=>!r.reponse).length} question${found.filter(r=>!r.reponse).length>1?"s":""} sans réponse dans les fiches.</span>`:"");
- refresh();toast("Fiches PDF importées");
+ const ns=Object.keys(F).map(Number);
+ if(!ns.length){rep.innerHTML=`<span class="e">Aucune fiche « Dossier d'inscription ou d'attribution » trouvée dans ce PDF.</span>`;return}
+ const nset=new Set(ns);
+ D.fiches={...(D.fiches||{}),...F};D.reponses=(D.reponses||[]).filter(r=>!nset.has(r.n)).concat(R);
+ D.source={...D.source,pdf:files.map(f=>f.name).join(", ")};store.set("am.data",D);buildAns();
+ const gn=new Set(D.general.map(d=>d.n)),absent=ns.filter(n=>!gn.has(n)).length;
+ const prest=new Set(Object.values(F).map(f=>f.libelle).filter(Boolean)),people=new Set(R.filter(r=>r.nom!=="__dossier").map(r=>r.n+"|"+norm(r.nom)));
+ const nparts=Object.values(F).reduce((s,f)=>s+f.participants.length,0),ncom=Object.values(F).filter(f=>f.commentaires.length).length;
+ rep.innerHTML=`<span class="g">${int(ns.length)} fiches lues sur ${pages} pages, ${int(prest.size)} prestations : ${int(nparts)} participants, ${int(R.length)} réponses aux questions (${int(people.size)} personnes), ${int(ncom)} commentaires.</span>`+(absent?`<span class="w">${absent} fiche${absent>1?"s":""} sans dossier dans l'export général : importe un export général plus récent pour les voir dans les tableaux.</span>`:"")+(R.some(r=>!r.reponse)?`<span class="w">${R.filter(r=>!r.reponse).length} question${R.filter(r=>!r.reponse).length>1?"s":""} sans réponse dans les fiches.</span>`:"");
+ refresh();pushData();
 }
-function buildAns(){ANS=new Map();for(const r of D.reponses||[]){const k=r.n+"|"+norm(r.nom);const o=ANS.get(k)||{__nom:r.nom};o[r.question]=r.reponse;ANS.set(k,o)}}
+let ANSD=new Map();
+function buildAns(){ANS=new Map();ANSD=new Map();for(const r of D.reponses||[]){if(r.nom==="__dossier"){const o=ANSD.get(r.n)||{};o[r.question]=r.reponse;ANSD.set(r.n,o);continue}const k=r.n+"|"+norm(r.nom);const o=ANS.get(k)||{__nom:r.nom};o[r.question]=r.reponse;ANS.set(k,o)}}
 
 function readFile(file,kind){
  const rep=$(kind==="general"?"#rGeneral":"#rParticipant");
@@ -468,7 +496,7 @@ function gate(mode,msg,cls){gateMode=mode;$("#gate").hidden=false;$("#gL1").hidd
 async function load(){sync("Chargement…");try{const r=await rpc("amicale_lire",{p_token:TOKEN});if(r.erreur){TOKEN=null;store.set("am.token",null);gate("login",r.erreur);return}
  LOGIN=r.login;$("#whoName").textContent="Connecté : "+LOGIN;$("#gate").hidden=true;
  if(r.parametres)P=Object.assign(structuredClone(DEF),r.parametres,{views:r.parametres.views||{}});store.set("am.params",P);params();
- D=r.contenu&&r.contenu.general?r.contenu:{general:[],participant:[],reponses:[],source:{}};D.reponses=D.reponses||[];D.participant=D.participant||[];
+ D=r.contenu&&r.contenu.general?r.contenu:{general:[],participant:[],reponses:[],fiches:{},source:{}};D.reponses=D.reponses||[];D.fiches=D.fiches||{};D.participant=D.participant||[];
  if(r.maj)D.source={...D.source,maj:r.maj,par:r.par};store.set("am.data",D);
  sync(r.maj?`Données du ${new Date(r.maj).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})} par ${r.par}`:"Aucune donnée en ligne : importe les exports","");
  if(!D.general.length){location.hash="#import"}refresh();if(D.general.length)preview("general")}catch(e){sync("Hors ligne : données de ce navigateur","var(--bad)");const s=store.get("am.data");if(s&&s.general){D=s;D.reponses=D.reponses||[]}$("#gate").hidden=true;refresh()}}
