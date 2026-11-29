@@ -210,7 +210,9 @@ html[data-vue=mobile] .brand h1 br{display:none}
 html[data-vue=mobile] .brand{gap:8px}
 html[data-vue=mobile] .logo{width:34px;height:34px;font-size:13px;border-radius:10px}
 /* titres de section dans la couleur de l'onglet */
-#v-tableau-de-bord h2{color:#1f5fbf}#v-prestations h2{color:#2e8b57}#v-import h2{color:#e07b00}#v-parametrage h2{color:#7b3fb0}#v-historique h2{color:#00838f}
+#v-tableau-de-bord h2{color:#1f5fbf}#v-prestations h2{color:#2e8b57}#v-import h2{color:#e07b00}#v-parametrage h2{color:#7b3fb0}#v-historique h2{color:#00838f}#v-cout-amicaliste h2{color:#c2185b}
+#cRank tbody tr{cursor:pointer}
+.est{font-size:12px;color:var(--mute)}
 /* ===== tableau de bord : finitions ===== */
 .tile{border:0;border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(16,20,24,.06),0 6px 18px rgba(16,20,24,.06);position:relative;overflow:hidden}
 .t-blue{background:linear-gradient(160deg,light-dark(#eaf1fd,#16243a),light-dark(#dbe7fb,#1a2d4a))}
@@ -238,6 +240,7 @@ table.dt tbody tr:hover td{background:color-mix(in srgb,#1f5fbf 6%,var(--bg))}
   <nav aria-label="Onglets">
     <a href="#tableau-de-bord" data-t="tableau-de-bord" style="--c:#1f5fbf"><i aria-hidden="true"></i>Tableau de bord</a>
     <a href="#prestations" data-t="prestations" style="--c:#2e8b57"><i aria-hidden="true"></i>Prestations</a>
+    <a href="#cout-amicaliste" data-t="cout-amicaliste" style="--c:#c2185b"><i aria-hidden="true"></i>Coût d'un amicaliste</a>
     <a href="#import" data-t="import" style="--c:#e07b00"><i aria-hidden="true"></i>Import de données</a>
     <a href="#parametrage" data-t="parametrage" style="--c:#7b3fb0"><i aria-hidden="true"></i>Paramétrage</a>
     <a href="#historique" data-t="historique" style="--c:#00838f"><i aria-hidden="true"></i>Historique</a>
@@ -275,6 +278,14 @@ table.dt tbody tr:hover td{background:color-mix(in srgb,#1f5fbf 6%,var(--bg))}
     <button class="ghost" id="copyCsv" type="button">Copier en CSV</button>
   </div>
   <div id="plist"></div>
+</section>
+
+<section id="v-cout-amicaliste" hidden>
+  <h2>Coût d'un amicaliste</h2>
+  <p class="lede">Choisis un agent pour voir ses participations, ce que l'Amicale a pris en charge, ce qu'il a déboursé et ce qu'il coûte à l'Amicale chaque année.</p>
+  <div class="ctrl"><label class="f">Agent<input type="search" id="cAgent" list="cAgents" placeholder="Tape un nom…" autocomplete="off"></label><datalist id="cAgents"></datalist><label class="f">Année<select id="cYear"></select></label></div>
+  <div id="cOut"></div>
+  <div class="blk" style="margin-top:20px"><div class="bh">Classement : coût pour l'Amicale par agent</div><div class="scroll"><table class="dt" id="cRank"></table></div></div>
 </section>
 
 <section id="v-import" hidden>
@@ -316,6 +327,7 @@ table.dt tbody tr:hover td{background:color-mix(in srgb,#1f5fbf 6%,var(--bg))}
     <label class="f">Liens comptés comme enfants<input type="text" id="pKids"></label>
     <label class="chk"><input type="checkbox" id="pZero">Masquer les prestations à 0 € dans le graphique</label>
   </div>
+  <div class="panel" style="margin-bottom:20px"><h3>Coût réel pour l'Amicale, par participant</h3><p class="nb" style="margin-top:-6px">Pour les prestations offertes ou en partie payées par l'Amicale (Noël, repas, sorties…), indique ce qu'un participant lui coûte. Ce montant est compté dans l'onglet « Coût d'un amicaliste », en plus de la part CE des exports. Laisse vide si inconnu.</p><div class="scroll"><table id="pCouts"></table></div></div>
   <div id="pTables"></div>
   <div class="ctrl"><button id="pSave" type="button">Enregistrer</button><button class="ghost" id="pReset" type="button">Rétablir les valeurs d'origine</button></div>
   <div class="danger">
@@ -357,7 +369,7 @@ table.dt tbody tr:hover td{background:color-mix(in srgb,#1f5fbf 6%,var(--bg))}
 const COLS={
  general:[["n","N° dossier","nombre",1,""],["modele","Modèle","texte",1,""],["categorie","Catégorie","texte",0,""],["code","Code court prestation","texte",0,""],["libelle","Libellé prestation","texte",1,"Prestation"],["etat","Etat dossier","texte",1,"État dossier"],["date","Date dossier","date",1,""],["nom","Nom OD","texte",1,""],["prenom","Prénom OD","texte",1,""],["quantite","Quantite du dossier","nombre",0,"Quantité"],["inscrits","Nombre d'inscrits","nombre",1,"Inscrits"],["partOD","Part OD","nombre",0,""],["partCE","Part CE","nombre",0,""],["total","Montant total","nombre",1,""],["reste","Reste à payer","nombre",1,""],["regle","Montant réglé","nombre",1,"Réglé"],["mode","Mode de règlement","texte",0,""],["dateVal","Date de validation du dossier","date",0,""]],
  participant:[["n","N° dossier","nombre",1,""],["libelle","Libellé prestation","texte",1,""],["etat","Etat dossier","texte",0,""],["nomOD","Nom OD","texte",0,""],["prenomOD","Prénom OD","texte",0,""],["nomP","Nom participant","texte",1,""],["prenomP","Prénom participant","texte",1,""],["naissance","Date de naissance participant","date",0,""],["lien","Lien participant","texte",1,""],["age","Age participant","nombre",0,"Âge"],["tarif","Tarif/Article","texte",0,"Tarif"],["quantite","Quantité","nombre",0,""],["montant","Montant total","nombre",0,""]]};
-const DEF={cols:COLS,old:30,min:0.01,remb:"REMBOURSEMENT",zero:true,ages:"0-5, 6-10, 11-14, 15-18",kids:"Enfant",views:{}};
+const DEF={cols:COLS,old:30,min:0.01,remb:"REMBOURSEMENT",zero:true,ages:"0-5, 6-10, 11-14, 15-18",kids:"Enfant",views:{},couts:{}};
 const LBL={general:"Export général des dossiers",participant:"Export général par participant"};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -562,18 +574,20 @@ function preview(kind){const spec=P.cols[kind],r=D[kind].slice(0,6);$("#preview"
 
 function params(){
  $("#pAges").value=P.ages;$("#pKids").value=P.kids;$("#pOld").value=P.old;$("#pMin").value=P.min;$("#pRemb").value=P.remb;$("#pZero").checked=P.zero;
+ P.couts=P.couts||{};const libs=uniq(D.general.map(d=>d.libelle));$("#pCouts").innerHTML=libs.length?`<thead><tr><th>Prestation</th><th class="num">Coût par participant (€)</th></tr></thead><tbody>${libs.map((l,i)=>`<tr><td>${esc(l)}</td><td class="num"><input type="number" min="0" step="0.01" id="pc-${i}" data-l="${esc(l)}" value="${P.couts[l]??""}" style="width:9em" aria-label="Coût par participant ${esc(l)}"></td></tr>`).join("")}</tbody>`:`<tbody><tr><td class="nb">Importe l'export général pour lister les prestations.</td></tr></tbody>`;
+
  $("#pTables").innerHTML=Object.keys(P.cols).map(kind=>`<div class="panel" style="margin-bottom:20px"><h3>${esc(LBL[kind])}</h3><div class="scroll"><table class="pset" data-kind="${kind}"><thead><tr><th>Colonne attendue</th><th>Alias acceptés</th><th>Type</th><th>Obligatoire</th></tr></thead><tbody>${P.cols[kind].map((c,i)=>`<tr data-i="${i}"><td><input type="text" id="c-${kind}-${i}" value="${esc(c[1])}" aria-label="Colonne ${esc(c[1])}"></td><td><input type="text" id="a-${kind}-${i}" value="${esc(c[4])}" aria-label="Alias ${esc(c[1])}"></td><td><select id="t-${kind}-${i}">${["texte","nombre","date"].map(t=>`<option${t===c[2]?" selected":""}>${t}</option>`).join("")}</select></td><td><label class="chk"><input type="checkbox" id="r-${kind}-${i}"${c[3]?" checked":""}${c[0]==="n"?" disabled":""}>obligatoire</label></td></tr>`).join("")}</tbody></table></div></div>`).join("");
 }
 function saveParams(){
- P.old=Math.max(0,+$("#pOld").value||0);P.min=Math.max(0,+$("#pMin").value||0);P.remb=$("#pRemb").value;P.zero=$("#pZero").checked;P.ages=$("#pAges").value;P.kids=$("#pKids").value;
+ P.old=Math.max(0,+$("#pOld").value||0);P.min=Math.max(0,+$("#pMin").value||0);P.remb=$("#pRemb").value;P.zero=$("#pZero").checked;P.couts={};document.querySelectorAll("#pCouts input").forEach(i=>{if(i.value!=="")P.couts[i.dataset.l]=+i.value});P.ages=$("#pAges").value;P.kids=$("#pKids").value;
  for(const kind of Object.keys(P.cols))P.cols[kind]=P.cols[kind].map((c,i)=>[c[0],$(`#c-${kind}-${i}`).value.trim()||c[1],$(`#t-${kind}-${i}`).value,c[0]==="n"?1:+$(`#r-${kind}-${i}`).checked,$(`#a-${kind}-${i}`).value]);
  store.set("am.params",P);pushParams("Paramétrage modifié",`Seuil ${P.old} j · tranches ${P.ages} · liens enfants ${P.kids}`);refresh();toast("Paramétrage enregistré pour tout le monde");
 }
 function csv(){const H=["N° dossier","Prestation","Modèle","État","Date","Nom","Prénom","Inscrits","Total","Réglé","Reste","Statut","Règlement"];const q=v=>{v=String(v??"");return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
  return[H,...lastRows.map(d=>[d.n,d.libelle,d.modele,d.etat,fdate(d.date),d.nom,d.prenom,d.inscrits,String(d.total??"").replace(".",","),String(d.regle??"").replace(".",","),String(d.reste??"").replace(".",","),statut(d)[0],d.mode])].map(r=>r.map(q).join(";")).join("\n")}
 
-function refresh(){buildAns();filtersInit();dash();table()}
-const TABS=["tableau-de-bord","prestations","import","parametrage","historique"],TABN={"tableau-de-bord":"Tableau de bord",prestations:"Tableau des prestations",import:"Import de données",parametrage:"Paramétrage",historique:"Historique"};
+function refresh(){buildAns();filtersInit();dash();table();coutInit();params()}
+const TABS=["tableau-de-bord","prestations","cout-amicaliste","import","parametrage","historique"],TABN={"tableau-de-bord":"Tableau de bord",prestations:"Tableau des prestations","cout-amicaliste":"Coût d'un amicaliste",import:"Import de données",parametrage:"Paramétrage",historique:"Historique"};
 function route(){window.scrollTo(0,0);const t0=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tableau-de-bord",t=t0;if(TOKEN&&t!==route.last){logA("Consultation",TABN[t]);ping()}route.last=t;if(t==="historique")histo();for(const id of TABS)$("#v-"+id).hidden=id!==t;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.t===t)&&a.setAttribute("aria-current","page"))}
 window.addEventListener("hashchange",route);
 for(const id of["dYear","dModel"])$("#"+id).addEventListener("change",dash);
@@ -641,10 +655,41 @@ for(const ev of["mousemove","mousedown","keydown","scroll","touchstart","wheel"]
 function finSession(msg){TOKEN=null;store.set("am.token",null);store.set("am.data",null);D={general:[],participant:[],reponses:[],fiches:{},source:{}};refresh();$("#whoName").textContent="";sync("");gate("login",msg,"e")}
 async function checkIdle(){if(!TOKEN)return;if(Date.now()-lastAct>=IDLE){const t=TOKEN;finSession("Tu as été déconnecté après 5 minutes sans activité.");try{await rpc("amicale_fin_inactivite",{p_token:t})}catch(e){}}}
 setInterval(checkIdle,10000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkIdle()});
+function amicaleCost(d){const u=+(P.couts||{})[d.libelle]||0,est=u*(+d.inscrits||0);return{ce:+d.partCE||0,est,tot:(+d.partCE||0)+est}}
+function agentKey(d){return(String(d.nom||"").trim()+" "+String(d.prenom||"").trim()).trim()}
+function coutInit(){const ag={};for(const d of D.general){const k=agentKey(d);if(k)ag[k]=(ag[k]||0)+1}
+ $("#cAgents").innerHTML=Object.keys(ag).sort((a,b)=>a.localeCompare(b,"fr")).map(k=>`<option value="${esc(k)}">${ag[k]} dossier${ag[k]>1?"s":""}</option>`).join("");
+ opts($("#cYear"),uniq(D.general.map(d=>d.date?.slice(0,4))).reverse(),"Toutes les années");cout()}
+function cout(){const who=$("#cAgent").value.trim(),y=$("#cYear").value,yr=d=>(!y||d.date?.startsWith(y));
+ const sum=(a,f)=>a.reduce((s,d)=>s+f(d),0);
+ const by={};for(const d of D.general.filter(yr)){const k=agentKey(d);if(!k)continue;const c=amicaleCost(d);(by[k]??={n:0,i:0,a:0,p:0});by[k].n++;by[k].i+=+d.inscrits||0;by[k].a+=c.tot;by[k].p+=isRemb(d)?0:(+d.regle||0)}
+ const rk=Object.entries(by).sort((a,b)=>b[1].a-a[1].a||b[1].n-a[1].n);
+ $("#cRank").innerHTML=rk.length?`<thead><tr><th>Agent</th><th>Participations</th><th>Personnes inscrites</th><th>Pris en charge par l'Amicale</th><th>Déboursé par l'agent</th></tr></thead><tbody>${rk.slice(0,60).map(([k,v])=>`<tr data-k="${esc(k)}"><td><b>${esc(k)}</b></td><td>${int(v.n)}</td><td>${int(v.i)}</td><td style="color:#c2185b;font-weight:800">${eur(v.a)}</td><td>${eur(v.p)}</td></tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">Importe l'export général pour voir le classement.</td></tr></tbody>`;
+ $("#cRank").querySelectorAll("tr[data-k]").forEach(tr=>tr.addEventListener("click",()=>{$("#cAgent").value=tr.dataset.k;cout();logA("Coût d'un amicaliste",tr.dataset.k);window.scrollTo({top:0,behavior:"smooth"})}));
+ const all=D.general.filter(d=>agentKey(d)===who);
+ if(!who||!all.length){$("#cOut").innerHTML=`<div class="empty">${who?"Aucun dossier pour ce nom. Choisis un agent dans la liste.":"Choisis un agent dans la liste, ou clique sur un nom du classement."}</div>`;return}
+ const G=all.filter(yr),pay=G.filter(d=>!isRemb(d)),rb=G.filter(isRemb);
+ const ce=sum(G,d=>amicaleCost(d).ce),est=sum(G,d=>amicaleCost(d).est),od=sum(pay,d=>+d.partOD||0),reg=sum(pay,d=>+d.regle||0),res=sum(pay,d=>+d.reste||0),prim=sum(rb,d=>+d.total||0);
+ const nres=pay.filter(d=>d.reste>0).length;
+ const years=uniq(all.map(d=>d.date?.slice(0,4))).reverse();
+ const yrows=years.map(Y=>{const A=all.filter(d=>d.date?.startsWith(Y)),P2=A.filter(d=>!isRemb(d));return[Y,A.length,sum(A,d=>+d.inscrits||0),sum(A,d=>amicaleCost(d).tot),sum(P2,d=>+d.regle||0),sum(P2,d=>+d.reste||0)]});
+ $("#cOut").innerHTML=`<div class="tiles">
+  <div class="tile t-blue"><span>Participations</span><b>${int(G.length)}</b><small>${int(sum(G,d=>+d.inscrits||0))} personnes inscrites · ${new Set(G.map(d=>d.libelle)).size} prestations</small></div>
+  <div class="tile t-lav"><span>Pris en charge par l'Amicale</span><b>${eur(ce+est)}</b><small>${est?`dont ${eur(est)} estimé (coûts par participant)`:"part CE des exports"}${prim?` · dont ${eur(prim)} de primes`:""}</small></div>
+  <div class="tile t-green"><span>Déboursé par l'agent</span><b>${eur(reg)}</b><small>sur ${eur(od)} à sa charge</small></div>
+  <div class="tile t-red"><span>Reste à payer</span><b>${eur(res)}</b><small>${nres} dossier${nres>1?"s":""} non soldé${nres>1?"s":""}</small></div>
+ </div>
+ <div class="blk"><div class="bh">Ce qu'il coûte à l'Amicale chaque année</div><div class="scroll"><table class="dt"><thead><tr><th>Année</th><th>Participations</th><th>Personnes</th><th>Coût pour l'Amicale</th><th>Déboursé par l'agent</th><th>Reste à payer</th></tr></thead><tbody>${yrows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${int(r[1])}</td><td>${int(r[2])}</td><td style="color:#c2185b;font-weight:800">${eur(r[3])}</td><td>${eur(r[4])}</td><td class="${r[5]>0?"warn":""}">${eur(r[5])}</td></tr>`).join("")}</tbody></table></div></div>
+ <div class="blk"><div class="bh">Détail de ses participations${y?" en "+y:""}</div><div class="scroll"><table class="dt"><thead><tr><th>Date</th><th>Prestation</th><th>Inscrits</th><th>Coût total</th><th>Part Amicale</th><th>Part agent</th><th>Réglé</th><th>Reste</th><th>Statut</th></tr></thead><tbody>${G.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(d=>{const c=amicaleCost(d),st=statut(d),r=isRemb(d);return`<tr><td style="white-space:nowrap">${fdate(d.date)}</td><td style="text-align:left">${esc(d.libelle)}</td><td>${int(d.inscrits)}</td><td>${eur(d.total)}</td><td style="color:#c2185b;font-weight:700">${eur(c.tot)}${c.est?`<div class="est">dont ${eur(c.est)} estimé</div>`:""}</td><td>${eur(r?0:d.partOD)}</td><td>${eur(r?0:d.regle)}</td><td>${eur(r?0:d.reste)}</td><td><span class="tag ${st[1]}">${st[0]}</span></td></tr>`}).join("")}</tbody></table></div></div>`;
+}
+$("#cAgent").addEventListener("change",()=>{cout();if($("#cAgent").value)logA("Coût d'un amicaliste",$("#cAgent").value)});
+$("#cAgent").addEventListener("input",()=>{const v=$("#cAgent").value;if([...$("#cAgents").options].some(o=>o.value===v))cout()});
+$("#cYear").addEventListener("change",cout);
+
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-11-29.8";
+const VERSION="2026-11-29.9";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
