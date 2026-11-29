@@ -22,3 +22,8 @@ Dans **Tableau des prestations**, chaque prestation affiche une répartition ré
 Chaque personne a son identifiant (ex. `loubet.j`, `ollivier.a`). À la première connexion, elle choisit son mot de passe (6 caractères minimum), modifiable ensuite avec « Changer le mot de passe ».
 
 Chaque import et chaque paramétrage est sauvegardé dans une base Supabase protégée : les données ne sont lisibles qu'après connexion, et toutes les personnes connectées voient la même version.
+
+## Historique et suppression
+
+- Onglet **Historique** : personnes connectées en temps réel (onglet consulté, activité) et journal de toutes les actions (connexions, imports, consultations, paramétrage, suppressions).
+- **Paramétrage → Supprimer toutes les données** : efface les imports pour tout le monde (confirmation en tapant SUPPRIMER). Comptes, paramétrage et historique sont conservés.

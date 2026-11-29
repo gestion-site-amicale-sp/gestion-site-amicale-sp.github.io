@@ -147,6 +147,18 @@ td.warn{color:var(--bad);font-weight:800}
 .who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 .who button{min-height:32px;padding:4px 10px;font-size:13px}
 .sync{font-weight:700}
+.danger{border:1.5px solid var(--bad);border-radius:10px;padding:16px;margin-top:28px;background:var(--badb)}
+.danger h3{color:var(--bad)}
+button.red{background:var(--bad);border-color:var(--bad);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+.onl{display:flex;flex-wrap:wrap;gap:10px;padding:12px 14px}
+.chip{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;background:var(--bg)}
+.dot{width:10px;height:10px;border-radius:50%;background:#2e7d32;box-shadow:0 0 0 3px color-mix(in srgb,#2e7d32 25%,transparent)}
+#journal td,#journal th{text-align:left}
+[hidden]{display:none!important}
+#journal td:first-child{white-space:nowrap}
+.act{font-weight:700}
+.a-imp{color:var(--slate)}.a-del{color:var(--bad)}.a-ref{color:var(--mid)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}input[type=search]{min-width:0;width:100%}}
 </style>
@@ -159,6 +171,7 @@ td.warn{color:var(--bad);font-weight:800}
     <a href="#prestations" data-t="prestations">Tableau des prestations</a>
     <a href="#import" data-t="import">Import de données</a>
     <a href="#parametrage" data-t="parametrage">Paramétrage</a>
+    <a href="#historique" data-t="historique">Historique</a>
   </nav>
 </header>
 <main>
@@ -231,6 +244,20 @@ td.warn{color:var(--bad);font-weight:800}
   </div>
   <div id="pTables"></div>
   <div class="ctrl"><button id="pSave" type="button">Enregistrer</button><button class="ghost" id="pReset" type="button">Rétablir les valeurs d'origine</button></div>
+  <div class="danger">
+    <h3>Supprimer toutes les données</h3>
+    <p class="nb">Efface pour tout le monde les exports, les fiches PDF et les réponses importés. Le paramétrage, les comptes et l'historique sont gardés. Cette action est définitive : il faudra tout réimporter.</p>
+    <div class="ctrl" id="delStep1"><button type="button" class="red" id="delAsk">Supprimer toutes les données…</button></div>
+    <div class="ctrl" id="delStep2" hidden><label class="f">Tape SUPPRIMER pour confirmer<input type="text" id="delWord" autocomplete="off"></label><button type="button" class="red" id="delGo" disabled>Supprimer définitivement</button><button type="button" class="ghost" id="delNo">Annuler</button></div>
+  </div>
+</section>
+
+<section id="v-historique" hidden>
+  <h2>Historique</h2>
+  <p class="lede">Qui est connecté en ce moment, et tout ce qui a été fait sur le site. Mise à jour automatique toutes les 20 secondes.</p>
+  <div class="blk"><div class="bh">Connectés maintenant</div><div id="online" class="onl"></div></div>
+  <div class="ctrl"><label class="f">Personne<select id="hWho"></select></label><label class="f">Action<select id="hAct"></select></label><label class="f">Rechercher<input type="search" id="hQ" placeholder="Fichier, prestation…"></label><button class="ghost" type="button" id="hRefresh">Actualiser</button></div>
+  <div class="blk"><div class="bh">Journal des actions</div><div class="scroll"><table class="dt" id="journal"></table></div></div>
 </section>
 </main>
 <div class="gate" id="gate">
@@ -335,6 +362,7 @@ function table(){
    return`<tr class="${d.reste>0&&isOld(d)&&!isRemb(d)?"old":""}"><td>${esc(d.n)}</td><td><b>${esc(d.nom)} ${esc(d.prenom)}</b></td><td>${esc(d.etat)}</td><td style="white-space:nowrap">${fdate(d.date)}</td><td class="num">${int(d.inscrits)}</td><td class="num">${eur(d.total)}</td><td class="num">${eur(d.regle)}</td><td class="num">${d.reste?`<b>${eur(d.reste)}</b>`:eur(0)}</td><td><span class="tag ${st[1]}">${st[0]}</span></td><td>${esc(d.mode||"")}</td></tr>`+ficheLine(d.n)+pp.map(p=>`<tr class="pp"><td></td><td>${esc(p.nomP)} ${esc(p.prenomP)}</td><td>${esc(p.lien)}</td><td>${p.age!=null?esc(p.age)+" ans":""}</td><td colspan="3">${esc(p.tarif||"")}</td><td class="num">${p.montant?eur(p.montant):""}</td><td colspan="2"></td></tr>`).join("")}).join("");
   return`<details class="prest"><summary><span class="nm">${esc(g.l)}<small>${esc([g.m,g.c].filter(Boolean).join(" · "))}</small></span><span class="m">${int(g.a.length)}<small>dossiers</small></span><span class="m x">${int(ins)}<small>inscrits</small></span><span class="m x">${eur(t)}<small>total</small></span><span class="m x">${eur(t-o)}<small>réglé</small></span><span class="m">${o>0?`<span class="tag s-bad">${eur(o)}</span>`:`<span class="tag s-ok">soldé</span>`}<small>reste</small></span></summary><div class="in"><div class="piv" data-g="${gi}"></div><div class="scroll"><table><thead><tr><th>N°</th><th>Agent · participants</th><th>État · lien</th><th>Date · âge</th><th class="num">Inscrits</th><th class="num">Total</th><th class="num">Réglé</th><th class="num">Reste</th><th>Statut</th><th>Règlement</th></tr></thead><tbody>${body}</tbody></table></div></div></details>`}).join(""):`<div class="empty">Aucun dossier ne correspond. Modifie la recherche ou les filtres.</div>`;
  document.querySelectorAll("#plist .piv").forEach(pivot);
+ document.querySelectorAll("#plist details.prest").forEach((d,i)=>d.addEventListener("toggle",()=>{if(d.open)logA("Ouverture prestation",GROUPS[i]?.l)}));
 }
 
 const kidSet=()=>new Set(P.kids.split(",").map(norm).filter(Boolean));
@@ -424,7 +452,7 @@ async function readPdfs(files){
  const prest=new Set(Object.values(F).map(f=>f.libelle).filter(Boolean)),people=new Set(R.filter(r=>r.nom!=="__dossier").map(r=>r.n+"|"+norm(r.nom)));
  const nparts=Object.values(F).reduce((s,f)=>s+f.participants.length,0),ncom=Object.values(F).filter(f=>f.commentaires.length).length;
  rep.innerHTML=`<span class="g">${int(ns.length)} fiches lues sur ${pages} pages, ${int(prest.size)} prestations : ${int(nparts)} participants, ${int(R.length)} réponses aux questions (${int(people.size)} personnes), ${int(ncom)} commentaires.</span>`+(absent?`<span class="w">${absent} fiche${absent>1?"s":""} sans dossier dans l'export général : importe un export général plus récent pour les voir dans les tableaux.</span>`:"")+(R.some(r=>!r.reponse)?`<span class="w">${R.filter(r=>!r.reponse).length} question${R.filter(r=>!r.reponse).length>1?"s":""} sans réponse dans les fiches.</span>`:"");
- refresh();pushData();
+ refresh();pushData("Import",`Fiches PDF : ${files.map(f=>f.name).join(", ")} (${ns.length} fiches, ${R.length} réponses)`);
 }
 let ANSD=new Map();
 function buildAns(){ANS=new Map();ANSD=new Map();for(const r of D.reponses||[]){if(r.nom==="__dossier"){const o=ANSD.get(r.n)||{};o[r.question]=r.reponse;ANSD.set(r.n,o);continue}const k=r.n+"|"+norm(r.nom);const o=ANS.get(k)||{__nom:r.nom};o[r.question]=r.reponse;ANS.set(k,o)}}
@@ -448,7 +476,7 @@ function readFile(file,kind){
     else if(t==="date"){let dt=v instanceof Date?v:typeof v==="number"?new Date(Math.round((v-25569)*864e5)):/^\d{2}\/\d{2}\/\d{4}/.test(v)?new Date(v.slice(6,10)+"-"+v.slice(3,5)+"-"+v.slice(0,2)):new Date(v);if(isNaN(dt)){bad++;v=null}else v=new Date(dt.getTime()-dt.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
     else v=String(v).trim();o[k]=v}
    if(o.n==null){bad++;continue}rows.push(o)}
-  D[kind]=rows;D.source={...D.source,[kind]:file.name,date:new Date().toISOString().slice(0,10)};store.set("am.data",D);pushData();
+  D[kind]=rows;D.source={...D.source,[kind]:file.name,date:new Date().toISOString().slice(0,10)};store.set("am.data",D);pushData("Import",`${LBL[kind]} : ${file.name} (${rows.length} lignes)`);
   const opt=spec.filter(c=>!(c[0] in idx)).map(c=>c[1]);
   rep.innerHTML=`<span class="g">Import réussi : ${int(rows.length)} lignes de ${esc(file.name)}.</span>`+(opt.length?`<span class="w">Colonnes facultatives absentes : ${opt.map(esc).join(", ")}.</span>`:"")+(bad?`<span class="w">${bad} valeur${bad>1?"s":""} illisible${bad>1?"s":""} laissée${bad>1?"s":""} vide${bad>1?"s":""}.</span>`:"")+(empty?`<span class="w">${empty} case${empty>1?"s":""} obligatoire${empty>1?"s":""} vide${empty>1?"s":""}.</span>`:"");
   preview(kind);refresh();toast(LBL[kind]+" importé");
@@ -464,31 +492,32 @@ function params(){
 function saveParams(){
  P.old=Math.max(0,+$("#pOld").value||0);P.min=Math.max(0,+$("#pMin").value||0);P.remb=$("#pRemb").value;P.zero=$("#pZero").checked;P.ages=$("#pAges").value;P.kids=$("#pKids").value;
  for(const kind of Object.keys(P.cols))P.cols[kind]=P.cols[kind].map((c,i)=>[c[0],$(`#c-${kind}-${i}`).value.trim()||c[1],$(`#t-${kind}-${i}`).value,c[0]==="n"?1:+$(`#r-${kind}-${i}`).checked,$(`#a-${kind}-${i}`).value]);
- store.set("am.params",P);pushParams();refresh();toast("Paramétrage enregistré pour tout le monde");
+ store.set("am.params",P);pushParams("Paramétrage modifié",`Seuil ${P.old} j · tranches ${P.ages} · liens enfants ${P.kids}`);refresh();toast("Paramétrage enregistré pour tout le monde");
 }
 function csv(){const H=["N° dossier","Prestation","Modèle","État","Date","Nom","Prénom","Inscrits","Total","Réglé","Reste","Statut","Règlement"];const q=v=>{v=String(v??"");return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
  return[H,...lastRows.map(d=>[d.n,d.libelle,d.modele,d.etat,fdate(d.date),d.nom,d.prenom,d.inscrits,String(d.total??"").replace(".",","),String(d.regle??"").replace(".",","),String(d.reste??"").replace(".",","),statut(d)[0],d.mode])].map(r=>r.map(q).join(";")).join("\n")}
 
 function refresh(){buildAns();filtersInit();dash();table()}
-const TABS=["tableau-de-bord","prestations","import","parametrage"];
-function route(){window.scrollTo(0,0);const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tableau-de-bord";for(const id of TABS)$("#v-"+id).hidden=id!==t;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.t===t)&&a.setAttribute("aria-current","page"))}
+const TABS=["tableau-de-bord","prestations","import","parametrage","historique"],TABN={"tableau-de-bord":"Tableau de bord",prestations:"Tableau des prestations",import:"Import de données",parametrage:"Paramétrage",historique:"Historique"};
+function route(){window.scrollTo(0,0);const t0=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tableau-de-bord",t=t0;if(TOKEN&&t!==route.last){logA("Consultation",TABN[t]);ping()}route.last=t;if(t==="historique")histo();for(const id of TABS)$("#v-"+id).hidden=id!==t;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.t===t)&&a.setAttribute("aria-current","page"))}
 window.addEventListener("hashchange",route);
 for(const id of["dYear","dModel"])$("#"+id).addEventListener("change",dash);
 $("#dFocus").addEventListener("change",e=>{P.focus=e.target.value;store.set("am.params",P);dash()});
 for(const id of["q","tModel","tEtat","tReste"])$("#"+id).addEventListener("input",table);
-$("#copyCsv").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(csv());toast(`${lastRows.length} dossiers copiés, à coller dans Excel ou Sheets`)}catch(e){toast("Copie refusée par le navigateur")}});
+$("#copyCsv").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(csv());logA("Copie CSV",`${lastRows.length} dossiers`);toast(`${lastRows.length} dossiers copiés, à coller dans Excel ou Sheets`)}catch(e){toast("Copie refusée par le navigateur")}});
 const take=(fl,kind)=>{const a=[...fl];if(!a.length)return;kind==="pdf"?readPdfs(a.filter(f=>/\.pdf$/i.test(f.name))):readFile(a[0],kind)};
 for(const z of document.querySelectorAll(".drop")){const kind=z.dataset.kind,inp=z.querySelector("input");
  inp.addEventListener("change",()=>take(inp.files,kind));
  z.addEventListener("dragover",e=>{e.preventDefault();z.classList.add("over")});z.addEventListener("dragleave",()=>z.classList.remove("over"));
  z.addEventListener("drop",e=>{e.preventDefault();z.classList.remove("over");take(e.dataTransfer.files,kind)})}
 $("#pSave").addEventListener("click",saveParams);
-$("#pReset").addEventListener("click",()=>{P=structuredClone(DEF);store.set("am.params",P);pushParams();params();refresh();toast("Valeurs d'origine rétablies")});
+$("#pReset").addEventListener("click",()=>{P=structuredClone(DEF);store.set("am.params",P);pushParams("Paramétrage remis à l'origine");params();refresh();toast("Valeurs d'origine rétablies")});
 $("#resetData").addEventListener("click",()=>{if(!BASE){toast("Exports d'origine indisponibles ici");return}D=structuredClone(BASE);store.set("am.data",null);refresh();preview("general");toast("Exports du 29/11/2026 rechargés")});
 route();params();
 const sync=(t,c)=>{const e=$("#sync");e.textContent=t;e.style.color=c||""};
-async function pushData(){if(!TOKEN)return;sync("Sauvegarde en ligne…");try{const r=await rpc("amicale_ecrire",{p_token:TOKEN,p_contenu:D,p_parametres:null});if(r.erreur)throw new Error(r.erreur);D.source={...D.source,maj:r.maj,par:r.par};sync("✓ Sauvegardé en ligne","var(--ok)");toast("Import sauvegardé : visible par tes collègues")}catch(e){sync("Sauvegarde en ligne impossible","var(--bad)");toast("Sauvegarde en ligne impossible : "+e.message)}}
-let pTimer;function pushParams(){if(!TOKEN)return;clearTimeout(pTimer);pTimer=setTimeout(()=>rpc("amicale_ecrire",{p_token:TOKEN,p_contenu:null,p_parametres:P}).catch(()=>{}),600)}
+async function pushData(action,details){if(!TOKEN)return;sync("Sauvegarde en ligne…");try{const r=await rpc("amicale_ecrire",{p_token:TOKEN,p_contenu:D,p_parametres:null,p_action:action||null,p_details:details||null});if(r.erreur)throw new Error(r.erreur);D.source={...D.source,maj:r.maj,par:r.par};sync("✓ Sauvegardé en ligne","var(--ok)");toast("Import sauvegardé : visible par tes collègues")}catch(e){sync("Sauvegarde en ligne impossible","var(--bad)");toast("Sauvegarde en ligne impossible : "+e.message)}}
+let pTimer;function pushParams(action,details){if(!TOKEN)return;clearTimeout(pTimer);pTimer=setTimeout(()=>rpc("amicale_ecrire",{p_token:TOKEN,p_contenu:null,p_parametres:P,p_action:action||null,p_details:details||null}).catch(()=>{}),action?0:600)}
+const logA=(action,details)=>{if(TOKEN)rpc("amicale_ecrire",{p_token:TOKEN,p_contenu:null,p_parametres:null,p_action:action,p_details:details||null}).catch(()=>{})};
 function gate(mode,msg,cls){gateMode=mode;$("#gate").hidden=false;$("#gL1").hidden=mode!=="login"&&mode!=="change";$("#gL2").hidden=$("#gL3").hidden=mode==="login";$("#gLogin").closest("label").hidden=mode==="change";$("#gCancel").hidden=mode!=="change";
  $("#gL1").firstChild.textContent=mode==="change"?"Mot de passe actuel":"Mot de passe";
  $("#gTxt").textContent={login:"Connecte-toi pour voir les données de l'Amicale.",define:"Première connexion : choisis ton mot de passe personnel.",change:"Change ton mot de passe."}[mode];
@@ -499,7 +528,7 @@ async function load(){sync("Chargement…");try{const r=await rpc("amicale_lire"
  D=r.contenu&&r.contenu.general?r.contenu:{general:[],participant:[],reponses:[],fiches:{},source:{}};D.reponses=D.reponses||[];D.fiches=D.fiches||{};D.participant=D.participant||[];
  if(r.maj)D.source={...D.source,maj:r.maj,par:r.par};store.set("am.data",D);
  sync(r.maj?`Données du ${new Date(r.maj).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})} par ${r.par}`:"Aucune donnée en ligne : importe les exports","");
- if(!D.general.length){location.hash="#import"}refresh();if(D.general.length)preview("general")}catch(e){sync("Hors ligne : données de ce navigateur","var(--bad)");const s=store.get("am.data");if(s&&s.general){D=s;D.reponses=D.reponses||[]}$("#gate").hidden=true;refresh()}}
+ route.last=null;route();ping();if(!D.general.length){location.hash="#import"}refresh();if(D.general.length)preview("general")}catch(e){sync("Hors ligne : données de ce navigateur","var(--bad)");const s=store.get("am.data");if(s&&s.general){D=s;D.reponses=D.reponses||[]}$("#gate").hidden=true;refresh()}}
 $("#fLogin").addEventListener("submit",async e=>{e.preventDefault();const l=$("#gLogin").value.trim().toLowerCase(),p=$("#gPass").value,n=$("#gNew").value,n2=$("#gNew2").value;
  try{let r;
   if(gateMode==="login"){r=await rpc("amicale_connexion",{p_login:l,p_mdp:p});if(r.a_definir){gate("define");return}}
@@ -512,6 +541,26 @@ $("#fLogin").addEventListener("submit",async e=>{e.preventDefault();const l=$("#
 $("#gCancel").addEventListener("click",()=>{$("#gate").hidden=true;$("#fLogin").reset()});
 $("#btnMdp").addEventListener("click",()=>gate("change"));
 $("#btnOut").addEventListener("click",async()=>{try{await rpc("amicale_deconnexion",{p_token:TOKEN})}catch(e){}TOKEN=null;store.set("am.token",null);store.set("am.data",null);D={general:[],participant:[],reponses:[],source:{}};refresh();$("#whoName").textContent="";sync("");gate("login","Tu es déconnecté.","g")});
+const ago=t=>{const s=Math.max(0,Math.round((Date.now()-new Date(t))/1000));return s<60?"à l'instant":s<3600?`il y a ${Math.round(s/60)} min`:new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})};
+let ONLINE=[],JOURNAL=[];
+async function ping(){if(!TOKEN)return;try{const r=await rpc("amicale_ping",{p_token:TOKEN,p_onglet:TABN[route.last]||""});if(r.erreur){if(/expir/i.test(r.erreur)){TOKEN=null;store.set("am.token",null);gate("login","Ta session a expiré, reconnecte-toi.")}return}ONLINE=r.connectes||[];
+ const others=ONLINE.filter(c=>c.login!==LOGIN).map(c=>c.login);$("#whoName").textContent="Connecté : "+LOGIN+(others.length?" · en ligne aussi : "+others.join(", "):"");renderOnline()}catch(e){}}
+function renderOnline(){const el=$("#online");if(!el)return;el.innerHTML=ONLINE.length?ONLINE.map(c=>`<span class="chip"><i class="dot"></i><b>${esc(c.login)}</b>${c.login===LOGIN?" (toi)":""} · ${esc(c.onglet||"—")} · connecté depuis ${esc(new Date(c.depuis).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}))} · actif ${esc(ago(c.vu_le))}</span>`).join(""):`<span class="nb">Personne d'autre n'est connecté.</span>`}
+async function histo(){if(!TOKEN)return;try{const r=await rpc("amicale_journal",{p_token:TOKEN,p_limite:1000});if(r.erreur)return;JOURNAL=r.journal||[];
+ opts($("#hWho"),uniq(JOURNAL.map(j=>j.login)),"Tout le monde");opts($("#hAct"),uniq(JOURNAL.map(j=>j.action)),"Toutes");renderJournal();renderOnline()}catch(e){}}
+function renderJournal(){const w=$("#hWho").value,a=$("#hAct").value,q=norm($("#hQ").value);
+ const J=JOURNAL.filter(j=>(!w||j.login===w)&&(!a||j.action===a)&&(!q||norm(j.action+" "+(j.details||"")+" "+j.login).includes(q)));
+ const cls=a=>/import/i.test(a)?"a-imp":/suppression|refus/i.test(a)?"a-del":/param|mot de passe/i.test(a)?"a-ref":"";
+ $("#journal").innerHTML=J.length?`<thead><tr><th>Date et heure</th><th>Personne</th><th>Action</th><th>Détails</th></tr></thead><tbody>${J.map(j=>`<tr><td>${esc(new Date(j.quand).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"medium"}))}</td><td><b>${esc(j.login||"—")}</b></td><td class="act ${cls(j.action)}">${esc(j.action)}</td><td>${esc(j.details||"")}</td></tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">Aucune action pour ce filtre.</td></tr></tbody>`}
+for(const id of["hWho","hAct","hQ"])$("#"+id).addEventListener("input",renderJournal);
+$("#hRefresh").addEventListener("click",histo);
+setInterval(()=>{if(TOKEN&&!document.hidden){ping();if(route.last==="historique")histo()}},20000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)ping()});
+$("#delAsk").addEventListener("click",()=>{$("#delStep1").hidden=true;$("#delStep2").hidden=false;$("#delWord").value="";$("#delGo").disabled=true;$("#delWord").focus()});
+$("#delNo").addEventListener("click",()=>{$("#delStep1").hidden=false;$("#delStep2").hidden=true});
+$("#delWord").addEventListener("input",e=>$("#delGo").disabled=e.target.value.trim().toUpperCase()!=="SUPPRIMER");
+$("#delGo").addEventListener("click",async()=>{$("#delGo").disabled=true;try{const r=await rpc("amicale_vider",{p_token:TOKEN});if(r.erreur)throw new Error(r.erreur);
+ D={general:[],participant:[],reponses:[],fiches:{},source:{}};store.set("am.data",D);refresh();$("#preview").innerHTML="";["#rGeneral","#rParticipant","#rPdf"].forEach(x=>$(x).innerHTML="");$("#delStep1").hidden=false;$("#delStep2").hidden=true;sync("Toutes les données ont été supprimées","var(--bad)");toast("Toutes les données ont été supprimées")}catch(e){toast("Suppression impossible : "+e.message);$("#delGo").disabled=false}});
 if(TOKEN)load();else{refresh();gate("login")}
 }
 </script>
