@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gestion Site Amicale SP</title>
+<script>try{var v=JSON.parse(localStorage.getItem("am.vue"));document.documentElement.dataset.vue=v||(innerWidth<760?"mobile":"pc")}catch(e){document.documentElement.dataset.vue=innerWidth<760?"mobile":"pc"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -161,22 +162,93 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .a-imp{color:var(--slate)}.a-del{color:var(--bad)}.a-ref{color:var(--mid)}
 .upd{position:fixed;top:0;left:0;right:0;z-index:30;background:#ffd84a;color:#101418;font-weight:700;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
 .upd button{min-height:36px;padding:4px 14px}
+/* ===== mise en page : onglets à gauche, vues PC / Mobile ===== */
+html[data-vue=pc] body{display:grid;grid-template-columns:250px minmax(0,1fr);min-width:980px}
+html[data-vue=pc] header{position:sticky;top:0;height:100vh;overflow:auto;border-bottom:0;border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:18px;background:light-dark(#f3f6fb,#121a24)}
+html[data-vue=pc] nav{flex-direction:column;gap:6px;margin:0;overflow:visible}
+html[data-vue=pc] main{max-width:1280px;width:100%}
+.brand{display:flex;gap:10px;align-items:center}
+.logo{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#1f3864,#1f5fbf);color:#fff;font-weight:800;font-size:16px}
+header h1{font-size:19px;line-height:1.15}
+nav a{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:10px;border:0;color:var(--ink);font-weight:700;text-decoration:none;transition:background .15s}
+nav a i{flex:none;width:12px;height:12px;border-radius:4px;background:var(--c)}
+nav a:hover{background:color-mix(in srgb,var(--c) 12%,transparent)}
+nav a[aria-current=page]{background:var(--c);color:#fff;border:0;box-shadow:0 4px 14px color-mix(in srgb,var(--c) 35%,transparent)}
+nav a[aria-current=page] i{background:#fff}
+.side-foot{margin-top:auto;display:grid;gap:12px}
+.vue{display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
+.vue button{min-height:36px;background:transparent;color:var(--mute);border:0;border-radius:8px;padding:4px}
+.vue button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+html[data-vue=pc] .who{flex-direction:column;align-items:stretch}
+html[data-vue=pc] .who button{width:100%}
+main>.src{margin-bottom:14px}
+/* vue mobile : barre du haut + onglets en pastilles, largeur de téléphone */
+html[data-vue=mobile] body{max-width:480px;margin:0 auto;box-shadow:0 0 0 1px var(--line)}
+html[data-vue=mobile] header{position:sticky;top:0;padding:12px 14px 10px;display:grid;gap:10px;background:light-dark(#f3f6fb,#121a24)}
+html[data-vue=mobile] nav{flex-direction:row;gap:6px;margin:0;overflow-x:auto;padding-bottom:2px}
+html[data-vue=mobile] nav a{flex:none;padding:8px 12px;font-size:14px;background:color-mix(in srgb,var(--c) 12%,transparent)}
+html[data-vue=mobile] nav a[aria-current=page]{background:var(--c)}
+html[data-vue=mobile] .side-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+html[data-vue=mobile] .vue{width:150px}
+html[data-vue=mobile] .who{font-size:12px}
+html[data-vue=mobile] .who button{min-height:30px;padding:2px 8px;font-size:12px}
+html[data-vue=mobile] main{padding:16px 12px 48px}
+html[data-vue=mobile] .grid2{grid-template-columns:minmax(0,1fr)}
+html[data-vue=mobile] .tiles{grid-template-columns:1fr 1fr}
+html[data-vue=mobile] .tile b{font-size:20px}
+html[data-vue=mobile] .db-head .ctrl{width:100%}
+html[data-vue=mobile] .db-head select{width:100%}
+html[data-vue=mobile] table{font-size:12.5px}
+html[data-vue=mobile] .prest summary{grid-template-columns:minmax(0,1fr) auto}
+html[data-vue=mobile] .prest .m.x{display:none}
+html[data-vue=mobile] input[type=search]{min-width:0;width:100%}
+html[data-vue=mobile] header{position:static}
+html[data-vue=mobile] nav{position:sticky;top:0}
+html[data-vue=mobile] main>.src,html[data-vue=mobile] #sync{display:none}
+html[data-vue=mobile] #prestT :is(th,td):is(:nth-child(2),:nth-child(3),:nth-child(4),:nth-child(5)){display:none}
+html[data-vue=mobile] .brand h1 br{display:none}
+html[data-vue=mobile] .brand{gap:8px}
+html[data-vue=mobile] .logo{width:34px;height:34px;font-size:13px;border-radius:10px}
+/* titres de section dans la couleur de l'onglet */
+#v-tableau-de-bord h2{color:#1f5fbf}#v-prestations h2{color:#2e8b57}#v-import h2{color:#e07b00}#v-parametrage h2{color:#7b3fb0}#v-historique h2{color:#00838f}
+/* ===== tableau de bord : finitions ===== */
+.tile{border:0;border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(16,20,24,.06),0 6px 18px rgba(16,20,24,.06);position:relative;overflow:hidden}
+.t-blue{background:linear-gradient(160deg,light-dark(#eaf1fd,#16243a),light-dark(#dbe7fb,#1a2d4a))}
+.t-green{background:linear-gradient(160deg,light-dark(#eaf6ea,#14281a),light-dark(#d9efd9,#183420))}
+.t-red{background:linear-gradient(160deg,light-dark(#fdeceb,#2e1615),light-dark(#f9dcda,#3a1b19))}
+.t-lav{background:linear-gradient(160deg,light-dark(#f3eefa,#211a2e),light-dark(#e8def6,#2a2140))}
+.meter{height:8px;border-radius:99px;background:color-mix(in srgb,currentColor 15%,transparent);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;border-radius:99px;background:currentColor}
+.blk{border:0;border-radius:14px;box-shadow:0 1px 2px rgba(16,20,24,.06),0 6px 18px rgba(16,20,24,.06)}
+.bh{background:linear-gradient(90deg,light-dark(#1f3864,#22406f),light-dark(#1f5fbf,#2c5fa8));color:#fff}
+.noel .bh{background:linear-gradient(90deg,#2e7d32,#43a047)}
+.danger .bh{background:var(--bad)}
+td.pc{min-width:120px}
+.pcb{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.pcb span{flex:1;height:8px;border-radius:99px;background:var(--panel);overflow:hidden;min-width:50px}
+.pcb span i{display:block;height:100%;border-radius:99px}
+table.dt tbody tr:hover td{background:color-mix(in srgb,#1f5fbf 6%,var(--bg))}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}input[type=search]{min-width:0;width:100%}}
 </style>
 </head>
 <body>
 <header>
-  <div class="top"><h1>Gestion Site Amicale SP</h1><div class="who"><span id="whoName"></span><span class="sync" id="sync"></span><button class="ghost" type="button" id="btnMdp">Changer le mot de passe</button><button class="ghost" type="button" id="btnOut">Déconnexion</button></div></div><div class="src" id="src"></div>
+  <div class="brand"><span class="logo" aria-hidden="true">SP</span><h1>Gestion Site <br>Amicale SP</h1></div>
   <nav aria-label="Onglets">
-    <a href="#tableau-de-bord" data-t="tableau-de-bord">Tableau de bord</a>
-    <a href="#prestations" data-t="prestations">Tableau des prestations</a>
-    <a href="#import" data-t="import">Import de données</a>
-    <a href="#parametrage" data-t="parametrage">Paramétrage</a>
-    <a href="#historique" data-t="historique">Historique</a>
+    <a href="#tableau-de-bord" data-t="tableau-de-bord" style="--c:#1f5fbf"><i aria-hidden="true"></i>Tableau de bord</a>
+    <a href="#prestations" data-t="prestations" style="--c:#2e8b57"><i aria-hidden="true"></i>Prestations</a>
+    <a href="#import" data-t="import" style="--c:#e07b00"><i aria-hidden="true"></i>Import de données</a>
+    <a href="#parametrage" data-t="parametrage" style="--c:#7b3fb0"><i aria-hidden="true"></i>Paramétrage</a>
+    <a href="#historique" data-t="historique" style="--c:#00838f"><i aria-hidden="true"></i>Historique</a>
   </nav>
+  <div class="side-foot">
+    <div class="vue" role="group" aria-label="Affichage"><button type="button" data-vue="pc" id="vuePc">PC</button><button type="button" data-vue="mobile" id="vueMob">Mobile</button></div>
+    <div class="who"><span id="whoName"></span><span class="sync" id="sync"></span><button class="ghost" type="button" id="btnMdp">Changer le mot de passe</button><button class="ghost" type="button" id="btnOut">Déconnexion</button></div>
+  </div>
 </header>
 <main>
+<div class="src" id="src"></div>
 <section id="v-tableau-de-bord">
   <div class="db-head"><div><h2 id="finding">Chargement…</h2><p class="lede" id="findsub"></p></div>
   <div class="ctrl"><label class="f">Année du dossier<select id="dYear"></select></label><label class="f">Modèle<select id="dModel"></select></label></div></div>
@@ -320,12 +392,12 @@ function dash(){
  const ins=sum(G,"inscrits"),pct=tot?Math.round((tot-res)/tot*100):0;
  $("#finding").textContent="Tableau de bord · Amicale";
  $("#findsub").textContent=G.length?`Mis à jour le ${fdate(D.source?.date)||"—"} · ${int(G.length)} dossiers sur ${new Set(G.map(d=>d.libelle)).size} prestations`:"Importe tes exports dans l'onglet Import de données pour commencer.";
- $("#kpis").innerHTML=[["t-blue","Montant total",eur(tot),`sur ${int(ins)} inscrits · ${int(G.length)} dossiers`],["t-green","Encaissé",eur(reg),`${pct} % des montants dus réglés`],["t-red","Reste à payer",eur(res),`${int(rel.length)} dossier${rel.length>1?"s":""} à relancer · dont ${rel.filter(isOld).length} en retard`],["t-lav","Remboursements à verser",eur(sum(rb,"reste")),`${int(rb.filter(d=>d.reste>0).length)} dossier${rb.filter(d=>d.reste>0).length>1?"s":""} (primes, sport…)`]].map(([c,l,v,s])=>`<div class="tile ${c}"><span>${esc(l)}</span><b>${esc(v)}</b><small>${esc(s)}</small></div>`).join("");
+ $("#kpis").innerHTML=[["t-blue","Montant total",eur(tot),`sur ${int(ins)} inscrits · ${int(G.length)} dossiers`],["t-green","Encaissé",eur(reg),`${pct} % des montants dus réglés`,pct],["t-red","Reste à payer",eur(res),`${int(rel.length)} dossier${rel.length>1?"s":""} à relancer · dont ${rel.filter(isOld).length} en retard`],["t-lav","Remboursements à verser",eur(sum(rb,"reste")),`${int(rb.filter(d=>d.reste>0).length)} dossier${rb.filter(d=>d.reste>0).length>1?"s":""} (primes, sport…)`]].map(([c,l,v,s,m])=>`<div class="tile ${c}"><span>${esc(l)}</span><b>${esc(v)}</b><small>${esc(s)}</small>${m!=null?`<div class="meter"><i style="width:${m}%"></i></div>`:""}</div>`).join("");
  const by={};for(const d of enc){const k=d.libelle||"—";(by[k]??={n:0,i:0,t:0,r:0,o:0,a:0});const v=by[k];v.n++;v.i+=+d.inscrits||0;v.t+=+d.total||0;v.r+=+d.regle||0;v.o+=+d.reste||0;if(d.reste>0)v.a++}
  const rows=Object.entries(by).filter(([,v])=>v.t>0).sort((a,b)=>b[1].o-a[1].o||b[1].t-a[1].t);
  const pc=v=>v.t?(v.t-v.o)/v.t:1,pcl=p=>p>=.9?"p-ok":p>=.5?"p-mid":"p-bad";
  const T=rows.reduce((a,[,v])=>{for(const k in v)a[k]=(a[k]||0)+v[k];return a},{});
- $("#prestT").innerHTML=rows.length?`<thead><tr><th>Prestation</th><th>Dossiers</th><th>Inscrits</th><th>Montant total</th><th>Encaissé</th><th>Reste à payer</th><th>À relancer</th><th>% réglé</th></tr></thead><tbody>${rows.map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td>${int(v.n)}</td><td>${int(v.i)}</td><td class="num" style="text-align:center">${eur(v.t)}</td><td style="color:var(--ok);font-weight:700">${eur(v.r)}</td><td>${eur(v.o)}</td><td class="${v.a?"warn":""}">${int(v.a)}</td><td class="${pcl(pc(v))}">${Math.round(pc(v)*100)} %</td></tr>`).join("")}</tbody><tfoot><tr><td>Total</td><td>${int(T.n)}</td><td>${int(T.i)}</td><td>${eur(T.t)}</td><td>${eur(T.r)}</td><td>${eur(T.o)}</td><td>${int(T.a)}</td><td class="${pcl(T.t?(T.t-T.o)/T.t:1)}">${T.t?Math.round((T.t-T.o)/T.t*100):0} %</td></tr></tfoot>`:`<tbody><tr><td class="empty">Aucune prestation payante pour ce filtre.</td></tr></tbody>`;
+ $("#prestT").innerHTML=rows.length?`<thead><tr><th>Prestation</th><th>Dossiers</th><th>Inscrits</th><th>Montant total</th><th>Encaissé</th><th>Reste à payer</th><th>À relancer</th><th>% réglé</th></tr></thead><tbody>${rows.map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td>${int(v.n)}</td><td>${int(v.i)}</td><td class="num" style="text-align:center">${eur(v.t)}</td><td style="color:var(--ok);font-weight:700">${eur(v.r)}</td><td>${eur(v.o)}</td><td class="${v.a?"warn":""}">${int(v.a)}</td><td class="pc"><div class="pcb"><span><i style="width:${Math.round(pc(v)*100)}%;background:${pc(v)>=.9?"var(--ok)":pc(v)>=.5?"var(--mid)":"var(--bad)"}"></i></span><b class="${pcl(pc(v)).replace("p-","t")}" style="color:${pc(v)>=.9?"var(--ok)":pc(v)>=.5?"var(--mid)":"var(--bad)"}">${Math.round(pc(v)*100)} %</b></div></td></tr>`).join("")}</tbody><tfoot><tr><td>Total</td><td>${int(T.n)}</td><td>${int(T.i)}</td><td>${eur(T.t)}</td><td>${eur(T.r)}</td><td>${eur(T.o)}</td><td>${int(T.a)}</td><td class="${pcl(T.t?(T.t-T.o)/T.t:1)}">${T.t?Math.round((T.t-T.o)/T.t*100):0} %</td></tr></tfoot>`:`<tbody><tr><td class="empty">Aucune prestation payante pour ce filtre.</td></tr></tbody>`;
  focusInit(G);
  $("#relance").innerHTML=rel.length?`<thead><tr><th>Prestation</th><th>Nom</th><th>Prénom</th><th>Reste à payer</th><th>Statut</th></tr></thead><tbody>`+rel.slice(0,40).map(d=>{const s=statut(d);return`<tr class="${s[1]==="s-mid"?"r-mid":"r-bad"} ${isOld(d)?"old":""}"><td>${esc(d.libelle)}</td><td>${esc(d.nom)}</td><td>${esc(d.prenom)}</td><td><b>${eur(d.reste)}</b></td><td>${s[0]}</td></tr>`}).join("")+"</tbody>":`<tbody><tr><td class="empty">Aucun dossier à relancer.</td></tr></tbody>`;
  const mo={};for(const d of G)if(d.date){const k=d.date.slice(0,7);mo[k]=(mo[k]||0)+1}
@@ -564,7 +636,10 @@ $("#delNo").addEventListener("click",()=>{$("#delStep1").hidden=false;$("#delSte
 $("#delWord").addEventListener("input",e=>$("#delGo").disabled=e.target.value.trim().toUpperCase()!=="SUPPRIMER");
 $("#delGo").addEventListener("click",async()=>{$("#delGo").disabled=true;try{const r=await rpc("amicale_vider",{p_token:TOKEN});if(r.erreur)throw new Error(r.erreur);
  D={general:[],participant:[],reponses:[],fiches:{},source:{}};store.set("am.data",D);refresh();$("#preview").innerHTML="";["#rGeneral","#rParticipant","#rPdf"].forEach(x=>$(x).innerHTML="");$("#delStep1").hidden=false;$("#delStep2").hidden=true;sync("Toutes les données ont été supprimées","var(--bad)");toast("Toutes les données ont été supprimées")}catch(e){toast("Suppression impossible : "+e.message);$("#delGo").disabled=false}});
-const VERSION="2026-11-29.5";
+const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
+for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
+addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
+const VERSION="2026-11-29.7";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
