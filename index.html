@@ -210,7 +210,7 @@ html[data-vue=mobile] .brand h1 br{display:none}
 html[data-vue=mobile] .brand{gap:8px}
 html[data-vue=mobile] .logo{width:34px;height:34px;font-size:13px;border-radius:10px}
 /* titres de section dans la couleur de l'onglet */
-#v-tableau-de-bord h2{color:#1f5fbf}#v-prestations h2{color:#2e8b57}#v-import h2{color:#e07b00}#v-parametrage h2{color:#7b3fb0}#v-historique h2{color:#00838f}#v-cout-amicaliste h2{color:#c2185b}#pCouts td{vertical-align:middle}
+#v-tableau-de-bord h2{color:#1f5fbf}#v-prestations h2{color:#2e8b57}#v-import h2{color:#e07b00}#v-parametrage h2{color:#7b3fb0}#v-historique h2{color:#00838f}#v-cout-amicaliste h2{color:#c2185b}#pCouts td{vertical-align:middle}#cRank tr.impaye td{background:#fdd8d8!important;color:#8e1b1b}#cRank tr.impaye:hover td{background:#fbc4c4!important}.leg-imp{display:inline-block;width:12px;height:12px;border-radius:3px;background:#fdd8d8;border:1px solid #e57373;vertical-align:-1px;margin-right:5px}
 #cRank tbody tr{cursor:pointer}
 .est{font-size:12px;color:var(--mute)}
 /* ===== tableau de bord : finitions ===== */
@@ -287,7 +287,7 @@ table.dt tbody tr:hover td{background:color-mix(in srgb,#1f5fbf 6%,var(--bg))}
   <div class="blk"><div class="bh">Combien coûte un amicaliste <span id="cAvgY" style="font-weight:600"></span></div><div id="cAvg" style="padding:14px"></div></div>
   <div class="ctrl"><label class="f">Agent<input type="search" id="cAgent" list="cAgents" placeholder="Tape un nom…" autocomplete="off"></label><datalist id="cAgents"></datalist></div>
   <div id="cOut"></div>
-  <div class="blk" style="margin-top:20px"><div class="bh">Récapitulatif : de l'agent qui coûte le plus à l'Amicale à celui qui coûte le moins <span id="cRankY" style="font-weight:600"></span><button class="ghost" type="button" id="cCsv" style="margin-left:auto;min-height:32px;padding:2px 10px;background:#fff;color:#1f3864">Copier en CSV</button></div><div class="scroll"><table class="dt" id="cRank"></table></div></div>
+  <div class="blk" style="margin-top:20px"><div class="bh">Récapitulatif : de l'agent qui coûte le plus à l'Amicale à celui qui coûte le moins <span id="cRankY" style="font-weight:600"></span><span id="cRankLeg" style="font-weight:600;font-size:.85em;margin-left:10px"></span><button class="ghost" type="button" id="cCsv" style="margin-left:auto;min-height:32px;padding:2px 10px;background:#fff;color:#1f3864">Copier en CSV</button></div><div class="scroll"><table class="dt" id="cRank"></table></div></div>
 </section>
 
 <section id="v-import" hidden>
@@ -675,9 +675,9 @@ function cout(){const who=$("#cAgent").value.trim(),y=$("#cYear").value,yr=d=>(!
  const nRD=D.general.filter(yr).filter(d=>amicaleCost(d).est>0).reduce((s,d)=>s+(+d.inscrits||0),0);
  $("#cAvgY").textContent=y?"· "+y:"· toutes années";
  $("#cAvg").innerHTML=rk.length?`<div class="tiles" style="margin:0"><div class="tile t-lav"><span>Dépensé par l'Amicale</span><b>${eur(T.a)}</b><small>dont ${eur(T.ce)} des exports (part CE, primes) et ${eur(T.est)} de tarifs paramétrés (${int(nRD)} participants)</small></div><div class="tile t-blue"><span>Amicalistes concernés</span><b>${int(rk.length)}</b><small>agents avec au moins un dossier</small></div><div class="tile t-red" style="background:linear-gradient(160deg,#fde7f0,#f9d3e3);color:#ad1457"><span>Coût moyen d'un amicaliste</span><b>${eur(moy)}</b><small>dépense totale ÷ nombre d'amicalistes</small></div><div class="tile t-green"><span>Coût médian</span><b>${eur(med)}</b><small>la moitié des amicalistes coûte moins que ce montant</small></div></div>`:`<div class="empty">Importe l'export général pour calculer le coût d'un amicaliste.</div>`;
- $("#cRankY").textContent=y?"· "+y:"· toutes années";
+ $("#cRankY").textContent=y?"· "+y:"· toutes années";$("#cRankLeg").innerHTML=(()=>{const n=Object.values(by).filter(v=>v.r>0).length;return n?`<span class="leg-imp"></span>${n} agent${n>1?"s":""} n'${n>1?"ont":"a"} pas tout payé (ligne rouge)`:""})();
  window.__rank=rk;
- $("#cRank").innerHTML=rk.length?`<thead><tr><th>Rang</th><th>Agent</th><th>Participations</th><th>Personnes</th><th>Part CE (exports)</th><th>Tarifs paramétrés</th><th>Coût total pour l'Amicale</th><th>Déboursé par l'agent</th><th>Reste à payer</th></tr></thead><tbody>${rk.map(([k,v],i)=>`<tr data-k="${esc(k)}"><td>${i+1}</td><td style="text-align:left"><b>${esc(k)}</b></td><td>${int(v.n)}</td><td>${int(v.i)}</td><td>${eur(v.ce)}</td><td>${eur(v.est)}</td><td style="color:#c2185b;font-weight:800">${eur(v.a)}</td><td>${eur(v.p)}</td><td class="${v.r>0?"warn":""}">${eur(v.r)}</td></tr>`).join("")}</tbody><tfoot><tr><td></td><td style="text-align:left">Total · ${int(rk.length)} agents</td><td>${int(T.n)}</td><td>${int(T.i)}</td><td>${eur(T.ce)}</td><td>${eur(T.est)}</td><td>${eur(T.a)}</td><td>${eur(T.p)}</td><td>${eur(T.r)}</td></tr></tfoot>`:`<tbody><tr><td class="empty">Importe l'export général pour voir le récapitulatif.</td></tr></tbody>`;
+ $("#cRank").innerHTML=rk.length?`<thead><tr><th>Rang</th><th>Agent</th><th>Participations</th><th>Personnes</th><th>Part CE (exports)</th><th>Tarifs paramétrés</th><th>Coût total pour l'Amicale</th><th>Déboursé par l'agent</th><th>Reste à payer</th></tr></thead><tbody>${rk.map(([k,v],i)=>`<tr data-k="${esc(k)}"${v.r>0?` class="impaye" title="N'a pas tout payé : reste ${eur(v.r)}"`:""}><td>${i+1}</td><td style="text-align:left"><b>${esc(k)}</b></td><td>${int(v.n)}</td><td>${int(v.i)}</td><td>${eur(v.ce)}</td><td>${eur(v.est)}</td><td style="color:#c2185b;font-weight:800">${eur(v.a)}</td><td>${eur(v.p)}</td><td class="${v.r>0?"warn":""}">${eur(v.r)}</td></tr>`).join("")}</tbody><tfoot><tr><td></td><td style="text-align:left">Total · ${int(rk.length)} agents</td><td>${int(T.n)}</td><td>${int(T.i)}</td><td>${eur(T.ce)}</td><td>${eur(T.est)}</td><td>${eur(T.a)}</td><td>${eur(T.p)}</td><td>${eur(T.r)}</td></tr></tfoot>`:`<tbody><tr><td class="empty">Importe l'export général pour voir le récapitulatif.</td></tr></tbody>`;
  $("#cRank").querySelectorAll("tr[data-k]").forEach(tr=>tr.addEventListener("click",()=>{$("#cAgent").value=tr.dataset.k;cout();logA("Coût d'un amicaliste",tr.dataset.k);window.scrollTo({top:0,behavior:"smooth"})}));
  const all=D.general.filter(d=>agentKey(d)===who);
  if(!who||!all.length){$("#cOut").innerHTML=`<div class="empty">${who?"Aucun dossier pour ce nom. Choisis un agent dans la liste.":"Choisis un agent dans la liste, ou clique sur un nom du classement."}</div>`;return}
@@ -708,7 +708,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-11-30.3";
+const VERSION="2026-11-30.4";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
