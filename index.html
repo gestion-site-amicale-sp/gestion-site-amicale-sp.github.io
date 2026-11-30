@@ -299,6 +299,7 @@ html[data-vue=mobile] .gd-row,html[data-vue=mobile] .gd-r2{grid-template-columns
 .pl-lockbtn{border:2px solid #202124;background:var(--bg);color:inherit;font:inherit;font-weight:800;border-radius:10px;padding:0 14px;min-height:40px;cursor:pointer}.pl-lockbtn.on{background:#202124;color:#fff}.pl-locked .pl-planbox,.pl-locked #plSeatsBox{box-shadow:inset 0 0 0 3px #202124}.pl-locked #plAuto,.pl-locked #plClr,.pl-locked #plAdd,.pl-locked #plRep,.pl-locked #plClrSeats{opacity:.45}
 .pl-dlock{margin-left:auto;border:2px solid #fff;background:transparent;color:#fff;font:inherit;font-weight:800;font-size:13px;border-radius:999px;padding:3px 12px;cursor:pointer}.pl-dlock:hover{background:rgba(255,255,255,.18)}
 .pl-plan circle.st.lk{stroke:#202124!important;stroke-width:3!important;stroke-dasharray:5 3}.pl-pk-lock{padding:8px 10px;border-radius:10px;background:#f1f3f4;font-weight:700}.pl-pk-btns{display:flex;gap:6px;flex-wrap:wrap}
+.imp-mode{border:1px solid var(--line);border-left:5px solid #34A853;border-radius:12px;padding:10px 14px;margin:0 0 14px;background:color-mix(in srgb,#34A853 6%,var(--bg));font-size:14.5px}.imp-upd{margin-top:6px;font-size:13px}.imp-upd summary{cursor:pointer;font-weight:700}.imp-upd ul{max-height:260px;overflow:auto;margin:6px 0 0;padding-left:18px}.imp-upd li{margin:3px 0}
 .pl-mb{display:inline-block;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--mc) 14%,transparent);color:var(--mc);font-size:11.5px;font-weight:800;white-space:nowrap;vertical-align:1px}.pl-mb.non{--mc:#5f6368}#plRecap tr.pl-oth td{opacity:.7}
 .pl-leg{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:13px;align-items:center}.pl-leg i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;box-sizing:border-box}
 #plSides table{margin-top:10px}#plSides select{min-height:32px}
@@ -371,6 +372,8 @@ html[data-vue=mobile] .pl-grid{grid-template-columns:1fr}html[data-vue=mobile] .
 <section id="v-import" hidden>
   <h2>Import de données</h2>
   <p class="lede">Dépose les exports du site : les deux fichiers Excel, et les fiches individuelles en PDF pour récupérer les réponses aux questions (activités, goûter, repas…). Les colonnes sont contrôlées selon l'onglet Paramétrage ; un import qui manque une colonne obligatoire est refusé et les données actuelles sont gardées.</p>
+  <div class="imp-mode"><b>Mode d'import :</b> les nouveaux exports <b>s'ajoutent</b> aux données déjà importées. Une ligne identique n'est pas modifiée ; une ligne qui a changé (paiement, état, nouvelle information) est mise à jour ; une nouvelle ligne est ajoutée ; rien n'est supprimé.
+   <label class="chk" style="margin-top:6px"><input type="checkbox" id="impReplace">Remplacer complètement les données de ce fichier (ancien comportement)</label></div>
   <div class="drops">
     <div class="drop" data-kind="general">
       <h3>Export général des dossiers</h3>
@@ -980,6 +983,15 @@ async function readPdfs(files){
 let ANSD=new Map();
 function buildAns(){ANS=new Map();ANSD=new Map();for(const r of D.reponses||[]){if(r.nom==="__dossier"){const o=ANSD.get(r.n)||{};o[r.question]=r.reponse;ANSD.set(r.n,o);continue}const k=r.n+"|"+norm(r.nom);const o=ANS.get(k)||{__nom:r.nom};o[r.question]=r.reponse;ANS.set(k,o)}}
 
+function rowKey(kind,o,seen){let k=String(o.n);if(kind==="participant"){k+="|"+norm((o.nomP||"")+" "+(o.prenomP||""));seen[k]=(seen[k]||0)+1;if(seen[k]>1)k+="#"+seen[k]}return k}
+function mergeRows(kind,oldRows,newRows,spec){const lab=Object.fromEntries(spec.map(c=>[c[0],c[1]])),so={},sn={},map=new Map(),out=[...oldRows],pos=new Map();
+ oldRows.forEach((o,i)=>{const k=rowKey(kind,o,so);map.set(k,o);pos.set(k,i)});const same=(a,b)=>(a==null||a==="")&&(b==null||b==="")||String(a)===String(b)||(typeof a==="number"||typeof b==="number")&&Math.abs(+a-+b)<.005;
+ let added=0,nsame=0;const upd=[];
+ for(const r of newRows){const k=rowKey(kind,r,sn),o=map.get(k);if(!o){out.push(r);added++;continue}
+  const ch=[];const nr={...o};for(const f of Object.keys(r)){const a=o[f],b=r[f];if(b==null||b===""){continue}if(!same(a,b)){ch.push([f,a,b]);nr[f]=b}}
+  if(!ch.length){nsame++;continue}out[pos.get(k)]=nr;const paid=ch.some(([f,a,b])=>f==="regle"&&+b>+(a||0)||f==="reste"&&+b<+(a||0));
+  upd.push({k,paid,nom:kind==="general"?`${r.nom||""} ${r.prenom||""} · ${r.libelle||""}`:`${r.nomP||""} ${r.prenomP||""} · n° ${r.n}`,ch:ch.map(([f,a,b])=>`${lab[f]||f} : ${a==null||a===""?"(vide)":typeof a==="number"&&/total|regle|reste|part|montant/i.test(f)?eur(a):a} → ${typeof b==="number"&&/total|regle|reste|part|montant/i.test(f)?eur(b):b}`)})}
+ return{rows:out,added,upd,same:nsame,kept:oldRows.length-(newRows.length-added)}}
 function readFile(file,kind){
  const rep=$(kind==="general"?"#rGeneral":"#rParticipant");
  rep.innerHTML=`<span>Lecture de ${esc(file.name)}…</span>`;
@@ -999,9 +1011,12 @@ function readFile(file,kind){
     else if(t==="date"){let dt=v instanceof Date?v:typeof v==="number"?new Date(Math.round((v-25569)*864e5)):/^\d{2}\/\d{2}\/\d{4}/.test(v)?new Date(v.slice(6,10)+"-"+v.slice(3,5)+"-"+v.slice(0,2)):new Date(v);if(isNaN(dt)){bad++;v=null}else v=new Date(dt.getTime()-dt.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
     else v=String(v).trim();o[k]=v}
    if(o.n==null){bad++;continue}rows.push(o)}
-  D[kind]=rows;D.source={...D.source,[kind]:file.name,date:new Date().toISOString().slice(0,10)};store.set("am.data",D);pushData("Import",`${LBL[kind]} : ${file.name} (${rows.length} lignes)`);
+  const repl=$("#impReplace").checked||!(D[kind]||[]).length;let M=null;
+  if(repl)D[kind]=rows;else{M=mergeRows(kind,D[kind]||[],rows,spec);D[kind]=M.rows}
+  D.source={...D.source,[kind]:file.name,date:new Date().toISOString().slice(0,10)};store.set("am.data",D);
+  pushData("Import",repl?`${LBL[kind]} : ${file.name} (${rows.length} lignes, remplacement)`:`${LBL[kind]} : ${file.name} · ${M.added} ajout(s), ${M.upd.length} mise(s) à jour dont ${M.upd.filter(u=>u.paid).length} paiement(s), ${M.same} inchangé(s)`);
   const opt=spec.filter(c=>!(c[0] in idx)).map(c=>c[1]);
-  rep.innerHTML=`<span class="g">Import réussi : ${int(rows.length)} lignes de ${esc(file.name)}.</span>`+(opt.length?`<span class="w">Colonnes facultatives absentes : ${opt.map(esc).join(", ")}.</span>`:"")+(bad?`<span class="w">${bad} valeur${bad>1?"s":""} illisible${bad>1?"s":""} laissée${bad>1?"s":""} vide${bad>1?"s":""}.</span>`:"")+(empty?`<span class="w">${empty} case${empty>1?"s":""} obligatoire${empty>1?"s":""} vide${empty>1?"s":""}.</span>`:"");
+  rep.innerHTML=(M?`<span class="g">Import fusionné : ${int(rows.length)} lignes lues dans ${esc(file.name)}.</span><span class="g">➕ ${int(M.added)} nouvelle${M.added>1?"s":""} ligne${M.added>1?"s":""} ajoutée${M.added>1?"s":""}</span><span class="${M.upd.length?"w":"g"}">✎ ${int(M.upd.length)} mise${M.upd.length>1?"s":""} à jour${M.upd.filter(u=>u.paid).length?` (dont ${M.upd.filter(u=>u.paid).length} paiement${M.upd.filter(u=>u.paid).length>1?"s":""} 💶)`:""}</span><span>＝ ${int(M.same)} identique${M.same>1?"s":""}, non modifiée${M.same>1?"s":""}</span>${M.kept>0?`<span>📦 ${int(M.kept)} ligne${M.kept>1?"s":""} déjà en base absente${M.kept>1?"s":""} de ce fichier : conservée${M.kept>1?"s":""}</span>`:""}${M.upd.length?`<details class="imp-upd"><summary>Voir le détail des mises à jour</summary><ul>${M.upd.slice(0,200).map(u=>`<li>${u.paid?"💶 ":""}<b>${esc(u.nom)}</b> — ${u.ch.map(esc).join(" · ")}</li>`).join("")}</ul></details>`:""}`:`<span class="g">Import réussi : ${int(rows.length)} lignes de ${esc(file.name)}${D[kind]===rows&&$("#impReplace").checked?" (données remplacées)":""}.</span>`)+(opt.length?`<span class="w">Colonnes facultatives absentes : ${opt.map(esc).join(", ")}.</span>`:"")+(bad?`<span class="w">${bad} valeur${bad>1?"s":""} illisible${bad>1?"s":""} laissée${bad>1?"s":""} vide${bad>1?"s":""}.</span>`:"")+(empty?`<span class="w">${empty} case${empty>1?"s":""} obligatoire${empty>1?"s":""} vide${empty>1?"s":""}.</span>`:"");
   preview(kind);refresh();toast(LBL[kind]+" importé");
  }catch(err){rep.innerHTML=`<span class="e">Fichier illisible : ${esc(err.message)}</span>`}};
  fr.readAsArrayBuffer(file);
@@ -1032,7 +1047,7 @@ for(const id of["q","tModel","tEtat","tReste","tGroup"])$("#"+id).addEventListen
 $("#copyCsv").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(csv());logA("Copie CSV",`${lastRows.length} dossiers`);toast(`${lastRows.length} dossiers copiés, à coller dans Excel ou Sheets`)}catch(e){toast("Copie refusée par le navigateur")}});
 const take=(fl,kind)=>{const a=[...fl];if(!a.length)return;kind==="pdf"?readPdfs(a.filter(f=>/\.pdf$/i.test(f.name))):readFile(a[0],kind)};
 for(const z of document.querySelectorAll(".drop")){const kind=z.dataset.kind,inp=z.querySelector("input");
- inp.addEventListener("change",()=>take(inp.files,kind));
+ inp.addEventListener("change",()=>{take(inp.files,kind);setTimeout(()=>{inp.value=""},0)});
  z.addEventListener("dragover",e=>{e.preventDefault();z.classList.add("over")});z.addEventListener("dragleave",()=>z.classList.remove("over"));
  z.addEventListener("drop",e=>{e.preventDefault();z.classList.remove("over");take(e.dataTransfer.files,kind)})}
 $("#pSave").addEventListener("click",saveParams);
@@ -1176,7 +1191,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-11-30.24";
+const VERSION="2026-11-30.25";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
