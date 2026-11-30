@@ -167,7 +167,7 @@ html[data-vue=pc] body{display:grid;grid-template-columns:250px minmax(0,1fr);mi
 html[data-vue=pc] header{position:sticky;top:0;height:100vh;overflow:auto;border-bottom:0;border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:18px;background:light-dark(#f3f6fb,#121a24)}
 html[data-vue=pc] nav{flex-direction:column;gap:6px;margin:0;overflow:visible}
 html[data-vue=pc] main{max-width:1280px;width:100%}
-.brand{display:flex;gap:10px;align-items:center}
+.brand{display:flex;gap:10px;align-items:center}#meBox{margin:0 0 12px}.me{display:inline-flex;align-items:center;gap:8px;padding:7px 16px 7px 12px;border:2px solid #1f5fbf;border-radius:999px;background:#fff;color:#1f3864;font-weight:800;font-size:15px;box-shadow:0 2px 6px rgba(31,95,191,.18)}.me-dot{width:10px;height:10px;border-radius:50%;background:#2e9e5b;box-shadow:0 0 0 3px #d6f2e1}html[data-vue=mobile] #meBox{margin:0}
 .logo{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#1f3864,#1f5fbf);color:#fff;font-weight:800;font-size:16px}
 header h1{font-size:19px;line-height:1.15}
 nav a{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:10px;border:0;color:var(--ink);font-weight:700;text-decoration:none;transition:background .15s}
@@ -236,6 +236,7 @@ table.dt tbody tr:hover td{background:color-mix(in srgb,#1f5fbf 6%,var(--bg))}
 </head>
 <body>
 <header>
+  <div id="meBox" hidden><span id="meBtn" class="me" role="status"><span class="me-dot" aria-hidden="true"></span><span id="meName"></span></span></div>
   <div class="brand"><span class="logo" aria-hidden="true">SP</span><h1>Gestion Site <br>Amicale SP</h1></div>
   <nav aria-label="Onglets">
     <a href="#tableau-de-bord" data-t="tableau-de-bord" style="--c:#1f5fbf"><i aria-hidden="true"></i>Tableau de bord</a>
@@ -382,6 +383,8 @@ const fdate=s=>s?s.split("-").reverse().join("/"):"";
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const API="https://zvrwiafminlzofoxsumf.supabase.co/rest/v1/rpc/",KEY="sb_publishable_KubiLJhcR8LWM_li0DGDtQ_YwBkDvgc";
 const rpc=(fn,args)=>fetch(API+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(args)}).then(r=>r.json());
+const NOMS={"ollivier.a":"Alban","loubet.j":"JuJu"};const nomDe=l=>NOMS[l]||l;
+function showMe(){const b=$("#meBox");if(!b)return;b.hidden=!LOGIN;$("#meName").textContent=nomDe(LOGIN||"");$("#meBtn").title="Connecté avec le login "+(LOGIN||"")}
 let TOKEN=store.get("am.token"),LOGIN=store.get("am.login"),gateMode="login";
 let P=Object.assign(structuredClone(DEF),store.get("am.params")||{});P.views=P.views||{};
 let D={general:[],participant:[],reponses:[],source:{}},BASE=null,GROUPS=[],ANS=new Map();
@@ -614,7 +617,7 @@ function gate(mode,msg,cls){gateMode=mode;$("#gate").hidden=false;$("#gL1").hidd
  $("#gTxt").textContent={login:"Connecte-toi pour voir les données de l'Amicale.",define:"Première connexion : choisis ton mot de passe personnel.",change:"Change ton mot de passe."}[mode];
  $("#gBtn").textContent=mode==="login"?"Se connecter":"Enregistrer le mot de passe";const g=$("#gMsg");g.textContent=msg||"";g.className="msg "+(cls||"e");(mode==="change"?$("#gPass"):mode==="define"?$("#gNew"):$("#gLogin")).focus()}
 async function load(){sync("Chargement…");try{const r=await rpc("amicale_lire",{p_token:TOKEN});if(r.erreur){TOKEN=null;store.set("am.token",null);store.set("am.data",null);gate("login","Ta session a expiré, reconnecte-toi.");return}
- LOGIN=r.login;$("#whoName").textContent="Connecté : "+LOGIN;$("#gate").hidden=true;
+ LOGIN=r.login;showMe();$("#whoName").textContent="Connecté : "+nomDe(LOGIN);$("#gate").hidden=true;
  if(r.parametres)P=Object.assign(structuredClone(DEF),r.parametres,{views:r.parametres.views||{}});store.set("am.params",P);params();
  D=r.contenu&&r.contenu.general?r.contenu:{general:[],participant:[],reponses:[],fiches:{},source:{}};D.reponses=D.reponses||[];D.fiches=D.fiches||{};D.participant=D.participant||[];
  if(r.maj)D.source={...D.source,maj:r.maj,par:r.par};store.set("am.data",D);
@@ -635,14 +638,14 @@ $("#btnOut").addEventListener("click",async()=>{try{await rpc("amicale_deconnexi
 const ago=t=>{const s=Math.max(0,Math.round((Date.now()-new Date(t))/1000));return s<60?"à l'instant":s<3600?`il y a ${Math.round(s/60)} min`:new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})};
 var ONLINE=[],JOURNAL=[];
 async function ping(){if(!TOKEN)return;try{const r=await rpc("amicale_ping",{p_token:TOKEN,p_onglet:TABN[route.last]||""});if(r.erreur){if(/expir/i.test(r.erreur))finSession("Ta session a expiré, reconnecte-toi.");return}ONLINE=r.connectes||[];
- const others=ONLINE.filter(c=>c.login!==LOGIN).map(c=>c.login);$("#whoName").textContent="Connecté : "+LOGIN+(others.length?" · en ligne aussi : "+others.join(", "):"");renderOnline()}catch(e){}}
-function renderOnline(){const el=$("#online");if(!el)return;el.innerHTML=ONLINE.length?ONLINE.map(c=>`<span class="chip"><i class="dot"></i><b>${esc(c.login)}</b>${c.login===LOGIN?" (toi)":""} · ${esc(c.onglet||"—")} · connecté depuis ${esc(new Date(c.depuis).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}))} · actif ${esc(ago(c.vu_le))}</span>`).join(""):`<span class="nb">Personne d'autre n'est connecté.</span>`}
+ const others=ONLINE.filter(c=>c.login!==LOGIN).map(c=>nomDe(c.login));$("#whoName").textContent="Connecté : "+nomDe(LOGIN)+(others.length?" · en ligne aussi : "+others.join(", "):"");renderOnline()}catch(e){}}
+function renderOnline(){const el=$("#online");if(!el)return;el.innerHTML=ONLINE.length?ONLINE.map(c=>`<span class="chip"><i class="dot"></i><b>${esc(nomDe(c.login))}</b>${c.login===LOGIN?" (toi)":""} · ${esc(c.onglet||"—")} · connecté depuis ${esc(new Date(c.depuis).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}))} · actif ${esc(ago(c.vu_le))}</span>`).join(""):`<span class="nb">Personne d'autre n'est connecté.</span>`}
 async function histo(){if(!TOKEN)return;try{const r=await rpc("amicale_journal",{p_token:TOKEN,p_limite:1000});if(r.erreur)return;JOURNAL=r.journal||[];
  opts($("#hWho"),uniq(JOURNAL.map(j=>j.login)),"Tout le monde");opts($("#hAct"),uniq(JOURNAL.map(j=>j.action)),"Toutes");renderJournal();renderOnline()}catch(e){}}
 function renderJournal(){const w=$("#hWho").value,a=$("#hAct").value,q=norm($("#hQ").value);
  const J=JOURNAL.filter(j=>(!w||j.login===w)&&(!a||j.action===a)&&(!q||norm(j.action+" "+(j.details||"")+" "+j.login).includes(q)));
  const cls=a=>/import/i.test(a)?"a-imp":/suppression|refus/i.test(a)?"a-del":/param|mot de passe/i.test(a)?"a-ref":"";
- $("#journal").innerHTML=J.length?`<thead><tr><th>Date et heure</th><th>Personne</th><th>Action</th><th>Détails</th></tr></thead><tbody>${J.map(j=>`<tr><td>${esc(new Date(j.quand).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"medium"}))}</td><td><b>${esc(j.login||"—")}</b></td><td class="act ${cls(j.action)}">${esc(j.action)}</td><td>${esc(j.details||"")}</td></tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">Aucune action pour ce filtre.</td></tr></tbody>`}
+ $("#journal").innerHTML=J.length?`<thead><tr><th>Date et heure</th><th>Personne</th><th>Action</th><th>Détails</th></tr></thead><tbody>${J.map(j=>`<tr><td>${esc(new Date(j.quand).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"medium"}))}</td><td><b>${esc(j.login?nomDe(j.login):"—")}</b></td><td class="act ${cls(j.action)}">${esc(j.action)}</td><td>${esc(j.details||"")}</td></tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">Aucune action pour ce filtre.</td></tr></tbody>`}
 for(const id of["hWho","hAct","hQ"])$("#"+id).addEventListener("input",renderJournal);
 $("#hRefresh").addEventListener("click",histo);
 setInterval(()=>{if(TOKEN&&!document.hidden){ping();if(route.last==="historique")histo()}},20000);
@@ -654,7 +657,7 @@ $("#delGo").addEventListener("click",async()=>{$("#delGo").disabled=true;try{con
  D={general:[],participant:[],reponses:[],fiches:{},source:{}};store.set("am.data",D);refresh();$("#preview").innerHTML="";["#rGeneral","#rParticipant","#rPdf"].forEach(x=>$(x).innerHTML="");$("#delStep1").hidden=false;$("#delStep2").hidden=true;sync("Toutes les données ont été supprimées","var(--bad)");toast("Toutes les données ont été supprimées")}catch(e){toast("Suppression impossible : "+e.message);$("#delGo").disabled=false}});
 const IDLE=5*60*1000;var lastAct=Date.now();
 for(const ev of["mousemove","mousedown","keydown","scroll","touchstart","wheel"])addEventListener(ev,()=>{lastAct=Date.now()},{passive:true,capture:true});
-function finSession(msg){TOKEN=null;store.set("am.token",null);store.set("am.data",null);D={general:[],participant:[],reponses:[],fiches:{},source:{}};refresh();$("#whoName").textContent="";sync("");gate("login",msg,"e")}
+function finSession(msg){TOKEN=null;store.set("am.token",null);store.set("am.data",null);D={general:[],participant:[],reponses:[],fiches:{},source:{}};refresh();$("#whoName").textContent="";$("#meBox").hidden=true;sync("");gate("login",msg,"e")}
 async function checkIdle(){if(!TOKEN)return;if(Date.now()-lastAct>=IDLE){const t=TOKEN;finSession("Tu as été déconnecté après 5 minutes sans activité.");try{await rpc("amicale_fin_inactivite",{p_token:t})}catch(e){}}}
 setInterval(checkIdle,10000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkIdle()});
 function regle(l){return(P.reglesV3||DEF.reglesV3).find(([m])=>norm(l).includes(norm(m)))}
@@ -708,7 +711,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-11-30.4";
+const VERSION="2026-11-30.5";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
