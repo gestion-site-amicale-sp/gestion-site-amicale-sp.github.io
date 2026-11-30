@@ -289,9 +289,9 @@ html[data-vue=mobile] .gd-row,html[data-vue=mobile] .gd-r2{grid-template-columns
 .pl-fam{border:1px solid var(--line);border-left:6px solid var(--fc);border-radius:10px;margin-bottom:8px;overflow:hidden}.pl-fh{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;border:0;background:color-mix(in srgb,var(--fc) 10%,var(--bg));padding:7px 10px;font:inherit;font-weight:800;cursor:pointer;color:inherit;text-align:left}.pl-fh small{font-weight:700;color:var(--muted);white-space:nowrap}.pl-fh.sel{outline:3px solid #EA4335;outline-offset:-3px}
 .pl-p{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 6px;width:100%;border:0;border-top:1px solid var(--line);background:var(--bg);padding:6px 10px;font:inherit;font-size:14px;cursor:pointer;color:inherit;text-align:left}.pl-p:hover{background:color-mix(in srgb,var(--fc) 7%,var(--bg))}.pl-p.sel{outline:3px solid #EA4335;outline-offset:-3px}.pl-p .s{font-size:12px;font-weight:800;padding:1px 8px;border-radius:999px;background:#fce8e6;color:#c5221f;white-space:nowrap}.pl-p .s.ok{background:#e6f4ea;color:#137333}.pl-p .x{color:var(--muted);font-size:12px}
 .pl-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.pl-sel{min-height:22px;font-weight:700;color:#c5221f;margin-bottom:6px}
-.pl-plan{border:1px solid var(--line);border-radius:14px;background:linear-gradient(#fbfcfe,#f1f3f4);overflow:auto}.pl-plan svg{display:block;width:100%;height:auto;min-width:560px;user-select:none}
+.pl-plan{border:1px solid var(--line);border-radius:14px;background:linear-gradient(#fbfcfe,#f1f3f4);overflow:auto}.pl-plan svg{display:block;width:100%;height:auto;min-width:620px;max-height:calc(100vh - 120px);user-select:none}
 .pl-plan circle.st{cursor:pointer;transition:r .12s}.pl-plan circle.st:hover{stroke:#202124;stroke-width:2.5}.pl-plan .st.sel{stroke:#EA4335!important;stroke-width:3.5!important}
-.pl-leg{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:13px;align-items:center}.pl-leg i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;box-sizing:border-box}
+.pl-zoom{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.pl-zoom .gd-chip{padding:5px 12px}.pl-zoom .gd-chip.off{background:transparent;border:1px solid var(--line);color:inherit}.pl-leg{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:13px;align-items:center}.pl-leg i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;box-sizing:border-box}
 #plSides table{margin-top:10px}#plSides select{min-height:32px}
 @media (max-width:900px){.pl-grid{grid-template-columns:1fr}.pl-people{position:static;max-height:none}}
 html[data-vue=mobile] .pl-grid{grid-template-columns:1fr}html[data-vue=mobile] .pl-people{position:static;max-height:none}
@@ -424,7 +424,7 @@ html[data-vue=mobile] .pl-grid{grid-template-columns:1fr}html[data-vue=mobile] .
   <div class="ctrl"><label class="f">Prestation<select id="plPrest"></select></label><label class="chk"><input type="checkbox" id="plBebe">Les 0-3 ans n'ont pas besoin de place</label></div>
   <div class="pl-stats" id="plStats"></div>
   <details class="panel pl-in" id="plSeatsBox"><summary><b>Places obtenues</b> <span class="nb" id="plSeatsN"></span></summary>
-    <p class="nb">Colle les places telles qu'elles sortent sur les billets, par exemple <b>Accès SUD BLOC F Rang 16 Place 1634</b> (une ou plusieurs par ligne ; <b>Place 1634-1640</b> marche aussi). Le côté du plan est choisi d'après l'accès. Autre format possible : une ligne par rang <b>Tribune ; Rang ; Places</b>. Les places peuvent être une suite (<b>12-20</b>) ou une liste (<b>12, 13, 15</b>). Tu peux aussi coller directement depuis Excel (colonnes Tribune, Rang, Place, une place par ligne).</p>
+    <p class="nb">Colle les places telles qu'elles sortent sur les billets, par exemple <b>Accès SUD BLOC F Rang 16 Place 1634</b> (une ou plusieurs par ligne ; <b>Place 1634-1640</b> marche aussi). Le bloc est placé sur le plan d'après l'accès (Sud ou Nord) et la lettre. Autre format possible : une ligne par rang <b>Tribune ; Rang ; Places</b>. Les places peuvent être une suite (<b>12-20</b>) ou une liste (<b>12, 13, 15</b>). Tu peux aussi coller directement depuis Excel (colonnes Tribune, Rang, Place, une place par ligne).</p>
     <textarea id="plTxt" rows="6" placeholder="Accès SUD BLOC F Rang 16 Place 1634&#10;Accès SUD BLOC F Rang 16 Place 1635&#10;Accès SUD BLOC F Rang 17 Place 1660-1664"></textarea>
     <div class="ctrl" style="margin-top:8px"><button type="button" id="plAdd">Ajouter ces places</button><button type="button" class="ghost" id="plRep">Remplacer toutes les places</button><button type="button" class="ghost" id="plClrSeats">Supprimer toutes les places</button></div>
     <div id="plSides"></div>
@@ -433,7 +433,7 @@ html[data-vue=mobile] .pl-grid{grid-template-columns:1fr}html[data-vue=mobile] .
     <div class="panel pl-people"><div class="pl-ph"><b>Participants</b><input type="search" id="plQ" placeholder="Rechercher" aria-label="Rechercher un participant"></div><p class="nb" style="margin:4px 0 8px">Clique sur une personne, puis sur une place libre. Clique sur le nom d'une famille pour la placer d'un coup, côte à côte.</p><div id="plList"></div></div>
     <div class="panel pl-planbox"><div class="pl-tools"><button type="button" id="plAuto">⚡ Placement automatique</button><button type="button" class="ghost" id="plClr">Tout désaffecter</button><button type="button" class="pdfBtn" id="plPdf"><span aria-hidden="true">📄</span> Exporter en PDF</button><button type="button" class="ghost" id="plCsv">Copier en CSV</button></div>
       <div id="plSel" class="pl-sel" aria-live="polite"></div>
-      <div id="plPlan" class="pl-plan"></div>
+      <div id="plZoom" class="pl-zoom"></div><div id="plPlan" class="pl-plan"></div>
       <div class="pl-leg"><span><i style="background:#fff;border:2px solid #9aa0a6"></i>Libre</span><span><i style="background:#4285F4"></i>Occupée (couleur = famille)</span><span><i style="background:#fff;border:3px solid #EA4335"></i>Sélection</span><span class="nb">Double-clic sur une place occupée pour la libérer.</span></div>
     </div>
   </div>
@@ -645,8 +645,8 @@ async function exportPdf(gi,btn){const g=GROUPS[gi];if(!g)return;const lbl=btn.i
 $("#plist").addEventListener("click",e=>{const b=e.target.closest(".pdfBtn");if(b){e.preventDefault();exportPdf(+b.dataset.g,b)}});
 /* ===== Placement des places (Boxers) ===== */
 const PLC=["#4285F4","#EA4335","#F9AB00","#34A853","#9334E6","#E8710A","#12B5CB","#E52592","#1E8E3E","#5F6368","#B06000","#3949AB","#D01884","#0D652D","#A142F4","#C5221F"];
-const SIDES=[["N","Nord (en haut)"],["S","Sud (en bas)"],["O","Ouest (à gauche)"],["E","Est (à droite)"]];
-let PL_SEL=null;
+const SIDES=null;
+let PL_SEL=null,PL_ZOOM=null;
 const plSeatId=s=>s.t+"|"+s.r+"|"+s.n,plNum=v=>{const m=String(v).match(/\d+/);return m?+m[0]:0};
 function plState(l){P.placements??={};const x=(P.placements[l]??={seats:[],a:{},sides:{},bebe:false});x.seats??=[];x.a??={};x.sides??={};return x}
 function plSave(action,details){store.set("am.params",P);pushParams(action,details)}
@@ -661,7 +661,7 @@ function plPeople(l,st){const G=D.general.filter(d=>d.libelle===l&&!isRemb(d)),o
  return out}
 function plSeatsSorted(st){return[...st.seats].sort((a,b)=>String(a.t).localeCompare(String(b.t),"fr",{numeric:true})||plNum(a.r)-plNum(b.r)||String(a.r).localeCompare(String(b.r))||plNum(a.n)-plNum(b.n))}
 function plParse(txt){const out=[],bad=[],SD={nord:"N",sud:"S",est:"E",ouest:"O"},num=spec=>{const r=[];for(const q of spec.replace(/\s*(?:-|–|à)\s*/g,"-").split(/[,\s]+/)){if(!q)continue;const m=q.match(/^(\d+)-(\d+)$/);if(m){const a=+m[1],b=+m[2];if(b>=a&&b-a<400)for(let i=a;i<=b;i++)r.push(String(i))}else if(/^\d+[A-Za-z]?$/.test(q))r.push(q)}return r};
- txt=txt.replace(/acc[eè]s\s*:?\s*(nord|sud|est|ouest)[\s,;:\-–]*bloc\s*:?\s*([A-Za-z0-9]+)[\s,;:\-–]*rang\s*:?\s*([A-Za-z0-9]+)[\s,;:\-–]*places?\s*:?\s*(\d+(?:\s*(?:-|–|à|,)\s*\d+)*)/gi,(m0,acc,bl,rg,pl)=>{for(const n of num(pl))out.push({t:"Bloc "+bl.toUpperCase(),r:rg.toUpperCase(),n,acc:SD[norm(acc)]});return"\n"});
+ txt=txt.replace(/acc[eè]s\s*:?\s*(nord|sud|est|ouest)[\s,;:\-–]*bloc\s*:?\s*([A-Za-z0-9]+)[\s,;:\-–]*rang\s*:?\s*([A-Za-z0-9]+)[\s,;:\-–]*places?\s*:?\s*(\d+(?:\s*(?:-|–|à|,)\s*\d+)*)/gi,(m0,acc,bl,rg,pl)=>{for(const n of num(pl))out.push({t:({N:"Nord",S:"Sud",E:"Est",O:"Ouest"}[SD[norm(acc)]])+" · Bloc "+bl.toUpperCase(),r:rg.toUpperCase(),n,acc:SD[norm(acc)]});return"\n"});
  for(const raw of txt.split(/\r?\n/)){const line=raw.trim();if(!line)continue;
   let p=line.split(/\t|;/).map(x=>x.trim()).filter(x=>x!=="");
   if(p.length<3){const m=line.match(/^(.*?)[\s,]+(?:rang|r)?\s*([A-Za-z]?\d+[A-Za-z]?)[\s,]+(?:places?|pl\.?|p)?\s*([\d\s,\-–àa]+)$/i);if(m)p=[m[1],m[2],m[3]]}
@@ -671,7 +671,6 @@ function plParse(txt){const out=[],bad=[],SD={nord:"N",sud:"S",est:"E",ouest:"O"
   if(!nums.length){bad.push(line);continue}
   const tn=t.length<=3?"Tribune "+t:t.charAt(0).toUpperCase()+t.slice(1);for(const n of nums)out.push({t:tn,r,n})}
  return{seats:out,bad}}
-function plSideOf(st,t,i){if(st.sides[t])return st.sides[t];const ac=st.seats.find(s=>s.t===t&&s.acc)?.acc;if(ac)return ac;const s=norm(t);return/nord/.test(s)?"N":/sud/.test(s)?"S":/ouest/.test(s)?"O":/est\b/.test(s)?"E":["N","S","O","E"][i%4]}
 function plInit(){const sel=$("#plPrest"),libs=plPrestOptions(),cur=sel.value||P.plPrest;sel.innerHTML=libs.length?libs.map(l=>`<option>${esc(l)}</option>`).join(""):`<option value="">Importe d'abord l'export général</option>`;sel.value=libs.includes(cur)?cur:(libs[0]||"");plRender()}
 function plRender(){const l=$("#plPrest").value;if(!l){$("#plPlan").innerHTML=`<div class="gd-empty">Pas de prestation.</div>`;return}
  const st=plState(l),people=plPeople(l,st),seats=plSeatsSorted(st),seatSet=new Set(seats.map(plSeatId));
@@ -686,7 +685,7 @@ function plRender(){const l=$("#plPrest").value;if(!l){$("#plPlan").innerHTML=`<
  if(!seats.length)$("#plSeatsBox").open=true;
  // sides config
  const tribs=uniq(seats.map(s=>s.t)).sort((a,b)=>a.localeCompare(b,"fr",{numeric:true}));
- $("#plSides").innerHTML=tribs.length?`<table class="gd-t" style="width:auto"><thead><tr><th>Tribune</th><th>Places</th><th>Côté sur le plan</th></tr></thead><tbody>${tribs.map((t,i)=>`<tr><td><b>${esc(t)}</b></td><td>${seats.filter(s=>s.t===t).length}</td><td><select data-t="${esc(t)}" aria-label="Côté de ${esc(t)}">${SIDES.map(([k,lb])=>`<option value="${k}"${plSideOf(st,t,i)===k?" selected":""}>${lb}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table>`:"";
+ $("#plSides").innerHTML=tribs.length?`<table class="gd-t" style="width:auto"><thead><tr><th>Bloc lu sur les billets</th><th>Places</th><th>Emplacement sur le plan</th></tr></thead><tbody>${tribs.map(t=>`<tr><td><b>${esc(t)}</b></td><td>${seats.filter(s=>s.t===t).length}</td><td><select data-t="${esc(t)}" aria-label="Emplacement de ${esc(t)}">${[...Object.entries(PLZ).map(([k,z])=>[k,z.nm]),["X","Hors plan (liste à part)"]].map(([k,lb])=>`<option value="${k}"${plSideOf(st,t)===k?" selected":""}>${esc(lb)}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table>`:"";
  $("#plSides").querySelectorAll("select").forEach(s=>s.onchange=()=>{st.sides[s.dataset.t]=s.value;plSave();plRender()});
  // people list
  const q=norm($("#plQ").value);
@@ -698,6 +697,8 @@ function plRender(){const l=$("#plPrest").value;if(!l){$("#plPlan").innerHTML=`<
  $("#plUn")&&($("#plUn").onclick=()=>{PL_SEL=null;plRender()});$("#plFree")&&($("#plFree").onclick=()=>{delete st.a[PL_SEL.k];PL_SEL=null;plSave();plRender()});
  // plan
  $("#plPlan").innerHTML=plSvg(st,seats,occ,byK,fc,tribs);
+ const U=window.__plUsed||[];$("#plZoom").innerHTML=seats.length?[["","Plan complet"],["mes","Zoom sur mes blocs"],...U].map(([k,l])=>`<button type="button" class="gd-chip${(window.__plZ||"")===k?"":" off"}" data-z="${k}">${k==="mes"||!k?"":"🔍 "}${esc(l)}</button>`).join(""):"";
+ $("#plZoom").querySelectorAll("button").forEach(b=>b.onclick=()=>{PL_ZOOM=b.dataset.z;plRender()});
  $("#plPlan").querySelectorAll("circle.st").forEach(c=>{const sid=c.dataset.s,k=occ[sid],p=k&&byK[k],[t,r,n]=sid.split("|");
   c.onmousemove=e=>gtip.show(e,`<b>${esc(t)} · Rang ${esc(r)} · Place ${esc(n)}</b><br>${p?esc(p.nom+" "+p.prenom)+(p.fam!==p.nom+" "+p.prenom?"<br><span style='opacity:.75'>Dossier "+esc(p.fam)+"</span>":""):"Libre"}`);c.onmouseleave=gtip.hide;
   c.onclick=()=>plSeatClick(st,sid,people,occ,seats);c.ondblclick=()=>{if(occ[sid]){delete st.a[occ[sid]];PL_SEL=null;plSave();plRender()}}});
@@ -724,34 +725,46 @@ function plAuto(st,people,seats){const fams={};for(const p of people)if(!st.a[p.
   if(fit){f.forEach((p,i)=>{const id=plSeatId(fit[i]);st.a[p.k]=id;used.add(id)});continue}
   for(const p of f){segs=rowsOf().filter(s=>s.length).sort((a,b)=>b.length-a.length);if(!segs.length){rest++;continue}const id=plSeatId(segs[0][0]);st.a[p.k]=id;used.add(id)}}
  return rest}
+const PLZ=(()=>{const Z={},C={b:"#29a3e3",y:"#f2df1f",g:"#a9abae",v:"#8cc63f"},L=[["A",352,995,83,180,"b"],["B",352,610,83,375,"y"],["C",352,418,83,180,"b"],["D",260,540,72,175,"g"],["E",260,725,72,330,"g"],["F",133,625,102,340,"y"],["G",30,660,100,270,"b"]];
+ for(const[k,x,y,w,h,c]of L){Z["S-"+k]={nm:"Sud · Bloc "+k,x,y,w,h,f:C[c],in:"r",lb:k};Z["N-"+k]={nm:"Nord · Bloc "+k,x:1406-x-w,y,w,h,f:C[c],in:"l",lb:k}}
+ Z.SO={nm:"Sud-Ouest",x:232,y:356,w:170,h:74,f:C.v,in:"b",rot:-45,lb:"SUD OUEST"};Z.SE={nm:"Sud-Est",x:232,y:1162,w:170,h:74,f:C.v,in:"t",rot:45,lb:"SUD EST"};
+ Z.NO={nm:"Nord-Ouest",x:1004,y:356,w:170,h:74,f:C.v,in:"b",rot:45,lb:"NORD OUEST"};Z.NE={nm:"Nord-Est",x:1004,y:1162,w:170,h:74,f:C.v,in:"t",rot:-45,lb:"NORD EST"};
+ Z.O={nm:"Ouest",x:570,y:135,w:266,h:170,f:C.v,in:"b",lb:"OUEST"};return Z})();
+function plZoneAuto(t){const s=norm(t),m=s.match(/^(sud|nord)\s*.?\s*bloc\s+([a-g])$/);if(m)return(m[1]==="sud"?"S-":"N-")+m[2].toUpperCase();
+ if(/sud\W*ouest/.test(s))return"SO";if(/sud\W*est/.test(s))return"SE";if(/nord\W*ouest/.test(s))return"NO";if(/nord\W*est/.test(s))return"NE";if(/^ouest$|tribune ouest|bloc ouest/.test(s))return"O";
+ const b=s.match(/bloc\s+([a-g])$/);if(b)return"S-"+b[1].toUpperCase();return"X"}
+function plSideOf(st,t){const z=st.sides[t];return z&&(PLZ[z]||z==="X")?z:plZoneAuto(t)}
 function plSvg(st,seats,occ,byK,fc,tribs){if(!seats.length)return`<div class="gd-empty" style="padding:50px 20px">Saisis d'abord les places obtenues (bloc « Places obtenues » ci-dessus) pour voir le plan.</div>`;
- const IX=0,IY=0,IW=420,IH=210,P_=24,R_=26,GAP=40,pos={},labels=[];
- const sideT={N:[],S:[],O:[],E:[]};tribs.forEach((t,i)=>sideT[plSideOf(st,t,i)].push(t));
- for(const side of["N","S","O","E"]){const ts=sideT[side];if(!ts.length)continue;
-  const blocks=ts.map(t=>{const S=seats.filter(s=>s.t===t),rows=uniq(S.map(s=>String(s.r))).sort((a,b)=>plNum(a)-plNum(b)||a.localeCompare(b)),RS={};for(const r of rows)RS[r]=S.filter(s=>String(s.r)===r).map(s=>s.n).sort((a,b)=>plNum(a)-plNum(b));const mx=Math.max(...rows.map(r=>RS[r].length));return{t,S,rows,RS,mx,len:mx*P_}});
-  const total=blocks.reduce((s,b)=>s+b.len,0)+(blocks.length-1)*GAP,horiz=side==="N"||side==="S";let start=(horiz?IW:IH)/2-total/2;
-  for(const b of blocks){for(const s of b.S){const rr=String(s.r),row=b.RS[rr],j=row.indexOf(s.n)+(b.mx-row.length)/2,k=b.rows.indexOf(rr),a=start+j*P_+P_/2,d=40+k*R_;
-    pos[plSeatId(s)]=side==="N"?[IX+a,IY-d]:side==="S"?[IX+(IW-a),IY+IH+d]:side==="O"?[IX-d,IY+(IH-a)]:[IX+IW+d,IY+a]}
-   const mid=start+b.len/2,far=40+(b.rows.length-1)*R_+30;
-   const acc=b.S.find(s=>s.acc)?.acc,bt=b.t+(acc?" · Accès "+{N:"Nord",S:"Sud",E:"Est",O:"Ouest"}[acc]:"");labels.push(side==="N"?[IX+mid,IY-far,bt,"middle"]:side==="S"?[IX+IW-mid,IY+IH+far+10,bt,"middle"]:side==="O"?[IX-far-6,IY+IH-mid,bt,"end"]:[IX+IW+far+6,IY+mid,bt,"start"]);
-   b.rows.forEach((r,k)=>{const d=40+k*R_,a0=start-14;labels.push(side==="N"?[IX+a0,IY-d+4,"R"+r,"end",1]:side==="S"?[IX+IW-a0,IY+IH+d+4,"R"+r,"start",1]:side==="O"?[IX-d,IY+IH-a0+4+8,"R"+r,"middle",1]:[IX+IW+d,IY+a0-2,"R"+r,"middle",1])});
-   start+=b.len+GAP}}
- const xs=Object.values(pos).map(p=>p[0]).concat(labels.map(l=>l[0]),[IX,IX+IW]),ys=Object.values(pos).map(p=>p[1]).concat(labels.map(l=>l[1]),[IY,IY+IH]);
- const x0=Math.min(...xs)-90,x1=Math.max(...xs)+90,y0=Math.min(...ys)-40,y1=Math.max(...ys)+30;
- const sel=PL_SEL?.k?st.a[PL_SEL.k]:null;
- return`<svg viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}" role="img" aria-label="Plan de la patinoire avec les places" xmlns="http://www.w3.org/2000/svg" font-family="Roboto,Arial,sans-serif">
- <rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="#f8f9fa"/>
- <rect x="${IX-6}" y="${IY-6}" width="${IW+12}" height="${IH+12}" rx="70" fill="#dadce0"/>
- <rect x="${IX}" y="${IY}" width="${IW}" height="${IH}" rx="64" fill="#e8f4fd" stroke="#8ab4f8" stroke-width="2"/>
- <line x1="${IX+IW/2}" y1="${IY}" x2="${IX+IW/2}" y2="${IY+IH}" stroke="#EA4335" stroke-width="5" opacity=".75"/>
- <line x1="${IX+IW*.33}" y1="${IY}" x2="${IX+IW*.33}" y2="${IY+IH}" stroke="#4285F4" stroke-width="5" opacity=".7"/><line x1="${IX+IW*.67}" y1="${IY}" x2="${IX+IW*.67}" y2="${IY+IH}" stroke="#4285F4" stroke-width="5" opacity=".7"/>
- <line x1="${IX+28}" y1="${IY+16}" x2="${IX+28}" y2="${IY+IH-16}" stroke="#EA4335" stroke-width="2" opacity=".6"/><line x1="${IX+IW-28}" y1="${IY+16}" x2="${IX+IW-28}" y2="${IY+IH-16}" stroke="#EA4335" stroke-width="2" opacity=".6"/>
- <circle cx="${IX+IW/2}" cy="${IY+IH/2}" r="30" fill="none" stroke="#4285F4" stroke-width="2.5" opacity=".7"/><circle cx="${IX+IW/2}" cy="${IY+IH/2}" r="5" fill="#4285F4"/>
- ${[[.17,.28],[.17,.72],[.83,.28],[.83,.72]].map(([a,b])=>`<circle cx="${IX+IW*a}" cy="${IY+IH*b}" r="20" fill="none" stroke="#EA4335" stroke-width="2" opacity=".55"/><circle cx="${IX+IW*a}" cy="${IY+IH*b}" r="4" fill="#EA4335" opacity=".8"/>`).join("")}
- <rect x="${IX+19}" y="${IY+IH/2-11}" width="8" height="22" rx="3" fill="#EA4335" opacity=".5"/><rect x="${IX+IW-27}" y="${IY+IH/2-11}" width="8" height="22" rx="3" fill="#EA4335" opacity=".5"/>
- <text x="${IX+IW/2}" y="${IY+IH-16}" text-anchor="middle" font-size="14" font-weight="800" fill="#1a73e8" opacity=".55" letter-spacing="3">PATINOIRE MÉRIADECK</text>
- ${labels.map(([x,y,t,a,sm])=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${sm?12:17}" font-weight="${sm?600:800}" fill="${sm?"#5f6368":"#202124"}">${esc(t)}</text>`).join("")}
- ${Object.entries(pos).map(([sid,[x,y]])=>{const k=occ[sid],p=k&&byK[k],n=sid.split("|")[2];return`<circle class="st${sid===sel?" sel":""}" data-s="${esc(sid)}" cx="${x}" cy="${y}" r="10.5" fill="${p?fc(p.n):"#ffffff"}" stroke="${p?"#ffffff":"#9aa0a6"}" stroke-width="${p?1.5:2}"/><text x="${x}" y="${y+3.6}" text-anchor="middle" font-size="${n.length>3?6.8:n.length>2?8:9.5}" font-weight="700" fill="${p?"#ffffff":"#5f6368"}" pointer-events="none">${esc(n)}</text>`}).join("")}
+ const pos={},used=new Set(),other=[],rot=(x,y,z)=>{if(!z.rot)return[x,y];const cx=z.x+z.w/2,cy=z.y+z.h/2,a=z.rot*Math.PI/180,dx=x-cx,dy=y-cy;return[cx+dx*Math.cos(a)-dy*Math.sin(a),cy+dx*Math.sin(a)+dy*Math.cos(a)]};let rad=10;
+ const byZ={};for(const t of tribs){const z=plSideOf(st,t);if(z==="X"){other.push(t);continue}(byZ[z]??=[]).push(...seats.filter(s=>s.t===t))}
+ for(const[zk,S]of Object.entries(byZ)){const z=PLZ[zk];used.add(zk);const rows=uniq(S.map(s=>String(s.r))).sort((a,b)=>plNum(a)-plNum(b)||a.localeCompare(b)),RS={};for(const r of rows)RS[r]=S.filter(s=>String(s.r)===r).sort((a,b)=>plNum(a.n)-plNum(b.n));
+  const mx=Math.max(...rows.map(r=>RS[r].length)),vert=z.in==="l"||z.in==="r",len=vert?z.h:z.w,dep=vert?z.w:z.h,p=Math.max(9,Math.min(24,(len-10)/mx,(dep-8)/rows.length));
+  rows.forEach((r,k)=>{const row=RS[r],d=4+p/2+k*p;row.forEach((s,j)=>{const a=len/2+(j-(row.length-1)/2)*p;let x,y;
+   if(z.in==="r"){x=z.x+z.w-d;y=z.y+a}else if(z.in==="l"){x=z.x+d;y=z.y+a}else if(z.in==="b"){x=z.x+a;y=z.y+z.h-d}else{x=z.x+a;y=z.y+d}
+   pos[plSeatId(s)]=[...rot(x,y,z),p*.46]})})}
+ let oy=1430;const oth=[];for(const t of other){const S=seats.filter(s=>s.t===t),rows=uniq(S.map(s=>String(s.r)));oth.push([40,oy+4,t+" (hors plan)"]);oy+=20;for(const r of rows){oth.push([40,oy+16,"R"+r]);S.filter(s=>String(s.r)===r).sort((a,b)=>plNum(a.n)-plNum(b.n)).forEach((s,j)=>pos[plSeatId(s)]=[90+j*24,oy+12,10.5]);oy+=26}oy+=10}
+ const H=other.length?oy+10:1410,sel=PL_SEL?.k?st.a[PL_SEL.k]:null,RX=475,RY=340,RW=455,RH=910;
+ const zb=k=>{const z=PLZ[k],c=[[z.x,z.y],[z.x+z.w,z.y],[z.x,z.y+z.h],[z.x+z.w,z.y+z.h]].map(([x,y])=>rot(x,y,z));return[Math.min(...c.map(q=>q[0])),Math.min(...c.map(q=>q[1])),Math.max(...c.map(q=>q[0])),Math.max(...c.map(q=>q[1]))]};
+ window.__plUsed=[...used].map(k=>[k,PLZ[k].nm]);let VB=[0,0,1406,H];const ZM=PL_ZOOM??(used.size===1?[...used][0]:"mes");window.__plZ=ZM;const zk=ZM==="mes"?[...used]:ZM&&used.has(ZM)?[ZM]:[];
+ if(zk.length){const bs=zk.map(zb);let x0=Math.min(...bs.map(b=>b[0]))-50,y0=Math.min(...bs.map(b=>b[1]))-50,x1=Math.max(...bs.map(b=>b[2]))+50,y1=Math.max(...bs.map(b=>b[3]))+30;const w=Math.max(x1-x0,380),h=Math.max(y1-y0,300);x0-=(w-(x1-x0))/2;y0-=(h-(y1-y0))/2;VB=[x0,y0,w,h]}
+ const zone=(k,z)=>{const on=used.has(k),tf=z.rot?` transform="rotate(${z.rot} ${z.x+z.w/2} ${z.y+z.h/2})"`:"",cx=z.x+z.w/2,cy=z.y+z.h/2,big=z.lb.length===1;
+  return`<g${tf} opacity="${on?1:.42}"><rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="6" fill="${z.f}" stroke="${on?"#202124":"#5f6368"}" stroke-width="${on?2.5:1.2}"/>${on?"":`<text x="${cx}" y="${cy+(big?20:6)}" text-anchor="middle" font-size="${big?58:z.lb.length>6?17:30}" font-weight="900" fill="#202124">${z.lb}</text>`}</g>${on?`<text x="${cx}" y="${z.rot?(z.in==="b"?z.y-28:z.y+z.h+44):z.y-8}" text-anchor="middle" font-size="22" font-weight="900" fill="#202124" stroke="#fff" stroke-width="5" paint-order="stroke">${z.lb.length===1?"Bloc "+z.lb:z.lb}</text>`:""}`};
+ return`<svg viewBox="${VB.map(v=>Math.round(v)).join(" ")}" role="img" aria-label="Plan de la patinoire Mériadeck avec les places" xmlns="http://www.w3.org/2000/svg" font-family="Roboto,Arial,sans-serif">
+ <rect x="-200" y="-200" width="1806" height="${H+400}" fill="#ffffff"/>
+ <rect x="${RX}" y="${RY}" width="${RW}" height="${RH}" rx="95" fill="#f4f9fe" stroke="#202124" stroke-width="4"/>
+ <line x1="${RX}" y1="400" x2="${RX+RW}" y2="400" stroke="#EA4335" stroke-width="2" opacity=".5"/><line x1="${RX}" y1="1192" x2="${RX+RW}" y2="1192" stroke="#EA4335" stroke-width="2" opacity=".5"/>
+ <line x1="${RX}" y1="663" x2="${RX+RW}" y2="663" stroke="#4285F4" stroke-width="4" opacity=".55"/><line x1="${RX}" y1="928" x2="${RX+RW}" y2="928" stroke="#4285F4" stroke-width="4" opacity=".55"/><line x1="${RX}" y1="797" x2="${RX+RW}" y2="797" stroke="#EA4335" stroke-width="4" opacity=".6"/>
+ ${[[595,490],[808,490],[595,1100],[808,1100]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="66" fill="none" stroke="#EA4335" stroke-width="2.5" opacity=".45"/><circle cx="${x}" cy="${y}" r="6" fill="#EA4335" opacity=".6"/>`).join("")}
+ <circle cx="703" cy="797" r="66" fill="none" stroke="#4285F4" stroke-width="2.5" opacity=".6"/><path d="M675 400 A28 28 0 0 0 731 400 Z M675 1192 A28 28 0 0 1 731 1192 Z" fill="#a8dcf0" opacity=".8"/>
+ <text x="703" y="804" text-anchor="middle" font-size="19" font-weight="800" fill="#1a73e8" opacity=".55" letter-spacing="2">MÉRIADECK</text>
+ <rect x="447" y="665" width="26" height="60" fill="#eceff1" stroke="#9aa0a6"/><rect x="447" y="752" width="26" height="90" fill="#eceff1" stroke="#9aa0a6"/><rect x="447" y="868" width="26" height="60" fill="#eceff1" stroke="#9aa0a6"/>
+ <text transform="translate(464 695) rotate(90)" text-anchor="middle" font-size="10" fill="#5f6368">PRISON</text><text transform="translate(464 797) rotate(90)" text-anchor="middle" font-size="9" fill="#5f6368">TABLE DE MARQUE</text><text transform="translate(464 898) rotate(90)" text-anchor="middle" font-size="10" fill="#5f6368">PRISON</text>
+ <rect x="933" y="583" width="27" height="182" fill="#eceff1" stroke="#9aa0a6"/><rect x="933" y="825" width="27" height="182" fill="#eceff1" stroke="#9aa0a6"/>
+ <text transform="translate(950 674) rotate(90)" text-anchor="middle" font-size="12" letter-spacing="2" fill="#5f6368">BORDEAUX</text><text transform="translate(950 916) rotate(90)" text-anchor="middle" font-size="12" letter-spacing="2" fill="#5f6368">ADVERSAIRE</text>
+ ${Object.entries(PLZ).map(([k,z])=>zone(k,z)).join("")}
+ <text x="258" y="1325" text-anchor="middle" font-size="44" font-weight="900" fill="#202124">SUD</text><text x="1132" y="1325" text-anchor="middle" font-size="44" font-weight="900" fill="#202124">NORD</text><text x="703" y="1368" text-anchor="middle" font-size="46" font-weight="900" fill="#202124">ENTRÉE</text>
+ ${oth.map(([x,y,t])=>`<text x="${x}" y="${y}" font-size="15" font-weight="700" fill="#5f6368">${esc(t)}</text>`).join("")}
+ ${Object.entries(pos).map(([sid,[x,y,r]])=>{const k=occ[sid],p=k&&byK[k],n=sid.split("|")[2];return`<circle class="st${sid===sel?" sel":""}" data-s="${esc(sid)}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${p?fc(p.n):"#ffffff"}" stroke="${p?"#ffffff":"#5f6368"}" stroke-width="${p?1.5:2}"/><text x="${x.toFixed(1)}" y="${(y+r*.33).toFixed(1)}" text-anchor="middle" font-size="${(r*(n.length>3?.68:n.length>2?.8:1)).toFixed(1)}" font-weight="700" fill="${p?"#ffffff":"#3c4043"}" pointer-events="none">${esc(n)}</text>`}).join("")}
 </svg>`}
 async function plPdf(btn){const d=window.__pl;if(!d)return;const lbl=btn.innerHTML;btn.disabled=true;btn.textContent="Création du PDF…";
  try{const jsPDF=await libPdf(),doc=new jsPDF({orientation:"landscape",unit:"mm",format:"a4"}),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),T=pdfTxt;
@@ -760,10 +773,12 @@ async function plPdf(btn){const d=window.__pl;if(!d)return;const lbl=btn.innerHT
   doc.setFont("helvetica","bold");doc.setFontSize(18);doc.setTextColor(32,33,36);doc.text(T("Placement · "+d.l),14,15);
   const placed=d.people.filter(p=>d.st.a[p.k]).length;doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(95,99,104);
   doc.text(T(`Patinoire Mériadeck — ${d.seats.length} places · ${d.people.length} personnes · ${placed} placées — Édité le ${new Date().toLocaleString("fr-FR",{dateStyle:"long",timeStyle:"short"})} par ${nomDe(LOGIN||"")}`),14,21);
-  if(svg){const vb=svg.viewBox.baseVal,sc=Math.min(3,2400/vb.width),cv=document.createElement("canvas");cv.width=vb.width*sc;cv.height=vb.height*sc;
-   const img=new Image(),url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:"image/svg+xml"}));
-   await new Promise((ok,ko)=>{img.onload=ok;img.onerror=ko;img.src=url});const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);
-   const mw=W-28,mh=H-34,r=Math.min(mw/vb.width,mh/vb.height),w=vb.width*r,h=vb.height*r;doc.addImage(cv.toDataURL("image/png"),"PNG",(W-w)/2,26,w,h)}
+  const snap=async z=>{const keep=PL_ZOOM;PL_ZOOM=z;plRender();const sv=$("#plPlan svg");PL_ZOOM=keep;if(!sv)return null;const vb=sv.viewBox.baseVal,sc=Math.min(3,2400/vb.width,2400/vb.height),cv=document.createElement("canvas");cv.width=vb.width*sc;cv.height=vb.height*sc;
+   const img=new Image(),url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(sv)],{type:"image/svg+xml"}));
+   await new Promise((ok,ko)=>{img.onload=ok;img.onerror=ko;img.src=url});const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);return{u:cv.toDataURL("image/png"),w:vb.width,h:vb.height}};
+  const put=(im,top)=>{const mw=W-28,mh=H-top-10,r=Math.min(mw/im.w,mh/im.h),w=im.w*r,h=im.h*r;doc.addImage(im.u,"PNG",(W-w)/2,top,w,h)};
+  const full=await snap(""),zoom=await snap("mes");plRender();
+  if(full&&zoom){const half=(W-34)/2,fit=(im,x)=>{const r=Math.min(half/im.w,(H-36)/im.h);doc.addImage(im.u,"PNG",x+(half-im.w*r)/2,26,im.w*r,im.h*r)};fit(full,14);fit(zoom,20+half)}else if(full)put(full,26);
   doc.addPage();doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(32,33,36);doc.text("Liste des places par participant",14,14);
   const rows=d.people.map(p=>({p,s:d.st.a[p.k]?.split("|")})).sort((a,b)=>a.p.fam.localeCompare(b.p.fam,"fr")||String(a.p.nom).localeCompare(String(b.p.nom),"fr"));
   const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -1076,7 +1091,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-11-30.14";
+const VERSION="2026-11-30.17";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
