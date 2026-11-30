@@ -282,6 +282,19 @@ button.gd-k{cursor:pointer}.gd-k:hover{transform:translateY(-2px);box-shadow:0 6
 @media (max-width:900px){.gd-row{grid-template-columns:1fr}}
 html[data-vue=mobile] .gd-row,html[data-vue=mobile] .gd-r2{grid-template-columns:1fr}html[data-vue=mobile] .gd-kpis{grid-template-columns:1fr 1fr;gap:10px}html[data-vue=mobile] .gd-k b{font-size:19px}html[data-vue=mobile] .gd-k small{font-size:11.5px}html[data-vue=mobile] .gd-hint{display:none}html[data-vue=mobile] .gd-donut svg{width:150px;height:150px}
 @media (prefers-reduced-motion:reduce){.gd *{transition:none!important}}
+.pl-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr));gap:12px;margin:6px 0 14px}.pl-stats div{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--bg);border-top:5px solid var(--g)}.pl-stats small{display:block;color:var(--muted);font-weight:700;font-size:12.5px}.pl-stats b{font-size:24px;font-variant-numeric:tabular-nums}
+.pl-in{margin-bottom:14px}.pl-in summary{cursor:pointer;padding:2px 0}.pl-in textarea{width:100%;box-sizing:border-box;font:13.5px ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:inherit}
+.pl-grid{display:grid;grid-template-columns:minmax(19em,1fr) minmax(0,2.2fr);gap:14px;margin-bottom:14px;align-items:start}
+.pl-people{position:sticky;top:10px;max-height:calc(100vh - 30px);overflow:auto}.pl-ph{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.pl-ph input{min-height:34px;border-radius:999px;border:1px solid var(--line);padding:4px 12px;font:inherit;width:10em;background:var(--bg);color:inherit}
+.pl-fam{border:1px solid var(--line);border-left:6px solid var(--fc);border-radius:10px;margin-bottom:8px;overflow:hidden}.pl-fh{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;border:0;background:color-mix(in srgb,var(--fc) 10%,var(--bg));padding:7px 10px;font:inherit;font-weight:800;cursor:pointer;color:inherit;text-align:left}.pl-fh small{font-weight:700;color:var(--muted);white-space:nowrap}.pl-fh.sel{outline:3px solid #EA4335;outline-offset:-3px}
+.pl-p{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 6px;width:100%;border:0;border-top:1px solid var(--line);background:var(--bg);padding:6px 10px;font:inherit;font-size:14px;cursor:pointer;color:inherit;text-align:left}.pl-p:hover{background:color-mix(in srgb,var(--fc) 7%,var(--bg))}.pl-p.sel{outline:3px solid #EA4335;outline-offset:-3px}.pl-p .s{font-size:12px;font-weight:800;padding:1px 8px;border-radius:999px;background:#fce8e6;color:#c5221f;white-space:nowrap}.pl-p .s.ok{background:#e6f4ea;color:#137333}.pl-p .x{color:var(--muted);font-size:12px}
+.pl-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.pl-sel{min-height:22px;font-weight:700;color:#c5221f;margin-bottom:6px}
+.pl-plan{border:1px solid var(--line);border-radius:14px;background:linear-gradient(#fbfcfe,#f1f3f4);overflow:auto}.pl-plan svg{display:block;width:100%;height:auto;min-width:560px;user-select:none}
+.pl-plan circle.st{cursor:pointer;transition:r .12s}.pl-plan circle.st:hover{stroke:#202124;stroke-width:2.5}.pl-plan .st.sel{stroke:#EA4335!important;stroke-width:3.5!important}
+.pl-leg{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:13px;align-items:center}.pl-leg i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;box-sizing:border-box}
+#plSides table{margin-top:10px}#plSides select{min-height:32px}
+@media (max-width:900px){.pl-grid{grid-template-columns:1fr}.pl-people{position:static;max-height:none}}
+html[data-vue=mobile] .pl-grid{grid-template-columns:1fr}html[data-vue=mobile] .pl-people{position:static;max-height:none}
 </style>
 </head>
 <body>
@@ -293,6 +306,7 @@ html[data-vue=mobile] .gd-row,html[data-vue=mobile] .gd-r2{grid-template-columns
     <a href="#tableau-de-bord" data-t="tableau-de-bord" style="--c:#1f5fbf"><i aria-hidden="true"></i>Tableau de bord</a>
     <a href="#prestations" data-t="prestations" style="--c:#2e8b57"><i aria-hidden="true"></i>Prestations</a>
     <a href="#cout-amicaliste" data-t="cout-amicaliste" style="--c:#c2185b"><i aria-hidden="true"></i>Coût d'un amicaliste</a>
+    <a href="#places" data-t="places" style="--c:#d93025"><i aria-hidden="true"></i>Places Boxers</a>
     <a href="#import" data-t="import" style="--c:#e07b00"><i aria-hidden="true"></i>Import de données</a>
     <a href="#parametrage" data-t="parametrage" style="--c:#7b3fb0"><i aria-hidden="true"></i>Paramétrage</a>
     <a href="#historique" data-t="historique" style="--c:#00838f"><i aria-hidden="true"></i>Historique</a>
@@ -404,6 +418,27 @@ html[data-vue=mobile] .gd-row,html[data-vue=mobile] .gd-r2{grid-template-columns
   </div>
 </section>
 
+<section id="v-places" hidden>
+  <h2>Placement des places · Boxers</h2>
+  <p class="lede">Saisis les places obtenues, puis place chaque participant sur le plan de la patinoire Mériadeck. Tout est sauvegardé en ligne pour ta collègue.</p>
+  <div class="ctrl"><label class="f">Prestation<select id="plPrest"></select></label><label class="chk"><input type="checkbox" id="plBebe">Les 0-3 ans n'ont pas besoin de place</label></div>
+  <div class="pl-stats" id="plStats"></div>
+  <details class="panel pl-in" id="plSeatsBox"><summary><b>Places obtenues</b> <span class="nb" id="plSeatsN"></span></summary>
+    <p class="nb">Une ligne par rang : <b>Tribune ; Rang ; Places</b>. Les places peuvent être une suite (<b>12-20</b>) ou une liste (<b>12, 13, 15</b>). Tu peux aussi coller directement depuis Excel (colonnes Tribune, Rang, Place, une place par ligne).</p>
+    <textarea id="plTxt" rows="6" placeholder="Tribune A ; 5 ; 12-20&#10;Tribune A ; 6 ; 12-21&#10;Tribune B ; 3 ; 1, 2, 3, 4"></textarea>
+    <div class="ctrl" style="margin-top:8px"><button type="button" id="plAdd">Ajouter ces places</button><button type="button" class="ghost" id="plRep">Remplacer toutes les places</button><button type="button" class="ghost" id="plClrSeats">Supprimer toutes les places</button></div>
+    <div id="plSides"></div>
+  </details>
+  <div class="pl-grid">
+    <div class="panel pl-people"><div class="pl-ph"><b>Participants</b><input type="search" id="plQ" placeholder="Rechercher" aria-label="Rechercher un participant"></div><p class="nb" style="margin:4px 0 8px">Clique sur une personne, puis sur une place libre. Clique sur le nom d'une famille pour la placer d'un coup, côte à côte.</p><div id="plList"></div></div>
+    <div class="panel pl-planbox"><div class="pl-tools"><button type="button" id="plAuto">⚡ Placement automatique</button><button type="button" class="ghost" id="plClr">Tout désaffecter</button><button type="button" class="pdfBtn" id="plPdf"><span aria-hidden="true">📄</span> Exporter en PDF</button><button type="button" class="ghost" id="plCsv">Copier en CSV</button></div>
+      <div id="plSel" class="pl-sel" aria-live="polite"></div>
+      <div id="plPlan" class="pl-plan"></div>
+      <div class="pl-leg"><span><i style="background:#fff;border:2px solid #9aa0a6"></i>Libre</span><span><i style="background:#4285F4"></i>Occupée (couleur = famille)</span><span><i style="background:#fff;border:3px solid #EA4335"></i>Sélection</span><span class="nb">Double-clic sur une place occupée pour la libérer.</span></div>
+    </div>
+  </div>
+  <div class="panel"><h3 style="margin-top:0">Récapitulatif des places</h3><div class="scroll" style="max-height:520px"><table class="gd-t" id="plRecap"></table></div></div>
+</section>
 <section id="v-historique" hidden>
   <h2>Historique</h2>
   <p class="lede">Qui est connecté en ce moment, et tout ce qui a été fait sur le site. Mise à jour automatique toutes les 20 secondes.</p>
@@ -608,6 +643,150 @@ async function exportPdf(gi,btn){const g=GROUPS[gi];if(!g)return;const lbl=btn.i
   doc.save(fn);logA("Export PDF",(g.agent?"Agent : ":"")+g.l);toast("PDF téléchargé : "+fn)}
  catch(e){console.error(e);toast("Impossible de créer le PDF (connexion internet ?)")}finally{btn.disabled=false;btn.innerHTML=lbl}}
 $("#plist").addEventListener("click",e=>{const b=e.target.closest(".pdfBtn");if(b){e.preventDefault();exportPdf(+b.dataset.g,b)}});
+/* ===== Placement des places (Boxers) ===== */
+const PLC=["#4285F4","#EA4335","#F9AB00","#34A853","#9334E6","#E8710A","#12B5CB","#E52592","#1E8E3E","#5F6368","#B06000","#3949AB","#D01884","#0D652D","#A142F4","#C5221F"];
+const SIDES=[["N","Nord (en haut)"],["S","Sud (en bas)"],["O","Ouest (à gauche)"],["E","Est (à droite)"]];
+let PL_SEL=null;
+const plSeatId=s=>s.t+"|"+s.r+"|"+s.n,plNum=v=>{const m=String(v).match(/\d+/);return m?+m[0]:0};
+function plState(l){P.placements??={};const x=(P.placements[l]??={seats:[],a:{},sides:{},bebe:false});x.seats??=[];x.a??={};x.sides??={};return x}
+function plSave(action,details){store.set("am.params",P);pushParams(action,details)}
+function plPrestOptions(){const libs=uniq(D.general.map(d=>d.libelle)).filter(Boolean);const bx=libs.filter(l=>/boxer/i.test(l)),ot=libs.filter(l=>!/boxer/i.test(l)).sort((a,b)=>a.localeCompare(b,"fr"));return[...bx,...ot]}
+function plPeople(l,st){const G=D.general.filter(d=>d.libelle===l&&!isRemb(d)),out=[];
+ for(const d of G){let pp=D.participant.filter(p=>p.n===d.n);
+  if(!pp.length&&D.fiches?.[d.n]?.participants?.length)pp=D.fiches[d.n].participants.map(fp=>({nomP:fp.nom,prenomP:"",lien:"",age:null}));
+  if(!pp.length)pp=Array.from({length:Math.max(1,+d.inscrits||1)},(_,i)=>({nomP:agentKey(d),prenomP:(+d.inscrits||1)>1?`(${i+1}/${+d.inscrits})`:"",lien:i?"":"OD",age:null}));
+  pp=[...pp].sort((a,b)=>({OD:0}[a.lien]??1)-({OD:0}[b.lien]??1));const seen={};
+  for(const p of pp){const nm=`${p.nomP||""} ${p.prenomP||""}`.trim(),k0=d.n+"|"+norm(nm);seen[k0]=(seen[k0]||0)+1;const bebe=p.age!=null&&p.age!==""&&+p.age<=3;
+   if(st.bebe&&bebe)continue;out.push({k:k0+(seen[k0]>1?"#"+seen[k0]:""),n:d.n,fam:agentKey(d)||String(d.n),nom:p.nomP||"",prenom:p.prenomP||"",lien:p.lien||"",age:p.age,tarif:p.tarif||""})}}
+ return out}
+function plSeatsSorted(st){return[...st.seats].sort((a,b)=>String(a.t).localeCompare(String(b.t),"fr",{numeric:true})||plNum(a.r)-plNum(b.r)||String(a.r).localeCompare(String(b.r))||plNum(a.n)-plNum(b.n))}
+function plParse(txt){const out=[],bad=[];
+ for(const raw of txt.split(/\r?\n/)){const line=raw.trim();if(!line)continue;
+  let p=line.split(/\t|;/).map(x=>x.trim()).filter(x=>x!=="");
+  if(p.length<3){const m=line.match(/^(.*?)[\s,]+(?:rang|r)?\s*([A-Za-z]?\d+[A-Za-z]?)[\s,]+(?:places?|pl\.?|p)?\s*([\d\s,\-–àa]+)$/i);if(m)p=[m[1],m[2],m[3]]}
+  if(p.length<3||/^tribune$/i.test(p[0])&&/^rang$/i.test(p[1])){if(!/^tribune/i.test(line)||p.length<3)bad.push(line);continue}
+  const t=p[0].replace(/^tribune\s+(?=\S{1,3}$)/i,"").trim()||p[0],r=p[1].replace(/^rang\s*/i,"").trim(),spec=p.slice(2).join(",").replace(/places?|pl\./ig,"");
+  const nums=[];for(const part of spec.replace(/\s*(?:-|–|à)\s*/g,"-").split(/[,\s]+/)){const q=part.trim();if(!q)continue;const rg=q.match(/^(\d+)-(\d+)$/);if(rg){const a=+rg[1],b=+rg[2];if(b>=a&&b-a<400)for(let i=a;i<=b;i++)nums.push(String(i))}else if(/^\d+[A-Za-z]?$/.test(q))nums.push(q)}
+  if(!nums.length){bad.push(line);continue}
+  const tn=t.length<=3?"Tribune "+t:t.charAt(0).toUpperCase()+t.slice(1);for(const n of nums)out.push({t:tn,r,n})}
+ return{seats:out,bad}}
+function plSideOf(st,t,i){if(st.sides[t])return st.sides[t];const s=norm(t);return/nord/.test(s)?"N":/sud/.test(s)?"S":/ouest/.test(s)?"O":/est\b/.test(s)?"E":["N","S","O","E"][i%4]}
+function plInit(){const sel=$("#plPrest"),libs=plPrestOptions(),cur=sel.value||P.plPrest;sel.innerHTML=libs.length?libs.map(l=>`<option>${esc(l)}</option>`).join(""):`<option value="">Importe d'abord l'export général</option>`;sel.value=libs.includes(cur)?cur:(libs[0]||"");plRender()}
+function plRender(){const l=$("#plPrest").value;if(!l){$("#plPlan").innerHTML=`<div class="gd-empty">Pas de prestation.</div>`;return}
+ const st=plState(l),people=plPeople(l,st),seats=plSeatsSorted(st),seatSet=new Set(seats.map(plSeatId));
+ for(const [k,sid] of Object.entries(st.a))if(!seatSet.has(sid)||!people.some(p=>p.k===k))delete st.a[k];
+ $("#plBebe").checked=!!st.bebe;
+ const byK=Object.fromEntries(people.map(p=>[p.k,p])),occ={};for(const [k,sid] of Object.entries(st.a))occ[sid]=k;
+ const fams=[];const fi={};for(const p of people){if(!(p.n in fi)){fi[p.n]=fams.length;fams.push({n:p.n,nom:p.fam,ps:[]})}fams[fi[p.n]].ps.push(p)}
+ const fc=n=>PLC[fi[n]%PLC.length];
+ const placed=people.filter(p=>st.a[p.k]).length;
+ $("#plStats").innerHTML=[["Places obtenues",seats.length,"#4285F4"],["Personnes à placer",people.length,"#FBBC04"],["Placées",placed,"#34A853"],[seats.length>=people.length?"Places en trop":"Places manquantes",Math.abs(seats.length-people.length),seats.length>=people.length?"#5F6368":"#EA4335"]].map(([a,b,c])=>`<div style="--g:${c}"><small>${a}</small><b>${int(b)}</b></div>`).join("");
+ $("#plSeatsN").textContent=seats.length?`· ${seats.length} place${seats.length>1?"s":""} sur ${new Set(seats.map(s=>s.t)).size} tribune(s)`:"· aucune place saisie pour l'instant";
+ if(!seats.length)$("#plSeatsBox").open=true;
+ // sides config
+ const tribs=uniq(seats.map(s=>s.t)).sort((a,b)=>a.localeCompare(b,"fr",{numeric:true}));
+ $("#plSides").innerHTML=tribs.length?`<table class="gd-t" style="width:auto"><thead><tr><th>Tribune</th><th>Places</th><th>Côté sur le plan</th></tr></thead><tbody>${tribs.map((t,i)=>`<tr><td><b>${esc(t)}</b></td><td>${seats.filter(s=>s.t===t).length}</td><td><select data-t="${esc(t)}" aria-label="Côté de ${esc(t)}">${SIDES.map(([k,lb])=>`<option value="${k}"${plSideOf(st,t,i)===k?" selected":""}>${lb}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table>`:"";
+ $("#plSides").querySelectorAll("select").forEach(s=>s.onchange=()=>{st.sides[s.dataset.t]=s.value;plSave();plRender()});
+ // people list
+ const q=norm($("#plQ").value);
+ $("#plList").innerHTML=fams.filter(f=>!q||norm(f.nom+" "+f.ps.map(p=>p.nom+" "+p.prenom).join(" ")).includes(q)).map(f=>{const pl=f.ps.filter(p=>st.a[p.k]).length;return`<div class="pl-fam" style="--fc:${fc(f.n)}"><button type="button" class="pl-fh ${PL_SEL?.fam===f.n?"sel":""}" data-f="${f.n}" title="Placer toute la famille côte à côte"><span>${esc(f.nom)} <span class="nb">n° ${f.n}</span></span><small>${pl}/${f.ps.length} placé${pl>1?"s":""}</small></button>${f.ps.map(p=>{const sid=st.a[p.k],s=sid&&sid.split("|");return`<button type="button" class="pl-p ${PL_SEL?.k===p.k?"sel":""}" data-k="${esc(p.k)}"><span>${esc(p.nom)} ${esc(p.prenom)} <span class="x">${esc(p.lien)}${p.age!=null&&p.age!==""?" · "+p.age+" ans":""}</span></span>${s?`<span class="s ok">${esc(s[0].replace(/^Tribune\s*/,"T. "))} · R${esc(s[1])} · ${esc(s[2])}</span>`:`<span class="s">à placer</span>`}</button>`}).join("")}</div>`}).join("")||`<div class="gd-empty">Aucun participant.</div>`;
+ $("#plList").querySelectorAll(".pl-p").forEach(b=>b.onclick=()=>{PL_SEL=PL_SEL?.k===b.dataset.k?null:{k:b.dataset.k};plRender()});
+ $("#plList").querySelectorAll(".pl-fh").forEach(b=>b.onclick=()=>{const n=+b.dataset.f;PL_SEL=PL_SEL?.fam===n?null:{fam:n};plRender()});
+ // selection banner
+ $("#plSel").innerHTML=PL_SEL?.k&&byK[PL_SEL.k]?`➜ Clique sur une place pour <b>${esc(byK[PL_SEL.k].nom+" "+byK[PL_SEL.k].prenom)}</b> <button type="button" class="ghost" id="plUn" style="min-height:28px;padding:0 10px;margin-left:8px">Annuler</button>`+(st.a[PL_SEL.k]?` <button type="button" class="ghost" id="plFree" style="min-height:28px;padding:0 10px">Libérer sa place</button>`:""):PL_SEL?.fam!=null?`➜ Clique sur la première place : la famille <b>${esc(fams[fi[PL_SEL.fam]]?.nom||"")}</b> (${fams[fi[PL_SEL.fam]]?.ps.length||0} pers.) sera placée côte à côte sur ce rang <button type="button" class="ghost" id="plUn" style="min-height:28px;padding:0 10px;margin-left:8px">Annuler</button>`:"";
+ $("#plUn")&&($("#plUn").onclick=()=>{PL_SEL=null;plRender()});$("#plFree")&&($("#plFree").onclick=()=>{delete st.a[PL_SEL.k];PL_SEL=null;plSave();plRender()});
+ // plan
+ $("#plPlan").innerHTML=plSvg(st,seats,occ,byK,fc,tribs);
+ $("#plPlan").querySelectorAll("circle.st").forEach(c=>{const sid=c.dataset.s,k=occ[sid],p=k&&byK[k],[t,r,n]=sid.split("|");
+  c.onmousemove=e=>gtip.show(e,`<b>${esc(t)} · Rang ${esc(r)} · Place ${esc(n)}</b><br>${p?esc(p.nom+" "+p.prenom)+(p.fam!==p.nom+" "+p.prenom?"<br><span style='opacity:.75'>Dossier "+esc(p.fam)+"</span>":""):"Libre"}`);c.onmouseleave=gtip.hide;
+  c.onclick=()=>plSeatClick(st,sid,people,occ,seats);c.ondblclick=()=>{if(occ[sid]){delete st.a[occ[sid]];PL_SEL=null;plSave();plRender()}}});
+ // recap
+ const rows=people.map(p=>({p,s:st.a[p.k]?.split("|")})).sort((a,b)=>a.p.fam.localeCompare(b.p.fam,"fr")||String(a.p.nom).localeCompare(String(b.p.nom),"fr"));
+ $("#plRecap").innerHTML=`<thead><tr><th>Dossier</th><th>Nom</th><th>Prénom</th><th>Lien · âge</th><th>Tribune</th><th>Rang</th><th>Place</th></tr></thead><tbody>${rows.map(({p,s})=>`<tr><td><span class="gd-dot" style="--g:${fc(p.n)};display:inline-block;margin-right:6px"></span>${esc(p.fam)}</td><td><b>${esc(p.nom)}</b></td><td>${esc(p.prenom)}</td><td>${esc(p.lien)}${p.age!=null&&p.age!==""?" · "+p.age+" ans":""}</td>${s?`<td>${esc(s[0])}</td><td>${esc(s[1])}</td><td><b>${esc(s[2])}</b></td>`:`<td colspan="3" style="color:#c5221f;font-weight:700">À placer</td>`}</tr>`).join("")}</tbody>`;
+ window.__pl={l,st,people,seats,fc,fams};
+}
+function plSeatClick(st,sid,people,occ,seats){
+ if(PL_SEL?.fam!=null){const fam=people.filter(p=>p.n===PL_SEL.fam);const[t,r]=sid.split("|");const row=seats.filter(s=>s.t===t&&String(s.r)===String(r)).sort((a,b)=>plNum(a.n)-plNum(b.n)),i0=row.findIndex(s=>plSeatId(s)===sid);
+  const famKeys=new Set(fam.map(p=>p.k));for(const p of fam)delete st.a[p.k];const occ2={};for(const [k,s] of Object.entries(st.a))occ2[s]=k;
+  const free=row.slice(i0).filter(s=>!occ2[plSeatId(s)]);let i=0;for(const p of fam){if(i<free.length)st.a[p.k]=plSeatId(free[i++])}
+  const left=fam.length-i;PL_SEL=null;plSave("Placement Boxers","Famille "+(fam[0]?.fam||"")+" placée");if(left>0)toast(`Pas assez de places libres sur ce rang : ${left} personne${left>1?"s":""} reste${left>1?"nt":""} à placer`);plRender();return}
+ if(PL_SEL?.k){const k=PL_SEL.k,other=occ[sid],before=st.a[k];if(other===k){PL_SEL=null;plRender();return}
+  if(other){if(before)st.a[other]=before;else delete st.a[other]}st.a[k]=sid;
+  const me=people.find(p=>p.k===k),next=people.find(p=>p.n===me?.n&&!st.a[p.k]);PL_SEL=next?{k:next.k}:null;plSave();plRender();return}
+ if(occ[sid]){PL_SEL={k:occ[sid]};plRender()}}
+function plAuto(st,people,seats){const fams={};for(const p of people)if(!st.a[p.k])(fams[p.n]??=[]).push(p);
+ const used=new Set(Object.values(st.a));const rowsOf=()=>{const R={};for(const s of seats){const id=plSeatId(s);if(used.has(id))continue;(R[s.t+"|"+s.r]??=[]).push(s)}
+  const segs=[];for(const arr of Object.values(R)){arr.sort((a,b)=>plNum(a.n)-plNum(b.n));let cur=[arr[0]];for(let i=1;i<arr.length;i++){if(plNum(arr[i].n)-plNum(arr[i-1].n)<=2)cur.push(arr[i]);else{segs.push(cur);cur=[arr[i]]}}segs.push(cur)}return segs};
+ const list=Object.values(fams).sort((a,b)=>b.length-a.length);let rest=0;
+ for(const f of list){let segs=rowsOf().filter(s=>s.length);if(!segs.length){rest+=f.length;continue}
+  const fit=segs.filter(s=>s.length>=f.length).sort((a,b)=>a.length-b.length)[0];
+  if(fit){f.forEach((p,i)=>{const id=plSeatId(fit[i]);st.a[p.k]=id;used.add(id)});continue}
+  for(const p of f){segs=rowsOf().filter(s=>s.length).sort((a,b)=>b.length-a.length);if(!segs.length){rest++;continue}const id=plSeatId(segs[0][0]);st.a[p.k]=id;used.add(id)}}
+ return rest}
+function plSvg(st,seats,occ,byK,fc,tribs){if(!seats.length)return`<div class="gd-empty" style="padding:50px 20px">Saisis d'abord les places obtenues (bloc « Places obtenues » ci-dessus) pour voir le plan.</div>`;
+ const IX=0,IY=0,IW=420,IH=210,P_=24,R_=26,GAP=40,pos={},labels=[];
+ const sideT={N:[],S:[],O:[],E:[]};tribs.forEach((t,i)=>sideT[plSideOf(st,t,i)].push(t));
+ for(const side of["N","S","O","E"]){const ts=sideT[side];if(!ts.length)continue;
+  const blocks=ts.map(t=>{const S=seats.filter(s=>s.t===t),rows=uniq(S.map(s=>String(s.r))).sort((a,b)=>plNum(a)-plNum(b)||a.localeCompare(b)),cols=uniq(S.map(s=>s.n)).sort((a,b)=>plNum(a)-plNum(b));return{t,S,rows,cols,len:cols.length*P_}});
+  const total=blocks.reduce((s,b)=>s+b.len,0)+(blocks.length-1)*GAP,horiz=side==="N"||side==="S";let start=(horiz?IW:IH)/2-total/2;
+  for(const b of blocks){for(const s of b.S){const j=b.cols.indexOf(s.n),k=b.rows.indexOf(String(s.r)),a=start+j*P_+P_/2,d=40+k*R_;
+    pos[plSeatId(s)]=side==="N"?[IX+a,IY-d]:side==="S"?[IX+(IW-a),IY+IH+d]:side==="O"?[IX-d,IY+(IH-a)]:[IX+IW+d,IY+a]}
+   const mid=start+b.len/2,far=40+(b.rows.length-1)*R_+30;
+   labels.push(side==="N"?[IX+mid,IY-far,b.t,"middle"]:side==="S"?[IX+IW-mid,IY+IH+far+10,b.t,"middle"]:side==="O"?[IX-far-6,IY+IH-mid,b.t,"end"]:[IX+IW+far+6,IY+mid,b.t,"start"]);
+   b.rows.forEach((r,k)=>{const d=40+k*R_,a0=start-14;labels.push(side==="N"?[IX+a0,IY-d+4,"R"+r,"end",1]:side==="S"?[IX+IW-a0,IY+IH+d+4,"R"+r,"start",1]:side==="O"?[IX-d,IY+IH-a0+4+8,"R"+r,"middle",1]:[IX+IW+d,IY+a0-2,"R"+r,"middle",1])});
+   start+=b.len+GAP}}
+ const xs=Object.values(pos).map(p=>p[0]).concat(labels.map(l=>l[0]),[IX,IX+IW]),ys=Object.values(pos).map(p=>p[1]).concat(labels.map(l=>l[1]),[IY,IY+IH]);
+ const x0=Math.min(...xs)-90,x1=Math.max(...xs)+90,y0=Math.min(...ys)-40,y1=Math.max(...ys)+30;
+ const sel=PL_SEL?.k?st.a[PL_SEL.k]:null;
+ return`<svg viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}" role="img" aria-label="Plan de la patinoire avec les places" xmlns="http://www.w3.org/2000/svg" font-family="Roboto,Arial,sans-serif">
+ <rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="#f8f9fa"/>
+ <rect x="${IX-6}" y="${IY-6}" width="${IW+12}" height="${IH+12}" rx="70" fill="#dadce0"/>
+ <rect x="${IX}" y="${IY}" width="${IW}" height="${IH}" rx="64" fill="#e8f4fd" stroke="#8ab4f8" stroke-width="2"/>
+ <line x1="${IX+IW/2}" y1="${IY}" x2="${IX+IW/2}" y2="${IY+IH}" stroke="#EA4335" stroke-width="5" opacity=".75"/>
+ <line x1="${IX+IW*.33}" y1="${IY}" x2="${IX+IW*.33}" y2="${IY+IH}" stroke="#4285F4" stroke-width="5" opacity=".7"/><line x1="${IX+IW*.67}" y1="${IY}" x2="${IX+IW*.67}" y2="${IY+IH}" stroke="#4285F4" stroke-width="5" opacity=".7"/>
+ <line x1="${IX+28}" y1="${IY+16}" x2="${IX+28}" y2="${IY+IH-16}" stroke="#EA4335" stroke-width="2" opacity=".6"/><line x1="${IX+IW-28}" y1="${IY+16}" x2="${IX+IW-28}" y2="${IY+IH-16}" stroke="#EA4335" stroke-width="2" opacity=".6"/>
+ <circle cx="${IX+IW/2}" cy="${IY+IH/2}" r="30" fill="none" stroke="#4285F4" stroke-width="2.5" opacity=".7"/><circle cx="${IX+IW/2}" cy="${IY+IH/2}" r="5" fill="#4285F4"/>
+ ${[[.17,.28],[.17,.72],[.83,.28],[.83,.72]].map(([a,b])=>`<circle cx="${IX+IW*a}" cy="${IY+IH*b}" r="20" fill="none" stroke="#EA4335" stroke-width="2" opacity=".55"/><circle cx="${IX+IW*a}" cy="${IY+IH*b}" r="4" fill="#EA4335" opacity=".8"/>`).join("")}
+ <rect x="${IX+19}" y="${IY+IH/2-11}" width="8" height="22" rx="3" fill="#EA4335" opacity=".5"/><rect x="${IX+IW-27}" y="${IY+IH/2-11}" width="8" height="22" rx="3" fill="#EA4335" opacity=".5"/>
+ <text x="${IX+IW/2}" y="${IY+IH-16}" text-anchor="middle" font-size="14" font-weight="800" fill="#1a73e8" opacity=".55" letter-spacing="3">PATINOIRE MÉRIADECK</text>
+ ${labels.map(([x,y,t,a,sm])=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${sm?12:17}" font-weight="${sm?600:800}" fill="${sm?"#5f6368":"#202124"}">${esc(t)}</text>`).join("")}
+ ${Object.entries(pos).map(([sid,[x,y]])=>{const k=occ[sid],p=k&&byK[k],n=sid.split("|")[2];return`<circle class="st${sid===sel?" sel":""}" data-s="${esc(sid)}" cx="${x}" cy="${y}" r="10.5" fill="${p?fc(p.n):"#ffffff"}" stroke="${p?"#ffffff":"#9aa0a6"}" stroke-width="${p?1.5:2}"/><text x="${x}" y="${y+3.6}" text-anchor="middle" font-size="${n.length>2?8:9.5}" font-weight="700" fill="${p?"#ffffff":"#5f6368"}" pointer-events="none">${esc(n)}</text>`}).join("")}
+</svg>`}
+async function plPdf(btn){const d=window.__pl;if(!d)return;const lbl=btn.innerHTML;btn.disabled=true;btn.textContent="Création du PDF…";
+ try{const jsPDF=await libPdf(),doc=new jsPDF({orientation:"landscape",unit:"mm",format:"a4"}),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),T=pdfTxt;
+  const svg=$("#plPlan svg");
+  [[66,133,244],[234,67,53],[251,188,4],[52,168,83]].forEach((c,i)=>{doc.setFillColor(...c);doc.rect(i*W/4,0,W/4,3,"F")});
+  doc.setFont("helvetica","bold");doc.setFontSize(18);doc.setTextColor(32,33,36);doc.text(T("Placement · "+d.l),14,15);
+  const placed=d.people.filter(p=>d.st.a[p.k]).length;doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(95,99,104);
+  doc.text(T(`Patinoire Mériadeck — ${d.seats.length} places · ${d.people.length} personnes · ${placed} placées — Édité le ${new Date().toLocaleString("fr-FR",{dateStyle:"long",timeStyle:"short"})} par ${nomDe(LOGIN||"")}`),14,21);
+  if(svg){const vb=svg.viewBox.baseVal,sc=Math.min(3,2400/vb.width),cv=document.createElement("canvas");cv.width=vb.width*sc;cv.height=vb.height*sc;
+   const img=new Image(),url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:"image/svg+xml"}));
+   await new Promise((ok,ko)=>{img.onload=ok;img.onerror=ko;img.src=url});const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);
+   const mw=W-28,mh=H-34,r=Math.min(mw/vb.width,mh/vb.height),w=vb.width*r,h=vb.height*r;doc.addImage(cv.toDataURL("image/png"),"PNG",(W-w)/2,26,w,h)}
+  doc.addPage();doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(32,33,36);doc.text("Liste des places par participant",14,14);
+  const rows=d.people.map(p=>({p,s:d.st.a[p.k]?.split("|")})).sort((a,b)=>a.p.fam.localeCompare(b.p.fam,"fr")||String(a.p.nom).localeCompare(String(b.p.nom),"fr"));
+  const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  doc.autoTable({startY:18,head:[["","Dossier","Nom","Prénom","Lien · âge","Tribune","Rang","Place"]],body:rows.map(({p,s})=>["",T(p.fam),T(p.nom),T(p.prenom),T(p.lien+(p.age!=null&&p.age!==""?" · "+p.age+" ans":"")),s?T(s[0]):"À placer",s?T(s[1]):"",s?T(s[2]):""]),theme:"grid",
+   styles:{font:"helvetica",fontSize:9,cellPadding:1.8,textColor:[32,33,36],lineColor:[218,220,224],lineWidth:.15},headStyles:{fillColor:[66,133,244],textColor:255,fontStyle:"bold"},columnStyles:{0:{cellWidth:5},6:{halign:"center"},7:{halign:"center",fontStyle:"bold"}},margin:{left:14,right:14,bottom:14},
+   didParseCell:h=>{if(h.section!=="body")return;const r=rows[h.row.index];if(h.column.index===0)h.cell.styles.fillColor=hex(d.fc(r.p.n));if(!r.s&&h.column.index===5){h.cell.styles.textColor=[197,34,31];h.cell.styles.fontStyle="bold"}}});
+  const n=doc.internal.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(95,99,104);doc.text(T("Gestion Site Amicale SP · Placement "+d.l),14,H-6);doc.text(`Page ${i} / ${n}`,W-14,H-6,{align:"right"})}
+  const fn="placement-"+(norm(d.l).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"boxers")+"_"+new Date().toISOString().slice(0,10)+".pdf";doc.save(fn);logA("Export PDF placement",d.l);toast("PDF téléchargé : "+fn)}
+ catch(e){console.error(e);toast("Impossible de créer le PDF (connexion internet ?)")}finally{btn.disabled=false;btn.innerHTML=lbl}}
+$("#plPrest").addEventListener("change",()=>{P.plPrest=$("#plPrest").value;PL_SEL=null;plRender()});
+$("#plQ").addEventListener("input",plRender);
+$("#plBebe").addEventListener("change",()=>{const st=plState($("#plPrest").value);st.bebe=$("#plBebe").checked;plSave();plRender()});
+const plAddSeats=replace=>{const l=$("#plPrest").value;if(!l)return;const st=plState(l),{seats,bad}=plParse($("#plTxt").value);if(!seats.length)return toast(bad.length?"Lignes non comprises : "+bad.slice(0,2).join(" | "):"Rien à ajouter");
+ if(replace){if(Object.keys(st.a).length&&!confirm("Remplacer toutes les places ? Les affectations des places supprimées seront perdues."))return;st.seats=[]}
+ const have=new Set(st.seats.map(plSeatId));let add=0;for(const s of seats)if(!have.has(plSeatId(s))){st.seats.push(s);have.add(plSeatId(s));add++}
+ $("#plTxt").value=bad.join("\n");plSave("Placement Boxers",add+" places ajoutées");toast(`${add} place${add>1?"s":""} ajoutée${add>1?"s":""}`+(bad.length?` · ${bad.length} ligne(s) non comprise(s) laissée(s) dans la case`:""));plRender()};
+$("#plAdd").addEventListener("click",()=>plAddSeats(false));$("#plRep").addEventListener("click",()=>plAddSeats(true));
+$("#plClrSeats").addEventListener("click",()=>{const l=$("#plPrest").value,st=plState(l);if(!st.seats.length)return;if(!confirm("Supprimer toutes les places saisies et toutes les affectations ?"))return;st.seats=[];st.a={};PL_SEL=null;plSave("Placement Boxers","Places supprimées");plRender()});
+$("#plAuto").addEventListener("click",()=>{const d=window.__pl;if(!d?.seats.length)return toast("Saisis d'abord les places");const rest=plAuto(d.st,d.people,d.seats);PL_SEL=null;plSave("Placement Boxers","Placement automatique");toast(rest?`Placement fait · ${rest} personne${rest>1?"s":""} sans place (pas assez de places)`:"Tout le monde est placé, familles côte à côte");plRender()});
+$("#plClr").addEventListener("click",()=>{const d=window.__pl;if(!d||!Object.keys(d.st.a).length)return;if(!confirm("Retirer toutes les affectations ? Les places saisies sont gardées."))return;d.st.a={};PL_SEL=null;plSave("Placement Boxers","Affectations retirées");plRender()});
+$("#plPdf").addEventListener("click",e=>plPdf(e.currentTarget));
+$("#plCsv").addEventListener("click",async()=>{const d=window.__pl;if(!d)return;const L=[["Dossier","Nom","Prénom","Lien","Âge","Tribune","Rang","Place"].join(";")].concat(d.people.map(p=>{const s=d.st.a[p.k]?.split("|")||["","",""];return[p.fam,p.nom,p.prenom,p.lien,p.age??"",...s].map(v=>String(v).replace(/;/g,",")).join(";")}));try{await navigator.clipboard.writeText(L.join("\n"));toast("Copié : colle dans Excel")}catch(e){toast("Copie impossible")}});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&PL_SEL&&!$("#v-places").hidden){PL_SEL=null;plRender()}});
+
 const kidSet=()=>new Set(P.kids.split(",").map(norm).filter(Boolean));
 const tranches=()=>P.ages.split(",").map(t=>t.match(/(\d+)\D+(\d+)/)).filter(Boolean).map(m=>[+m[1],+m[2]]);
 function ficheLine(n){const f=D.fiches?.[n],a=ANSD.get(n);if(!f&&!a)return"";const bits=[];
@@ -743,8 +922,8 @@ function csv(){const H=["N° dossier","Prestation","Modèle","État","Date","Nom
  return[H,...lastRows.map(d=>[d.n,d.libelle,d.modele,d.etat,fdate(d.date),d.nom,d.prenom,d.inscrits,String(d.total??"").replace(".",","),String(d.regle??"").replace(".",","),String(d.reste??"").replace(".",","),statut(d)[0],d.mode])].map(r=>r.map(q).join(";")).join("\n")}
 
 function refresh(){buildAns();filtersInit();dash();table();coutInit();params()}
-const TABS=["tableau-de-bord","prestations","cout-amicaliste","import","parametrage","historique"],TABN={"tableau-de-bord":"Tableau de bord",prestations:"Tableau des prestations","cout-amicaliste":"Coût d'un amicaliste",import:"Import de données",parametrage:"Paramétrage",historique:"Historique"};
-function route(){window.scrollTo(0,0);const t0=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tableau-de-bord",t=t0;if(TOKEN&&t!==route.last){logA("Consultation",TABN[t]);ping()}route.last=t;if(t==="historique")histo();for(const id of TABS)$("#v-"+id).hidden=id!==t;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.t===t)&&a.setAttribute("aria-current","page"))}
+const TABS=["tableau-de-bord","prestations","cout-amicaliste","places","import","parametrage","historique"],TABN={"tableau-de-bord":"Tableau de bord",prestations:"Tableau des prestations","cout-amicaliste":"Coût d'un amicaliste",places:"Places Boxers",import:"Import de données",parametrage:"Paramétrage",historique:"Historique"};
+function route(){window.scrollTo(0,0);const t0=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tableau-de-bord",t=t0;if(TOKEN&&t!==route.last){logA("Consultation",TABN[t]);ping()}route.last=t;if(t==="historique")histo();if(t==="places")plInit();for(const id of TABS)$("#v-"+id).hidden=id!==t;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.t===t)&&a.setAttribute("aria-current","page"))}
 window.addEventListener("hashchange",route);
 for(const id of["dYear","dModel","dPrest","dOld"])$("#"+id).addEventListener("change",dash);$("#dQ").addEventListener("input",dash);
 $("#dFocus").addEventListener("change",e=>{P.focus=e.target.value;store.set("am.params",P);dash()});
@@ -896,7 +1075,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-11-30.12";
+const VERSION="2026-11-30.13";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
