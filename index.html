@@ -300,6 +300,8 @@ html[data-vue=mobile] .gd-row,html[data-vue=mobile] .gd-r2{grid-template-columns
 .pl-dlock{margin-left:auto;border:2px solid #fff;background:transparent;color:#fff;font:inherit;font-weight:800;font-size:13px;border-radius:999px;padding:3px 12px;cursor:pointer}.pl-dlock:hover{background:rgba(255,255,255,.18)}
 .pl-plan circle.st.lk{stroke:#202124!important;stroke-width:3!important;stroke-dasharray:5 3}.pl-pk-lock{padding:8px 10px;border-radius:10px;background:#f1f3f4;font-weight:700}.pl-pk-btns{display:flex;gap:6px;flex-wrap:wrap}
 .imp-mode{border:1px solid var(--line);border-left:5px solid #34A853;border-radius:12px;padding:10px 14px;margin:0 0 14px;background:color-mix(in srgb,#34A853 6%,var(--bg));font-size:14.5px}.imp-upd{margin-top:6px;font-size:13px}.imp-upd summary{cursor:pointer;font-weight:700}.imp-upd ul{max-height:260px;overflow:auto;margin:6px 0 0;padding-left:18px}.imp-upd li{margin:3px 0}
+.tb-themes{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}.tb-th{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:999px;padding:5px 12px 5px 6px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}.tb-th:hover{border-color:#1a73e8}.tb-th span{display:flex}.tb-th i{width:14px;height:14px;border-radius:50%;margin-right:-3px;border:2px solid var(--bg)}
+.tb-list{display:grid;gap:6px;max-width:34em}.tb-row{display:grid;grid-template-columns:22px 18px 1fr auto auto auto;gap:10px;align-items:center;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:6px 10px;background:var(--bg)}.tb-row.drag{opacity:.4}.tb-row.over{outline:2px dashed #1a73e8}.tb-h{cursor:grab;color:var(--muted);font-size:18px;text-align:center;user-select:none}.tb-row i{width:16px;height:16px;border-radius:5px;background:var(--c)}.tb-row b{font-size:14.5px}.tb-row input[type=color]{width:40px;height:32px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--bg);cursor:pointer}.tb-row button{min-height:32px;min-width:32px;padding:0 8px;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:8px;cursor:pointer;font-size:15px}.tb-row button:disabled{opacity:.3;cursor:default}
 .pl-mb{display:inline-block;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--mc) 14%,transparent);color:var(--mc);font-size:11.5px;font-weight:800;white-space:nowrap;vertical-align:1px}.pl-mb.non{--mc:#5f6368}#plRecap tr.pl-oth td{opacity:.7}
 .pl-leg{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:13px;align-items:center}.pl-leg i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;box-sizing:border-box}
 #plSides table{margin-top:10px}#plSides select{min-height:32px}
@@ -415,6 +417,9 @@ html[data-vue=mobile] .pl-grid{grid-template-columns:1fr}html[data-vue=mobile] .
    <div class="ctrl" style="display:grid;gap:10px"><label class="f">Titre<input type="text" id="anTit" maxlength="120" placeholder="ex. Nouvelle version du site"></label><label class="f">Message<textarea id="anTxt" maxlength="3000" placeholder="ex. Nouveauté : l'onglet Coût d'un amicaliste. Pensez à réimporter les exports du mois."></textarea></label></div>
    <div class="ctrl" style="margin-top:10px"><label class="f">Rappeler la date de la base à chaque connexion si elle a plus de (jours, 0 = jamais)<input type="number" id="anJours" min="0" step="1" style="width:8em"></label></div>
    <div class="ctrl" style="margin-top:10px"><button type="button" id="anPub">Publier pour tous les profils</button><button type="button" class="ghost" id="anPrev">Aperçu</button><button type="button" class="ghost" id="anDel">Retirer la notification</button></div></div>
+  <div class="panel" id="pTabs" style="margin-bottom:20px"><h3>Personnaliser les onglets</h3><p class="nb" style="margin-top:-6px">Choisis un thème de couleurs, change la couleur de chaque onglet et leur ordre (flèches ou glisser-déposer). C'est enregistré pour ton profil uniquement, sur tous tes appareils.</p>
+   <div class="tb-themes" id="tbThemes"></div><div id="tbList" class="tb-list"></div>
+   <div class="ctrl" style="margin-top:10px"><button type="button" class="ghost" id="tbReset">Revenir à l'ordre et aux couleurs d'origine</button></div></div>
   <div class="panel" id="pProfils" style="margin-bottom:20px"><h3>Profils</h3><p class="nb" id="prInfo" style="margin-top:-6px">Chargement…</p>
    <div class="scroll"><table class="dt" id="prTab"></table></div>
    <form id="prAdd" class="ctrl" hidden style="margin-top:12px"><label class="f">Nouveau login<input type="text" id="prLogin" placeholder="ex. martin.p" autocomplete="off" required pattern="[a-z0-9][a-z0-9._\-]{2,39}" title="3 à 40 caractères : minuscules, chiffres, point, tiret"></label><label class="f">Surnom<input type="text" id="prSurnom" maxlength="24" autocomplete="off" placeholder="ex. Pierrot"></label><button type="submit" style="align-self:end">Ajouter le profil</button></form>
@@ -508,7 +513,7 @@ const API="https://zvrwiafminlzofoxsumf.supabase.co/rest/v1/rpc/",KEY="sb_publis
 const rpc=(fn,args)=>fetch(API+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(args)}).then(r=>r.json());
 const NOMS={"ollivier.a":"Alban","loubet.j":"JuJu"};let PROFILS=null,ADMIN=false;const nomDe=l=>{const x=PROFILS&&PROFILS.find(p=>p.login===l);return(x&&x.surnom)||((P&&P.surnoms)||{})[l]||NOMS[l]||l};
 function showMe(){const b=$("#meBox");if(!b)return;b.hidden=!LOGIN;$("#meName").textContent=nomDe(LOGIN||"");$("#meBtn").title="Connecté avec le login "+(LOGIN||"")+" · clique pour changer ton surnom";$("#meBtn").setAttribute("aria-label","Surnom : "+nomDe(LOGIN||"")+". Changer mon surnom")}
-function majNoms(){showMe();if(LOGIN){const o=(typeof ONLINE!=="undefined"?ONLINE:[]).filter(c=>c.login!==LOGIN).map(c=>nomDe(c.login));$("#whoName").textContent="Connecté : "+nomDe(LOGIN)+(o.length?" · en ligne aussi : "+o.join(", "):"")}try{renderOnline();renderJournal()}catch(e){}}
+function majNoms(){showMe();try{applyTabs();renderTabsCfg()}catch(e){}if(LOGIN){const o=(typeof ONLINE!=="undefined"?ONLINE:[]).filter(c=>c.login!==LOGIN).map(c=>nomDe(c.login));$("#whoName").textContent="Connecté : "+nomDe(LOGIN)+(o.length?" · en ligne aussi : "+o.join(", "):"")}try{renderOnline();renderJournal()}catch(e){}}
 let TOKEN=store.get("am.token"),LOGIN=store.get("am.login"),gateMode="login";
 let P=Object.assign(structuredClone(DEF),store.get("am.params")||{});P.views=P.views||{};
 let D={general:[],participant:[],reponses:[],source:{}},BASE=null,GROUPS=[],ANS=new Map();
@@ -782,6 +787,26 @@ function plDuoRender(S0,all,fc){const duo=PL_VIEW==="duo";$("#plGrid").hidden=du
   card.querySelectorAll("circle.st").forEach(c=>{const sid=c.dataset.s,k=occ[sid],p=k&&people.find(x=>x.k===k),[t,r,n]=sid.split("|");
    c.onmousemove=e=>gtip.show(e,`<b>${esc(m.nom)}</b><br>${esc(t)} · Rang ${esc(r)} · Place ${esc(n)}<br>${p?esc(p.nom+" "+p.prenom):"Libre"}`);c.onmouseleave=gtip.hide;
    c.onclick=e=>plPick(e,m,sid,people,occ,fc);c.ondblclick=()=>{document.getElementById("plPick")?.remove();if(plLk(m,sid))return toast(m.lock?PL_MSG:"Place verrouillée 🔒");if(occ[sid]){delete m.a[occ[sid]];plSave();plRender()}}})})}
+const TAB_DEF=[...document.querySelectorAll("nav a[data-t]")].map(a=>({t:a.dataset.t,c:a.style.getPropertyValue("--c").trim(),l:a.textContent.trim()}));
+const TB_THEMES=[["Origine",null],["Google",["#4285F4","#EA4335","#F9AB00","#34A853"]],["Pastel",["#7fa7e0","#e58fa6","#e9b864","#8cc7a1","#b39ddb","#80cbc4","#f4a582"]],["Océan",["#0b5394","#1e88e5","#039be5","#00acc1","#00897b","#3949ab","#5c6bc0"]],["Coucher de soleil",["#d84315","#ef6c00","#f9a825","#c2185b","#8e24aa","#e53935","#6d4c41"]],["Forêt",["#2e7d32","#558b2f","#00796b","#827717","#33691e","#00695c","#689f38"]],["Sobre",["#3c4043","#5f6368","#1a73e8","#3c4043","#5f6368","#1a73e8","#3c4043"]],["Arc-en-ciel",["#e53935","#fb8c00","#fdd835","#43a047","#1e88e5","#3949ab","#8e24aa"]]];
+function tbCfg(){P.onglets??={};const c=(P.onglets[LOGIN||"_"]??={ordre:[],couleurs:{}});c.ordre??=[];c.couleurs??={};return c}
+function applyTabs(){if(!LOGIN)return;const c=tbCfg(),nav=document.querySelector("nav[aria-label=Onglets]");if(!nav)return;
+ const ord=[...c.ordre.filter(t=>TAB_DEF.some(d=>d.t===t)),...TAB_DEF.map(d=>d.t).filter(t=>!c.ordre.includes(t))];
+ for(const t of ord){const a=nav.querySelector(`a[data-t="${t}"]`);if(a){nav.appendChild(a);a.style.setProperty("--c",c.couleurs[t]||TAB_DEF.find(d=>d.t===t).c)}}}
+function tbOrder(){const c=tbCfg();return[...c.ordre.filter(t=>TAB_DEF.some(d=>d.t===t)),...TAB_DEF.map(d=>d.t).filter(t=>!c.ordre.includes(t))]}
+let tbT=null;function tbSave(d){applyTabs();renderTabsCfg();store.set("am.params",P);clearTimeout(tbT);tbT=setTimeout(()=>pushParams("Onglets",d||"Personnalisation des onglets"),700)}
+function renderTabsCfg(){const box=$("#tbList");if(!box||!LOGIN)return;const c=tbCfg(),ord=tbOrder();
+ $("#tbThemes").innerHTML=TB_THEMES.map(([n,cols],i)=>`<button type="button" class="tb-th" data-i="${i}"><span>${(cols||TAB_DEF.map(d=>d.c)).slice(0,5).map(x=>`<i style="background:${x}"></i>`).join("")}</span>${esc(n)}</button>`).join("");
+ $("#tbThemes").querySelectorAll("button").forEach(b=>b.onclick=()=>{const th=TB_THEMES[+b.dataset.i];c.couleurs={};if(th[1])ord.forEach((t,i)=>c.couleurs[t]=th[1][i%th[1].length]);tbSave("Thème d'onglets : "+th[0]);toast("Thème « "+th[0]+" » appliqué")});
+ box.innerHTML=ord.map((t,i)=>{const d=TAB_DEF.find(x=>x.t===t),col=c.couleurs[t]||d.c;return`<div class="tb-row" draggable="true" data-t="${t}" style="--c:${col}"><span class="tb-h" aria-hidden="true" title="Glisser pour déplacer">⠿</span><i></i><b>${esc(d.l)}</b><input type="color" value="${col}" aria-label="Couleur de l'onglet ${esc(d.l)}"><button type="button" class="up" aria-label="Monter ${esc(d.l)}" ${i?"":"disabled"}>↑</button><button type="button" class="dn" aria-label="Descendre ${esc(d.l)}" ${i<ord.length-1?"":"disabled"}>↓</button></div>`}).join("");
+ const mv=(t,to)=>{const o=tbOrder().filter(x=>x!==t);o.splice(Math.max(0,Math.min(o.length,to)),0,t);c.ordre=o;tbSave()};
+ box.querySelectorAll(".tb-row").forEach((r,i)=>{const t=r.dataset.t;
+  r.querySelector("input").oninput=e=>{c.couleurs[t]=e.target.value;r.style.setProperty("--c",e.target.value);applyTabs()};r.querySelector("input").onchange=()=>tbSave();
+  r.querySelector(".up").onclick=()=>mv(t,i-1);r.querySelector(".dn").onclick=()=>mv(t,i+1);
+  r.ondragstart=e=>{e.dataTransfer.setData("text/plain",t);r.classList.add("drag")};r.ondragend=()=>r.classList.remove("drag");
+  r.ondragover=e=>{e.preventDefault();r.classList.add("over")};r.ondragleave=()=>r.classList.remove("over");
+  r.ondrop=e=>{e.preventDefault();r.classList.remove("over");const s2=e.dataTransfer.getData("text/plain");if(s2&&s2!==t)mv(s2,tbOrder().filter(x=>x!==s2).indexOf(t)+(tbOrder().indexOf(s2)<i?1:0))}})}
+$("#tbReset").addEventListener("click",()=>{const c=tbCfg();c.ordre=[];c.couleurs={};tbSave("Onglets remis par défaut");toast("Onglets remis d'origine")});
 function plSeatClick(st,sid,people,occ,seats){if(st.lock){PL_SEL=null;plRender();return toast(PL_MSG)}
  if(PL_SEL?.fam!=null){const fam=people.filter(p=>p.n===PL_SEL.fam&&!plLk(st,st.a[p.k]));const[t,r]=sid.split("|");const row=seats.filter(s=>s.t===t&&String(s.r)===String(r)).sort((a,b)=>plNum(a.n)-plNum(b.n)),i0=row.findIndex(s=>plSeatId(s)===sid);
   const famKeys=new Set(fam.map(p=>p.k));for(const p of fam)delete st.a[p.k];const occ2={};for(const [k,s] of Object.entries(st.a))occ2[s]=k;
@@ -1191,7 +1216,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-11-30.25";
+const VERSION="2026-11-30.26";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
