@@ -307,6 +307,24 @@ html[data-vue=mobile] .gd-row,html[data-vue=mobile] .gd-r2{grid-template-columns
 #plSides table{margin-top:10px}#plSides select{min-height:32px}
 @media (max-width:900px){.pl-grid{grid-template-columns:1fr}.pl-people{position:static;max-height:none}}
 html[data-vue=mobile] .pl-grid{grid-template-columns:1fr}html[data-vue=mobile] .pl-people{position:static;max-height:none}
+.pr-ctrl{align-items:end}.pr-vue{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;align-self:end}.pr-vue button{border:0;background:var(--bg);color:inherit;font:inherit;font-weight:700;padding:8px 14px;cursor:pointer}.pr-vue button.on{background:#202124;color:#fff}
+.pr-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin:4px 0 12px;align-items:center}.pr-leg i{display:inline-block;width:14px;height:14px;border-radius:4px;background:color-mix(in srgb,var(--pc) 18%,#fff);border-left:4px solid var(--pc);vertical-align:-2px;margin-right:6px}
+.pr-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr));gap:12px;margin-bottom:16px}.pr-kpis div{border:1px solid var(--line);border-top:5px solid var(--g);border-radius:14px;padding:10px 14px;background:var(--bg)}.pr-kpis small{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}.pr-kpis b{font-size:23px;font-variant-numeric:tabular-nums}.pr-kpis em{display:block;font-style:normal;font-size:12px;color:var(--muted)}
+.pr-cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17em),1fr));gap:12px}
+.pr-mo{border:1px solid var(--line);border-radius:14px;background:var(--bg);display:flex;flex-direction:column;min-height:150px;transition:box-shadow .15s}.pr-mo.over{box-shadow:0 0 0 3px #1a73e8}.pr-mo.now{border-color:#1a73e8}
+.pr-mh{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);font-weight:900;font-size:15.5px;text-transform:capitalize}.pr-mh small{font-weight:700;font-size:12px;color:var(--muted);text-transform:none}
+.pr-fe{padding:4px 12px 0;font-size:11.5px;color:#b06000}
+.pr-cards{display:grid;gap:6px;padding:8px 10px;flex:1;align-content:start}
+.pr-c{border:0;text-align:left;font:inherit;color:inherit;cursor:pointer;background:color-mix(in srgb,var(--pc) 11%,var(--bg));border-left:5px solid var(--pc);border-radius:9px;padding:7px 9px;display:grid;gap:3px}.pr-c:hover{box-shadow:0 2px 8px rgba(60,64,67,.18)}.pr-c b{font-size:14px;line-height:1.25}.pr-c.ret b{color:#188038}.pr-c.ref{opacity:.55}.pr-c.ref b{text-decoration:line-through}
+.pr-c .m{display:flex;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);align-items:center}.pr-c .d{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pr-t{display:inline-block;padding:0 7px;border-radius:999px;font-size:11px;font-weight:800;background:#e8eaed;color:#3c4043;white-space:nowrap}.pr-t.ok{background:#e6f4ea;color:#137333}.pr-t.no{background:#fce8e6;color:#c5221f}.pr-t.q{background:#fef7e0;color:#b06000}.pr-t.tr{background:#e8f0fe;color:#174ea6}
+.pr-add{margin:0 10px 10px;border:1.5px dashed var(--line);background:transparent;color:var(--muted);border-radius:9px;padding:6px;font:inherit;font-weight:700;cursor:pointer}.pr-add:hover{border-color:#1a73e8;color:#1a73e8}
+.pr-dlg{border:0;border-radius:18px;padding:0;width:min(680px,96vw);box-shadow:0 24px 70px rgba(0,0,0,.35);background:var(--bg);color:inherit}.pr-dlg::backdrop{background:rgba(15,30,55,.5)}.pr-dlg form{padding:18px 20px}.pr-dlg h3{margin:0 0 12px}
+.pr-fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pr-fg .f{display:grid;gap:4px;font-size:13px;font-weight:700}.pr-fg input,.pr-fg select,.pr-fg textarea{min-height:38px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;font-size:14.5px;font-weight:500;background:var(--bg);color:inherit;width:100%;box-sizing:border-box}.pr-w2{grid-column:span 2}.pr-w3{grid-column:1/-1}
+.pr-calc{display:flex;gap:18px;flex-wrap:wrap;padding:8px 12px;border-radius:10px;background:#f1f3f4;font-size:14px}.pr-calc b{font-variant-numeric:tabular-nums}
+.pr-dact{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+#propTab tbody tr{cursor:pointer}#propTab td{vertical-align:middle}.pr-fg .chk{display:flex;align-items:center;gap:8px;font-weight:700}.pr-fg .chk input{width:20px;min-height:20px;height:20px}
+@media (max-width:640px){.pr-fg{grid-template-columns:1fr 1fr}.pr-w2{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -319,6 +337,7 @@ html[data-vue=mobile] .pl-grid{grid-template-columns:1fr}html[data-vue=mobile] .
     <a href="#prestations" data-t="prestations" style="--c:#2e8b57"><i aria-hidden="true"></i>Prestations</a>
     <a href="#cout-amicaliste" data-t="cout-amicaliste" style="--c:#c2185b"><i aria-hidden="true"></i>Coût d'un amicaliste</a>
     <a href="#places" data-t="places" style="--c:#d93025"><i aria-hidden="true"></i>Places Boxers</a>
+    <a href="#propositions" data-t="propositions" style="--c:#0f9d58"><i aria-hidden="true"></i>Propositions</a>
     <a href="#import" data-t="import" style="--c:#e07b00"><i aria-hidden="true"></i>Import de données</a>
     <a href="#parametrage" data-t="parametrage" style="--c:#7b3fb0"><i aria-hidden="true"></i>Paramétrage</a>
     <a href="#historique" data-t="historique" style="--c:#00838f"><i aria-hidden="true"></i>Historique</a>
@@ -463,6 +482,32 @@ html[data-vue=mobile] .pl-grid{grid-template-columns:1fr}html[data-vue=mobile] .
   </div>
   <div class="panel"><h3 style="margin-top:0">Récapitulatif des places</h3><div class="scroll" style="max-height:520px"><table class="gd-t" id="plRecap"></table></div></div>
 </section>
+<section id="v-propositions" hidden>
+  <h2>Propositions de sorties</h2>
+  <p class="lede">Alban et Julie proposent les sorties mois par mois. Clique sur une carte pour la modifier, sur « + Proposer » pour en ajouter une, ou glisse une carte vers un autre mois pour la déplacer.</p>
+  <div class="ctrl pr-ctrl"><label class="f">Année<select id="prY"></select></label><label class="f">Proposé par<select id="prBy"><option value="">Tout le monde</option><option>Alban</option><option>Julie</option><option>Les deux</option><option value="autre">Autre</option></select></label><label class="f">Décision<select id="prDec"><option value="">Toutes</option><option>Retenu</option><option>À discuter</option><option value="aucune">Pas encore décidé</option><option>Reporté</option><option>Refusé</option></select></label>
+   <span class="pr-vue" role="group" aria-label="Vue"><button type="button" data-v="cal" class="on">📅 Calendrier</button><button type="button" data-v="list">☰ Liste</button></span><button type="button" id="prNew" style="align-self:end">＋ Nouvelle proposition</button></div>
+  <div class="pr-leg"><span><i style="--pc:#1a73e8"></i>Alban</span><span><i style="--pc:#d81b60"></i>Julie</span><span><i style="--pc:#7e57c2"></i>Les deux</span><span><i style="--pc:#5f6368"></i>Autre</span><span><b style="color:#188038">✓ vert</b> = retenu</span></div>
+  <div class="pr-kpis" id="prK"></div>
+  <div id="prCal" class="pr-cal"></div>
+  <div id="prList" class="panel" hidden><div class="scroll"><table class="gd-t" id="propTab"></table></div></div>
+</section>
+<dialog id="prDlg" class="pr-dlg" aria-labelledby="prDlgT"><form method="dialog" id="prForm">
+  <h3 id="prDlgT">Proposition</h3>
+  <div class="pr-fg">
+   <label class="f">Mois<select id="pfM"></select></label><label class="f">Année<input type="number" id="pfY" min="2020" max="2100"></label>
+   <label class="f">Date souhaitée<input type="date" id="pfD"></label>
+   <label class="f pr-w2">Événement proposé<input type="text" id="pfT" required maxlength="120" placeholder="ex. Sortie karting"></label>
+   <label class="f">Proposé par<input type="text" id="pfP" list="pfPl" maxlength="40"><datalist id="pfPl"><option>Alban</option><option>Julie</option><option>Les deux</option><option>Un collègue</option></datalist></label>
+   <label class="f pr-w3">Détails / idée<textarea id="pfDet" rows="3" maxlength="1000"></textarea></label>
+   <label class="f">Prix unitaire (€)<input type="number" id="pfPx" min="0" step="0.01"></label><label class="f">Nombre de personnes<input type="number" id="pfN" min="0" step="1"></label><label class="f">Prise en charge Amicale (%)<input type="number" id="pfPc" min="0" max="100" step="1"></label>
+   <div class="pr-calc pr-w3" id="pfCalc"></div>
+   <label class="f">Avis Alban<select id="pfAA"><option value="">—</option><option>Oui</option><option>Non</option><option>À discuter</option></select></label><label class="f">Avis Julie<select id="pfAJ"><option value="">—</option><option>Oui</option><option>Non</option><option>À discuter</option></select></label>
+   <label class="f">Décision réunion<select id="pfDec"><option value="">Pas encore décidé</option><option>Retenu</option><option>À discuter</option><option>Reporté</option><option>Refusé</option></select></label>
+   <label class="chk pr-w3"><input type="checkbox" id="pfTr">Transmis au site</label>
+  </div>
+  <div class="pr-dact"><button type="button" class="red" id="pfDel">Supprimer</button><button type="button" class="ghost" id="pfDup">Dupliquer</button><span style="flex:1"></span><button type="button" class="ghost" id="pfCancel">Annuler</button><button type="submit" id="pfOk">Enregistrer</button></div>
+</form></dialog>
 <section id="v-historique" hidden>
   <h2>Historique</h2>
   <p class="lede">Qui est connecté en ce moment, et tout ce qui a été fait sur le site. Mise à jour automatique toutes les 20 secondes.</p>
@@ -916,6 +961,55 @@ $("#plPdf").addEventListener("click",e=>plPdf(e.currentTarget));
 $("#plCsv").addEventListener("click",async()=>{const d=window.__pl;if(!d)return;const L=[["Dossier","Nom","Prénom","Lien","Âge","Tribune","Rang","Place"].join(";")].concat(d.people.map(p=>{const s=d.st.a[p.k]?.split("|")||["","",""];return[p.fam,p.nom,p.prenom,p.lien,p.age??"",...s].map(v=>String(v).replace(/;/g,",")).join(";")}));try{await navigator.clipboard.writeText(L.join("\n"));toast("Copié : colle dans Excel")}catch(e){toast("Copie impossible")}});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&PL_SEL&&!$("#v-places").hidden){PL_SEL=null;plRender()}});
 
+/* ===== Propositions de sorties ===== */
+const PR_MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],PR_WHO={"ollivier.a":"Alban","loubet.j":"Julie"};
+let PR_VUE=(()=>{try{return localStorage.getItem("am.prvue")||"cal"}catch(e){return"cal"}})(),PR_EDIT=null;
+const prCol=p=>{const s=norm(p||"");return/les deux|alban.*julie|julie.*alban/.test(s)?"#7e57c2":/alban/.test(s)?"#1a73e8":/julie|juju/.test(s)?"#d81b60":"#5f6368"};
+const prTot=x=>x.prix!=null&&x.prix!==""&&x.nb!=null&&x.nb!==""?+x.prix*+x.nb:null,prAm=x=>{const t=prTot(x);return t!=null&&x.pec!=null&&x.pec!==""?t*+x.pec/100:null};
+function prFeries(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1,P0=new Date(Date.UTC(y,mo-1,da)),add=n=>new Date(P0.getTime()+n*864e5).toISOString().slice(0,10);
+ return[[`${y}-01-01`,"Jour de l'an"],[add(1),"Lundi de Pâques"],[`${y}-05-01`,"Fête du Travail"],[`${y}-05-08`,"Victoire 1945"],[add(39),"Ascension"],[add(50),"Lundi de Pentecôte"],[`${y}-07-14`,"Fête nationale"],[`${y}-08-15`,"Assomption"],[`${y}-11-01`,"Toussaint"],[`${y}-11-11`,"Armistice 1918"],[`${y}-12-25`,"Noël"]]}
+function prList(){P.propositions??=[];return P.propositions}
+function prSave(action,details){store.set("am.params",P);pushParams(action||"Propositions",details)}
+function prTag(v,lbl){if(!v)return"";const c=/^oui|retenu/i.test(v)?"ok":/^non|refus/i.test(v)?"no":"q";return`<span class="pr-t ${c}">${esc(lbl?lbl+" "+v:v)}</span>`}
+function propInit(){const L=prList(),ys=uniq([...L.map(x=>+String(x.ym).slice(0,4)),new Date().getFullYear(),new Date().getFullYear()+1].filter(Boolean)).sort();const sel=$("#prY"),cur=sel.value||P.prY||(ys.includes(2027)?2027:ys[0]);
+ sel.innerHTML=ys.map(y=>`<option>${y}</option>`).join("")+`<option value="+">＋ Autre année…</option>`;sel.value=String(cur);if(sel.value!==String(cur))sel.value=String(ys[0]);propRender()}
+function propRender(){const y=+$("#prY").value,by=$("#prBy").value,dec=$("#prDec").value,L=prList();
+ document.querySelectorAll(".pr-vue button").forEach(b=>b.classList.toggle("on",b.dataset.v===PR_VUE));$("#prCal").hidden=PR_VUE!=="cal";$("#prList").hidden=PR_VUE!=="list";
+ const okBy=x=>!by||(by==="autre"?prCol(x.par)==="#5f6368":norm(x.par||"")===norm(by)||by!=="Les deux"&&prCol(x.par)==="#7e57c2"),okDec=x=>!dec||(dec==="aucune"?!x.decision:x.decision===dec);
+ const Y=L.filter(x=>String(x.ym).startsWith(y+"-")),F=Y.filter(x=>okBy(x)&&okDec(x)),ret=Y.filter(x=>x.decision==="Retenu"),act=Y.filter(x=>x.decision!=="Refusé");
+ const s=(A,f)=>A.reduce((t,x)=>t+(f(x)||0),0);
+ $("#prK").innerHTML=[["Propositions "+y,int(Y.length),`Alban ${Y.filter(x=>prCol(x.par)==="#1a73e8").length} · Julie ${Y.filter(x=>prCol(x.par)==="#d81b60").length} · les deux ${Y.filter(x=>prCol(x.par)==="#7e57c2").length}`,"#4285F4"],["Retenues",int(ret.length),`${Y.filter(x=>!x.decision).length} pas encore décidée(s)`,"#34A853"],["Coût Amicale des sorties retenues",eur(s(ret,prAm)),`budget total ${eur(s(ret,prTot))}`,"#FBBC04"],["Si tout est retenu",eur(s(act,prAm)),`budget total ${eur(s(act,prTot))} (hors refusées)`,"#EA4335"]].map(([l,v,e,c])=>`<div style="--g:${c}"><small>${l}</small><b>${v}</b><em>${e}</em></div>`).join("");
+ const card=x=>{const t=prTot(x),a=prAm(x);return`<button type="button" class="pr-c${x.decision==="Retenu"?" ret":""}${x.decision==="Refusé"?" ref":""}" draggable="true" data-id="${x.id}" style="--pc:${prCol(x.par)}"><b>${x.decision==="Retenu"?"✓ ":""}${esc(x.titre||"(sans titre)")}</b><span class="m">${x.date?`📅 ${fdate(x.date)}`:""}${x.par?`<span>par ${esc(x.par)}</span>`:""}${t!=null?`<span>${eur(+x.prix)} × ${int(+x.nb)}</span>`:""}${a!=null?`<span>Amicale ${eur(a)}</span>`:""}</span>${x.details?`<span class="d">${esc(x.details)}</span>`:""}<span class="m">${prTag(x.avisA,"Alban")}${prTag(x.avisJ,"Julie")}${x.decision&&x.decision!=="Retenu"?prTag(x.decision):""}${x.transmis?'<span class="pr-t tr">Transmis au site</span>':""}</span></button>`};
+ const fe=prFeries(y),now=new Date().toISOString().slice(0,7);
+ $("#prCal").innerHTML=PR_MOIS.map((mn,i)=>{const ym=`${y}-${String(i+1).padStart(2,"0")}`,C=F.filter(x=>x.ym===ym).sort((a,b)=>(a.date||"9").localeCompare(b.date||"9")),fm=fe.filter(([d])=>d.startsWith(ym));
+  return`<div class="pr-mo${ym===now?" now":""}" data-ym="${ym}"><div class="pr-mh"><span>${mn} ${y}</span><small>${C.length?C.length+" proposition"+(C.length>1?"s":""):""}</small></div>${fm.length?`<div class="pr-fe">${fm.map(([d,n])=>`🎌 ${+d.slice(8)} ${mn.slice(0,4)}. ${esc(n)}`).join(" · ")}</div>`:""}<div class="pr-cards">${C.map(card).join("")}</div><button type="button" class="pr-add" data-ym="${ym}">＋ Proposer</button></div>`}).join("");
+ $("#prCal").querySelectorAll(".pr-c").forEach(b=>{b.onclick=()=>prOpen(L.find(x=>x.id===b.dataset.id));b.ondragstart=e=>{e.dataTransfer.setData("text/plain",b.dataset.id);e.dataTransfer.effectAllowed="move"}});
+ $("#prCal").querySelectorAll(".pr-add").forEach(b=>b.onclick=()=>prOpen(null,b.dataset.ym));
+ $("#prCal").querySelectorAll(".pr-mo").forEach(m=>{m.ondragover=e=>{e.preventDefault();m.classList.add("over")};m.ondragleave=()=>m.classList.remove("over");m.ondrop=e=>{e.preventDefault();m.classList.remove("over");const x=L.find(z=>z.id===e.dataTransfer.getData("text/plain"));if(!x||x.ym===m.dataset.ym)return;const from=x.ym;x.ym=m.dataset.ym;if(x.date&&!x.date.startsWith(x.ym))x.date="";prSave("Propositions",`« ${x.titre} » déplacé de ${from} à ${x.ym}`);toast(`« ${x.titre} » déplacé en ${PR_MOIS[+x.ym.slice(5)-1]}`);propRender()}});
+ // liste
+ const R=F.slice().sort((a,b)=>a.ym.localeCompare(b.ym)||(a.date||"9").localeCompare(b.date||"9"));
+ $("#propTab").innerHTML=`<thead><tr><th>Mois</th><th>Date</th><th>Événement</th><th>Proposé par</th><th>Prix</th><th>Pers.</th><th>Total</th><th>Pris en charge</th><th>Coût Amicale</th><th>Avis Alban</th><th>Avis Julie</th><th>Décision</th><th>Transmis</th></tr></thead><tbody>${R.map(x=>`<tr data-id="${x.id}"><td style="text-transform:capitalize">${PR_MOIS[+x.ym.slice(5)-1]}</td><td>${fdate(x.date)||""}</td><td style="text-align:left;border-left:5px solid ${prCol(x.par)}"><b style="${x.decision==="Retenu"?"color:#188038":""}">${esc(x.titre||"")}</b>${x.details?`<div class="nb">${esc(x.details)}</div>`:""}</td><td>${esc(x.par||"")}</td><td>${x.prix!=null&&x.prix!==""?eur(+x.prix):""}</td><td>${x.nb!=null&&x.nb!==""?int(+x.nb):""}</td><td>${prTot(x)!=null?eur(prTot(x)):""}</td><td>${x.pec!=null&&x.pec!==""?x.pec+" %":""}</td><td><b>${prAm(x)!=null?eur(prAm(x)):""}</b></td><td>${prTag(x.avisA)}</td><td>${prTag(x.avisJ)}</td><td>${prTag(x.decision)}</td><td>${x.transmis?"✓":""}</td></tr>`).join("")||`<tr><td colspan="13" class="gd-empty">Aucune proposition pour ce filtre.</td></tr>`}</tbody>${R.length?`<tfoot><tr><td colspan="6">Total · ${R.length} proposition${R.length>1?"s":""}</td><td>${eur(s(R,prTot))}</td><td></td><td>${eur(s(R,prAm))}</td><td colspan="4"></td></tr></tfoot>`:""}`;
+ $("#propTab").querySelectorAll("tbody tr[data-id]").forEach(tr=>tr.onclick=()=>prOpen(L.find(x=>x.id===tr.dataset.id)));
+}
+function prCalc(){const x={prix:$("#pfPx").value,nb:$("#pfN").value,pec:$("#pfPc").value},t=prTot(x),a=prAm(x);$("#pfCalc").innerHTML=`<span>Total budget : <b>${t!=null?eur(t):"—"}</b></span><span>Coût Amicale : <b>${a!=null?eur(a):"—"}</b></span><span>Reste par personne : <b>${t!=null&&x.pec!==""?eur(+x.prix*(1-(+x.pec)/100)):"—"}</b></span>`}
+function prOpen(x,ym){PR_EDIT=x?x.id:null;const y0=+$("#prY").value||new Date().getFullYear(),v=x||{ym:ym||`${y0}-01`,par:PR_WHO[LOGIN]||nomDe(LOGIN||"")};
+ $("#prDlgT").textContent=x?"Modifier la proposition":"Nouvelle proposition";$("#pfM").innerHTML=PR_MOIS.map((m,i)=>`<option value="${String(i+1).padStart(2,"0")}">${m}</option>`).join("");
+ $("#pfM").value=v.ym.slice(5,7);$("#pfY").value=v.ym.slice(0,4);$("#pfD").value=v.date||"";$("#pfT").value=v.titre||"";$("#pfP").value=v.par||"";$("#pfDet").value=v.details||"";$("#pfPx").value=v.prix??"";$("#pfN").value=v.nb??"";$("#pfPc").value=v.pec??"";$("#pfAA").value=v.avisA||"";$("#pfAJ").value=v.avisJ||"";$("#pfDec").value=v.decision||"";$("#pfTr").checked=!!v.transmis;
+ $("#pfDel").hidden=!x;$("#pfDup").hidden=!x;prCalc();$("#prDlg").showModal();setTimeout(()=>$("#pfT").focus(),30)}
+function prRead(){const n=v=>v===""?null:+v,d=$("#pfD").value;let ym=`${$("#pfY").value}-${$("#pfM").value}`;if(d&&!d.startsWith(ym))ym=d.slice(0,7);
+ return{ym,date:d,titre:$("#pfT").value.trim(),par:$("#pfP").value.trim(),details:$("#pfDet").value.trim(),prix:n($("#pfPx").value),nb:n($("#pfN").value),pec:n($("#pfPc").value),avisA:$("#pfAA").value,avisJ:$("#pfAJ").value,decision:$("#pfDec").value,transmis:$("#pfTr").checked}}
+$("#prForm").addEventListener("submit",e=>{e.preventDefault();const v=prRead();if(!v.titre)return toast("Donne un nom à la sortie");const L=prList();
+ if(PR_EDIT){const x=L.find(z=>z.id===PR_EDIT);Object.assign(x,v);prSave("Propositions","Modifiée : "+v.titre)}else{L.push({id:"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),...v});prSave("Propositions","Ajoutée : "+v.titre+" ("+v.ym+")")}
+ $("#prDlg").close();if(!String(v.ym).startsWith($("#prY").value)){P.prY=+v.ym.slice(0,4)}propInit();toast("Proposition enregistrée")});
+for(const id of["pfPx","pfN","pfPc"])$("#"+id).addEventListener("input",prCalc);
+$("#pfCancel").addEventListener("click",()=>$("#prDlg").close());
+$("#pfDel").addEventListener("click",()=>{const L=prList(),x=L.find(z=>z.id===PR_EDIT);if(!x||!confirm(`Supprimer la proposition « ${x.titre} » ?`))return;P.propositions=L.filter(z=>z!==x);prSave("Propositions","Supprimée : "+x.titre);$("#prDlg").close();propRender();toast("Proposition supprimée")});
+$("#pfDup").addEventListener("click",()=>{PR_EDIT=null;$("#prDlgT").textContent="Nouvelle proposition (copie)";$("#pfDel").hidden=true;$("#pfDup").hidden=true;$("#pfD").value="";$("#pfDec").value="";$("#pfTr").checked=false;$("#pfT").focus()});
+$("#prNew").addEventListener("click",()=>prOpen(null));
+$("#prY").addEventListener("change",()=>{if($("#prY").value==="+"){const y=prompt("Quelle année ?",String(new Date().getFullYear()+2));if(y&&/^\d{4}$/.test(y.trim())){P.prY=+y;P.propositions=prList();const s=$("#prY");s.insertAdjacentHTML("afterbegin",`<option>${+y}</option>`);s.value=String(+y)}else{$("#prY").value=String(P.prY||2027)}}else P.prY=+$("#prY").value;propRender()});
+for(const id of["prBy","prDec"])$("#"+id).addEventListener("change",propRender);
+document.querySelectorAll(".pr-vue button").forEach(b=>b.addEventListener("click",()=>{PR_VUE=b.dataset.v;try{localStorage.setItem("am.prvue",PR_VUE)}catch(e){}propRender()}));
+
 const kidSet=()=>new Set(P.kids.split(",").map(norm).filter(Boolean));
 const tranches=()=>P.ages.split(",").map(t=>t.match(/(\d+)\D+(\d+)/)).filter(Boolean).map(m=>[+m[1],+m[2]]);
 function ficheLine(n){const f=D.fiches?.[n],a=ANSD.get(n);if(!f&&!a)return"";const bits=[];
@@ -1063,8 +1157,8 @@ function csv(){const H=["N° dossier","Prestation","Modèle","État","Date","Nom
  return[H,...lastRows.map(d=>[d.n,d.libelle,d.modele,d.etat,fdate(d.date),d.nom,d.prenom,d.inscrits,String(d.total??"").replace(".",","),String(d.regle??"").replace(".",","),String(d.reste??"").replace(".",","),statut(d)[0],d.mode])].map(r=>r.map(q).join(";")).join("\n")}
 
 function refresh(){buildAns();filtersInit();dash();table();coutInit();params()}
-const TABS=["tableau-de-bord","prestations","cout-amicaliste","places","import","parametrage","historique"],TABN={"tableau-de-bord":"Tableau de bord",prestations:"Tableau des prestations","cout-amicaliste":"Coût d'un amicaliste",places:"Places Boxers",import:"Import de données",parametrage:"Paramétrage",historique:"Historique"};
-function route(){window.scrollTo(0,0);const t0=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tableau-de-bord",t=t0;if(TOKEN&&t!==route.last){logA("Consultation",TABN[t]);ping()}route.last=t;if(t==="historique")histo();if(t==="places")plInit();for(const id of TABS)$("#v-"+id).hidden=id!==t;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.t===t)&&a.setAttribute("aria-current","page"))}
+const TABS=["tableau-de-bord","prestations","cout-amicaliste","places","propositions","import","parametrage","historique"],TABN={"tableau-de-bord":"Tableau de bord",prestations:"Tableau des prestations","cout-amicaliste":"Coût d'un amicaliste",places:"Places Boxers",propositions:"Propositions",import:"Import de données",parametrage:"Paramétrage",historique:"Historique"};
+function route(){window.scrollTo(0,0);const t0=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tableau-de-bord",t=t0;if(TOKEN&&t!==route.last){logA("Consultation",TABN[t]);ping()}route.last=t;if(t==="historique")histo();if(t==="places")plInit();if(t==="propositions")propInit();for(const id of TABS)$("#v-"+id).hidden=id!==t;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.t===t)&&a.setAttribute("aria-current","page"))}
 window.addEventListener("hashchange",route);
 for(const id of["dYear","dModel","dPrest","dOld"])$("#"+id).addEventListener("change",dash);$("#dQ").addEventListener("input",dash);
 $("#dFocus").addEventListener("change",e=>{P.focus=e.target.value;store.set("am.params",P);dash()});
@@ -1216,7 +1310,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-11-30.26";
+const VERSION="2026-11-30.27";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
