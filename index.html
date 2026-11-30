@@ -424,8 +424,8 @@ html[data-vue=mobile] .pl-grid{grid-template-columns:1fr}html[data-vue=mobile] .
   <div class="ctrl"><label class="f">Prestation<select id="plPrest"></select></label><label class="chk"><input type="checkbox" id="plBebe">Les 0-3 ans n'ont pas besoin de place</label></div>
   <div class="pl-stats" id="plStats"></div>
   <details class="panel pl-in" id="plSeatsBox"><summary><b>Places obtenues</b> <span class="nb" id="plSeatsN"></span></summary>
-    <p class="nb">Une ligne par rang : <b>Tribune ; Rang ; Places</b>. Les places peuvent être une suite (<b>12-20</b>) ou une liste (<b>12, 13, 15</b>). Tu peux aussi coller directement depuis Excel (colonnes Tribune, Rang, Place, une place par ligne).</p>
-    <textarea id="plTxt" rows="6" placeholder="Tribune A ; 5 ; 12-20&#10;Tribune A ; 6 ; 12-21&#10;Tribune B ; 3 ; 1, 2, 3, 4"></textarea>
+    <p class="nb">Colle les places telles qu'elles sortent sur les billets, par exemple <b>Accès SUD BLOC F Rang 16 Place 1634</b> (une ou plusieurs par ligne ; <b>Place 1634-1640</b> marche aussi). Le côté du plan est choisi d'après l'accès. Autre format possible : une ligne par rang <b>Tribune ; Rang ; Places</b>. Les places peuvent être une suite (<b>12-20</b>) ou une liste (<b>12, 13, 15</b>). Tu peux aussi coller directement depuis Excel (colonnes Tribune, Rang, Place, une place par ligne).</p>
+    <textarea id="plTxt" rows="6" placeholder="Accès SUD BLOC F Rang 16 Place 1634&#10;Accès SUD BLOC F Rang 16 Place 1635&#10;Accès SUD BLOC F Rang 17 Place 1660-1664"></textarea>
     <div class="ctrl" style="margin-top:8px"><button type="button" id="plAdd">Ajouter ces places</button><button type="button" class="ghost" id="plRep">Remplacer toutes les places</button><button type="button" class="ghost" id="plClrSeats">Supprimer toutes les places</button></div>
     <div id="plSides"></div>
   </details>
@@ -660,7 +660,8 @@ function plPeople(l,st){const G=D.general.filter(d=>d.libelle===l&&!isRemb(d)),o
    if(st.bebe&&bebe)continue;out.push({k:k0+(seen[k0]>1?"#"+seen[k0]:""),n:d.n,fam:agentKey(d)||String(d.n),nom:p.nomP||"",prenom:p.prenomP||"",lien:p.lien||"",age:p.age,tarif:p.tarif||""})}}
  return out}
 function plSeatsSorted(st){return[...st.seats].sort((a,b)=>String(a.t).localeCompare(String(b.t),"fr",{numeric:true})||plNum(a.r)-plNum(b.r)||String(a.r).localeCompare(String(b.r))||plNum(a.n)-plNum(b.n))}
-function plParse(txt){const out=[],bad=[];
+function plParse(txt){const out=[],bad=[],SD={nord:"N",sud:"S",est:"E",ouest:"O"},num=spec=>{const r=[];for(const q of spec.replace(/\s*(?:-|–|à)\s*/g,"-").split(/[,\s]+/)){if(!q)continue;const m=q.match(/^(\d+)-(\d+)$/);if(m){const a=+m[1],b=+m[2];if(b>=a&&b-a<400)for(let i=a;i<=b;i++)r.push(String(i))}else if(/^\d+[A-Za-z]?$/.test(q))r.push(q)}return r};
+ txt=txt.replace(/acc[eè]s\s*:?\s*(nord|sud|est|ouest)[\s,;:\-–]*bloc\s*:?\s*([A-Za-z0-9]+)[\s,;:\-–]*rang\s*:?\s*([A-Za-z0-9]+)[\s,;:\-–]*places?\s*:?\s*(\d+(?:\s*(?:-|–|à|,)\s*\d+)*)/gi,(m0,acc,bl,rg,pl)=>{for(const n of num(pl))out.push({t:"Bloc "+bl.toUpperCase(),r:rg.toUpperCase(),n,acc:SD[norm(acc)]});return"\n"});
  for(const raw of txt.split(/\r?\n/)){const line=raw.trim();if(!line)continue;
   let p=line.split(/\t|;/).map(x=>x.trim()).filter(x=>x!=="");
   if(p.length<3){const m=line.match(/^(.*?)[\s,]+(?:rang|r)?\s*([A-Za-z]?\d+[A-Za-z]?)[\s,]+(?:places?|pl\.?|p)?\s*([\d\s,\-–àa]+)$/i);if(m)p=[m[1],m[2],m[3]]}
@@ -670,7 +671,7 @@ function plParse(txt){const out=[],bad=[];
   if(!nums.length){bad.push(line);continue}
   const tn=t.length<=3?"Tribune "+t:t.charAt(0).toUpperCase()+t.slice(1);for(const n of nums)out.push({t:tn,r,n})}
  return{seats:out,bad}}
-function plSideOf(st,t,i){if(st.sides[t])return st.sides[t];const s=norm(t);return/nord/.test(s)?"N":/sud/.test(s)?"S":/ouest/.test(s)?"O":/est\b/.test(s)?"E":["N","S","O","E"][i%4]}
+function plSideOf(st,t,i){if(st.sides[t])return st.sides[t];const ac=st.seats.find(s=>s.t===t&&s.acc)?.acc;if(ac)return ac;const s=norm(t);return/nord/.test(s)?"N":/sud/.test(s)?"S":/ouest/.test(s)?"O":/est\b/.test(s)?"E":["N","S","O","E"][i%4]}
 function plInit(){const sel=$("#plPrest"),libs=plPrestOptions(),cur=sel.value||P.plPrest;sel.innerHTML=libs.length?libs.map(l=>`<option>${esc(l)}</option>`).join(""):`<option value="">Importe d'abord l'export général</option>`;sel.value=libs.includes(cur)?cur:(libs[0]||"");plRender()}
 function plRender(){const l=$("#plPrest").value;if(!l){$("#plPlan").innerHTML=`<div class="gd-empty">Pas de prestation.</div>`;return}
  const st=plState(l),people=plPeople(l,st),seats=plSeatsSorted(st),seatSet=new Set(seats.map(plSeatId));
@@ -727,12 +728,12 @@ function plSvg(st,seats,occ,byK,fc,tribs){if(!seats.length)return`<div class="gd
  const IX=0,IY=0,IW=420,IH=210,P_=24,R_=26,GAP=40,pos={},labels=[];
  const sideT={N:[],S:[],O:[],E:[]};tribs.forEach((t,i)=>sideT[plSideOf(st,t,i)].push(t));
  for(const side of["N","S","O","E"]){const ts=sideT[side];if(!ts.length)continue;
-  const blocks=ts.map(t=>{const S=seats.filter(s=>s.t===t),rows=uniq(S.map(s=>String(s.r))).sort((a,b)=>plNum(a)-plNum(b)||a.localeCompare(b)),cols=uniq(S.map(s=>s.n)).sort((a,b)=>plNum(a)-plNum(b));return{t,S,rows,cols,len:cols.length*P_}});
+  const blocks=ts.map(t=>{const S=seats.filter(s=>s.t===t),rows=uniq(S.map(s=>String(s.r))).sort((a,b)=>plNum(a)-plNum(b)||a.localeCompare(b)),RS={};for(const r of rows)RS[r]=S.filter(s=>String(s.r)===r).map(s=>s.n).sort((a,b)=>plNum(a)-plNum(b));const mx=Math.max(...rows.map(r=>RS[r].length));return{t,S,rows,RS,mx,len:mx*P_}});
   const total=blocks.reduce((s,b)=>s+b.len,0)+(blocks.length-1)*GAP,horiz=side==="N"||side==="S";let start=(horiz?IW:IH)/2-total/2;
-  for(const b of blocks){for(const s of b.S){const j=b.cols.indexOf(s.n),k=b.rows.indexOf(String(s.r)),a=start+j*P_+P_/2,d=40+k*R_;
+  for(const b of blocks){for(const s of b.S){const rr=String(s.r),row=b.RS[rr],j=row.indexOf(s.n)+(b.mx-row.length)/2,k=b.rows.indexOf(rr),a=start+j*P_+P_/2,d=40+k*R_;
     pos[plSeatId(s)]=side==="N"?[IX+a,IY-d]:side==="S"?[IX+(IW-a),IY+IH+d]:side==="O"?[IX-d,IY+(IH-a)]:[IX+IW+d,IY+a]}
    const mid=start+b.len/2,far=40+(b.rows.length-1)*R_+30;
-   labels.push(side==="N"?[IX+mid,IY-far,b.t,"middle"]:side==="S"?[IX+IW-mid,IY+IH+far+10,b.t,"middle"]:side==="O"?[IX-far-6,IY+IH-mid,b.t,"end"]:[IX+IW+far+6,IY+mid,b.t,"start"]);
+   const acc=b.S.find(s=>s.acc)?.acc,bt=b.t+(acc?" · Accès "+{N:"Nord",S:"Sud",E:"Est",O:"Ouest"}[acc]:"");labels.push(side==="N"?[IX+mid,IY-far,bt,"middle"]:side==="S"?[IX+IW-mid,IY+IH+far+10,bt,"middle"]:side==="O"?[IX-far-6,IY+IH-mid,bt,"end"]:[IX+IW+far+6,IY+mid,bt,"start"]);
    b.rows.forEach((r,k)=>{const d=40+k*R_,a0=start-14;labels.push(side==="N"?[IX+a0,IY-d+4,"R"+r,"end",1]:side==="S"?[IX+IW-a0,IY+IH+d+4,"R"+r,"start",1]:side==="O"?[IX-d,IY+IH-a0+4+8,"R"+r,"middle",1]:[IX+IW+d,IY+a0-2,"R"+r,"middle",1])});
    start+=b.len+GAP}}
  const xs=Object.values(pos).map(p=>p[0]).concat(labels.map(l=>l[0]),[IX,IX+IW]),ys=Object.values(pos).map(p=>p[1]).concat(labels.map(l=>l[1]),[IY,IY+IH]);
@@ -750,7 +751,7 @@ function plSvg(st,seats,occ,byK,fc,tribs){if(!seats.length)return`<div class="gd
  <rect x="${IX+19}" y="${IY+IH/2-11}" width="8" height="22" rx="3" fill="#EA4335" opacity=".5"/><rect x="${IX+IW-27}" y="${IY+IH/2-11}" width="8" height="22" rx="3" fill="#EA4335" opacity=".5"/>
  <text x="${IX+IW/2}" y="${IY+IH-16}" text-anchor="middle" font-size="14" font-weight="800" fill="#1a73e8" opacity=".55" letter-spacing="3">PATINOIRE MÉRIADECK</text>
  ${labels.map(([x,y,t,a,sm])=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${sm?12:17}" font-weight="${sm?600:800}" fill="${sm?"#5f6368":"#202124"}">${esc(t)}</text>`).join("")}
- ${Object.entries(pos).map(([sid,[x,y]])=>{const k=occ[sid],p=k&&byK[k],n=sid.split("|")[2];return`<circle class="st${sid===sel?" sel":""}" data-s="${esc(sid)}" cx="${x}" cy="${y}" r="10.5" fill="${p?fc(p.n):"#ffffff"}" stroke="${p?"#ffffff":"#9aa0a6"}" stroke-width="${p?1.5:2}"/><text x="${x}" y="${y+3.6}" text-anchor="middle" font-size="${n.length>2?8:9.5}" font-weight="700" fill="${p?"#ffffff":"#5f6368"}" pointer-events="none">${esc(n)}</text>`}).join("")}
+ ${Object.entries(pos).map(([sid,[x,y]])=>{const k=occ[sid],p=k&&byK[k],n=sid.split("|")[2];return`<circle class="st${sid===sel?" sel":""}" data-s="${esc(sid)}" cx="${x}" cy="${y}" r="10.5" fill="${p?fc(p.n):"#ffffff"}" stroke="${p?"#ffffff":"#9aa0a6"}" stroke-width="${p?1.5:2}"/><text x="${x}" y="${y+3.6}" text-anchor="middle" font-size="${n.length>3?6.8:n.length>2?8:9.5}" font-weight="700" fill="${p?"#ffffff":"#5f6368"}" pointer-events="none">${esc(n)}</text>`}).join("")}
 </svg>`}
 async function plPdf(btn){const d=window.__pl;if(!d)return;const lbl=btn.innerHTML;btn.disabled=true;btn.textContent="Création du PDF…";
  try{const jsPDF=await libPdf(),doc=new jsPDF({orientation:"landscape",unit:"mm",format:"a4"}),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),T=pdfTxt;
@@ -1075,7 +1076,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-11-30.13";
+const VERSION="2026-11-30.14";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
