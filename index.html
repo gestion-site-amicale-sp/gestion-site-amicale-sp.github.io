@@ -774,18 +774,29 @@ function plZoneAuto(t){const s=norm(t),m=s.match(/^(sud|nord)\s*.?\s*bloc\s+([a-
  if(/sud\W*ouest/.test(s))return"SO";if(/sud\W*est/.test(s))return"SE";if(/nord\W*ouest/.test(s))return"NO";if(/nord\W*est/.test(s))return"NE";if(/^ouest$|tribune ouest|bloc ouest/.test(s))return"O";
  const b=s.match(/bloc\s+([a-g])$/);if(b)return"S-"+b[1].toUpperCase();return"X"}
 function plSideOf(st,t){const z=st.sides[t];return z&&(PLZ[z]||z==="X")?z:plZoneAuto(t)}
+function plDetail(zk,S,occ,byK,fc,sel){const z=PLZ[zk],P2=62,R2=28,rows=uniq(S.map(s=>String(s.r))).sort((a,b)=>plNum(a)-plNum(b)||a.localeCompare(b));
+ const mx=Math.max(...rows.map(r=>S.filter(s=>String(s.r)===r).length)),C=Math.min(10,mx),lines=[];
+ for(const r of rows){const row=S.filter(s=>String(s.r)===r).sort((a,b)=>plNum(a.n)-plNum(b.n));for(let i=0;i<row.length;i+=C)lines.push({r,suite:i>0,seats:row.slice(i,i+C)})}
+ const LAB=70,PAD=22,BW=LAB+C*P2+PAD*2,BH=lines.length*P2+PAD*2,W2=BW+40,ICE=46,TOP=70,bx=20,by=TOP+ICE+16,TH=by+BH+44;
+ return`<svg viewBox="0 0 ${W2} ${TH}" role="img" aria-label="Détail du bloc ${esc(z.nm)}" xmlns="http://www.w3.org/2000/svg" font-family="Roboto,Arial,sans-serif">
+ <rect width="${W2}" height="${TH}" fill="#fff"/><text x="${W2/2}" y="44" text-anchor="middle" font-size="30" font-weight="900" fill="#202124">${esc(z.nm)}</text>
+ <rect x="${bx}" y="${TOP}" width="${BW}" height="${ICE}" rx="12" fill="#e8f4fd" stroke="#8ab4f8" stroke-width="3"/><text x="${W2/2}" y="${TOP+ICE/2+7}" text-anchor="middle" font-size="18" font-weight="800" letter-spacing="5" fill="#1a73e8">CÔTÉ GLACE</text>
+ <rect x="${bx}" y="${by}" width="${BW}" height="${BH}" rx="14" fill="${z.f}" stroke="#202124" stroke-width="3"/>
+ ${lines.map((L,i)=>{const y=by+PAD+P2/2+i*P2;return`<text x="${bx+PAD+LAB/2-6}" y="${y+6}" text-anchor="middle" font-size="${L.suite?13:18}" font-weight="900" fill="#202124">${L.suite?"(suite)":"R"+esc(L.r)}</text>`+L.seats.map((s,j)=>{const sid=plSeatId(s),x=bx+PAD+LAB+P2/2+j*P2,k=occ[sid],p=k&&byK[k],n=String(s.n);return`<circle class="st${sid===sel?" sel":""}" data-s="${esc(sid)}" cx="${x}" cy="${y}" r="${R2}" fill="${p?fc(p.n):"#ffffff"}" stroke="${p?"#ffffff":"#5f6368"}" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="${n.length>3?16:19}" font-weight="800" fill="${p?"#ffffff":"#3c4043"}" pointer-events="none">${esc(n)}</text>`}).join("")}).join("")}
+ <text x="${W2/2}" y="${TH-14}" text-anchor="middle" font-size="14" fill="#5f6368">Rangs du bord de la glace vers l'extérieur${mx>C?" · rangs longs coupés par "+C:""}</text>
+</svg>`}
 function plSvg(st,seats,occ,byK,fc,tribs){if(!seats.length)return`<div class="gd-empty" style="padding:50px 20px">Saisis d'abord les places obtenues (bloc « Places obtenues » ci-dessus) pour voir le plan.</div>`;
  const pos={},used=new Set(),other=[],rot=(x,y,z)=>{if(!z.rot)return[x,y];const cx=z.x+z.w/2,cy=z.y+z.h/2,a=z.rot*Math.PI/180,dx=x-cx,dy=y-cy;return[cx+dx*Math.cos(a)-dy*Math.sin(a),cy+dx*Math.sin(a)+dy*Math.cos(a)]};let rad=10;
  const byZ={};for(const t of tribs){const z=plSideOf(st,t);if(z==="X"){other.push(t);continue}(byZ[z]??=[]).push(...seats.filter(s=>s.t===t))}
  for(const[zk,S]of Object.entries(byZ)){const z=PLZ[zk];used.add(zk);const rows=uniq(S.map(s=>String(s.r))).sort((a,b)=>plNum(a)-plNum(b)||a.localeCompare(b)),RS={};for(const r of rows)RS[r]=S.filter(s=>String(s.r)===r).sort((a,b)=>plNum(a.n)-plNum(b.n));
-  const mx=Math.max(...rows.map(r=>RS[r].length)),vert=z.in==="l"||z.in==="r",len=vert?z.h:z.w,dep=vert?z.w:z.h,p=Math.max(14,Math.min(34,(len*1.15-10)/mx,(dep-6)/rows.length));
+  const mx=Math.max(...rows.map(r=>RS[r].length)),vert=z.in==="l"||z.in==="r",len=vert?z.h:z.w,dep=vert?z.w:z.h,p=Math.min(34,(len-8)/mx,(dep-6)/rows.length);
   rows.forEach((r,k)=>{const row=RS[r],d=4+p/2+k*p;row.forEach((s,j)=>{const a=len/2+(j-(row.length-1)/2)*p;let x,y;
    if(z.in==="r"){x=z.x+z.w-d;y=z.y+a}else if(z.in==="l"){x=z.x+d;y=z.y+a}else if(z.in==="b"){x=z.x+a;y=z.y+z.h-d}else{x=z.x+a;y=z.y+d}
-   pos[plSeatId(s)]=[...rot(x,y,z),p*.48,zk]})})}
+   pos[plSeatId(s)]=[...rot(x,y,z),p*.49,zk]})})}
  let oy=1430;const oth=[];for(const t of other){const S=seats.filter(s=>s.t===t),rows=uniq(S.map(s=>String(s.r)));oth.push([40,oy+4,t+" (hors plan)"]);oy+=20;for(const r of rows){oth.push([40,oy+16,"R"+r]);S.filter(s=>String(s.r)===r).sort((a,b)=>plNum(a.n)-plNum(b.n)).forEach((s,j)=>pos[plSeatId(s)]=[90+j*24,oy+12,10.5]);oy+=26}oy+=10}
  const H=other.length?oy+10:1410,sel=PL_SEL?.k?st.a[PL_SEL.k]:null,RX=475,RY=340,RW=455,RH=910;
  const zb=k=>{const z=PLZ[k],c=[[z.x,z.y],[z.x+z.w,z.y],[z.x,z.y+z.h],[z.x+z.w,z.y+z.h]].map(([x,y])=>rot(x,y,z));for(const q of Object.values(pos))if(q[3]===k)c.push([q[0]-q[2],q[1]-q[2]-24],[q[0]+q[2],q[1]+q[2]]);return[Math.min(...c.map(q=>q[0])),Math.min(...c.map(q=>q[1])),Math.max(...c.map(q=>q[0])),Math.max(...c.map(q=>q[1]))]};
- window.__plUsed=[...used].map(k=>[k,PLZ[k].nm]);let VB=[0,0,1406,H];const ZM=PL_ZOOM??(used.size===1?[...used][0]:"mes");window.__plZ=ZM;const zk=ZM==="mes"?[...used]:ZM&&used.has(ZM)?[ZM]:[];
+ window.__plUsed=[...used].map(k=>[k,PLZ[k].nm]);let VB=[0,0,1406,H];const ZM=PL_ZOOM??(used.size===1?[...used][0]:"mes");window.__plZ=ZM;if(ZM&&ZM!=="mes"&&used.has(ZM))return plDetail(ZM,byZ[ZM],occ,byK,fc,sel);const zk=ZM==="mes"?[...used]:[];
  if(zk.length){const bs=zk.map(zb);let x0=Math.min(...bs.map(b=>b[0]))-50,y0=Math.min(...bs.map(b=>b[1]))-50,x1=Math.max(...bs.map(b=>b[2]))+50,y1=Math.max(...bs.map(b=>b[3]))+30;const w=Math.max(x1-x0,380),h=Math.max(y1-y0,300);x0-=(w-(x1-x0))/2;y0-=(h-(y1-y0))/2;VB=[x0,y0,w,h]}
  const zone=(k,z)=>{const on=used.has(k),tf=z.rot?` transform="rotate(${z.rot} ${z.x+z.w/2} ${z.y+z.h/2})"`:"",cx=z.x+z.w/2,cy=z.y+z.h/2,big=z.lb.length===1;
   return`<g${tf} opacity="${on?1:.42}"><rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="6" fill="${z.f}" stroke="${on?"#202124":"#5f6368"}" stroke-width="${on?2.5:1.2}"/>${on?"":`<text x="${cx}" y="${cy+(big?20:6)}" text-anchor="middle" font-size="${big?58:z.lb.length>6?17:30}" font-weight="900" fill="#202124">${z.lb}</text>`}</g>${on?`<text x="${cx}" y="${z.rot?(z.in==="b"?z.y-28:z.y+z.h+44):Math.min(z.y,...Object.values(pos).filter(q=>q[3]===k).map(q=>q[1]-q[2]))-10}" text-anchor="middle" font-size="22" font-weight="900" fill="#202124" stroke="#fff" stroke-width="5" paint-order="stroke">${z.lb.length===1?"Bloc "+z.lb:z.lb}</text>`:""}`};
@@ -817,8 +828,9 @@ async function plPdf(btn){const d=window.__pl;if(!d)return;const lbl=btn.innerHT
    const img=new Image(),url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(sv)],{type:"image/svg+xml"}));
    await new Promise((ok,ko)=>{img.onload=ok;img.onerror=ko;img.src=url});const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);return{u:cv.toDataURL("image/png"),w:vb.width,h:vb.height}};
   const put=(im,top)=>{const mw=W-28,mh=H-top-10,r=Math.min(mw/im.w,mh/im.h),w=im.w*r,h=im.h*r;doc.addImage(im.u,"PNG",(W-w)/2,top,w,h)};
-  const full=await snap(""),zoom=await snap("mes");plRender();
+  const full=await snap(""),zoom=await snap("mes"),dets=[];for(const [k] of (window.__plUsed||[]))dets.push(await snap(k));plRender();
   if(full&&zoom){const half=(W-34)/2,fit=(im,x)=>{const r=Math.min(half/im.w,(H-36)/im.h);doc.addImage(im.u,"PNG",x+(half-im.w*r)/2,26,im.w*r,im.h*r)};fit(full,14);fit(zoom,20+half)}else if(full)put(full,26);
+  for(const im of dets)if(im){doc.addPage();put(im,14)}
   doc.addPage();doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(32,33,36);doc.text("Liste des places par participant",14,14);
   const rows=d.people.map(p=>({p,s:d.st.a[p.k]?.split("|")})).sort((a,b)=>a.p.fam.localeCompare(b.p.fam,"fr")||String(a.p.nom).localeCompare(String(b.p.nom),"fr"));
   const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -1132,7 +1144,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-11-30.19";
+const VERSION="2026-11-30.21";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
