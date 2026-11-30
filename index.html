@@ -327,7 +327,7 @@ html[data-vue=mobile] .gd-row,html[data-vue=mobile] .gd-r2{grid-template-columns
   <p class="lede">Chaque prestation se déplie sur ses dossiers, avec les participants sous chaque dossier.</p>
   <div class="ctrl">
     <label class="f">Rechercher<input type="search" id="q" placeholder="Nom, prestation, n° de dossier"></label>
-    <label class="f">Modèle<select id="tModel"></select></label>
+    <label class="f">Regrouper par<select id="tGroup"><option value="p">Prestation</option><option value="a">Nom d'agent</option></select></label><label class="f">Modèle<select id="tModel"></select></label>
     <label class="f">État<select id="tEtat"></select></label>
     <label class="chk"><input type="checkbox" id="tReste">Seulement avec un reste</label>
     <button class="ghost" id="copyCsv" type="button">Copier en CSV</button>
@@ -553,16 +553,18 @@ function table(){
  const parts={};for(const p of D.participant)(parts[p.n]??=[]).push(p);
  const G=D.general.filter(d=>(!m||d.modele===m)&&(!e||d.etat===e)&&(!r||d.reste>0)&&(!q||norm([d.n,d.nom,d.prenom,d.libelle,...(parts[d.n]||[]).map(p=>p.nomP+" "+p.prenomP)].join(" ")).includes(q)));
  lastRows=G;
- const by={};for(const d of G)(by[d.libelle||"—"]??={l:d.libelle||"—",m:d.modele,c:d.categorie,a:[]}).a.push(d);
- const L=Object.values(by).sort((a,b)=>(b.a.map(d=>d.date).sort().pop()||"").localeCompare(a.a.map(d=>d.date).sort().pop()||""));
+ const AG=$("#tGroup").value==="a",by={};
+ for(const d of G){if(AG){const k=agentKey(d)||"—";(by[k]??={l:k,m:"Agent",c:"",a:[],agent:true}).a.push(d)}else(by[d.libelle||"—"]??={l:d.libelle||"—",m:d.modele,c:d.categorie,a:[]}).a.push(d)}
+ if(AG)for(const g of Object.values(by)){const np=new Set(g.a.map(d=>d.libelle)).size;g.c=np+" prestation"+(np>1?"s":"")}
+ const L=Object.values(by).sort(AG?(a,b)=>a.l.localeCompare(b.l,"fr"):(a,b)=>(b.a.map(d=>d.date).sort().pop()||"").localeCompare(a.a.map(d=>d.date).sort().pop()||""));
  const s=(a,k)=>a.reduce((x,d)=>x+(+d[k]||0),0);
  GROUPS=L;
  $("#plist").innerHTML=L.length?L.map((g,gi)=>{const t=s(g.a,"total"),o=s(g.a,"reste"),ins=s(g.a,"inscrits");
-  const body=g.a.sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr")).map(d=>{const st=statut(d);const pp=(parts[d.n]||(D.fiches?.[d.n]?.participants||[]).map(fp=>({nomP:fp.nom,prenomP:"",lien:"",age:null,tarif:"",montant:fp.total}))).sort((a,b)=>({OD:0}[a.lien]??1)-({OD:0}[b.lien]??1));
-   return`<tr class="${d.reste>0&&isOld(d)&&!isRemb(d)?"old":""}"><td>${esc(d.n)}</td><td><b>${esc(d.nom)} ${esc(d.prenom)}</b></td><td>${esc(d.etat)}</td><td style="white-space:nowrap">${fdate(d.date)}</td><td class="num">${int(d.inscrits)}</td><td class="num">${eur(d.total)}</td><td class="num">${eur(d.regle)}</td><td class="num">${d.reste?`<b>${eur(d.reste)}</b>`:eur(0)}</td><td><span class="tag ${st[1]}">${st[0]}</span></td><td>${esc(d.mode||"")}</td></tr>`+ficheLine(d.n)+pp.map(p=>`<tr class="pp"><td></td><td>${esc(p.nomP)} ${esc(p.prenomP)}</td><td>${esc(p.lien)}</td><td>${p.age!=null?esc(p.age)+" ans":""}</td><td colspan="3">${esc(p.tarif||"")}</td><td class="num">${p.montant?eur(p.montant):""}</td><td colspan="2"></td></tr>`).join("")}).join("");
-  return`<details class="prest"><summary><span class="nm">${esc(g.l)}<small>${esc([g.m,g.c].filter(Boolean).join(" · "))}</small></span><span class="m">${int(g.a.length)}<small>dossiers</small></span><span class="m x">${int(ins)}<small>inscrits</small></span><span class="m x">${eur(t)}<small>total</small></span><span class="m x">${eur(t-o)}<small>réglé</small></span><span class="m">${o>0?`<span class="tag s-bad">${eur(o)}</span>`:`<span class="tag s-ok">soldé</span>`}<small>reste</small></span></summary><div class="in"><div class="pexp"><button type="button" class="pdfBtn" data-g="${gi}"><span aria-hidden="true">📄</span> Exporter en PDF</button><span class="nb">${int(g.a.length)} dossier${g.a.length>1?"s":""} selon les filtres en cours, avec la répartition affichée ci-dessous et les participants.</span></div><div class="piv" data-g="${gi}"></div><div class="scroll"><table><thead><tr><th>N°</th><th>Agent · participants</th><th>État · lien</th><th>Date · âge</th><th class="num">Inscrits</th><th class="num">Total</th><th class="num">Réglé</th><th class="num">Reste</th><th>Statut</th><th>Règlement</th></tr></thead><tbody>${body}</tbody></table></div></div></details>`}).join(""):`<div class="empty">Aucun dossier ne correspond. Modifie la recherche ou les filtres.</div>`;
+  const body=g.a.sort(g.agent?(a,b)=>String(b.date||"").localeCompare(String(a.date||"")):(a,b)=>String(a.nom).localeCompare(String(b.nom),"fr")).map(d=>{const st=statut(d);const pp=(parts[d.n]||(D.fiches?.[d.n]?.participants||[]).map(fp=>({nomP:fp.nom,prenomP:"",lien:"",age:null,tarif:"",montant:fp.total}))).sort((a,b)=>({OD:0}[a.lien]??1)-({OD:0}[b.lien]??1));
+   return`<tr class="${d.reste>0&&isOld(d)&&!isRemb(d)?"old":""}"><td>${esc(d.n)}</td><td><b>${g.agent?esc(d.libelle):esc(d.nom)+" "+esc(d.prenom)}</b></td><td>${esc(d.etat)}</td><td style="white-space:nowrap">${fdate(d.date)}</td><td class="num">${int(d.inscrits)}</td><td class="num">${eur(d.total)}</td><td class="num">${eur(d.regle)}</td><td class="num">${d.reste?`<b>${eur(d.reste)}</b>`:eur(0)}</td><td><span class="tag ${st[1]}">${st[0]}</span></td><td>${esc(d.mode||"")}</td></tr>`+ficheLine(d.n)+pp.map(p=>`<tr class="pp"><td></td><td>${esc(p.nomP)} ${esc(p.prenomP)}</td><td>${esc(p.lien)}</td><td>${p.age!=null?esc(p.age)+" ans":""}</td><td colspan="3">${esc(p.tarif||"")}</td><td class="num">${p.montant?eur(p.montant):""}</td><td colspan="2"></td></tr>`).join("")}).join("");
+  return`<details class="prest"><summary><span class="nm">${esc(g.l)}<small>${esc([g.m,g.c].filter(Boolean).join(" · "))}</small></span><span class="m">${int(g.a.length)}<small>dossiers</small></span><span class="m x">${int(ins)}<small>inscrits</small></span><span class="m x">${eur(t)}<small>total</small></span><span class="m x">${eur(t-o)}<small>réglé</small></span><span class="m">${o>0?`<span class="tag s-bad">${eur(o)}</span>`:`<span class="tag s-ok">soldé</span>`}<small>reste</small></span></summary><div class="in"><div class="pexp"><button type="button" class="pdfBtn" data-g="${gi}"><span aria-hidden="true">📄</span> Exporter en PDF</button><span class="nb">${int(g.a.length)} dossier${g.a.length>1?"s":""} selon les filtres en cours${g.agent?", avec les participants":", avec la répartition affichée ci-dessous et les participants"}.</span></div>${g.agent?"":`<div class="piv" data-g="${gi}"></div>`}<div class="scroll"><table><thead><tr><th>N°</th><th>${g.agent?"Prestation":"Agent"} · participants</th><th>État · lien</th><th>Date · âge</th><th class="num">Inscrits</th><th class="num">Total</th><th class="num">Réglé</th><th class="num">Reste</th><th>Statut</th><th>Règlement</th></tr></thead><tbody>${body}</tbody></table></div></div></details>`}).join(""):`<div class="empty">Aucun dossier ne correspond. Modifie la recherche ou les filtres.</div>`;
  document.querySelectorAll("#plist .piv").forEach(pivot);
- document.querySelectorAll("#plist details.prest").forEach((d,i)=>d.addEventListener("toggle",()=>{if(d.open)logA("Ouverture prestation",GROUPS[i]?.l)}));
+ document.querySelectorAll("#plist details.prest").forEach((d,i)=>d.addEventListener("toggle",()=>{if(d.open)logA(GROUPS[i]?.agent?"Ouverture agent":"Ouverture prestation",GROUPS[i]?.l)}));
 }
 
 const pdfTxt=v=>String(v??"").replace(/[  ]/g," ").replace(/[’]/g,"'").replace(/[^\x00-\xffŒœ€…–—•]/g,"");
@@ -591,19 +593,19 @@ async function exportPdf(gi,btn){const g=GROUPS[gi];if(!g)return;const lbl=btn.i
   // dossiers
   doc.setFont("helvetica","bold");doc.setFontSize(11.5);doc.setTextColor(...INK);doc.text("Dossiers et participants",14,y);y+=2;
   const parts={};for(const p of D.participant)(parts[p.n]??=[]).push(p);const body=[];
-  for(const d of [...g.a].sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr"))){const st=statut(d);
-   body.push({k:"d",st:st[1],old:d.reste>0&&isOld(d)&&!isRemb(d),c:[d.n,`${d.nom||""} ${d.prenom||""}`,d.etat||"",fdate(d.date),int(d.inscrits),eur(d.total),eur(d.regle),eur(d.reste),st[0],d.mode||""].map(T)});
+  for(const d of [...g.a].sort(g.agent?(a,b)=>String(b.date||"").localeCompare(String(a.date||"")):(a,b)=>String(a.nom).localeCompare(String(b.nom),"fr"))){const st=statut(d);
+   body.push({k:"d",st:st[1],old:d.reste>0&&isOld(d)&&!isRemb(d),c:[d.n,g.agent?d.libelle||"":`${d.nom||""} ${d.prenom||""}`,d.etat||"",fdate(d.date),int(d.inscrits),eur(d.total),eur(d.regle),eur(d.reste),st[0],d.mode||""].map(T)});
    const pp=(parts[d.n]||(D.fiches?.[d.n]?.participants||[]).map(fp=>({nomP:fp.nom,prenomP:"",lien:"",age:null,tarif:"",montant:fp.total}))).sort((a,b)=>({OD:0}[a.lien]??1)-({OD:0}[b.lien]??1));
    for(const p of pp)body.push({k:"p",c:["","   "+T(`${p.nomP||""} ${p.prenomP||""}`),T(p.lien||""),p.age!=null&&p.age!==""?T(p.age+" ans"):"",{content:T(p.tarif||""),colSpan:3,styles:{halign:"left"}},p.montant?T(eur(p.montant)):"","",""]});
    const fl=ficheLine(d.n);if(fl){const tmp=document.createElement("tbody");tmp.innerHTML=fl;const tx=tmp.textContent.trim();if(tx)body.push({k:"f",c:["",{content:T(tx),colSpan:9}]})}}
   const stc={"s-ok":GR,"s-mid":[242,153,0],"s-bad":RD,"s-pay":[242,153,0],"s-free":MU};
-  doc.autoTable({startY:y,head:[["N°","Agent · participants","État · lien","Date · âge","Inscrits","Total","Réglé","Reste","Statut","Règlement"]],body:body.map(r=>r.c),
+  doc.autoTable({startY:y,head:[[ "N°",g.agent?"Prestation · participants":"Agent · participants","État · lien","Date · âge","Inscrits","Total","Réglé","Reste","Statut","Règlement"]],body:body.map(r=>r.c),
    showFoot:"lastPage",showHead:"everyPage",foot:[["","Total · "+int(g.a.length)+" dossiers","","",int(ins),T(eur(t)),T(eur(reg)),T(eur(o)),"",""]],theme:"grid",styles:base,headStyles:head,footStyles:{fillColor:[241,243,244],textColor:INK,fontStyle:"bold",halign:"right"},
    columnStyles:{0:{halign:"center",cellWidth:16},1:{cellWidth:62},3:{halign:"center",cellWidth:24},4:{halign:"right",cellWidth:16},5:{halign:"right",cellWidth:22},6:{halign:"right",cellWidth:22},7:{halign:"right",cellWidth:22},8:{halign:"center",cellWidth:22}},margin:{left:14,right:14,bottom:14},
    didParseCell:h=>{if(h.section!=="body")return;const r=body[h.row.index];if(r.k==="d"){h.cell.styles.fontStyle=h.column.index===1||h.column.index===7&&r.c[7]!==T(eur(0))?"bold":"normal";if(h.column.index===8){h.cell.styles.textColor=stc[r.st]||MU;h.cell.styles.fontStyle="bold"}if(h.column.index===7&&r.c[7]!==T(eur(0)))h.cell.styles.textColor=RD;if(r.old&&h.column.index===0){h.cell.styles.fillColor=[252,232,230]}}else{h.cell.styles.textColor=MU;h.cell.styles.fontSize=7.8;h.cell.styles.fillColor=[248,249,250];if(r.k==="f")h.cell.styles.fontStyle="italic"}}});
   const n=doc.internal.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(...MU);doc.text(T("Gestion Site Amicale SP · "+g.l),14,H-6);doc.text(`Page ${i} / ${n}`,W-14,H-6,{align:"right"})}
-  const fn=(norm(g.l).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"prestation")+"_"+new Date().toISOString().slice(0,10)+".pdf";
-  doc.save(fn);logA("Export PDF",g.l);toast("PDF téléchargé : "+fn)}
+  const fn=(g.agent?"agent-":"")+(norm(g.l).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"prestation")+"_"+new Date().toISOString().slice(0,10)+".pdf";
+  doc.save(fn);logA("Export PDF",(g.agent?"Agent : ":"")+g.l);toast("PDF téléchargé : "+fn)}
  catch(e){console.error(e);toast("Impossible de créer le PDF (connexion internet ?)")}finally{btn.disabled=false;btn.innerHTML=lbl}}
 $("#plist").addEventListener("click",e=>{const b=e.target.closest(".pdfBtn");if(b){e.preventDefault();exportPdf(+b.dataset.g,b)}});
 const kidSet=()=>new Set(P.kids.split(",").map(norm).filter(Boolean));
@@ -746,7 +748,7 @@ function route(){window.scrollTo(0,0);const t0=TABS.includes(location.hash.slice
 window.addEventListener("hashchange",route);
 for(const id of["dYear","dModel","dPrest","dOld"])$("#"+id).addEventListener("change",dash);$("#dQ").addEventListener("input",dash);
 $("#dFocus").addEventListener("change",e=>{P.focus=e.target.value;store.set("am.params",P);dash()});
-for(const id of["q","tModel","tEtat","tReste"])$("#"+id).addEventListener("input",table);
+for(const id of["q","tModel","tEtat","tReste","tGroup"])$("#"+id).addEventListener("input",table);try{const gv=localStorage.getItem("am.tgroup");if(gv)$("#tGroup").value=gv}catch(e){}$("#tGroup").addEventListener("change",()=>{try{localStorage.setItem("am.tgroup",$("#tGroup").value)}catch(e){}});
 $("#copyCsv").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(csv());logA("Copie CSV",`${lastRows.length} dossiers`);toast(`${lastRows.length} dossiers copiés, à coller dans Excel ou Sheets`)}catch(e){toast("Copie refusée par le navigateur")}});
 const take=(fl,kind)=>{const a=[...fl];if(!a.length)return;kind==="pdf"?readPdfs(a.filter(f=>/\.pdf$/i.test(f.name))):readFile(a[0],kind)};
 for(const z of document.querySelectorAll(".drop")){const kind=z.dataset.kind,inp=z.querySelector("input");
@@ -894,7 +896,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-11-30.11";
+const VERSION="2026-11-30.12";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
