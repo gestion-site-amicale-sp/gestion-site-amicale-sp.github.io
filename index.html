@@ -138,7 +138,7 @@ td.warn{color:var(--bad);font-weight:800}
 .ag tbody tr:nth-child(4n+3) td{background:light-dark(#e1f5fe,#14303d);color:light-dark(#0277bd,#81d4fa)}
 .ag tbody tr:nth-child(4n+4) td{background:light-dark(#ede7f6,#271d38);color:light-dark(#6a1b9a,#ce93d8)}
 .ag td{font-weight:700}
-.gate{position:fixed;inset:0;z-index:20;background:light-dark(#dce6f2,#0d1520);display:grid;place-items:center;padding:16px}
+.pop{position:fixed;inset:0;z-index:30;background:rgba(15,30,55,.55);display:grid;place-items:center;padding:16px}.pop-box{background:#fff;color:#1f3864;border-radius:18px;padding:22px 24px;width:min(100%,520px);max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);border-top:6px solid #7b3fb0}.pop-head{display:flex;gap:10px;align-items:center;margin-bottom:8px}.pop-head h2{margin:0;font-size:21px;color:#5b2a91}.pop-ic{font-size:26px}.pop-msg{white-space:pre-wrap;font-size:15.5px;line-height:1.5;margin:6px 0}.pop-base{margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:#e8f1ff;border:1px solid #bcd3f5;font-size:14.5px}.pop-base.vieux{background:#fff1cc;border-color:#f0c75e;color:#6b4500}.pop-base b{font-size:15.5px}.pop-act{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}.btn-imp{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:10px;border:1.5px solid #e07b00;color:#a35a00;font-weight:800;text-decoration:none;background:#fff7ec}#anTxt{width:100%;box-sizing:border-box;min-height:110px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;resize:vertical}.gate{position:fixed;inset:0;z-index:20;background:light-dark(#dce6f2,#0d1520);display:grid;place-items:center;padding:16px}
 .gate[hidden],label[hidden],button[hidden]{display:none}
 .gate form{background:var(--bg);border:1.5px solid light-dark(#1f3864,#3d5f99);border-radius:12px;padding:24px;width:min(100%,380px);display:grid;gap:12px}
 .gate h2{color:light-dark(#1f3864,#a9c1e8);margin:0}
@@ -331,6 +331,11 @@ table.dt tbody tr:hover td{background:color-mix(in srgb,#1f5fbf 6%,var(--bg))}
     <label class="f">Liens comptés comme enfants<input type="text" id="pKids"></label>
     <label class="chk"><input type="checkbox" id="pZero">Masquer les prestations à 0 € dans le graphique</label>
   </div>
+  <div class="panel" id="pAnnonce" hidden style="margin-bottom:20px;border-top:5px solid #7b3fb0"><h3>Notifications de mise à jour (pop-up)</h3><p class="nb" style="margin-top:-6px">Le message s'affiche en pop-up une seule fois à chaque profil, juste après sa connexion. La pop-up indique aussi de quand date la base de données, avec un bouton pour aller la mettre à jour.</p>
+   <div id="anCur" style="margin-bottom:12px"></div>
+   <div class="ctrl" style="display:grid;gap:10px"><label class="f">Titre<input type="text" id="anTit" maxlength="120" placeholder="ex. Nouvelle version du site"></label><label class="f">Message<textarea id="anTxt" maxlength="3000" placeholder="ex. Nouveauté : l'onglet Coût d'un amicaliste. Pensez à réimporter les exports du mois."></textarea></label></div>
+   <div class="ctrl" style="margin-top:10px"><label class="f">Rappeler la date de la base à chaque connexion si elle a plus de (jours, 0 = jamais)<input type="number" id="anJours" min="0" step="1" style="width:8em"></label></div>
+   <div class="ctrl" style="margin-top:10px"><button type="button" id="anPub">Publier pour tous les profils</button><button type="button" class="ghost" id="anPrev">Aperçu</button><button type="button" class="ghost" id="anDel">Retirer la notification</button></div></div>
   <div class="panel" id="pProfils" style="margin-bottom:20px"><h3>Profils</h3><p class="nb" id="prInfo" style="margin-top:-6px">Chargement…</p>
    <div class="scroll"><table class="dt" id="prTab"></table></div>
    <form id="prAdd" class="ctrl" hidden style="margin-top:12px"><label class="f">Nouveau login<input type="text" id="prLogin" placeholder="ex. martin.p" autocomplete="off" required pattern="[a-z0-9][a-z0-9._\-]{2,39}" title="3 à 40 caractères : minuscules, chiffres, point, tiret"></label><label class="f">Surnom<input type="text" id="prSurnom" maxlength="24" autocomplete="off" placeholder="ex. Pierrot"></label><button type="submit" style="align-self:end">Ajouter le profil</button></form>
@@ -369,6 +374,12 @@ table.dt tbody tr:hover td{background:color-mix(in srgb,#1f5fbf 6%,var(--bg))}
 </div>
 <div class="upd" id="upd" hidden>Une nouvelle version du site est disponible. <button type="button" id="updBtn">Recharger</button></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="pop" id="annPop" hidden role="dialog" aria-modal="true" aria-labelledby="annT"><div class="pop-box">
+ <div class="pop-head"><span class="pop-ic" aria-hidden="true">🔔</span><h2 id="annT">Notification</h2></div>
+ <div id="annMsgBox"><p id="annMsg" class="pop-msg"></p><p class="nb" id="annMeta"></p></div>
+ <div class="pop-base" id="annBase"></div>
+ <div class="pop-act"><a href="#import" class="btn-imp" id="annImp">Mettre à jour la base</a><button type="button" id="annOk">J'ai compris</button></div>
+</div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
@@ -377,7 +388,7 @@ table.dt tbody tr:hover td{background:color-mix(in srgb,#1f5fbf 6%,var(--bg))}
 const COLS={
  general:[["n","N° dossier","nombre",1,""],["modele","Modèle","texte",1,""],["categorie","Catégorie","texte",0,""],["code","Code court prestation","texte",0,""],["libelle","Libellé prestation","texte",1,"Prestation"],["etat","Etat dossier","texte",1,"État dossier"],["date","Date dossier","date",1,""],["nom","Nom OD","texte",1,""],["prenom","Prénom OD","texte",1,""],["quantite","Quantite du dossier","nombre",0,"Quantité"],["inscrits","Nombre d'inscrits","nombre",1,"Inscrits"],["partOD","Part OD","nombre",0,""],["partCE","Part CE","nombre",0,""],["total","Montant total","nombre",1,""],["reste","Reste à payer","nombre",1,""],["regle","Montant réglé","nombre",1,"Réglé"],["mode","Mode de règlement","texte",0,""],["dateVal","Date de validation du dossier","date",0,""]],
  participant:[["n","N° dossier","nombre",1,""],["libelle","Libellé prestation","texte",1,""],["etat","Etat dossier","texte",0,""],["nomOD","Nom OD","texte",0,""],["prenomOD","Prénom OD","texte",0,""],["nomP","Nom participant","texte",1,""],["prenomP","Prénom participant","texte",1,""],["naissance","Date de naissance participant","date",0,""],["lien","Lien participant","texte",1,""],["age","Age participant","nombre",0,"Âge"],["tarif","Tarif/Article","texte",0,"Tarif"],["quantite","Quantité","nombre",0,""],["montant","Montant total","nombre",0,""]]};
-const DEF={cols:COLS,old:30,min:0.01,remb:"REMBOURSEMENT",zero:true,ages:"0-5, 6-10, 11-14, 15-18",kids:"Enfant",views:{},couts:{},tarifs:null,reglesV3:[["P'ti Déj - Ménage 2026",2],["Repas - Manœuvres",8],["Repas - Manoeuvres",8],["P'ti Déj",8]]};
+const DEF={cols:COLS,old:30,min:0.01,remb:"REMBOURSEMENT",zero:true,ages:"0-5, 6-10, 11-14, 15-18",kids:"Enfant",views:{},couts:{},tarifs:null,rappelBase:15,reglesV3:[["P'ti Déj - Ménage 2026",2],["Repas - Manœuvres",8],["Repas - Manoeuvres",8],["P'ti Déj",8]]};
 const LBL={general:"Export général des dossiers",participant:"Export général par participant"};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -624,7 +635,7 @@ function gate(mode,msg,cls){gateMode=mode;$("#gate").hidden=false;$("#gL1").hidd
  $("#gBtn").textContent=mode==="login"?"Se connecter":"Enregistrer le mot de passe";const g=$("#gMsg");g.textContent=msg||"";g.className="msg "+(cls||"e");(mode==="change"?$("#gPass"):mode==="define"?$("#gNew"):$("#gLogin")).focus()}
 async function load(){sync("Chargement…");try{const r=await rpc("amicale_lire",{p_token:TOKEN});if(r.erreur){TOKEN=null;store.set("am.token",null);store.set("am.data",null);gate("login","Ta session a expiré, reconnecte-toi.");return}
  LOGIN=r.login;showMe();$("#whoName").textContent="Connecté : "+nomDe(LOGIN);$("#gate").hidden=true;
- if(r.parametres)P=Object.assign(structuredClone(DEF),r.parametres,{views:r.parametres.views||{}});store.set("am.params",P);params();majNoms();loadProfils();
+ if(r.parametres)P=Object.assign(structuredClone(DEF),r.parametres,{views:r.parametres.views||{}});store.set("am.params",P);params();majNoms();loadProfils();checkAnnonce();
  D=r.contenu&&r.contenu.general?r.contenu:{general:[],participant:[],reponses:[],fiches:{},source:{}};D.reponses=D.reponses||[];D.fiches=D.fiches||{};D.participant=D.participant||[];
  if(r.maj)D.source={...D.source,maj:r.maj,par:r.par};store.set("am.data",D);
  sync(r.maj?`Données du ${new Date(r.maj).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})} par ${r.par}`:"Aucune donnée en ligne : importe les exports","");
@@ -663,7 +674,7 @@ $("#delGo").addEventListener("click",async()=>{$("#delGo").disabled=true;try{con
  D={general:[],participant:[],reponses:[],fiches:{},source:{}};store.set("am.data",D);refresh();$("#preview").innerHTML="";["#rGeneral","#rParticipant","#rPdf"].forEach(x=>$(x).innerHTML="");$("#delStep1").hidden=false;$("#delStep2").hidden=true;sync("Toutes les données ont été supprimées","var(--bad)");toast("Toutes les données ont été supprimées")}catch(e){toast("Suppression impossible : "+e.message);$("#delGo").disabled=false}});
 const IDLE=5*60*1000;var lastAct=Date.now();
 for(const ev of["mousemove","mousedown","keydown","scroll","touchstart","wheel"])addEventListener(ev,()=>{lastAct=Date.now()},{passive:true,capture:true});
-function finSession(msg){TOKEN=null;store.set("am.token",null);store.set("am.data",null);D={general:[],participant:[],reponses:[],fiches:{},source:{}};refresh();$("#whoName").textContent="";$("#meBox").hidden=true;sync("");gate("login",msg,"e")}
+function finSession(msg){$("#annPop").hidden=true;try{sessionStorage.removeItem("am.rappel")}catch(e){}TOKEN=null;store.set("am.token",null);store.set("am.data",null);D={general:[],participant:[],reponses:[],fiches:{},source:{}};refresh();$("#whoName").textContent="";$("#meBox").hidden=true;sync("");gate("login",msg,"e")}
 async function checkIdle(){if(!TOKEN)return;if(Date.now()-lastAct>=IDLE){const t=TOKEN;finSession("Tu as été déconnecté après 5 minutes sans activité.");try{await rpc("amicale_fin_inactivite",{p_token:t})}catch(e){}}}
 setInterval(checkIdle,10000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkIdle()});
 function regle(l){return(P.reglesV3||DEF.reglesV3).find(([m])=>norm(l).includes(norm(m)))}
@@ -723,7 +734,24 @@ function renderProfils(){const t=$("#prTab");if(!t||!PROFILS)return;
   q(".prReinit")?.addEventListener("click",async()=>{if(!confirm("Réinitialiser le mot de passe de "+l+" ?\nSa session sera fermée et il choisira un nouveau mot de passe à sa prochaine connexion."))return;if(await profilAct("reinit",l))toast("Mot de passe de "+l+" réinitialisé")});
   q(".prDel")?.addEventListener("click",async()=>{if(!confirm("Supprimer définitivement le profil "+l+" ?\nIl ne pourra plus se connecter. L'historique de ses actions est gardé."))return;if(await profilAct("supprimer",l))toast("Profil "+l+" supprimé")})})}
 $("#prAdd").addEventListener("submit",async e=>{e.preventDefault();const l=$("#prLogin").value.trim().toLowerCase(),v=$("#prSurnom").value.trim();if(await profilAct("ajouter",l,v||null)){$("#prLogin").value="";$("#prSurnom").value="";toast("Profil "+l+" ajouté")}});
-addEventListener("hashchange",()=>{if(location.hash==="#parametrage")loadProfils()});
+addEventListener("hashchange",()=>{if(location.hash==="#parametrage"){loadProfils();loadAnnonce()}});
+let ANN=null;
+const joursDepuis=t=>t?Math.floor((Date.now()-new Date(t))/864e5):null;
+function baseHtml(r){if(!r.base_maj)return{h:"<b>Base de données vide.</b><br>Importe les exports pour la remplir.",vieux:true};const j=joursDepuis(r.base_maj),seuil=+(P.rappelBase??15),vieux=seuil>0&&j>=seuil;return{h:`🗂️ Base de données mise à jour le <b>${new Date(r.base_maj).toLocaleString("fr-FR",{dateStyle:"long",timeStyle:"short"})}</b>${r.base_par?" par "+esc(r.base_par):""}<br>${j===0?"Aujourd'hui":"Il y a "+j+" jour"+(j>1?"s":"")}.${vieux?" <b>Pense à la renouveler</b> : importe les derniers exports dans « Import de données ».":""}`,vieux,j}}
+function showPop(r,annonce,apercu){const b=baseHtml(r);$("#annMsgBox").hidden=!annonce;if(annonce){$("#annT").textContent=annonce.titre;$("#annMsg").textContent=annonce.message;$("#annMeta").textContent=apercu?"Aperçu : ce que verront les profils":"Publiée le "+new Date(annonce.cree_le).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})+(annonce.par?" par "+annonce.par:"")}else $("#annT").textContent="Base de données à renouveler";
+ $("#annBase").innerHTML=b.h;$("#annBase").classList.toggle("vieux",!!b.vieux);$("#annPop").dataset.apercu=apercu?"1":"";$("#annPop").dataset.vu=annonce&&!apercu?"1":"";$("#annPop").hidden=false;$("#annOk").focus()}
+async function checkAnnonce(){if(!TOKEN)return;try{const r=await rpc("amicale_annonce",{p_token:TOKEN,p_action:"lire"});if(r.erreur)return;ANN=r;renderAnnonce();
+ const b=baseHtml(r);if(r.a_voir)showPop(r,r.annonce);else if(b.vieux&&!sessionStorage.getItem("am.rappel")){sessionStorage.setItem("am.rappel","1");showPop(r,null)}}catch(e){}}
+async function loadAnnonce(){if(!TOKEN)return;try{const r=await rpc("amicale_annonce",{p_token:TOKEN,p_action:"lire"});if(!r.erreur){ANN=r;renderAnnonce()}}catch(e){}}
+function renderAnnonce(){const box=$("#pAnnonce");if(!box||!ANN)return;box.hidden=!ANN.admin;if(!ANN.admin)return;$("#anJours").value=P.rappelBase??15;
+ const a=ANN.annonce;$("#anCur").innerHTML=a?`<div class="nb" style="margin:0 0 6px">Notification en cours, publiée le ${new Date(a.cree_le).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})} : <b>${esc(a.titre)}</b></div><div>${(ANN.vues||[]).map(v=>`<span class="pill ${v.vu?"ok":"wait"}" style="margin:0 6px 6px 0">${esc(v.surnom||v.login)} · ${v.vu?"vue":"pas encore vue"}</span>`).join("")}</div>`:`<div class="nb">Aucune notification en cours.</div>`}
+$("#annOk").addEventListener("click",()=>{const p=$("#annPop");p.hidden=true;if(p.dataset.vu)rpc("amicale_annonce",{p_token:TOKEN,p_action:"vu"}).catch(()=>{})});
+$("#annImp").addEventListener("click",()=>{$("#annOk").click()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#annPop").hidden)$("#annOk").click()});
+$("#anPrev").addEventListener("click",()=>{const t=$("#anTit").value.trim(),m=$("#anTxt").value.trim();showPop(ANN||{},t||m?{titre:t||"(sans titre)",message:m}:null,true)});
+$("#anPub").addEventListener("click",async()=>{const t=$("#anTit").value.trim(),m=$("#anTxt").value.trim();if(!t||!m)return toast("Mets un titre et un message");if(!confirm("Publier cette notification ? Elle s'affichera une fois à chaque profil à sa prochaine connexion."))return;const r=await rpc("amicale_annonce",{p_token:TOKEN,p_action:"publier",p_titre:t,p_message:m}).catch(()=>({erreur:"Hors ligne"}));if(r.erreur)return toast(r.erreur);$("#anTit").value="";$("#anTxt").value="";toast("Notification publiée pour tous les profils");loadAnnonce()});
+$("#anDel").addEventListener("click",async()=>{if(!ANN?.annonce)return toast("Aucune notification en cours");if(!confirm("Retirer la notification en cours ?"))return;const r=await rpc("amicale_annonce",{p_token:TOKEN,p_action:"retirer"}).catch(()=>({erreur:"Hors ligne"}));if(r.erreur)return toast(r.erreur);toast("Notification retirée");loadAnnonce()});
+$("#anJours").addEventListener("change",()=>{P.rappelBase=Math.max(0,Math.round(+$("#anJours").value||0));store.set("am.params",P);pushParams("Paramétrage","Rappel de la base : "+P.rappelBase+" jours");toast("Rappel enregistré")});
 $("#cTarifs").addEventListener("click",()=>setTimeout(()=>$("#pTarifsBox").scrollIntoView({behavior:"smooth"}),80));
 $("#pTarQ").addEventListener("input",()=>{const q=norm($("#pTarQ").value);document.querySelectorAll("#pCouts tbody tr[data-q]").forEach(tr=>tr.hidden=!!q&&!tr.dataset.q.includes(q))});
 $("#pTarReset").addEventListener("click",()=>{document.querySelectorAll("#pCouts tbody tr").forEach(tr=>{const a=tr.querySelector(".tAm"),g=tr.querySelector(".tAg");if(!a)return;const r=regle(a.dataset.l);a.value=r?r[1]:"";g.value=r?0:""});toast("Valeurs de départ remises : clique sur Enregistrer les paramètres")});
@@ -734,7 +762,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-11-30.7";
+const VERSION="2026-11-30.8";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
