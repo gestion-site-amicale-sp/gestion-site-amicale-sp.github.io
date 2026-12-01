@@ -138,7 +138,8 @@ td.warn{color:var(--bad);font-weight:800}
 .ag tbody tr:nth-child(4n+3) td{background:light-dark(#e1f5fe,#14303d);color:light-dark(#0277bd,#81d4fa)}
 .ag tbody tr:nth-child(4n+4) td{background:light-dark(#ede7f6,#271d38);color:light-dark(#6a1b9a,#ce93d8)}
 .ag td{font-weight:700}
-.pop{position:fixed;inset:0;z-index:30;background:rgba(15,30,55,.55);display:grid;place-items:center;padding:16px}.pop-box{background:#fff;color:#1f3864;border-radius:18px;padding:22px 24px;width:min(100%,520px);max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);border-top:6px solid #7b3fb0}.pop-head{display:flex;gap:10px;align-items:center;margin-bottom:8px}.pop-head h2{margin:0;font-size:21px;color:#5b2a91}.pop-ic{font-size:26px}.pop-msg{white-space:pre-wrap;font-size:15.5px;line-height:1.5;margin:6px 0}.pop-base{margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:#e8f1ff;border:1px solid #bcd3f5;font-size:14.5px}.pop-base.vieux{background:#fff1cc;border-color:#f0c75e;color:#6b4500}.pop-base b{font-size:15.5px}.pop-act{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}.btn-imp{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:10px;border:1.5px solid #e07b00;color:#a35a00;font-weight:800;text-decoration:none;background:#fff7ec}#anTxt{width:100%;box-sizing:border-box;min-height:110px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;resize:vertical}.gate{position:fixed;inset:0;z-index:20;background:light-dark(#dce6f2,#0d1520);display:grid;place-items:center;padding:16px}
+.pop{position:fixed;inset:0;z-index:30;background:rgba(15,30,55,.55);display:grid;place-items:center;padding:16px}.pop-box{background:#fff;color:#1f3864;border-radius:18px;padding:22px 24px;width:min(100%,600px);max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);border-top:6px solid #7b3fb0}.pop-head{display:flex;gap:10px;align-items:center;margin-bottom:8px}.pop-head h2{margin:0;font-size:21px;color:#5b2a91}.pop-ic{font-size:26px}.pop-msg{white-space:pre-wrap;font-size:15.5px;line-height:1.5;margin:6px 0}.pop-chg{display:grid;gap:10px;margin:4px 0 10px}.chg-h{font-weight:900;font-size:16px;color:#202124}.chg-h span{display:block;font-weight:600;font-size:12.5px;color:#5f6368}.chg-b{border-radius:12px;padding:10px 12px;font-size:14px}.chg-b ul{margin:6px 0 0;padding-left:18px;display:grid;gap:3px}.chg-b.pay{background:#e6f4ea;border:1px solid #a8dab5}.chg-b.nv{background:#e8f0fe;border:1px solid #aecbfa}.chg-b.md{background:#f1f3f4;border:1px solid #dadce0}.chg-b.md summary{cursor:pointer}.chg-ok{color:#137333;font-weight:800}.chg-r{color:#c5221f;font-weight:700}
+.pop-base{margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:#e8f1ff;border:1px solid #bcd3f5;font-size:14.5px}.pop-base.vieux{background:#fff1cc;border-color:#f0c75e;color:#6b4500}.pop-base b{font-size:15.5px}.pop-act{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}.btn-imp{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:10px;border:1.5px solid #e07b00;color:#a35a00;font-weight:800;text-decoration:none;background:#fff7ec}#anTxt{width:100%;box-sizing:border-box;min-height:110px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;resize:vertical}.gate{position:fixed;inset:0;z-index:20;background:light-dark(#dce6f2,#0d1520);display:grid;place-items:center;padding:16px}
 .gate[hidden],label[hidden],button[hidden]{display:none}
 .gate form{background:var(--bg);border:1.5px solid light-dark(#1f3864,#3d5f99);border-radius:12px;padding:24px;width:min(100%,380px);display:grid;gap:12px}
 .gate h2{color:light-dark(#1f3864,#a9c1e8);margin:0}
@@ -535,6 +536,7 @@ html[data-vue=mobile] .pl-grid{grid-template-columns:1fr}html[data-vue=mobile] .
 <div class="toast" id="toast" role="status"></div>
 <div class="pop" id="annPop" hidden role="dialog" aria-modal="true" aria-labelledby="annT"><div class="pop-box">
  <div class="pop-head"><span class="pop-ic" aria-hidden="true">🔔</span><h2 id="annT">Notification</h2></div>
+ <div id="annChg" class="pop-chg" hidden></div>
  <div id="annMsgBox"><p id="annMsg" class="pop-msg"></p><p class="nb" id="annMeta"></p></div>
  <div class="pop-base" id="annBase"></div>
  <div class="pop-act"><a href="#import" class="btn-imp" id="annImp">Mettre à jour la base</a><button type="button" id="annOk">J'ai compris</button></div>
@@ -1186,12 +1188,12 @@ function buildAns(){ANS=new Map();ANSD=new Map();for(const r of D.reponses||[]){
 function rowKey(kind,o,seen){let k=String(o.n);if(kind==="participant"){k+="|"+norm((o.nomP||"")+" "+(o.prenomP||""));seen[k]=(seen[k]||0)+1;if(seen[k]>1)k+="#"+seen[k]}return k}
 function mergeRows(kind,oldRows,newRows,spec){const lab=Object.fromEntries(spec.map(c=>[c[0],c[1]])),so={},sn={},map=new Map(),out=[...oldRows],pos=new Map();
  oldRows.forEach((o,i)=>{const k=rowKey(kind,o,so);map.set(k,o);pos.set(k,i)});const same=(a,b)=>(a==null||a==="")&&(b==null||b==="")||String(a)===String(b)||(typeof a==="number"||typeof b==="number")&&Math.abs(+a-+b)<.005;
- let added=0,nsame=0;const upd=[];
- for(const r of newRows){const k=rowKey(kind,r,sn),o=map.get(k);if(!o){out.push(r);added++;continue}
+ let added=0,nsame=0;const upd=[],newR=[];
+ for(const r of newRows){const k=rowKey(kind,r,sn),o=map.get(k);if(!o){out.push(r);added++;newR.push(r);continue}
   const ch=[];const nr={...o};for(const f of Object.keys(r)){const a=o[f],b=r[f];if(b==null||b===""){continue}if(!same(a,b)){ch.push([f,a,b]);nr[f]=b}}
   if(!ch.length){nsame++;continue}out[pos.get(k)]=nr;const paid=ch.some(([f,a,b])=>f==="regle"&&+b>+(a||0)||f==="reste"&&+b<+(a||0));
-  upd.push({k,paid,nom:kind==="general"?`${r.nom||""} ${r.prenom||""} · ${r.libelle||""}`:`${r.nomP||""} ${r.prenomP||""} · n° ${r.n}`,ch:ch.map(([f,a,b])=>`${lab[f]||f} : ${a==null||a===""?"(vide)":typeof a==="number"&&/total|regle|reste|part|montant/i.test(f)?eur(a):a} → ${typeof b==="number"&&/total|regle|reste|part|montant/i.test(f)?eur(b):b}`)})}
- return{rows:out,added,upd,same:nsame,kept:oldRows.length-(newRows.length-added)}}
+  upd.push({k,paid,n:r.n,agent:`${nr.nom||""} ${nr.prenom||""}`.trim(),lib:nr.libelle||"",ra:+o.reste||0,rb:+nr.reste||0,ga:+o.regle||0,gb:+nr.regle||0,nom:kind==="general"?`${r.nom||""} ${r.prenom||""} · ${r.libelle||""}`:`${r.nomP||""} ${r.prenomP||""} · n° ${r.n}`,ch:ch.map(([f,a,b])=>`${lab[f]||f} : ${a==null||a===""?"(vide)":typeof a==="number"&&/total|regle|reste|part|montant/i.test(f)?eur(a):a} → ${typeof b==="number"&&/total|regle|reste|part|montant/i.test(f)?eur(b):b}`)})}
+ return{rows:out,added,upd,newR,same:nsame,kept:oldRows.length-(newRows.length-added)}}
 function readFile(file,kind){
  const rep=$(kind==="general"?"#rGeneral":"#rParticipant");
  rep.innerHTML=`<span>Lecture de ${esc(file.name)}…</span>`;
@@ -1212,7 +1214,10 @@ function readFile(file,kind){
     else v=String(v).trim();o[k]=v}
    if(o.n==null){bad++;continue}rows.push(o)}
   const repl=$("#impReplace").checked||!(D[kind]||[]).length;let M=null;
-  if(repl)D[kind]=rows;else{M=mergeRows(kind,D[kind]||[],rows,spec);D[kind]=M.rows}
+  if(repl)D[kind]=rows;else{M=mergeRows(kind,D[kind]||[],rows,spec);D[kind]=M.rows;
+   if(kind==="general"){const it=[];for(const u of M.upd){if(u.paid&&!isRemb(u))it.push({t:"paye",n:u.n,agent:u.agent,lib:u.lib,montant:Math.max(u.gb-u.ga,u.ra-u.rb),reste:u.rb,solde:u.rb<=.005&&u.ra>0});else it.push({t:"modif",n:u.n,agent:u.agent,lib:u.lib,ch:u.ch.join(" · ")})}
+    for(const r of M.newR)it.push({t:"nouveau",n:r.n,agent:`${r.nom||""} ${r.prenom||""}`.trim(),lib:r.libelle||"",total:+r.total||0,reste:+r.reste||0});
+    if(it.length){D.changes=[...(D.changes||[]),{id:Date.now(),quand:new Date().toISOString(),par:LOGIN,fichier:file.name,items:it}].slice(-60)}}}
   D.source={...D.source,[kind]:file.name,date:new Date().toISOString().slice(0,10)};store.set("am.data",D);
   pushData("Import",repl?`${LBL[kind]} : ${file.name} (${rows.length} lignes, remplacement)`:`${LBL[kind]} : ${file.name} · ${M.added} ajout(s), ${M.upd.length} mise(s) à jour dont ${M.upd.filter(u=>u.paid).length} paiement(s), ${M.same} inchangé(s)`);
   const opt=spec.filter(c=>!(c[0] in idx)).map(c=>c[1]);
@@ -1367,14 +1372,21 @@ addEventListener("hashchange",()=>{if(location.hash==="#parametrage"){loadProfil
 let ANN=null;
 const joursDepuis=t=>t?Math.floor((Date.now()-new Date(t))/864e5):null;
 function baseHtml(r){if(!r.base_maj)return{h:"<b>Base de données vide.</b><br>Importe les exports pour la remplir.",vieux:true};const j=joursDepuis(r.base_maj),seuil=+(P.rappelBase??15),vieux=seuil>0&&j>=seuil;return{h:`🗂️ Base de données mise à jour le <b>${new Date(r.base_maj).toLocaleString("fr-FR",{dateStyle:"long",timeStyle:"short"})}</b>${r.base_par?" par "+esc(r.base_par):""}<br>${j===0?"Aujourd'hui":"Il y a "+j+" jour"+(j>1?"s":"")}.${vieux?" <b>Pense à la renouveler</b> : importe les derniers exports dans « Import de données ».":""}`,vieux,j}}
-function showPop(r,annonce,apercu){const b=baseHtml(r);$("#annMsgBox").hidden=!annonce;if(annonce){$("#annT").textContent=annonce.titre;$("#annMsg").textContent=annonce.message;$("#annMeta").textContent=apercu?"Aperçu : ce que verront les profils":"Publiée le "+new Date(annonce.cree_le).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})+(annonce.par?" par "+annonce.par:"")}else $("#annT").textContent="Base de données à renouveler";
+function chgPending(){const vu=(P.vuChg||{})[LOGIN];return(D.changes||[]).filter(b=>b.par!==LOGIN&&(!vu||b.quand>vu))}
+function chgHtml(B){const it=B.flatMap(b=>b.items.map(x=>({...x,quand:b.quand,par:b.par}))),pay=it.filter(x=>x.t==="paye").sort((a,b)=>b.solde-a.solde||b.montant-a.montant),nv=it.filter(x=>x.t==="nouveau"),md=it.filter(x=>x.t==="modif");
+ const who=[...new Set(B.map(b=>nomDe(b.par)))].join(", "),last=B[B.length-1];let h=`<div class="chg-h">🔄 Depuis ta dernière visite <span>${B.length} import${B.length>1?"s":""} par ${esc(who)} · dernier le ${new Date(last.quand).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})}</span></div>`;
+ if(pay.length)h+=`<div class="chg-b pay"><b>💶 ${pay.length} dette${pay.length>1?"s":""} payée${pay.length>1?"s":""} · ${eur(pay.reduce((t,x)=>t+x.montant,0))}</b><ul>${pay.slice(0,12).map(x=>`<li><b>${esc(x.agent)}</b> a payé <b>${eur(x.montant)}</b> · ${esc(x.lib)} — ${x.solde?'<span class="chg-ok">✅ dette soldée</span>':`<span class="chg-r">reste ${eur(x.reste)}</span>`}</li>`).join("")}${pay.length>12?`<li class="nb">… et ${pay.length-12} autre(s)</li>`:""}</ul></div>`;
+ if(nv.length)h+=`<div class="chg-b nv"><b>🆕 ${nv.length} nouveau${nv.length>1?"x":""} dossier${nv.length>1?"s":""}</b><ul>${nv.slice(0,8).map(x=>`<li><b>${esc(x.agent)}</b> · ${esc(x.lib)} · ${eur(x.total)}${x.reste>0?` <span class="chg-r">(reste ${eur(x.reste)})</span>`:""}</li>`).join("")}${nv.length>8?`<li class="nb">… et ${nv.length-8} autre(s)</li>`:""}</ul></div>`;
+ if(md.length)h+=`<details class="chg-b md"><summary><b>✎ ${md.length} autre${md.length>1?"s":""} modification${md.length>1?"s":""}</b></summary><ul>${md.slice(0,40).map(x=>`<li><b>${esc(x.agent)}</b> · ${esc(x.lib)} — ${esc(x.ch)}</li>`).join("")}</ul></details>`;
+ return h}
+function showPop(r,annonce,apercu,chg){const b=baseHtml(r);$("#annChg").hidden=!chg?.length;if(chg?.length)$("#annChg").innerHTML=chgHtml(chg);$("#annPop").dataset.chg=chg?.length&&!apercu?"1":"";$("#annMsgBox").hidden=!annonce;if(!annonce&&chg?.length)$("#annT").textContent="Quoi de neuf ?";if(annonce){$("#annT").textContent=annonce.titre;$("#annMsg").textContent=annonce.message;$("#annMeta").textContent=apercu?"Aperçu : ce que verront les profils":"Publiée le "+new Date(annonce.cree_le).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})+(annonce.par?" par "+annonce.par:"")}else if(!chg?.length)$("#annT").textContent="Base de données à renouveler";
  $("#annBase").innerHTML=b.h;$("#annBase").classList.toggle("vieux",!!b.vieux);$("#annPop").dataset.apercu=apercu?"1":"";$("#annPop").dataset.vu=annonce&&!apercu?"1":"";$("#annPop").hidden=false;$("#annOk").focus()}
 async function checkAnnonce(){if(!TOKEN)return;try{const r=await rpc("amicale_annonce",{p_token:TOKEN,p_action:"lire"});if(r.erreur)return;ANN=r;renderAnnonce();
- const b=baseHtml(r);if(r.a_voir)showPop(r,r.annonce);else if(b.vieux&&!sessionStorage.getItem("am.rappel")){sessionStorage.setItem("am.rappel","1");showPop(r,null)}}catch(e){}}
+ const b=baseHtml(r);P.vuChg??={};if(!P.vuChg[LOGIN]){P.vuChg[LOGIN]=new Date().toISOString();pushParams()}const chg=chgPending();if(r.a_voir||chg.length)showPop(r,r.a_voir?r.annonce:null,false,chg);else if(b.vieux&&!sessionStorage.getItem("am.rappel")){sessionStorage.setItem("am.rappel","1");showPop(r,null)}}catch(e){}}
 async function loadAnnonce(){if(!TOKEN)return;try{const r=await rpc("amicale_annonce",{p_token:TOKEN,p_action:"lire"});if(!r.erreur){ANN=r;renderAnnonce()}}catch(e){}}
 function renderAnnonce(){const box=$("#pAnnonce");if(!box||!ANN)return;box.hidden=!ANN.admin;if(!ANN.admin)return;$("#anJours").value=P.rappelBase??15;
  const a=ANN.annonce;$("#anCur").innerHTML=a?`<div class="nb" style="margin:0 0 6px">Notification en cours, publiée le ${new Date(a.cree_le).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})} : <b>${esc(a.titre)}</b></div><div>${(ANN.vues||[]).map(v=>`<span class="pill ${v.vu?"ok":"wait"}" style="margin:0 6px 6px 0">${esc(v.surnom||v.login)} · ${v.vu?"vue":"pas encore vue"}</span>`).join("")}</div>`:`<div class="nb">Aucune notification en cours.</div>`}
-$("#annOk").addEventListener("click",()=>{const p=$("#annPop");p.hidden=true;if(p.dataset.vu)rpc("amicale_annonce",{p_token:TOKEN,p_action:"vu"}).catch(()=>{})});
+$("#annOk").addEventListener("click",()=>{const p=$("#annPop");p.hidden=true;if(p.dataset.vu)rpc("amicale_annonce",{p_token:TOKEN,p_action:"vu"}).catch(()=>{});if(p.dataset.chg){P.vuChg={...(P.vuChg||{}),[LOGIN]:new Date().toISOString()};store.set("am.params",P);pushParams()}});
 $("#annImp").addEventListener("click",()=>{$("#annOk").click()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#annPop").hidden)$("#annOk").click()});
 $("#anPrev").addEventListener("click",()=>{const t=$("#anTit").value.trim(),m=$("#anTxt").value.trim();showPop(ANN||{},t||m?{titre:t||"(sans titre)",message:m}:null,true)});
@@ -1391,7 +1403,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-01.4";
+const VERSION="2026-12-01.5";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
