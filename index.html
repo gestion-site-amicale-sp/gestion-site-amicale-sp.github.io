@@ -309,6 +309,7 @@ html[data-vue=mobile] .gd-row,html[data-vue=mobile] .gd-r2{grid-template-columns
 @media (max-width:900px){.pl-grid{grid-template-columns:1fr}.pl-people{position:static;max-height:none}}
 html[data-vue=mobile] .pl-grid{grid-template-columns:1fr}html[data-vue=mobile] .pl-people{position:static;max-height:none}
 .pr-ctrl{align-items:end}.pr-vue{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;align-self:end}.pr-vue button{border:0;background:var(--bg);color:inherit;font:inherit;font-weight:700;padding:8px 14px;cursor:pointer}.pr-vue button.on{background:#202124;color:#fff}
+.pr-pdfw{position:relative;align-self:end}.pr-pdfm{position:absolute;left:0;top:calc(100% + 6px);z-index:20;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.2);padding:6px;display:grid;gap:4px;width:300px}.pr-pdfm button{display:grid;gap:2px;text-align:left;border:0;background:transparent;color:inherit;font:inherit;padding:10px 12px;border-radius:10px;cursor:pointer}.pr-pdfm button:hover{background:#f1f3f4}.pr-pdfm small{color:var(--muted);font-size:12.5px}
 .pr-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin:4px 0 12px;align-items:center}.pr-leg i{display:inline-block;width:14px;height:14px;border-radius:4px;background:color-mix(in srgb,var(--pc) 18%,#fff);border-left:4px solid var(--pc);vertical-align:-2px;margin-right:6px}
 .pr-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr));gap:12px;margin-bottom:16px}.pr-kpis div{border:1px solid var(--line);border-top:5px solid var(--g);border-radius:14px;padding:10px 14px;background:var(--bg)}.pr-kpis small{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}.pr-kpis b{font-size:23px;font-variant-numeric:tabular-nums}.pr-kpis em{display:block;font-style:normal;font-size:12px;color:var(--muted)}
 .pr-cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17em),1fr));gap:12px}
@@ -487,7 +488,7 @@ html[data-vue=mobile] .pl-grid{grid-template-columns:1fr}html[data-vue=mobile] .
   <h2>Propositions de sorties</h2>
   <p class="lede">Alban et Julie proposent les sorties mois par mois. Clique sur une carte pour la modifier, sur « + Proposer » pour en ajouter une, ou glisse une carte vers un autre mois pour la déplacer.</p>
   <div class="ctrl pr-ctrl"><label class="f">Année<select id="prY"></select></label><label class="f">Proposé par<select id="prBy"><option value="">Tout le monde</option><option>Alban</option><option>Julie</option><option>Les deux</option><option value="autre">Autre</option></select></label><label class="f">Décision<select id="prDec"><option value="">Toutes</option><option>Retenu</option><option>À discuter</option><option value="aucune">Pas encore décidé</option><option>Reporté</option><option>Refusé</option></select></label>
-   <span class="pr-vue" role="group" aria-label="Vue"><button type="button" data-v="cal" class="on">📅 Calendrier</button><button type="button" data-v="list">☰ Liste</button></span><button type="button" id="prNew" style="align-self:end">＋ Nouvelle proposition</button></div>
+   <span class="pr-vue" role="group" aria-label="Vue"><button type="button" data-v="cal" class="on">📅 Calendrier</button><button type="button" data-v="list">☰ Liste</button></span><button type="button" id="prNew" style="align-self:end">＋ Nouvelle proposition</button><span class="pr-pdfw"><button type="button" class="pdfBtn" id="prPdfBtn" aria-haspopup="true"><span aria-hidden="true">📄</span> Exporter en PDF ▾</button><div class="pr-pdfm" id="prPdfMenu" hidden role="menu"><button type="button" data-m="cal" role="menuitem"><b>📅 Calendrier</b><small>Les 12 mois sur une page A4, avec les cartes en couleur</small></button><button type="button" data-m="list" role="menuitem"><b>☰ Liste</b><small>Le tableau complet : prix, coût Amicale, avis, décision</small></button></div></span></div>
   <div class="pr-leg"><span><i style="--pc:#1a73e8"></i>Alban</span><span><i style="--pc:#d81b60"></i>Julie</span><span><i style="--pc:#7e57c2"></i>Les deux</span><span><i style="--pc:#5f6368"></i>Autre</span><span><b style="color:#188038">✓ vert</b> = retenu</span></div>
   <div class="pr-kpis" id="prK"></div>
   <div id="prCal" class="pr-cal"></div>
@@ -1007,6 +1008,49 @@ $("#pfCancel").addEventListener("click",()=>$("#prDlg").close());
 $("#pfDel").addEventListener("click",()=>{const L=prList(),x=L.find(z=>z.id===PR_EDIT);if(!x||!confirm(`Supprimer la proposition « ${x.titre} » ?`))return;P.propositions=L.filter(z=>z!==x);prSave("Propositions","Supprimée : "+x.titre);$("#prDlg").close();propRender();toast("Proposition supprimée")});
 $("#pfDup").addEventListener("click",()=>{PR_EDIT=null;$("#prDlgT").textContent="Nouvelle proposition (copie)";$("#pfDel").hidden=true;$("#pfDup").hidden=true;$("#pfD").value="";$("#pfDec").value="";$("#pfTr").checked=false;$("#pfT").focus()});
 $("#prNew").addEventListener("click",()=>prOpen(null));
+function prFiltered(){const y=+$("#prY").value,by=$("#prBy").value,dec=$("#prDec").value;const okBy=x=>!by||(by==="autre"?prCol(x.par)==="#5f6368":norm(x.par||"")===norm(by)||by!=="Les deux"&&prCol(x.par)==="#7e57c2"),okDec=x=>!dec||(dec==="aucune"?!x.decision:x.decision===dec);
+ return{y,F:prList().filter(x=>String(x.ym).startsWith(y+"-")&&okBy(x)&&okDec(x)),filt:[by&&("proposé par "+(by==="autre"?"autre":by)),dec&&("décision : "+(dec==="aucune"?"pas encore décidé":dec))].filter(Boolean)}}
+async function prPdf(mode,btn){const lbl=btn.innerHTML;btn.disabled=true;btn.textContent="Création du PDF…";
+ try{const jsPDF=await libPdf(),doc=new jsPDF({orientation:"landscape",unit:"mm",format:"a4"}),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),T=pdfTxt,hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  const {y,F,filt}=prFiltered(),s=(A,f)=>A.reduce((t,x)=>t+(f(x)||0),0),ret=F.filter(x=>x.decision==="Retenu");
+  [[66,133,244],[234,67,53],[251,188,4],[52,168,83]].forEach((c,i)=>{doc.setFillColor(...c);doc.rect(i*W/4,0,W/4,3,"F")});
+  doc.setFont("helvetica","bold");doc.setFontSize(17);doc.setTextColor(32,33,36);doc.text(T(`Propositions de sorties ${y}`),12,13);
+  doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(95,99,104);
+  doc.text(T(`${F.length} propositions · ${ret.length} retenues · coût Amicale retenues ${eur(s(ret,prAm))} · si tout est retenu ${eur(s(F.filter(x=>x.decision!=="Refusé"),prAm))}${filt.length?" · filtres : "+filt.join(", "):""} — Édité le ${new Date().toLocaleString("fr-FR",{dateStyle:"long",timeStyle:"short"})} par ${nomDe(LOGIN||"")}`),12,18.5);
+  // légende
+  let lx=W-12;for(const [l,c] of [["Autre","#5f6368"],["Les deux","#7e57c2"],["Julie","#d81b60"],["Alban","#1a73e8"]]){const w=doc.getTextWidth(l)+7;lx-=w;doc.setFillColor(...hex(c));doc.rect(lx,10.3,2.2,3.4,"F");doc.setTextColor(60,64,67);doc.text(l,lx+3.4,13)}
+  if(mode==="cal"){const cols=4,rows=3,gx=4,gy=4,top=23,bw=(W-24-(cols-1)*gx)/cols,bh=(H-top-10-(rows-1)*gy)/rows,fe=prFeries(y);
+   PR_MOIS.forEach((mn,i)=>{const x0=12+(i%cols)*(bw+gx),y0=top+Math.floor(i/cols)*(bh+gy),ym=`${y}-${String(i+1).padStart(2,"0")}`,C=F.filter(x=>x.ym===ym).sort((a,b)=>(a.date||"9").localeCompare(b.date||"9"));
+    doc.setDrawColor(218,220,224);doc.setLineWidth(.3);doc.setFillColor(255,255,255);doc.roundedRect(x0,y0,bw,bh,2.5,2.5,"FD");
+    doc.setFillColor(241,243,244);doc.roundedRect(x0,y0,bw,7.5,2.5,2.5,"F");doc.rect(x0,y0+4,bw,3.5,"F");
+    doc.setFont("helvetica","bold");doc.setFontSize(10.5);doc.setTextColor(32,33,36);doc.text(T(mn.charAt(0).toUpperCase()+mn.slice(1)+" "+y),x0+3,y0+5.3);
+    if(C.length){doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(95,99,104);doc.text(`${C.length} prop.`,x0+bw-3,y0+5.3,{align:"right"})}
+    let cy=y0+10.5;const fm=fe.filter(([d])=>d.startsWith(ym));if(fm.length){doc.setFont("helvetica","normal");doc.setFontSize(6.5);doc.setTextColor(176,96,0);const ft=doc.splitTextToSize(T("Férié : "+fm.map(([d,n])=>+d.slice(8)+" "+n).join(", ")),bw-6);doc.text(ft.slice(0,2),x0+3,cy);cy+=ft.slice(0,2).length*2.7+0.8}
+    let shown=0;for(const x of C){doc.setFontSize(8);doc.setFont("helvetica","bold");const tl=doc.splitTextToSize(T(x.titre||"")+(x.decision==="Retenu"?" (retenu)":""),bw-9).slice(0,2);
+     const meta=[x.date?fdate(x.date):"",x.par?"par "+x.par:"",prAm(x)!=null?"Amicale "+eur(prAm(x)):"",x.decision&&x.decision!=="Retenu"?x.decision:""].filter(Boolean).join(" · ");
+     const h=tl.length*3.2+(meta?3:0)+2.4;if(cy+h>y0+bh-2){doc.setFont("helvetica","italic");doc.setFontSize(7);doc.setTextColor(95,99,104);doc.text(`+ ${C.length-shown} autre(s)`,x0+3,y0+bh-2.5);break}
+     const pc=hex(prCol(x.par));doc.setFillColor(...pc.map(v=>Math.round(v*.13+255*.87)));doc.rect(x0+2.5,cy-2.6,bw-5,h,"F");doc.setFillColor(...pc);doc.rect(x0+2.5,cy-2.6,1.2,h,"F");
+     doc.setTextColor(...(x.decision==="Retenu"?[24,128,56]:x.decision==="Refusé"?[154,160,166]:[32,33,36]));doc.text(tl,x0+5,cy+0.4);let yy=cy+0.4+tl.length*3.2;
+     if(meta){doc.setFont("helvetica","normal");doc.setFontSize(6.6);doc.setTextColor(95,99,104);doc.text(T(doc.splitTextToSize(meta,bw-9)[0]),x0+5,yy-0.4)}
+     cy+=h+1.4;shown++}
+    if(!C.length){doc.setFont("helvetica","italic");doc.setFontSize(7.5);doc.setTextColor(189,193,198);doc.text("Aucune proposition",x0+bw/2,y0+bh/2+2,{align:"center"})}})}
+  else{const R=F.slice().sort((a,b)=>a.ym.localeCompare(b.ym)||(a.date||"9").localeCompare(b.date||"9")),nv=v=>v!=null&&v!=="";
+   doc.autoTable({startY:23,head:[["Mois","Date","Événement","Proposé par","Prix","Pers.","Total","Prise en ch.","Coût Amicale","Avis Alban","Avis Julie","Décision","Transmis"]],
+    body:R.map(x=>[T(PR_MOIS[+x.ym.slice(5)-1]),x.date?fdate(x.date):"",{content:T((x.titre||"")+(x.details?"\n"+x.details:""))},T(x.par||""),nv(x.prix)?T(eur(+x.prix)):"",nv(x.nb)?int(+x.nb):"",prTot(x)!=null?T(eur(prTot(x))):"",nv(x.pec)?x.pec+" %":"",prAm(x)!=null?T(eur(prAm(x))):"",T(x.avisA||""),T(x.avisJ||""),T(x.decision||""),x.transmis?"Oui":""]),
+    foot:[["Total","",`${R.length} propositions`,"","","",T(eur(s(R,prTot))),"",T(eur(s(R,prAm))),"","","",""]],showFoot:"lastPage",theme:"grid",
+    styles:{font:"helvetica",fontSize:8,cellPadding:1.6,textColor:[32,33,36],lineColor:[218,220,224],lineWidth:.15,valign:"middle"},headStyles:{fillColor:[15,157,88],textColor:255,fontStyle:"bold",halign:"center"},footStyles:{fillColor:[241,243,244],textColor:[32,33,36],fontStyle:"bold"},
+    columnStyles:{0:{cellWidth:19},1:{cellWidth:18,halign:"center"},2:{cellWidth:66},3:{cellWidth:20},4:{halign:"right"},5:{halign:"center"},6:{halign:"right"},7:{halign:"center"},8:{halign:"right",fontStyle:"bold"},9:{halign:"center"},10:{halign:"center"},11:{halign:"center"},12:{halign:"center"}},margin:{left:12,right:12,bottom:13},
+    didParseCell:h=>{if(h.section!=="body")return;const x=R[h.row.index];if(h.column.index===2){h.cell.styles.fontStyle="bold";if(x.decision==="Retenu")h.cell.styles.textColor=[24,128,56];if(x.decision==="Refusé")h.cell.styles.textColor=[154,160,166]}
+     if([9,10,11].includes(h.column.index)){const v=h.cell.raw||"";h.cell.styles.textColor=/^oui|retenu/i.test(v)?[19,115,51]:/^non|refus/i.test(v)?[197,34,31]:[176,96,0];h.cell.styles.fontStyle="bold"}},
+    didDrawCell:h=>{if(h.section==="body"&&h.column.index===2){const x=R[h.row.index];doc.setFillColor(...hex(prCol(x.par)));doc.rect(h.cell.x,h.cell.y,1.3,h.cell.height,"F")}}});
+   if(!R.length){doc.setFontSize(11);doc.setTextColor(95,99,104);doc.text("Aucune proposition pour ces filtres.",12,40)}}
+  const n=doc.internal.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(95,99,104);doc.text(T("Gestion Site Amicale SP · Propositions de sorties "+y),12,H-5);doc.text(`Page ${i} / ${n}`,W-12,H-5,{align:"right"})}
+  const fn=`propositions-${y}-${mode==="cal"?"calendrier":"liste"}_${new Date().toISOString().slice(0,10)}.pdf`;doc.save(fn);logA("Export PDF propositions",`${y} · ${mode==="cal"?"calendrier":"liste"}`);toast("PDF téléchargé : "+fn)}
+ catch(e){console.error(e);toast("Impossible de créer le PDF (connexion internet ?)")}finally{btn.disabled=false;btn.innerHTML=lbl}}
+$("#prPdfBtn").addEventListener("click",e=>{e.stopPropagation();const m=$("#prPdfMenu");m.hidden=!m.hidden});
+document.addEventListener("click",e=>{if(!e.target.closest?.(".pr-pdfw"))$("#prPdfMenu").hidden=true});
+$("#prPdfMenu").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{$("#prPdfMenu").hidden=true;prPdf(b.dataset.m,$("#prPdfBtn"))}));
+
 $("#prY").addEventListener("change",()=>{if($("#prY").value==="+"){const y=prompt("Quelle année ?",String(new Date().getFullYear()+2));if(y&&/^\d{4}$/.test(y.trim())){P.prY=+y;P.propositions=prList();const s=$("#prY");s.insertAdjacentHTML("afterbegin",`<option>${+y}</option>`);s.value=String(+y)}else{$("#prY").value=String(P.prY||2027)}}else P.prY=+$("#prY").value;propRender()});
 for(const id of["prBy","prDec"])$("#"+id).addEventListener("change",propRender);
 document.querySelectorAll(".pr-vue button").forEach(b=>b.addEventListener("click",()=>{PR_VUE=b.dataset.v;try{localStorage.setItem("am.prvue",PR_VUE)}catch(e){}propRender()}));
@@ -1341,7 +1385,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-11-30.28";
+const VERSION="2026-12-01.1";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
