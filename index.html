@@ -590,7 +590,7 @@ function dash(){
  const enc=G.filter(d=>!isRemb(d)),rb=G.filter(isRemb),sum=(a,k)=>a.reduce((s,d)=>s+(+d[k]||0),0);
  const tot=sum(enc,"total"),reg=sum(enc,"regle"),res=sum(enc,"reste"),rbr=sum(rb,"reste"),rbv=sum(rb,"regle");
  const rel=enc.filter(d=>d.reste>=P.min&&d.reste>0).sort((a,b)=>b.reste-a.reste),ins=sum(G,"inscrits"),pct=tot?Math.round((tot-res)/tot*100):0;
- $("#finding").textContent="Tableau de bord · Amicale";
+ $("#finding").textContent=(tabName("tableau-de-bord")||"Tableau de bord")+" · Amicale";
  $("#findsub").textContent=D.general.length?`Base mise à jour le ${fdate(D.source?.date)||"—"} · ${int(G.length)} dossiers · ${new Set(G.map(d=>d.libelle)).size} prestations`:"Importe tes exports dans l'onglet Import de données pour commencer.";
  // chips
  const ch=[];if(y)ch.push(["dYear","Année "+y]);if(m)ch.push(["dModel","Modèle : "+m]);if(pr)ch.push(["dPrest",pr]);if(DF.mois)ch.push(["mois",MOISL[+DF.mois.slice(5)-1]+" "+DF.mois.slice(0,4)]);if(DF.etat)ch.push(["etat","État : "+DF.etat]);
@@ -837,9 +837,12 @@ function plDuoRender(S0,all,fc){const duo=PL_VIEW==="duo";$("#plGrid").hidden=du
 const TAB_DEF=[...document.querySelectorAll("nav a[data-t]")].map(a=>({t:a.dataset.t,c:a.style.getPropertyValue("--c").trim(),l:a.textContent.trim()}));
 const TB_THEMES=[["Origine",null],["Google",["#4285F4","#EA4335","#F9AB00","#34A853"]],["Pastel",["#7fa7e0","#e58fa6","#e9b864","#8cc7a1","#b39ddb","#80cbc4","#f4a582"]],["Océan",["#0b5394","#1e88e5","#039be5","#00acc1","#00897b","#3949ab","#5c6bc0"]],["Coucher de soleil",["#d84315","#ef6c00","#f9a825","#c2185b","#8e24aa","#e53935","#6d4c41"]],["Forêt",["#2e7d32","#558b2f","#00796b","#827717","#33691e","#00695c","#689f38"]],["Sobre",["#3c4043","#5f6368","#1a73e8","#3c4043","#5f6368","#1a73e8","#3c4043"]],["Arc-en-ciel",["#e53935","#fb8c00","#fdd835","#43a047","#1e88e5","#3949ab","#8e24aa"]]];
 function tbCfg(){P.onglets??={};const c=(P.onglets[LOGIN||"_"]??={ordre:[],couleurs:{}});c.ordre??=[];c.couleurs??={};c.noms??={};return c}
+function tabName(t){try{if(!LOGIN||!P.onglets)return null;const v=(P.onglets[LOGIN]?.noms||{})[t];return v&&v.trim()?v.trim():null}catch(e){return null}}
+function tabTitles(){for(const t of TABS){const h=document.querySelector(`#v-${t} h2`);if(!h)continue;if(t==="tableau-de-bord"){const f=$("#finding");if(f&&f.textContent!=="Chargement…")f.textContent=(tabName(t)||"Tableau de bord")+" · Amicale";continue}if(h.dataset.orig==null)h.dataset.orig=h.textContent;h.textContent=tabName(t)||h.dataset.orig}
+ const cur=route.last||"tableau-de-bord",nm=tabName(cur);document.title=(nm||TABN[cur]||"")+(nm||TABN[cur]?" · ":"")+"Gestion Site Amicale SP"}
 function applyTabs(){if(!LOGIN)return;const c=tbCfg(),nav=document.querySelector("nav[aria-label=Onglets]");if(!nav)return;
  const ord=[...c.ordre.filter(t=>TAB_DEF.some(d=>d.t===t)),...TAB_DEF.map(d=>d.t).filter(t=>!c.ordre.includes(t))];
- for(const t of ord){const a=nav.querySelector(`a[data-t="${t}"]`);if(a){nav.appendChild(a);const d=TAB_DEF.find(d=>d.t===t);a.style.setProperty("--c",c.couleurs[t]||d.c);const tn=[...a.childNodes].filter(n=>n.nodeType===3).pop(),lb=(c.noms[t]||"").trim()||d.l;if(tn)tn.nodeValue=lb;else a.append(lb);a.title=c.noms[t]?d.l+" (renommé)":""}}}
+ for(const t of ord){const a=nav.querySelector(`a[data-t="${t}"]`);if(a){nav.appendChild(a);const d=TAB_DEF.find(d=>d.t===t);setTimeout(tabTitles,0);a.style.setProperty("--c",c.couleurs[t]||d.c);const tn=[...a.childNodes].filter(n=>n.nodeType===3).pop(),lb=(c.noms[t]||"").trim()||d.l;if(tn)tn.nodeValue=lb;else a.append(lb);a.title=c.noms[t]?d.l+" (renommé)":""}}}
 function tbOrder(){const c=tbCfg();return[...c.ordre.filter(t=>TAB_DEF.some(d=>d.t===t)),...TAB_DEF.map(d=>d.t).filter(t=>!c.ordre.includes(t))]}
 let tbT=null;function tbSave(d){applyTabs();renderTabsCfg();store.set("am.params",P);clearTimeout(tbT);tbT=setTimeout(()=>pushParams("Onglets",d||"Personnalisation des onglets"),700)}
 function renderTabsCfg(){const box=$("#tbList");if(!box||!LOGIN)return;const c=tbCfg(),ord=tbOrder();
@@ -1236,7 +1239,7 @@ function csv(){const H=["N° dossier","Prestation","Modèle","État","Date","Nom
 
 function refresh(){buildAns();filtersInit();dash();table();coutInit();params()}
 const TABS=["tableau-de-bord","prestations","cout-amicaliste","places","propositions","import","parametrage","historique"],TABN={"tableau-de-bord":"Tableau de bord",prestations:"Tableau des prestations","cout-amicaliste":"Coût d'un amicaliste",places:"Places Boxers",propositions:"Propositions",import:"Import de données",parametrage:"Paramétrage",historique:"Historique"};
-function route(){window.scrollTo(0,0);const t0=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tableau-de-bord",t=t0;if(TOKEN&&t!==route.last){logA("Consultation",TABN[t]);ping()}route.last=t;if(t==="historique")histo();if(t==="places")plInit();if(t==="propositions")propInit();for(const id of TABS)$("#v-"+id).hidden=id!==t;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.t===t)&&a.setAttribute("aria-current","page"))}
+function route(){window.scrollTo(0,0);const t0=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tableau-de-bord",t=t0;if(TOKEN&&t!==route.last){logA("Consultation",TABN[t]);ping()}route.last=t;if(t==="historique")histo();if(t==="places")plInit();if(t==="propositions")propInit();for(const id of TABS)$("#v-"+id).hidden=id!==t;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.t===t)&&a.setAttribute("aria-current","page"));try{tabTitles()}catch(e){}}
 window.addEventListener("hashchange",route);
 for(const id of["dYear","dModel","dPrest","dOld"])$("#"+id).addEventListener("change",dash);$("#dQ").addEventListener("input",dash);
 $("#dFocus").addEventListener("change",e=>{P.focus=e.target.value;store.set("am.params",P);dash()});
@@ -1388,7 +1391,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-01.3";
+const VERSION="2026-12-01.4";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
