@@ -314,6 +314,13 @@ html[data-vue=mobile] .pl-grid{grid-template-columns:1fr}html[data-vue=mobile] .
 dialog.pr-dlg.pp-dlg{width:min(1180px,97vw)}.pp-dlg .pr-fg{grid-template-columns:repeat(6,minmax(0,1fr))}.pp-dlg .pr-fg .pr-w3{grid-column:1/-1}.pp-prev{margin-top:12px;max-height:56vh;overflow:auto;border:1px solid var(--line);border-radius:12px}.pp-t{font-size:13.5px}.pp-t th{position:sticky;top:0;z-index:1}.pp-t td{padding:6px 8px}.pp-t tr.pp-g td{background:#e8f0fe;color:#174ea6;font-weight:800;text-align:left;font-size:14px}.pp-box{display:inline-block;width:16px;height:16px;border:2px solid #5f6368;border-radius:3px;vertical-align:middle}
 @media (max-width:900px){.pp-dlg .pr-fg{grid-template-columns:1fr 1fr}}
 .seance{font-size:12px;font-weight:700;color:#1a73e8;margin-top:2px}label.f.on select{border-color:#1a73e8;box-shadow:0 0 0 2px #d2e3fc}
+.pf{border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:14px;margin:6px 0 16px;box-shadow:0 1px 3px rgba(60,64,67,.08)}
+.pf-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.pf-search{flex:1 1 22em;display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:999px;padding:0 14px;background:light-dark(#f8f9fa,#202124)}.pf-search:focus-within{border-color:#1a73e8;background:var(--bg)}.pf-search input{border:0!important;background:transparent!important;outline:0;font:inherit;font-size:15.5px;min-height:42px;flex:1;color:inherit;box-shadow:none!important}
+.pf-res{font-size:13.5px;color:var(--muted);white-space:nowrap}.pf-res b{color:inherit}
+.pf-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr) minmax(0,1.2fr) minmax(0,1.9fr);gap:10px}.pf-sec{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:8px 12px 10px;background:color-mix(in srgb,var(--c) 4%,var(--bg))}.pf-h{display:flex;gap:6px;align-items:center;font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--c);margin-bottom:6px;filter:brightness(.85)}
+.pf-sec .f{display:grid;gap:4px;font-size:12.5px;font-weight:700;color:var(--muted)}.pf-sec select{width:100%;min-height:38px}.pf-fl{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.pf-fl .f{flex:1 1 9em}.pf-chk{font-size:13.5px;font-weight:600;min-height:38px;display:flex;align-items:center;gap:6px}
+.pf-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px;min-height:28px}
+@media (max-width:1100px){.pf-grid{grid-template-columns:1fr 1fr}}html[data-vue=mobile] .pf-grid{grid-template-columns:1fr}
 .ppBtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;border:0;background:#1a73e8;color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(26,115,232,.3)}.ppBtn:hover{background:#1765cc}.pp-cols{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13.5px}.pp-cols .chk{display:inline-flex;gap:6px;align-items:center;font-weight:600}.pp-cols input{width:18px!important;min-height:18px!important;height:18px}
 .pr-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin:4px 0 12px;align-items:center}.pr-leg i{display:inline-block;width:14px;height:14px;border-radius:4px;background:color-mix(in srgb,var(--pc) 18%,#fff);border-left:4px solid var(--pc);vertical-align:-2px;margin-right:6px}
 .pr-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr));gap:12px;margin-bottom:16px}.pr-kpis div{border:1px solid var(--line);border-top:5px solid var(--g);border-radius:14px;padding:10px 14px;background:var(--bg)}.pr-kpis small{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}.pr-kpis b{font-size:23px;font-variant-numeric:tabular-nums}.pr-kpis em{display:block;font-style:normal;font-size:12px;color:var(--muted)}
@@ -377,12 +384,16 @@ dialog.pr-dlg.pp-dlg{width:min(1180px,97vw)}.pp-dlg .pr-fg{grid-template-columns
 <section id="v-prestations" hidden>
   <h2>Tableau des prestations</h2>
   <p class="lede">Chaque prestation se déplie sur ses dossiers, avec les participants sous chaque dossier.</p>
-  <div class="ctrl">
-    <label class="f">Rechercher<input type="search" id="q" placeholder="Nom, prestation, n° de dossier"></label>
-    <label class="f">Regrouper par<select id="tGroup"><option value="p">Prestation</option><option value="a">Nom d'agent</option></select></label><label class="f">Date<select id="tDate"><option value="">Toutes les dates</option></select></label><label class="f">Trier les dossiers par<select id="tSort"><option value="nom">Nom</option><option value="seance">Date (séance)</option><option value="seanced">Date (séance, plus récente)</option><option value="dossier">Date du dossier</option><option value="reste">Reste à payer</option></select></label><label class="f">Modèle<select id="tModel"></select></label>
-    <label class="f">État<select id="tEtat"></select></label>
-    <label class="chk"><input type="checkbox" id="tReste">Seulement avec un reste</label>
-    <button class="ghost" id="copyCsv" type="button">Copier en CSV</button>
+  <div class="pf" role="search" aria-label="Recherche, tris et filtres des prestations">
+   <div class="pf-top"><label class="pf-search"><span aria-hidden="true">🔍</span><input type="search" id="q" placeholder="Rechercher un nom, une prestation, un n° de dossier…" aria-label="Rechercher"></label>
+    <div class="pf-res" id="pfRes" aria-live="polite"></div><button type="button" class="ghost" id="pfReset">↺ Réinitialiser</button><button class="ghost" id="copyCsv" type="button">Copier en CSV</button></div>
+   <div class="pf-grid">
+    <div class="pf-sec" style="--c:#4285F4"><div class="pf-h"><span aria-hidden="true">🗂️</span>Affichage</div><label class="f">Regrouper par<select id="tGroup"><option value="p">Prestation</option><option value="a">Nom d'agent</option></select></label></div>
+    <div class="pf-sec" style="--c:#34A853"><div class="pf-h"><span aria-hidden="true">📅</span>Date</div><label class="f">Afficher une seule date<select id="tDate"><option value="">Toutes les dates</option></select></label></div>
+    <div class="pf-sec" style="--c:#F9AB00"><div class="pf-h"><span aria-hidden="true">↕️</span>Tri</div><label class="f">Trier les dossiers par<select id="tSort"><option value="nom">Nom (A → Z)</option><option value="seance">Date de séance (la plus ancienne)</option><option value="seanced">Date de séance (la plus récente)</option><option value="dossier">Date du dossier</option><option value="reste">Reste à payer</option></select></label></div>
+    <div class="pf-sec pf-wide" style="--c:#EA4335"><div class="pf-h"><span aria-hidden="true">⚙️</span>Filtres</div><div class="pf-fl"><label class="f">Modèle<select id="tModel"></select></label><label class="f">État<select id="tEtat"></select></label><label class="chk pf-chk"><input type="checkbox" id="tReste">Seulement avec un reste à payer</label></div></div>
+   </div>
+   <div class="pf-chips" id="pfChips"></div>
   </div>
   <div id="plist"></div>
 </section>
@@ -682,6 +693,13 @@ function seanceDate(t,ref){const s=norm(t);const m=s.match(/(?:^|\D)(\d{1,2})(?:
  if(!m[3]&&ref){const dt=Date.UTC(y,mo-1,+m[1]),r=Date.parse(ref);if(dt-r<-200*864e5)y++}return`${y}-${pad2(mo)}-${pad2(+m[1])}`}
 function seancesOf(d,parts){const S=new Set();for(const p of parts[d.n]||[]){const x=seanceDate(p.tarif,d.date);if(x)S.add(x)}return[...S].sort()}
 const fdateL=iso=>{try{return new Date(iso+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}catch(e){return iso}};
+function pfUpdate(L,G){const ins=G.reduce((t,d)=>t+(+d.inscrits||0),0);$("#pfRes").innerHTML=`<b>${int(L.length)}</b> ${$("#tGroup").value==="a"?"agent":"prestation"}${L.length>1?"s":""} · <b>${int(G.length)}</b> dossier${G.length>1?"s":""} · <b>${int(ins)}</b> inscrit${ins>1?"s":""}`;
+ const sel=id=>$(id).selectedOptions[0]?.textContent.replace(/^📅\s*/,"").replace(/\s*·.*$/,"")||"",ch=[];
+ if($("#q").value.trim())ch.push(["q",`🔍 « ${$("#q").value.trim()} »`]);if($("#tGroup").value!=="p")ch.push(["tGroup","🗂️ Par nom d'agent"]);if($("#tDate").value)ch.push(["tDate","📅 "+sel("#tDate")]);if($("#tSort").value!=="nom")ch.push(["tSort","↕️ "+sel("#tSort")]);
+ if($("#tModel").value)ch.push(["tModel","Modèle : "+sel("#tModel")]);if($("#tEtat").value)ch.push(["tEtat","État : "+sel("#tEtat")]);if($("#tReste").checked)ch.push(["tReste","Avec un reste à payer"]);
+ $("#pfChips").innerHTML=ch.length?`<span class="nb">Actifs :</span>`+ch.map(([k,l])=>`<button type="button" class="gd-chip" data-k="${k}" title="Retirer">${esc(l)}<i aria-hidden="true">✕</i></button>`).join(""):`<span class="nb">Aucun filtre : toutes les prestations sont affichées.</span>`;
+ $("#pfChips").querySelectorAll("button").forEach(b=>b.onclick=()=>{const el=$("#"+b.dataset.k);if(el.type==="checkbox")el.checked=false;else if(el.id==="tGroup")el.value="p";else if(el.id==="tSort")el.value="nom";else el.value="";if(el.id==="tGroup")try{localStorage.setItem("am.tgroup","p")}catch(e){}table()});
+ for(const [id,on] of [["tGroup",$("#tGroup").value!=="p"],["tDate",!!$("#tDate").value],["tSort",$("#tSort").value!=="nom"],["tModel",!!$("#tModel").value],["tEtat",!!$("#tEtat").value]])$("#"+id).closest("label").classList.toggle("on",on)}
 function table(){
  const qn=x=>norm(x).replace(/œ/g,"oe").replace(/æ/g,"ae"),q=qn($("#q").value),m=$("#tModel").value,e=$("#tEtat").value,r=$("#tReste").checked,openL=new Set([...document.querySelectorAll("#plist details.prest[open] .nm")].map(x=>x.firstChild?.textContent));
  const parts={};for(const p of D.participant)(parts[p.n]??=[]).push(p);const SE=new Map();
@@ -703,6 +721,7 @@ function table(){
    return`<tr class="${d.reste>0&&isOld(d)&&!isRemb(d)?"old":""}"><td>${esc(d.n)}</td><td><b>${g.agent?esc(d.libelle):esc(d.nom)+" "+esc(d.prenom)}</b></td><td>${esc(d.etat)}</td><td style="white-space:nowrap">${fdate(d.date)}${SE.get(d.n)?.length?`<div class="seance">📅 ${SE.get(d.n).map(x=>fdate(x)).join(", ")}</div>`:""}</td><td class="num">${int(d.inscrits)}</td><td class="num">${eur(d.total)}</td><td class="num">${eur(d.regle)}</td><td class="num">${d.reste?`<b>${eur(d.reste)}</b>`:eur(0)}</td><td><span class="tag ${st[1]}">${st[0]}</span></td><td>${esc(d.mode||"")}</td></tr>`+ficheLine(d.n)+pp.map(p=>`<tr class="pp"><td></td><td>${esc(p.nomP)} ${esc(p.prenomP)}</td><td>${esc(p.lien)}</td><td>${p.age!=null?esc(p.age)+" ans":""}</td><td colspan="3">${esc(p.tarif||"")}</td><td class="num">${p.montant?eur(p.montant):""}</td><td colspan="2"></td></tr>`).join("")}).join("");
   return`<details class="prest"${openL.has(g.l)||dv&&L.length===1?" open":""}><summary><span class="nm">${esc(g.l)}<small>${esc([g.m,g.c].filter(Boolean).join(" · "))}</small></span><span class="m">${int(g.a.length)}<small>dossiers</small></span><span class="m x">${int(ins)}<small>inscrits</small></span><span class="m x">${eur(t)}<small>total</small></span><span class="m x">${eur(t-o)}<small>réglé</small></span><span class="m">${o>0?`<span class="tag s-bad">${eur(o)}</span>`:`<span class="tag s-ok">soldé</span>`}<small>reste</small></span></summary><div class="in"><div class="pexp"><button type="button" class="pdfBtn" data-g="${gi}"><span aria-hidden="true">📄</span> Exporter en PDF</button><button type="button" class="ppBtn" data-g="${gi}"><span aria-hidden="true">👥</span> Liste des participants</button><span class="nb">${int(g.a.length)} dossier${g.a.length>1?"s":""} selon les filtres en cours${g.agent?", avec les participants":", avec la répartition affichée ci-dessous et les participants"}.</span></div>${g.agent?"":`<div class="kr-box" data-g="${gi}"></div><div class="piv" data-g="${gi}"></div>`}<div class="scroll"><table><thead><tr><th>N°</th><th>${g.agent?"Prestation":"Agent"} · participants</th><th>État · lien</th><th>Date · âge</th><th class="num">Inscrits</th><th class="num">Total</th><th class="num">Réglé</th><th class="num">Reste</th><th>Statut</th><th>Règlement</th></tr></thead><tbody>${body}</tbody></table></div></div></details>`}).join(""):`<div class="empty">Aucun dossier ne correspond. Modifie la recherche ou les filtres.</div>`;
  document.querySelectorAll("#plist .piv").forEach(pivot);document.querySelectorAll("#plist .kr-box").forEach(kidRecap);
+ pfUpdate(L,G);
  document.querySelectorAll("#plist details.prest").forEach((d,i)=>d.addEventListener("toggle",()=>{if(d.open)logA(GROUPS[i]?.agent?"Ouverture agent":"Ouverture prestation",GROUPS[i]?.l)}));
 }
 
@@ -1335,6 +1354,7 @@ window.addEventListener("hashchange",route);
 for(const id of["dYear","dModel","dPrest","dOld"])$("#"+id).addEventListener("change",dash);$("#dQ").addEventListener("input",dash);
 $("#dFocus").addEventListener("change",e=>{P.focus=e.target.value;store.set("am.params",P);dash()});
 for(const id of["q","tModel","tEtat","tReste","tGroup","tDate","tSort"])$("#"+id).addEventListener("input",table);try{const gv=localStorage.getItem("am.tgroup");if(gv)$("#tGroup").value=gv}catch(e){}$("#tGroup").addEventListener("change",()=>{try{localStorage.setItem("am.tgroup",$("#tGroup").value)}catch(e){}});
+$("#pfReset").addEventListener("click",()=>{$("#q").value="";$("#tGroup").value="p";$("#tDate").value="";$("#tSort").value="nom";$("#tModel").value="";$("#tEtat").value="";$("#tReste").checked=false;try{localStorage.setItem("am.tgroup","p")}catch(e){}table()});
 $("#copyCsv").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(csv());logA("Copie CSV",`${lastRows.length} dossiers`);toast(`${lastRows.length} dossiers copiés, à coller dans Excel ou Sheets`)}catch(e){toast("Copie refusée par le navigateur")}});
 const take=(fl,kind)=>{const a=[...fl];if(!a.length)return;kind==="pdf"?readPdfs(a.filter(f=>/\.pdf$/i.test(f.name))):readFile(a[0],kind)};
 for(const z of document.querySelectorAll(".drop")){const kind=z.dataset.kind,inp=z.querySelector("input");
@@ -1489,7 +1509,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-04.4";
+const VERSION="2026-12-04.5";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
