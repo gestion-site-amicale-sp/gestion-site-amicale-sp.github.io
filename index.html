@@ -711,7 +711,8 @@ function loadJs(urls){return new Promise((ok,ko)=>{const go=i=>{if(i>=urls.lengt
 async function libPdf(){if(!window.jspdf?.jsPDF)await loadJs(["https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js","https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"]);
  if(!window.jspdf.jsPDF.API.autoTable)await loadJs(["https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js","https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"]);return window.jspdf.jsPDF}
 function selDateInfo(){const v=$("#tDate")?.value;if(!v)return null;const o=$("#tDate").selectedOptions[0],se=/📅/.test(o?.textContent||""),lg=new Date(v+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});return{v,se,txt:(se?"Séance du ":"Dossiers du ")+lg}}
-function pdfDateTag(doc,y){const d=selDateInfo();if(!d)return;const W=doc.internal.pageSize.getWidth(),t=pdfTxt(d.txt);doc.setFont("helvetica","bold");doc.setFontSize(11.5);const w=doc.getTextWidth(t)+10;doc.setFillColor(232,240,254);doc.setDrawColor(26,115,232);doc.setLineWidth(.5);doc.roundedRect(W-14-w,y-6,w,9,4.5,4.5,"FD");doc.setTextColor(23,78,166);doc.text(t,W-14-w/2,y,{align:"center"});doc.setTextColor(32,33,36)}
+function pdfDateTag(doc,y,title,size){const d=selDateInfo();if(!d)return 0;const W=doc.internal.pageSize.getWidth(),t=pdfTxt(d.txt);doc.setFont("helvetica","bold");doc.setFontSize(size);const tw=doc.getTextWidth(pdfTxt(title));const fs=size*.92;doc.setFontSize(fs);const w=doc.getTextWidth(t)+10,h=fs*.36+4;let x=14+tw+5,yy=y;if(x+w>W-14){x=14;yy=y+h+2}
+ doc.setFillColor(26,115,232);doc.roundedRect(x,yy-h*.72,w,h,h/2,h/2,"F");doc.setTextColor(255,255,255);doc.text(t,x+w/2,yy,{align:"center"});doc.setTextColor(32,33,36);return yy>y?h+2:0}
 const fnDate=()=>{const d=selDateInfo();return d?"_"+(d.se?"seance-":"date-")+d.v:""};
 async function exportPdf(gi,btn){const g=GROUPS[gi];if(!g)return;const lbl=btn.innerHTML;btn.disabled=true;btn.textContent="Création du PDF…";
  try{const jsPDF=await libPdf(),doc=new jsPDF({orientation:"landscape",unit:"mm",format:"a4"}),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),T=pdfTxt;
@@ -719,7 +720,7 @@ async function exportPdf(gi,btn){const g=GROUPS[gi];if(!g)return;const lbl=btn.i
   const s=k=>g.a.reduce((x,d)=>x+(+d[k]||0),0),t=s("total"),o=s("reste"),ins=s("inscrits"),reg=t-o;
   // bandeau
   [BL,RD,YE,GR].forEach((c,i)=>{doc.setFillColor(...c);doc.rect(i*W/4,0,W/4,3,"F")});
-  doc.setTextColor(...INK);doc.setFont("helvetica","bold");doc.setFontSize(18);doc.text(T(g.l),14,15);pdfDateTag(doc,14);
+  doc.setTextColor(...INK);doc.setFont("helvetica","bold");doc.setFontSize(18);doc.text(T(g.l),14,15);pdfDateTag(doc,15,g.l,18);
   doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(...MU);
   const filt=[$("#tDate").value&&"date "+fdate($("#tDate").value),$("#q").value&&"recherche « "+$("#q").value+" »",$("#tModel").value&&"modèle "+$("#tModel").value,$("#tEtat").value&&"état "+$("#tEtat").value,$("#tReste").checked&&"seulement avec un reste"].filter(Boolean);
   doc.text(T([g.m,g.c].filter(Boolean).join(" · ")+" — Édité le "+new Date().toLocaleString("fr-FR",{dateStyle:"long",timeStyle:"short"})+" par "+nomDe(LOGIN||"")+" · Base du "+(fdate(D.source?.date)||"—")+(filt.length?" · Filtres : "+filt.join(", "):"")),14,21);
@@ -1075,16 +1076,16 @@ function ppOpen(gi){const g=GROUPS[gi];if(!g)return;PP_G=g;const ps=personsOf(g)
 async function ppPdf(btn){const g=PP_G,R=ppData(g),lbl=btn.innerHTML;btn.disabled=true;btn.textContent="Création du PDF…";
  try{const jsPDF=await libPdf(),doc=new jsPDF({orientation:$("#ppOr").value,unit:"mm",format:"a4"}),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),T=pdfTxt,C=R.cols,has=c=>C.includes(c);
   [[66,133,244],[234,67,53],[251,188,4],[52,168,83]].forEach((c,i)=>{doc.setFillColor(...c);doc.rect(i*W/4,0,W/4,3,"F")});
-  doc.setFont("helvetica","bold");doc.setFontSize(16);doc.setTextColor(32,33,36);doc.text(T("Liste des participants"),14,13);doc.setFontSize(11.5);doc.text(T(g.l),14,19.5);pdfDateTag(doc,14);
+  doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(95,99,104);doc.text(T("Liste des participants"),14,11);doc.setTextColor(32,33,36);doc.setFontSize(14);doc.text(T(g.l),14,21);const dsh=pdfDateTag(doc,21,g.l,14);
   const sel=id=>$(id).selectedOptions[0]?.textContent||"",opts=[`Tri : ${sel("#ppSort")}`,R.gk&&`regroupé par ${sel("#ppGrp").toLowerCase()}`,$("#ppWho").value&&sel("#ppWho").toLowerCase(),$("#ppPay").value&&sel("#ppPay").toLowerCase(),$("#ppAns").value&&sel("#ppAns")].filter(Boolean);
-  doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(95,99,104);doc.text(T(`${R.L.length} personnes (${R.L.filter(x=>x.kid).length} enfants, ${R.L.filter(x=>!x.kid).length} adultes) · ${opts.join(" · ")} — Édité le ${new Date().toLocaleString("fr-FR",{dateStyle:"long",timeStyle:"short"})} par ${nomDe(LOGIN||"")}`),14,25,{maxWidth:W-28});
+  doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(95,99,104);doc.text(T(`${R.L.length} personnes (${R.L.filter(x=>x.kid).length} enfants, ${R.L.filter(x=>!x.kid).length} adultes) · ${opts.join(" · ")} — Édité le ${new Date().toLocaleString("fr-FR",{dateStyle:"long",timeStyle:"short"})} par ${nomDe(LOGIN||"")}`),14,27+dsh,{maxWidth:W-28});
   const head=["#","Nom","Prénom"];if(has("lien"))head.push("Lien");if(has("age"))head.push("Âge");if(has("tr"))head.push("Tranche");if(has("agent"))head.push("Agent (dossier)");if(has("tarif"))head.push("Tarif");const qs=has("q")?R.qs:[];qs.forEach(q=>head.push(T(krShort(q))));if(has("pay"))head.push("Paiement");if(has("sign"))head.push("Présent");
   const body=[],meta=[];let i=0;
   for(const G of R.groups){if(R.gk){body.push([{content:T(`${G.k} · ${G.L.length} personne${G.L.length>1?"s":""}`),colSpan:head.length}]);meta.push({grp:1})}
    for(const x of G.L){i++;const r=[i,T(x.p.nomP||""),T(x.p.prenomP||"")];if(has("lien"))r.push(T(x.p.lien||(x.kid?"Enfant":"")));if(has("age"))r.push(x.p.age!=null&&x.p.age!==""?x.p.age+" ans":"-");if(has("tr"))r.push(T(x.tr));if(has("agent"))r.push(T(x.agent+" n° "+x.p.n));if(has("tarif"))r.push(T(x.p.tarif||""));
     qs.forEach(q=>r.push(isYes(x.p.ans[q])?"Oui":x.p.ans[q]?"Non":"-"));const pv=ppPayOf(x.d);if(has("pay"))r.push(T(pv[0]+((+x.d?.reste||0)>0?" ("+eur(+x.d.reste)+")":"")));if(has("sign"))r.push("");body.push(r);meta.push({x,pv})}}
   const qi0=head.length-qs.length-(has("pay")?1:0)-(has("sign")?1:0),payI=has("pay")?head.length-1-(has("sign")?1:0):-1,signI=has("sign")?head.length-1:-1;
-  doc.autoTable({startY:30,head:[head],body,theme:"grid",styles:{font:"helvetica",fontSize:8.5,cellPadding:1.7,textColor:[32,33,36],lineColor:[218,220,224],lineWidth:.15,valign:"middle"},headStyles:{fillColor:[66,133,244],textColor:255,fontStyle:"bold",halign:"center",fontSize:7.8},
+  doc.autoTable({startY:32+dsh,head:[head],body,theme:"grid",styles:{font:"helvetica",fontSize:8.5,cellPadding:1.7,textColor:[32,33,36],lineColor:[218,220,224],lineWidth:.15,valign:"middle"},headStyles:{fillColor:[66,133,244],textColor:255,fontStyle:"bold",halign:"center",fontSize:7.8},
    columnStyles:(()=>{const cs={0:{cellWidth:8,halign:"center",textColor:[95,99,104]},1:{fontStyle:"bold"}};head.forEach((h,j)=>{if(h==="Âge")cs[j]={cellWidth:12,halign:"center"};if(h==="Lien")cs[j]={cellWidth:16};if(h==="Tranche")cs[j]={cellWidth:18};if(h==="Paiement")cs[j]={cellWidth:17};if(h==="Présent")cs[j]={cellWidth:15.5};if(h==="Agent (dossier)")cs[j]={cellWidth:"auto",minCellWidth:30}});qs.forEach((q,k)=>cs[qi0+k]={cellWidth:14.5});return cs})(),margin:{left:14,right:14,bottom:14},
    didParseCell:h=>{if(h.section!=="body")return;const m=meta[h.row.index]||{};if(m.grp){h.cell.styles.fillColor=[232,240,254];h.cell.styles.textColor=[23,78,166];h.cell.styles.fontStyle="bold";h.cell.styles.fontSize=9.5;return}
     if(h.column.index>=qi0&&h.column.index<qi0+qs.length){h.cell.styles.halign="center";h.cell.styles.fontStyle="bold";h.cell.styles.textColor=h.cell.raw==="Oui"?[19,115,51]:h.cell.raw==="Non"?[197,34,31]:[154,160,166]}
@@ -1174,7 +1175,7 @@ function kidRecap(box){const g=GROUPS[+box.dataset.g];if(!g||g.agent){box.innerH
 async function krPdf(g,btn){const R=krData(g),lbl=btn.innerHTML;btn.disabled=true;btn.textContent="Création du PDF…";
  try{const jsPDF=await libPdf(),doc=new jsPDF({orientation:"portrait",unit:"mm",format:"a4"}),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),T=pdfTxt,hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
   [[66,133,244],[234,67,53],[251,188,4],[52,168,83]].forEach((c,i)=>{doc.setFillColor(...c);doc.rect(i*W/4,0,W/4,3,"F")});
-  doc.setFont("helvetica","bold");doc.setFontSize(17);doc.setTextColor(32,33,36);doc.text(T("Récapitulatif des enfants"),14,14);doc.setFontSize(12);doc.text(T(g.l),14,21);pdfDateTag(doc,15);
+  doc.setFont("helvetica","bold");doc.setFontSize(17);doc.setTextColor(32,33,36);doc.text(T("Récapitulatif des enfants"),14,14);doc.setFontSize(13);doc.text(T(g.l),14,21);pdfDateTag(doc,21,g.l,13);
   doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(95,99,104);doc.text(T(`${R.rows.length} enfants · ${R.fam} familles — Édité le ${new Date().toLocaleString("fr-FR",{dateStyle:"long",timeStyle:"short"})} par ${nomDe(LOGIN||"")}`),14,27);
   const base={font:"helvetica",fontSize:9,cellPadding:1.8,textColor:[32,33,36],lineColor:[218,220,224],lineWidth:.15,halign:"center"};
   doc.autoTable({startY:32,head:[["Tranche d'âge","Enfants",...R.qs.map(q=>T(krShort(q)))]],body:R.sum.map(s=>[T(s.t),s.n,...s.q]),foot:[["Total",R.rows.length,...R.qs.map((q,i)=>R.sum.reduce((t,s)=>t+s.q[i],0))]],theme:"grid",styles:base,headStyles:{fillColor:[52,168,83],textColor:255,fontStyle:"bold"},footStyles:{fillColor:[241,243,244],textColor:[32,33,36],fontStyle:"bold",halign:"center"},columnStyles:{0:{halign:"left",fontStyle:"bold"},1:{fontStyle:"bold"}},margin:{left:14,right:14},
@@ -1488,7 +1489,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-04.3";
+const VERSION="2026-12-04.4";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
