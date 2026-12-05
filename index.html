@@ -340,6 +340,21 @@ dialog.pr-dlg.pp-dlg{width:min(1180px,97vw)}.pp-dlg .pr-fg{grid-template-columns
 .pr-dact{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
 #propTab tbody tr{cursor:pointer}#propTab td{vertical-align:middle}.pr-fg .chk{display:flex;align-items:center;gap:8px;font-weight:700}.pr-fg .chk input{width:20px;min-height:20px;height:20px}
 @media (max-width:640px){.pr-fg{grid-template-columns:1fr 1fr}.pr-w2{grid-column:1/-1}}
+.nt-add{display:flex;gap:8px;flex-wrap:wrap;align-items:end;border:2px solid #1a73e8;border-radius:16px;padding:12px;background:color-mix(in srgb,#1a73e8 4%,var(--bg));margin:6px 0 12px}
+.nt-add #ntTxt{flex:1 1 20em;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:6px 14px;font:inherit;font-size:16px;background:var(--bg);color:inherit}
+.nt-type{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;align-self:center}.nt-type button{border:0;background:var(--bg);color:inherit;font:inherit;font-weight:700;padding:9px 13px;cursor:pointer}.nt-type button.on{background:#1a73e8;color:#fff}
+.nt-mini{display:grid;gap:3px;font-size:12px;font-weight:700;color:var(--muted)}.nt-mini input,.nt-mini select{min-height:40px;border:1px solid var(--line);border-radius:10px;padding:4px 8px;font:inherit;background:var(--bg);color:inherit}
+.nt-f{align-items:end}.nt-f input[type=search]{min-height:38px;border-radius:999px;border:1px solid var(--line);padding:4px 14px;font:inherit;min-width:16em;background:var(--bg);color:inherit}
+.nt-k{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 14px}.nt-k span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13.5px;background:var(--bg)}.nt-k b{font-variant-numeric:tabular-nums}
+.nt-board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19em),1fr));gap:12px;align-items:start}
+.nt-col{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;background:var(--bg);display:flex;flex-direction:column}.nt-col>h3{margin:0;padding:10px 12px;font-size:15px;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line)}.nt-col>h3 small{color:var(--muted);font-weight:700}
+.nt-cards{display:grid;gap:7px;padding:9px}
+.nt-c{display:grid;grid-template-columns:auto 1fr;gap:4px 9px;align-items:start;border:1px solid var(--line);border-left:5px solid var(--p);border-radius:10px;padding:8px 10px;background:var(--bg);cursor:pointer}.nt-c:hover{box-shadow:0 2px 8px rgba(60,64,67,.15)}
+.nt-c input{width:20px;height:20px;margin-top:1px;cursor:pointer}.nt-c b{font-size:14.5px;line-height:1.3;word-break:break-word}.nt-c.done b{text-decoration:line-through;color:var(--muted)}.nt-c .x{grid-column:2;font-size:13px;color:var(--muted);white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nt-c .m{grid-column:2;display:flex;gap:5px;flex-wrap:wrap}.nt-t{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:800;background:#f1f3f4;color:#3c4043;white-space:nowrap}.nt-t.late{background:#fce8e6;color:#c5221f}.nt-t.today{background:#fef7e0;color:#b06000}.nt-t.who{background:#e8f0fe;color:#174ea6}
+.nt-col details summary{cursor:pointer;padding:8px 12px;font-weight:700;color:var(--muted)}
+nav a .nt-bdg{margin-left:auto;background:#EA4335;color:#fff;border-radius:999px;font-size:11.5px;font-weight:800;padding:1px 7px;min-width:20px;text-align:center}
+.pop-notes{border-radius:12px;padding:10px 12px;font-size:14px;background:#fef7e0;border:1px solid #fdd663;margin-bottom:10px}.pop-notes ul{margin:6px 0 0;padding-left:18px;display:grid;gap:3px}
 </style>
 </head>
 <body>
@@ -353,6 +368,7 @@ dialog.pr-dlg.pp-dlg{width:min(1180px,97vw)}.pp-dlg .pr-fg{grid-template-columns
     <a href="#cout-amicaliste" data-t="cout-amicaliste" style="--c:#c2185b"><i aria-hidden="true"></i>Coût d'un amicaliste</a>
     <a href="#places" data-t="places" style="--c:#d93025"><i aria-hidden="true"></i>Places Boxers</a>
     <a href="#propositions" data-t="propositions" style="--c:#0f9d58"><i aria-hidden="true"></i>Propositions</a>
+    <a href="#notes" data-t="notes" style="--c:#f4511e"><i aria-hidden="true"></i>Notes &amp; tâches</a>
     <a href="#import" data-t="import" style="--c:#e07b00"><i aria-hidden="true"></i>Import de données</a>
     <a href="#parametrage" data-t="parametrage" style="--c:#7b3fb0"><i aria-hidden="true"></i>Paramétrage</a>
     <a href="#historique" data-t="historique" style="--c:#00838f"><i aria-hidden="true"></i>Historique</a>
@@ -543,6 +559,35 @@ dialog.pr-dlg.pp-dlg{width:min(1180px,97vw)}.pp-dlg .pr-fg{grid-template-columns
   </div>
   <div class="pr-dact"><button type="button" class="red" id="pfDel">Supprimer</button><button type="button" class="ghost" id="pfDup">Dupliquer</button><span style="flex:1"></span><button type="button" class="ghost" id="pfCancel">Annuler</button><button type="submit" id="pfOk">Enregistrer</button></div>
 </form></dialog>
+<section id="v-notes" hidden>
+  <h2>Notes &amp; tâches</h2>
+  <p class="lede">Le pense-bête d'Alban et Julie : écris une idée ou une tâche, donne-lui une date et une priorité. À la connexion, une notification rappelle ce qui est à faire.</p>
+  <form class="nt-add" id="ntAdd" autocomplete="off">
+   <span class="nt-type" role="group" aria-label="Type"><button type="button" data-t="tache" class="on">✅ Tâche</button><button type="button" data-t="idee">💡 Idée</button></span>
+   <input type="text" id="ntTxt" placeholder="Écris une tâche à faire ou une idée… (Entrée pour ajouter)" maxlength="200" aria-label="Note" required>
+   <label class="nt-mini">Date<input type="date" id="ntDate"></label>
+   <label class="nt-mini">Priorité<select id="ntPrio"><option value="haute">🔴 Haute</option><option value="normale" selected>🟡 Normale</option><option value="basse">🟢 Basse</option></select></label>
+   <label class="nt-mini">Pour<select id="ntPour"><option>Les deux</option><option>Alban</option><option>Julie</option></select></label>
+   <button type="submit">＋ Ajouter</button>
+  </form>
+  <div class="ctrl nt-f"><input type="search" id="ntQ" placeholder="Rechercher dans les notes" aria-label="Rechercher dans les notes"><label class="f">Pour<select id="ntFP"><option value="">Tout le monde</option><option value="moi">Pour moi</option><option>Alban</option><option>Julie</option></select></label><label class="f">Type<select id="ntFT"><option value="">Tâches et idées</option><option value="tache">Tâches</option><option value="idee">Idées</option></select></label></div>
+  <div class="nt-k" id="ntK"></div>
+  <div id="ntBoard" class="nt-board"></div>
+</section>
+<dialog id="ntDlg" class="pr-dlg" aria-labelledby="ntDlgT"><form method="dialog" id="ntForm">
+  <h3 id="ntDlgT">Modifier la note</h3>
+  <div class="pr-fg">
+   <label class="f pr-w3">Titre<input type="text" id="nfT" maxlength="200" required></label>
+   <label class="f pr-w3">Détails<textarea id="nfX" rows="4" maxlength="3000" placeholder="Précisions, liens, numéros…"></textarea></label>
+   <label class="f">Type<select id="nfTy"><option value="tache">✅ Tâche</option><option value="idee">💡 Idée</option></select></label>
+   <label class="f">Date<input type="date" id="nfD"></label>
+   <label class="f">Priorité<select id="nfP"><option value="haute">🔴 Haute</option><option value="normale">🟡 Normale</option><option value="basse">🟢 Basse</option></select></label>
+   <label class="f">Pour<select id="nfPo"><option>Les deux</option><option>Alban</option><option>Julie</option></select></label>
+   <label class="chk pr-w2"><input type="checkbox" id="nfF">Fait</label>
+   <p class="nb pr-w3" id="nfMeta"></p>
+  </div>
+  <div class="pr-dact"><button type="button" class="red" id="nfDel">Supprimer</button><span style="flex:1"></span><button type="button" class="ghost" id="nfCancel">Annuler</button><button type="submit">Enregistrer</button></div>
+</form></dialog>
 <section id="v-historique" hidden>
   <h2>Historique</h2>
   <p class="lede">Qui est connecté en ce moment, et tout ce qui a été fait sur le site. Mise à jour automatique toutes les 20 secondes.</p>
@@ -568,6 +613,7 @@ dialog.pr-dlg.pp-dlg{width:min(1180px,97vw)}.pp-dlg .pr-fg{grid-template-columns
 <div class="toast" id="toast" role="status"></div>
 <div class="pop" id="annPop" hidden role="dialog" aria-modal="true" aria-labelledby="annT"><div class="pop-box">
  <div class="pop-head"><span class="pop-ic" aria-hidden="true">🔔</span><h2 id="annT">Notification</h2></div>
+ <div id="annNotes" hidden></div>
  <div id="annChg" class="pop-chg" hidden></div>
  <div id="annMsgBox"><p id="annMsg" class="pop-msg"></p><p class="nb" id="annMeta"></p></div>
  <div class="pop-base" id="annBase"></div>
@@ -594,7 +640,7 @@ const API="https://zvrwiafminlzofoxsumf.supabase.co/rest/v1/rpc/",KEY="sb_publis
 const rpc=(fn,args)=>fetch(API+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(args)}).then(r=>r.json());
 const NOMS={"ollivier.a":"Alban","loubet.j":"JuJu"};let PROFILS=null,ADMIN=false;const nomDe=l=>{const x=PROFILS&&PROFILS.find(p=>p.login===l);return(x&&x.surnom)||((P&&P.surnoms)||{})[l]||NOMS[l]||l};
 function showMe(){const b=$("#meBox");if(!b)return;b.hidden=!LOGIN;$("#meName").textContent=nomDe(LOGIN||"");$("#meBtn").title="Connecté avec le login "+(LOGIN||"")+" · clique pour changer ton surnom";$("#meBtn").setAttribute("aria-label","Surnom : "+nomDe(LOGIN||"")+". Changer mon surnom")}
-function majNoms(){showMe();try{applyTabs();renderTabsCfg()}catch(e){}if(LOGIN){const o=(typeof ONLINE!=="undefined"?ONLINE:[]).filter(c=>c.login!==LOGIN).map(c=>nomDe(c.login));$("#whoName").textContent="Connecté : "+nomDe(LOGIN)+(o.length?" · en ligne aussi : "+o.join(", "):"")}try{renderOnline();renderJournal()}catch(e){}}
+function majNoms(){showMe();try{applyTabs();renderTabsCfg();ntBadge()}catch(e){}if(LOGIN){const o=(typeof ONLINE!=="undefined"?ONLINE:[]).filter(c=>c.login!==LOGIN).map(c=>nomDe(c.login));$("#whoName").textContent="Connecté : "+nomDe(LOGIN)+(o.length?" · en ligne aussi : "+o.join(", "):"")}try{renderOnline();renderJournal()}catch(e){}}
 let TOKEN=store.get("am.token"),LOGIN=store.get("am.login"),gateMode="login";
 let P=Object.assign(structuredClone(DEF),store.get("am.params")||{});P.views=P.views||{};
 let D={general:[],participant:[],reponses:[],source:{}},BASE=null,GROUPS=[],ANS=new Map();
@@ -1149,6 +1195,37 @@ $("#ppCancel").addEventListener("click",()=>$("#ppDlg").close());
 $("#ppForm").addEventListener("change",ppCount);$("#ppForm").addEventListener("input",ppCount);
 $("#ppCsv").addEventListener("click",async()=>{const R=ppData(PP_G);const L=[["Groupe","Nom","Prénom","Lien","Âge","Tranche","Agent","Dossier","Tarif",...R.qs.map(krShort),"Paiement","Reste"].join(";")];for(const G of R.groups)for(const x of G.L)L.push([G.k,x.p.nomP,x.p.prenomP,x.p.lien,x.p.age??"",x.tr,x.agent,x.p.n,x.p.tarif||"",...R.qs.map(q=>isYes(x.p.ans[q])?"Oui":x.p.ans[q]?"Non":""),ppPayOf(x.d)[0],x.d?.reste??""].map(v=>String(v??"").replace(/;/g,",")).join(";"));try{await navigator.clipboard.writeText(L.join("\n"));toast("Copié : colle dans Excel")}catch(e){toast("Copie impossible")}});
 $("#plist").addEventListener("click",e=>{const x=e.target.closest(".mxBtn");if(x){e.preventDefault();const g=GROUPS[+x.dataset.g];if(g)plExportMatch(g.l,x.dataset.m,x);return}const b=e.target.closest(".ppBtn");if(b){e.preventDefault();ppOpen(+b.dataset.g)}});
+/* ===== Notes & tâches ===== */
+const NT_PC={haute:"#EA4335",normale:"#F9AB00",basse:"#34A853"},NT_PL={haute:"🔴 Haute",normale:"🟡 Normale",basse:"🟢 Basse"};let NT_TYPE="tache",NT_EDIT=null;
+const ntMe=()=>PR_WHO[LOGIN]||nomDe(LOGIN||""),ntToday=()=>{const d=new Date();return`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`},ntAdd=(iso,n)=>{const d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`};
+function ntList(){P.notes??=[];return P.notes}
+const ntForMe=x=>!x.pour||x.pour==="Les deux"||norm(x.pour)===norm(ntMe());
+function ntSave(a,d){store.set("am.params",P);pushParams(a||"Notes",d);ntBadge()}
+function ntBadge(){const a=document.querySelector('nav a[data-t="notes"]');if(!a)return;a.querySelector(".nt-bdg")?.remove();if(!LOGIN)return;const t=ntToday(),n=ntList().filter(x=>!x.fait&&x.type!=="idee"&&ntForMe(x)&&x.date&&x.date<=t).length;if(n)a.insertAdjacentHTML("beforeend",`<span class="nt-bdg" title="${n} tâche(s) en retard ou pour aujourd'hui">${n}</span>`)}
+function ntDue(){const t=ntToday(),s3=ntAdd(t,3);return ntList().filter(x=>!x.fait&&x.type!=="idee"&&ntForMe(x)&&x.date&&(x.date<=t||x.prio==="haute"&&x.date<=s3)).sort((a,b)=>a.date.localeCompare(b.date)||(a.prio==="haute"?-1:1))}
+function ntNewFromOther(){const vu=(P.vuChg||{})[LOGIN];return ntList().filter(x=>x.par&&x.par!==LOGIN&&ntForMe(x)&&!x.fait&&(!vu||(x.cree||"")>vu))}
+function ntPopHtml(due,nw){const t=ntToday();let h="";if(due.length)h+=`<div class="pop-notes"><b>📝 À faire (${due.length})</b><ul>${due.slice(0,10).map(x=>`<li>${x.prio==="haute"?"🔴 ":""}<b>${esc(x.titre)}</b> — ${x.date<t?`<span class="chg-r">en retard (${fdate(x.date)})</span>`:x.date===t?"aujourd'hui":fdate(x.date)}${x.pour&&x.pour!=="Les deux"?` · pour ${esc(x.pour)}`:""}</li>`).join("")}${due.length>10?`<li class="nb">… et ${due.length-10} autre(s)</li>`:""}</ul></div>`;
+ if(nw.length)h+=`<div class="pop-notes" style="background:#e8f0fe;border-color:#aecbfa"><b>✍️ ${nw.length} nouvelle${nw.length>1?"s":""} note${nw.length>1?"s":""} de ${esc([...new Set(nw.map(x=>nomDe(x.par)))].join(", "))}</b><ul>${nw.slice(0,8).map(x=>`<li>${x.type==="idee"?"💡":"✅"} <b>${esc(x.titre)}</b>${x.date?" · "+fdate(x.date):""}</li>`).join("")}</ul></div>`;return h}
+function notesInit(){$("#ntPour").value=PR_WHO[LOGIN]?"Les deux":"Les deux";ntRender()}
+function ntRender(){const L=ntList(),q=norm($("#ntQ").value),fp=$("#ntFP").value,ft=$("#ntFT").value,t=ntToday(),wk=ntAdd(t,7);
+ const F=L.filter(x=>(!q||norm(x.titre+" "+(x.texte||"")).includes(q))&&(!ft||x.type===ft)&&(!fp||(fp==="moi"?ntForMe(x):x.pour===fp||x.pour==="Les deux")));
+ const open=F.filter(x=>!x.fait),done=F.filter(x=>x.fait).sort((a,b)=>(b.faitLe||"").localeCompare(a.faitLe||""));
+ const po={haute:0,normale:1,basse:2},srt=(a,b)=>(a.date||"9").localeCompare(b.date||"9")||po[a.prio]-po[b.prio]||(b.cree||"").localeCompare(a.cree||"");
+ const cols=[["⚠️ En retard","#EA4335",open.filter(x=>x.date&&x.date<t)],["📅 Aujourd'hui","#F9AB00",open.filter(x=>x.date===t)],["🔜 Dans les 7 jours","#4285F4",open.filter(x=>x.date&&x.date>t&&x.date<=wk)],["🗓️ Plus tard","#7e57c2",open.filter(x=>x.date&&x.date>wk)],["📌 Sans date","#5f6368",open.filter(x=>!x.date&&x.type!=="idee")],["💡 Idées","#34A853",open.filter(x=>!x.date&&x.type==="idee")]];
+ $("#ntK").innerHTML=`<span>À faire : <b>${open.filter(x=>x.type!=="idee").length}</b></span><span>En retard : <b style="color:#c5221f">${cols[0][2].length}</b></span><span>Aujourd'hui : <b>${cols[1][2].length}</b></span><span>Idées : <b>${open.filter(x=>x.type==="idee").length}</b></span><span>Faites : <b>${done.length}</b></span>`;
+ const card=x=>`<div class="nt-c${x.fait?" done":""}" data-id="${x.id}" style="--p:${NT_PC[x.prio]||"#9aa0a6"}"><input type="checkbox" ${x.fait?"checked":""} aria-label="Marquer comme fait : ${esc(x.titre)}"><b>${x.type==="idee"?"💡 ":""}${esc(x.titre)}</b>${x.texte?`<span class="x">${esc(x.texte)}</span>`:""}<span class="m">${x.date?`<span class="nt-t ${!x.fait&&x.date<t?"late":x.date===t?"today":""}">📅 ${fdateL(x.date)}</span>`:""}<span class="nt-t">${NT_PL[x.prio]||""}</span>${x.pour?`<span class="nt-t who">${esc(x.pour)}</span>`:""}<span class="nt-t" title="Écrit par">✍️ ${esc(nomDe(x.par||""))}</span></span></div>`;
+ $("#ntBoard").innerHTML=cols.filter(([,,A],i)=>A.length||i===1).map(([h,c,A])=>`<div class="nt-col" style="--c:${c}"><h3><span>${h}</span><small>${A.length}</small></h3><div class="nt-cards">${A.sort(srt).map(card).join("")||`<div class="nb" style="padding:4px 2px">Rien pour l'instant.</div>`}</div></div>`).join("")+(done.length?`<div class="nt-col" style="--c:#9aa0a6"><details><summary>✔️ Faites (${done.length})</summary><div class="nt-cards">${done.slice(0,60).map(card).join("")}</div></details></div>`:"");
+ $("#ntBoard").querySelectorAll(".nt-c").forEach(c=>{const x=L.find(z=>z.id===c.dataset.id);c.querySelector("input").onclick=e=>{e.stopPropagation();x.fait=e.target.checked;x.faitLe=x.fait?new Date().toISOString():null;x.faitPar=x.fait?LOGIN:null;ntSave("Notes",(x.fait?"Faite : ":"Rouverte : ")+x.titre);ntRender()};c.onclick=()=>ntOpen(x)});ntBadge()}
+function ntOpen(x){NT_EDIT=x.id;$("#nfT").value=x.titre;$("#nfX").value=x.texte||"";$("#nfTy").value=x.type||"tache";$("#nfD").value=x.date||"";$("#nfP").value=x.prio||"normale";$("#nfPo").value=x.pour||"Les deux";$("#nfF").checked=!!x.fait;
+ $("#nfMeta").textContent=`Écrite par ${nomDe(x.par||"")} le ${x.cree?new Date(x.cree).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"—"}`+(x.maj&&x.maj!==x.cree?` · modifiée par ${nomDe(x.majPar||"")} le ${new Date(x.maj).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})}`:"")+(x.fait&&x.faitLe?` · faite par ${nomDe(x.faitPar||"")} le ${new Date(x.faitLe).toLocaleDateString("fr-FR")}`:"");$("#ntDlg").showModal()}
+document.querySelectorAll(".nt-type button").forEach(b=>b.addEventListener("click",()=>{NT_TYPE=b.dataset.t;document.querySelectorAll(".nt-type button").forEach(x=>x.classList.toggle("on",x===b));$("#ntTxt").focus()}));
+$("#ntAdd").addEventListener("submit",e=>{e.preventDefault();const v=$("#ntTxt").value.trim();if(!v)return;const now=new Date().toISOString();ntList().push({id:"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),type:NT_TYPE,titre:v,texte:"",date:$("#ntDate").value||"",prio:$("#ntPrio").value,pour:$("#ntPour").value,fait:false,par:LOGIN,cree:now,maj:now,majPar:LOGIN});
+ ntSave("Notes","Ajoutée : "+v);$("#ntTxt").value="";$("#ntDate").value="";$("#ntPrio").value="normale";ntRender();toast(NT_TYPE==="idee"?"💡 Idée ajoutée":"✅ Tâche ajoutée");$("#ntTxt").focus()});
+$("#ntForm").addEventListener("submit",e=>{e.preventDefault();const x=ntList().find(z=>z.id===NT_EDIT);if(!x)return;const was=x.fait;Object.assign(x,{titre:$("#nfT").value.trim()||x.titre,texte:$("#nfX").value.trim(),type:$("#nfTy").value,date:$("#nfD").value,prio:$("#nfP").value,pour:$("#nfPo").value,fait:$("#nfF").checked,maj:new Date().toISOString(),majPar:LOGIN});if(x.fait&&!was){x.faitLe=new Date().toISOString();x.faitPar=LOGIN}if(!x.fait){x.faitLe=null;x.faitPar=null}
+ ntSave("Notes","Modifiée : "+x.titre);$("#ntDlg").close();ntRender()});
+$("#nfCancel").addEventListener("click",()=>$("#ntDlg").close());
+$("#nfDel").addEventListener("click",()=>{const x=ntList().find(z=>z.id===NT_EDIT);if(!x||!confirm(`Supprimer « ${x.titre} » ?`))return;P.notes=ntList().filter(z=>z!==x);ntSave("Notes","Supprimée : "+x.titre);$("#ntDlg").close();ntRender()});
+for(const id of["ntQ","ntFP","ntFT"])$("#"+id).addEventListener("input",ntRender);
 $("#prNew").addEventListener("click",()=>prOpen(null));
 function prFiltered(){const y=+$("#prY").value,by=$("#prBy").value,dec=$("#prDec").value;const okBy=x=>!by||(by==="autre"?prCol(x.par)==="#5f6368":norm(x.par||"")===norm(by)||by!=="Les deux"&&prCol(x.par)==="#7e57c2"),okDec=x=>!dec||(dec==="aucune"?!x.decision:x.decision===dec);
  return{y,F:prList().filter(x=>String(x.ym).startsWith(y+"-")&&okBy(x)&&okDec(x)),filt:[by&&("proposé par "+(by==="autre"?"autre":by)),dec&&("décision : "+(dec==="aucune"?"pas encore décidé":dec))].filter(Boolean)}}
@@ -1379,8 +1456,8 @@ function csv(){const H=["N° dossier","Prestation","Modèle","État","Date","Nom
  return[H,...lastRows.map(d=>[d.n,d.libelle,d.modele,d.etat,fdate(d.date),d.nom,d.prenom,d.inscrits,String(d.total??"").replace(".",","),String(d.regle??"").replace(".",","),String(d.reste??"").replace(".",","),statut(d)[0],d.mode])].map(r=>r.map(q).join(";")).join("\n")}
 
 function refresh(){buildAns();filtersInit();dash();table();coutInit();params()}
-const TABS=["tableau-de-bord","prestations","cout-amicaliste","places","propositions","import","parametrage","historique"],TABN={"tableau-de-bord":"Tableau de bord",prestations:"Tableau des prestations","cout-amicaliste":"Coût d'un amicaliste",places:"Places Boxers",propositions:"Propositions",import:"Import de données",parametrage:"Paramétrage",historique:"Historique"};
-function route(){window.scrollTo(0,0);const t0=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tableau-de-bord",t=t0;if(TOKEN&&t!==route.last){logA("Consultation",TABN[t]);ping()}route.last=t;if(t==="historique")histo();if(t==="places")plInit();if(t==="propositions")propInit();for(const id of TABS)$("#v-"+id).hidden=id!==t;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.t===t)&&a.setAttribute("aria-current","page"));try{tabTitles()}catch(e){}}
+const TABS=["tableau-de-bord","prestations","cout-amicaliste","places","propositions","notes","import","parametrage","historique"],TABN={"tableau-de-bord":"Tableau de bord",prestations:"Tableau des prestations","cout-amicaliste":"Coût d'un amicaliste",places:"Places Boxers",propositions:"Propositions",notes:"Notes & tâches",import:"Import de données",parametrage:"Paramétrage",historique:"Historique"};
+function route(){window.scrollTo(0,0);const t0=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tableau-de-bord",t=t0;if(TOKEN&&t!==route.last){logA("Consultation",TABN[t]);ping()}route.last=t;if(t==="historique")histo();if(t==="places")plInit();if(t==="propositions")propInit();if(t==="notes")notesInit();for(const id of TABS)$("#v-"+id).hidden=id!==t;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.t===t)&&a.setAttribute("aria-current","page"));try{tabTitles()}catch(e){}}
 window.addEventListener("hashchange",route);
 for(const id of["dYear","dModel","dPrest","dOld"])$("#"+id).addEventListener("change",dash);$("#dQ").addEventListener("input",dash);
 $("#dFocus").addEventListener("change",e=>{P.focus=e.target.value;store.set("am.params",P);dash()});
@@ -1516,14 +1593,14 @@ function chgHtml(B){const it=B.flatMap(b=>b.items.map(x=>({...x,quand:b.quand,pa
  if(nv.length)h+=`<div class="chg-b nv"><b>🆕 ${nv.length} nouveau${nv.length>1?"x":""} dossier${nv.length>1?"s":""}</b><ul>${nv.slice(0,8).map(x=>`<li><b>${esc(x.agent)}</b> · ${esc(x.lib)} · ${eur(x.total)}${x.reste>0?` <span class="chg-r">(reste ${eur(x.reste)})</span>`:""}</li>`).join("")}${nv.length>8?`<li class="nb">… et ${nv.length-8} autre(s)</li>`:""}</ul></div>`;
  if(md.length)h+=`<details class="chg-b md"><summary><b>✎ ${md.length} autre${md.length>1?"s":""} modification${md.length>1?"s":""}</b></summary><ul>${md.slice(0,40).map(x=>`<li><b>${esc(x.agent)}</b> · ${esc(x.lib)} — ${esc(x.ch)}</li>`).join("")}</ul></details>`;
  return h}
-function showPop(r,annonce,apercu,chg){const b=baseHtml(r);$("#annChg").hidden=!chg?.length;if(chg?.length)$("#annChg").innerHTML=chgHtml(chg);$("#annPop").dataset.chg=chg?.length&&!apercu?"1":"";$("#annMsgBox").hidden=!annonce;if(!annonce&&chg?.length)$("#annT").textContent="Quoi de neuf ?";if(annonce){$("#annT").textContent=annonce.titre;$("#annMsg").textContent=annonce.message;$("#annMeta").textContent=apercu?"Aperçu : ce que verront les profils":"Publiée le "+new Date(annonce.cree_le).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})+(annonce.par?" par "+annonce.par:"")}else if(!chg?.length)$("#annT").textContent="Base de données à renouveler";
+function showPop(r,annonce,apercu,chg,nh){const b=baseHtml(r);$("#annNotes").hidden=!nh;$("#annNotes").innerHTML=nh||"";$("#annPop").dataset.notes=nh&&!apercu?"1":"";if(!annonce&&!chg?.length&&nh)$("#annT").textContent="Tes notes du jour";$("#annChg").hidden=!chg?.length;if(chg?.length)$("#annChg").innerHTML=chgHtml(chg);$("#annPop").dataset.chg=chg?.length&&!apercu?"1":"";$("#annMsgBox").hidden=!annonce;if(!annonce&&chg?.length)$("#annT").textContent="Quoi de neuf ?";if(annonce){$("#annT").textContent=annonce.titre;$("#annMsg").textContent=annonce.message;$("#annMeta").textContent=apercu?"Aperçu : ce que verront les profils":"Publiée le "+new Date(annonce.cree_le).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})+(annonce.par?" par "+annonce.par:"")}else if(!chg?.length&&!nh)$("#annT").textContent="Base de données à renouveler";
  $("#annBase").innerHTML=b.h;$("#annBase").classList.toggle("vieux",!!b.vieux);$("#annPop").dataset.apercu=apercu?"1":"";$("#annPop").dataset.vu=annonce&&!apercu?"1":"";$("#annPop").hidden=false;$("#annOk").focus()}
 async function checkAnnonce(){if(!TOKEN)return;try{const r=await rpc("amicale_annonce",{p_token:TOKEN,p_action:"lire"});if(r.erreur)return;ANN=r;renderAnnonce();
- const b=baseHtml(r);P.vuChg??={};if(!P.vuChg[LOGIN]){P.vuChg[LOGIN]=new Date().toISOString();pushParams()}const chg=chgPending();if(r.a_voir||chg.length)showPop(r,r.a_voir?r.annonce:null,false,chg);else if(b.vieux&&!sessionStorage.getItem("am.rappel")){sessionStorage.setItem("am.rappel","1");showPop(r,null)}}catch(e){}}
+ const b=baseHtml(r);P.vuChg??={};if(!P.vuChg[LOGIN]){P.vuChg[LOGIN]=new Date().toISOString();pushParams()}const chg=chgPending(),td=ntToday(),due=(P.vuNotes||{})[LOGIN]===td?[]:ntDue(),nw=ntNewFromOther(),nh=ntPopHtml(due,nw);ntBadge();if(r.a_voir||chg.length||nh)showPop(r,r.a_voir?r.annonce:null,false,chg,nh);else if(b.vieux&&!sessionStorage.getItem("am.rappel")){sessionStorage.setItem("am.rappel","1");showPop(r,null)}}catch(e){}}
 async function loadAnnonce(){if(!TOKEN)return;try{const r=await rpc("amicale_annonce",{p_token:TOKEN,p_action:"lire"});if(!r.erreur){ANN=r;renderAnnonce()}}catch(e){}}
 function renderAnnonce(){const box=$("#pAnnonce");if(!box||!ANN)return;box.hidden=!ANN.admin;if(!ANN.admin)return;$("#anJours").value=P.rappelBase??15;
  const a=ANN.annonce;$("#anCur").innerHTML=a?`<div class="nb" style="margin:0 0 6px">Notification en cours, publiée le ${new Date(a.cree_le).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})} : <b>${esc(a.titre)}</b></div><div>${(ANN.vues||[]).map(v=>`<span class="pill ${v.vu?"ok":"wait"}" style="margin:0 6px 6px 0">${esc(v.surnom||v.login)} · ${v.vu?"vue":"pas encore vue"}</span>`).join("")}</div>`:`<div class="nb">Aucune notification en cours.</div>`}
-$("#annOk").addEventListener("click",()=>{const p=$("#annPop");p.hidden=true;if(p.dataset.vu)rpc("amicale_annonce",{p_token:TOKEN,p_action:"vu"}).catch(()=>{});if(p.dataset.chg){P.vuChg={...(P.vuChg||{}),[LOGIN]:new Date().toISOString()};store.set("am.params",P);pushParams()}});
+$("#annOk").addEventListener("click",()=>{const p=$("#annPop");p.hidden=true;if(p.dataset.vu)rpc("amicale_annonce",{p_token:TOKEN,p_action:"vu"}).catch(()=>{});if(p.dataset.notes){P.vuNotes={...(P.vuNotes||{}),[LOGIN]:ntToday()};P.vuChg={...(P.vuChg||{}),[LOGIN]:new Date().toISOString()};store.set("am.params",P);pushParams()}if(p.dataset.chg){P.vuChg={...(P.vuChg||{}),[LOGIN]:new Date().toISOString()};store.set("am.params",P);pushParams()}});
 $("#annImp").addEventListener("click",()=>{$("#annOk").click()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#annPop").hidden)$("#annOk").click()});
 $("#anPrev").addEventListener("click",()=>{const t=$("#anTit").value.trim(),m=$("#anTxt").value.trim();showPop(ANN||{},t||m?{titre:t||"(sans titre)",message:m}:null,true)});
@@ -1540,7 +1617,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-05.1";
+const VERSION="2026-12-05.2";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
