@@ -356,6 +356,10 @@ dialog.pr-dlg.pp-dlg{width:min(1180px,97vw)}.pp-dlg .pr-fg{grid-template-columns
 .nt-col details summary{cursor:pointer;padding:8px 12px;font-weight:700;color:var(--muted)}
 nav a .nt-bdg{margin-left:auto;background:#EA4335;color:#fff;border-radius:999px;font-size:11.5px;font-weight:800;padding:1px 7px;min-width:20px;text-align:center}
 .pop-notes{border-radius:12px;padding:10px 12px;font-size:14px;background:#fef7e0;border:1px solid #fdd663;margin-bottom:10px}.pop-notes ul{margin:6px 0 0;padding-left:18px;display:grid;gap:3px}
+.ed-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;background:#202124;color:#fff;padding:10px 14px;border-radius:16px;box-shadow:0 12px 36px rgba(0,0,0,.35);max-width:96vw}.ed-bar .ghost{color:#fff!important;border-color:rgba(255,255,255,.35)!important;background:transparent!important}.ed-bar>button:not(.ghost){background:#34A853!important;border-color:#34A853!important;color:#fff!important}.ed-hint{font-size:13px;opacity:.8}
+.ed-style{flex-basis:100%;display:flex;gap:12px;flex-wrap:wrap;align-items:end;padding-top:8px;border-top:1px solid rgba(255,255,255,.2)}.ed-style .f{display:grid;gap:3px;font-size:12px;color:#dadce0}.ed-style select{min-height:34px;border-radius:8px}.ed-style .chk{color:#fff;font-size:13px}
+body.edit-mode [data-edk]{outline:1.5px dashed rgba(244,81,30,.55);outline-offset:2px;cursor:text!important}body.edit-mode [data-edk]:hover{outline:2px solid #f4511e;background:rgba(244,81,30,.07)}body.edit-mode nav a[data-t]{outline:1.5px dashed rgba(244,81,30,.55)}
+.ed-pop{position:fixed;z-index:70;background:var(--bg);color:inherit;border:2px solid #f4511e;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.3);padding:10px;width:min(420px,94vw);display:grid;gap:8px}.ed-pop textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:8px;resize:vertical;background:var(--bg);color:inherit}.ed-pop-b{display:flex;gap:6px}
 </style>
 </head>
 <body>
@@ -472,6 +476,8 @@ nav a .nt-bdg{margin-left:auto;background:#EA4335;color:#fff;border-radius:999px
    <div class="ctrl" style="display:grid;gap:10px"><label class="f">Titre<input type="text" id="anTit" maxlength="120" placeholder="ex. Nouvelle version du site"></label><label class="f">Message<textarea id="anTxt" maxlength="3000" placeholder="ex. Nouveauté : l'onglet Coût d'un amicaliste. Pensez à réimporter les exports du mois."></textarea></label></div>
    <div class="ctrl" style="margin-top:10px"><label class="f">Rappeler la date de la base à chaque connexion si elle a plus de (jours, 0 = jamais)<input type="number" id="anJours" min="0" step="1" style="width:8em"></label></div>
    <div class="ctrl" style="margin-top:10px"><button type="button" id="anPub">Publier pour tous les profils</button><button type="button" class="ghost" id="anPrev">Aperçu</button><button type="button" class="ghost" id="anDel">Retirer la notification</button></div></div>
+  <div class="panel" id="pEdit" style="margin-bottom:20px;border-top:5px solid #f4511e"><h3>✏️ Mode édition</h3><p class="nb" style="margin-top:-6px">Le mode édition permet de modifier tous les textes du site (titres des onglets, titres, sous-titres, libellés, boutons) en cliquant dessus, et de changer la forme des boutons. Les changements s'appliquent pour tout le monde. Il se déverrouille avec un code.</p>
+   <div class="ctrl"><button type="button" id="edOpen">🔓 Déverrouiller le mode édition</button><button type="button" class="ghost" id="edCode">Changer le code</button><span class="nb" id="edInfo"></span></div></div>
   <div class="panel" id="pTabs" style="margin-bottom:20px"><h3>Personnaliser les onglets</h3><p class="nb" style="margin-top:-6px">Choisis un thème de couleurs, renomme les onglets (laisse vide pour garder le nom d'origine), change leur couleur et leur ordre (flèches ou glisser-déposer). C'est enregistré pour ton profil uniquement, sur tous tes appareils.</p>
    <div class="tb-themes" id="tbThemes"></div><div id="tbList" class="tb-list"></div>
    <div class="ctrl" style="margin-top:10px"><button type="button" class="ghost" id="tbReset">Revenir aux noms, à l'ordre et aux couleurs d'origine</button></div></div>
@@ -544,6 +550,22 @@ nav a .nt-bdg{margin-left:auto;background:#EA4335;color:#fff;border-radius:999px
   <div class="pp-prev" id="ppPrev"></div>
   <div class="pr-dact"><button type="button" class="ghost" id="ppCsv">Copier en CSV</button><span style="flex:1"></span><button type="button" class="ghost" id="ppCancel">Annuler</button><button type="submit" class="pdfBtn" id="ppOk"><span aria-hidden="true">📄</span> Exporter en PDF</button></div>
 </form></dialog>
+<dialog id="edDlg" class="pr-dlg" style="width:min(380px,94vw)" aria-labelledby="edDlgT"><form method="dialog" id="edForm"><h3 id="edDlgT">🔒 Mode édition</h3><p class="nb" id="edDlgP" style="margin-top:-6px">Entre le code pour déverrouiller.</p>
+ <input type="password" id="edPw" inputmode="numeric" autocomplete="off" aria-label="Code" style="width:100%;box-sizing:border-box;min-height:46px;font-size:22px;letter-spacing:.4em;text-align:center;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit">
+ <input type="password" id="edPw2" inputmode="numeric" autocomplete="off" aria-label="Confirmer le nouveau code" placeholder="Confirmer" hidden style="width:100%;box-sizing:border-box;min-height:46px;font-size:22px;letter-spacing:.4em;text-align:center;border:1px solid var(--line);border-radius:12px;margin-top:8px;background:var(--bg);color:inherit">
+ <p class="nb" id="edErr" style="color:#c5221f;min-height:1.2em"></p>
+ <div class="pr-dact"><span style="flex:1"></span><button type="button" class="ghost" id="edCancel">Annuler</button><button type="submit" id="edGo">Déverrouiller</button></div></form></dialog>
+<div class="ed-bar" id="edBar" hidden role="toolbar" aria-label="Mode édition"><b>✏️ Mode édition</b><span class="ed-hint">Clique sur un texte pour le modifier · double-clic sur un onglet du menu pour le renommer</span>
+ <button type="button" class="ghost" id="edStyleBtn">🎨 Forme des boutons</button><button type="button" class="ghost" id="edUndo">↶ Annuler la dernière</button><button type="button" class="ghost" id="edReset">Tout réinitialiser</button><button type="button" id="edDone">✔ Terminer</button>
+ <div class="ed-style" id="edStyle" hidden>
+  <label class="f">Forme<select id="esForme"><option value="">Par défaut</option><option value="pilule">Pilule (très arrondi)</option><option value="arrondi">Arrondi</option><option value="carre">Carré</option></select></label>
+  <label class="f">Taille<select id="esTaille"><option value="">Par défaut</option><option value="compact">Compacte</option><option value="grand">Grande</option></select></label>
+  <label class="f">Couleur des boutons principaux<span style="display:flex;gap:6px;align-items:center"><input type="color" id="esCouleur" value="#202124"><button type="button" class="ghost" id="esCouleurX" style="min-height:32px;padding:0 8px">Par défaut</button></span></label>
+  <label class="f">Couleur des titres<span style="display:flex;gap:6px;align-items:center"><input type="color" id="esTitre" value="#1f3864"><button type="button" class="ghost" id="esTitreX" style="min-height:32px;padding:0 8px">Par défaut</button></span></label>
+  <label class="chk"><input type="checkbox" id="esOmbre">Ombre sous les boutons</label><label class="chk"><input type="checkbox" id="esMaj">Boutons en MAJUSCULES</label><label class="chk"><input type="checkbox" id="esGras">Texte des boutons extra-gras</label>
+ </div></div>
+<div class="ed-pop" id="edPop" hidden><div class="nb" id="edPopO"></div><textarea id="edPopT" rows="2" aria-label="Nouveau texte"></textarea><div class="ed-pop-b"><button type="button" class="ghost" id="edPopR">Texte d'origine</button><span style="flex:1"></span><button type="button" class="ghost" id="edPopC">Annuler</button><button type="button" id="edPopS">Enregistrer</button></div></div>
+<style id="edCss"></style>
 <dialog id="prDlg" class="pr-dlg" aria-labelledby="prDlgT"><form method="dialog" id="prForm">
   <h3 id="prDlgT">Proposition</h3>
   <div class="pr-fg">
@@ -641,7 +663,7 @@ const API="https://zvrwiafminlzofoxsumf.supabase.co/rest/v1/rpc/",KEY="sb_publis
 const rpc=(fn,args)=>fetch(API+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(args)}).then(r=>r.json());
 const NOMS={"ollivier.a":"Alban","loubet.j":"JuJu"};let PROFILS=null,ADMIN=false;const nomDe=l=>{const x=PROFILS&&PROFILS.find(p=>p.login===l);return(x&&x.surnom)||((P&&P.surnoms)||{})[l]||NOMS[l]||l};
 function showMe(){const b=$("#meBox");if(!b)return;b.hidden=!LOGIN;$("#meName").textContent=nomDe(LOGIN||"");$("#meBtn").title="Connecté avec le login "+(LOGIN||"")+" · clique pour changer ton surnom";$("#meBtn").setAttribute("aria-label","Surnom : "+nomDe(LOGIN||"")+". Changer mon surnom")}
-function majNoms(){showMe();try{applyTabs();renderTabsCfg();ntBadge()}catch(e){}if(LOGIN){const o=(typeof ONLINE!=="undefined"?ONLINE:[]).filter(c=>c.login!==LOGIN).map(c=>nomDe(c.login));$("#whoName").textContent="Connecté : "+nomDe(LOGIN)+(o.length?" · en ligne aussi : "+o.join(", "):"")}try{renderOnline();renderJournal()}catch(e){}}
+function majNoms(){showMe();try{applyTabs();renderTabsCfg();ntBadge();edScan();edApply();$("#edInfo").textContent=P.editHash?"":"Aucun code défini."}catch(e){}if(LOGIN){const o=(typeof ONLINE!=="undefined"?ONLINE:[]).filter(c=>c.login!==LOGIN).map(c=>nomDe(c.login));$("#whoName").textContent="Connecté : "+nomDe(LOGIN)+(o.length?" · en ligne aussi : "+o.join(", "):"")}try{renderOnline();renderJournal()}catch(e){}}
 let TOKEN=store.get("am.token"),LOGIN=store.get("am.login"),gateMode="login";
 let P=Object.assign(structuredClone(DEF),store.get("am.params")||{});P.views=P.views||{};
 let D={general:[],participant:[],reponses:[],source:{}},BASE=null,GROUPS=[],ANS=new Map();
@@ -947,7 +969,7 @@ const TAB_DEF=[...document.querySelectorAll("nav a[data-t]")].map(a=>({t:a.datas
 const TB_THEMES=[["Origine",null],["Google",["#4285F4","#EA4335","#F9AB00","#34A853"]],["Pastel",["#7fa7e0","#e58fa6","#e9b864","#8cc7a1","#b39ddb","#80cbc4","#f4a582"]],["Océan",["#0b5394","#1e88e5","#039be5","#00acc1","#00897b","#3949ab","#5c6bc0"]],["Coucher de soleil",["#d84315","#ef6c00","#f9a825","#c2185b","#8e24aa","#e53935","#6d4c41"]],["Forêt",["#2e7d32","#558b2f","#00796b","#827717","#33691e","#00695c","#689f38"]],["Sobre",["#3c4043","#5f6368","#1a73e8","#3c4043","#5f6368","#1a73e8","#3c4043"]],["Arc-en-ciel",["#e53935","#fb8c00","#fdd835","#43a047","#1e88e5","#3949ab","#8e24aa"]]];
 function tbCfg(){P.onglets??={};const c=(P.onglets[LOGIN||"_"]??={ordre:[],couleurs:{}});c.ordre??=[];c.couleurs??={};c.noms??={};return c}
 function tabName(t){try{if(!LOGIN||!P.onglets)return null;const v=(P.onglets[LOGIN]?.noms||{})[t];return v&&v.trim()?v.trim():null}catch(e){return null}}
-function tabTitles(){for(const t of TABS){const h=document.querySelector(`#v-${t} h2`);if(!h)continue;if(t==="tableau-de-bord"){const f=$("#finding");if(f&&f.textContent!=="Chargement…")f.textContent=(tabName(t)||"Tableau de bord")+" · Amicale";continue}if(h.dataset.orig==null)h.dataset.orig=h.textContent;h.textContent=tabName(t)||h.dataset.orig}
+function tabTitles(){for(const t of TABS){const h=document.querySelector(`#v-${t} h2`);if(!h)continue;if(t==="tableau-de-bord"){const f=$("#finding");if(f&&f.textContent!=="Chargement…")f.textContent=(tabName(t)||"Tableau de bord")+" · Amicale";continue}if(h.dataset.orig==null)h.dataset.orig=h.textContent;const v=tabName(t)||h.dataset.orig,tn=[...h.childNodes].find(n=>n.nodeType===3);if(tn){if(tn.nodeValue!==v)tn.nodeValue=v}else h.textContent=v}
  const cur=route.last||"tableau-de-bord",nm=tabName(cur);document.title=(nm||TABN[cur]||"")+(nm||TABN[cur]?" · ":"")+"Gestion Site Amicale SP"}
 function applyTabs(){if(!LOGIN)return;const c=tbCfg(),nav=document.querySelector("nav[aria-label=Onglets]");if(!nav)return;
  const ord=[...c.ordre.filter(t=>TAB_DEF.some(d=>d.t===t)),...TAB_DEF.map(d=>d.t).filter(t=>!c.ordre.includes(t))];
@@ -1232,6 +1254,54 @@ $("#ntForm").addEventListener("submit",e=>{e.preventDefault();const x=ntList().f
 $("#nfCancel").addEventListener("click",()=>$("#ntDlg").close());
 $("#nfDel").addEventListener("click",()=>{const x=ntList().find(z=>z.id===NT_EDIT);if(!x||!confirm(`Supprimer « ${x.titre} » ?`))return;P.notes=ntList().filter(z=>z!==x);ntSave("Notes","Supprimée : "+x.titre);$("#ntDlg").close();ntRender()});
 for(const id of["ntQ","ntFP","ntFT"])$("#"+id).addEventListener("input",ntRender);
+/* ===== Mode édition ===== */
+const ED={map:new Map(),orig:new Map(),last:[],on:false},ED_SKIP="script,style,option,textarea,select,dialog#edDlg,#edBar,#edPop,nav,#toast,.toast,svg";
+function edKey(el){const parts=[];let n=el;while(n&&n!==document.body){if(n.id){parts.unshift("#"+n.id);break}const p=n.parentElement;if(!p)break;parts.unshift(n.tagName.toLowerCase()+[...p.children].indexOf(n));n=p}return parts.join(">")}
+function edScan(){if(ED.done)return;ED.done=1;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:t=>!t.nodeValue.trim()||t.parentElement.closest(ED_SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let t;
+ while(t=w.nextNode()){const el=t.parentElement,k=edKey(el)+"~"+[...el.childNodes].filter(c=>c.nodeType===3).indexOf(t);if(ED.map.has(k))continue;ED.map.set(k,t);ED.orig.set(k,t.nodeValue);el.dataset.edk=k}}
+function edTexts(){P.perso??={};P.perso.textes??={};return P.perso.textes}
+function edApply(){const T=(P.perso||{}).textes||{};ED.applied??=new Set();for(const[k,t]of ED.map){const o=ED.orig.get(k),v=T[k];if(v&&v.o.trim()===o.trim()){const want=o.replace(o.trim(),v.t);if(t.nodeValue!==want)t.nodeValue=want;ED.applied.add(k)}else if(ED.applied.has(k)){t.nodeValue=o;ED.applied.delete(k)}}edStyle()}
+function edStyle(){const S=(P.perso||{}).style||{},css=[],B='button:not(.gd-chip):not(.tk):not(.pl-seg button):not(.pr-vue button):not(.nt-type button):not(.pr-c):not(.pl-p):not(.pl-fh):not(.gd-eb):not(.tb-th):not(.pl-m)';
+ const r={pilule:"999px",arrondi:"12px",carre:"3px"}[S.forme];if(r)css.push(`${B},.pdfBtn,.ppBtn,.mxBtn,.btn-imp{border-radius:${r}!important}`);
+ if(S.taille==="compact")css.push(`${B}{min-height:32px!important;padding:3px 12px!important;font-size:13px!important}`);if(S.taille==="grand")css.push(`${B}{min-height:50px!important;padding:10px 22px!important;font-size:16px!important}`);
+ if(S.couleur)css.push(`${B}:not(.ghost):not(.red):not(.pdfBtn):not(.ppBtn):not(.mxBtn):not(.pl-lockbtn){background:${S.couleur}!important;border-color:${S.couleur}!important;color:#fff!important}`);
+ if(S.ombre)css.push(`${B},.pdfBtn,.ppBtn,.mxBtn{box-shadow:0 3px 10px rgba(0,0,0,.18)!important}`);if(S.maj)css.push(`${B},.pdfBtn,.ppBtn,.mxBtn{text-transform:uppercase;letter-spacing:.04em}`);if(S.gras)css.push(`${B},.pdfBtn,.ppBtn,.mxBtn{font-weight:900!important}`);
+ if(S.titre)css.push(`main h2,section>h2,.panel h3{color:${S.titre}!important}`);$("#edCss").textContent=css.join("\n")}
+function edSave(d){store.set("am.params",P);clearTimeout(edSave.t);edSave.t=setTimeout(()=>pushParams("Mode édition",d||"Personnalisation"),600)}
+async function edHash(c){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("amicale-edit:"+c));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function edSetMode(on){ED.on=on;document.body.classList.toggle("edit-mode",on);$("#edBar").hidden=!on;$("#edPop").hidden=true;try{on?sessionStorage.setItem("am.edit","1"):sessionStorage.removeItem("am.edit")}catch(e){}if(on){edScan();edStyleUI();toast("✏️ Mode édition activé : clique sur un texte")}else toast("Mode édition terminé")}
+function edStyleUI(){const S=(P.perso||{}).style||{};$("#esForme").value=S.forme||"";$("#esTaille").value=S.taille||"";$("#esCouleur").value=S.couleur||"#202124";$("#esTitre").value=S.titre||"#1f3864";$("#esOmbre").checked=!!S.ombre;$("#esMaj").checked=!!S.maj;$("#esGras").checked=!!S.gras}
+let ED_MODE="open";
+function edAsk(mode){ED_MODE=mode;$("#edPw").value="";$("#edPw2").value="";$("#edErr").textContent="";$("#edPw2").hidden=mode!=="new";$("#edDlgT").textContent=mode==="open"?"🔒 Mode édition":mode==="old"?"Changer le code":"Nouveau code";$("#edDlgP").textContent=mode==="open"?"Entre le code pour déverrouiller.":mode==="old"?"Entre d'abord le code actuel.":"Choisis le nouveau code (4 caractères minimum).";$("#edGo").textContent=mode==="open"?"Déverrouiller":"Valider";$("#edDlg").showModal();setTimeout(()=>$("#edPw").focus(),30)}
+$("#edForm").addEventListener("submit",async e=>{e.preventDefault();const c=$("#edPw").value.trim();
+ if(ED_MODE==="new"){if(c.length<4)return $("#edErr").textContent="4 caractères minimum.";if(c!==$("#edPw2").value.trim())return $("#edErr").textContent="Les deux codes ne sont pas identiques.";P.editHash=await edHash(c);store.set("am.params",P);pushParams("Mode édition","Code du mode édition changé");$("#edDlg").close();toast("Nouveau code enregistré");return}
+ if(!P.editHash)return $("#edErr").textContent="Aucun code n'est défini.";if(await edHash(c)!==P.editHash){$("#edErr").textContent="Code incorrect.";$("#edPw").select();return}
+ $("#edDlg").close();if(ED_MODE==="old"){edAsk("new");return}edSetMode(true);logA("Mode édition","Déverrouillé")});
+$("#edCancel").addEventListener("click",()=>$("#edDlg").close());
+edScan();
+$("#edOpen").addEventListener("click",()=>edAsk("open"));$("#edCode").addEventListener("click",()=>edAsk("old"));
+$("#edDone").addEventListener("click",()=>edSetMode(false));
+$("#edStyleBtn").addEventListener("click",()=>{$("#edStyle").hidden=!$("#edStyle").hidden});
+const edSt=()=>{P.perso??={};return P.perso.style??={}};
+for(const[id,f,cb]of[["esForme","forme"],["esTaille","taille"],["esCouleur","couleur"],["esTitre","titre"],["esOmbre","ombre",1],["esMaj","maj",1],["esGras","gras",1]])$("#"+id).addEventListener(cb?"change":"input",()=>{const S=edSt(),el=$("#"+id);if(cb)S[f]=el.checked;else S[f]=el.value;edStyle();edSave("Forme des boutons")});
+$("#esCouleurX").addEventListener("click",()=>{delete edSt().couleur;edStyle();edStyleUI();edSave()});$("#esTitreX").addEventListener("click",()=>{delete edSt().titre;edStyle();edStyleUI();edSave()});
+$("#edUndo").addEventListener("click",()=>{const u=ED.last.pop();if(!u)return toast("Rien à annuler");const T=edTexts();if(u.prev)T[u.k]=u.prev;else delete T[u.k];edApply();edSave("Annulation");toast("Modification annulée")});
+$("#edReset").addEventListener("click",()=>{if(!confirm("Remettre tous les textes et la forme des boutons d'origine ? (pour tout le monde)"))return;P.perso={textes:{},style:{}};ED.last=[];edApply();edStyleUI();edSave("Textes et boutons remis d'origine");toast("Tout est revenu d'origine")});
+let ED_K=null;
+function edOpenPop(k,x,y){ED_K=k;const o=ED.orig.get(k),T=edTexts();$("#edPopO").textContent="Texte d'origine : « "+o.trim()+" »";$("#edPopT").value=(T[k]&&T[k].o.trim()===o.trim()?T[k].t:o.trim());const p=$("#edPop");p.hidden=false;const W=Math.min(420,innerWidth-16);p.style.left=Math.max(8,Math.min(x-20,innerWidth-W-8))+"px";p.style.top=Math.max(8,Math.min(y+14,innerHeight-190))+"px";$("#edPopT").focus();$("#edPopT").select()}
+function edCommit(v){const k=ED_K;if(!k)return;const o=ED.orig.get(k),T=edTexts(),prev=T[k]?{...T[k]}:null;v=v.trim();if(!v||v===o.trim())delete T[k];else T[k]={o:o.trim(),t:v};ED.last.push({k,prev});edApply();edSave("Texte modifié : « "+o.trim().slice(0,40)+" » → « "+(v||o.trim()).slice(0,40)+" »");$("#edPop").hidden=true;ED_K=null}
+$("#edPopS").addEventListener("click",()=>edCommit($("#edPopT").value));$("#edPopR").addEventListener("click",()=>edCommit(""));$("#edPopC").addEventListener("click",()=>{$("#edPop").hidden=true;ED_K=null});
+$("#edPopT").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();edCommit($("#edPopT").value)}if(e.key==="Escape"){$("#edPop").hidden=true;ED_K=null}});
+document.addEventListener("click",e=>{if(!ED.on)return;if(e.target.closest("#edBar,#edPop,#edDlg"))return;const nav=e.target.closest("nav a[data-t]");
+ if(nav)return;
+},true);
+document.addEventListener("dblclick",e=>{if(!ED.on)return;const nav=e.target.closest("nav a[data-t]");
+ if(nav){e.preventDefault();const t=nav.dataset.t,d=TAB_DEF.find(x=>x.t===t),c=tbCfg();const v=prompt(`Nouveau nom de l'onglet « ${d.l} » (vide = nom d'origine) :`,c.noms[t]||d.l);if(v===null)return;if(!v.trim()||v.trim()===d.l)delete c.noms[t];else c.noms[t]=v.trim();tbSave("Onglet renommé : "+d.l)}});
+document.addEventListener("click",e=>{if(!ED.on)return;if(e.target.closest("#edBar,#edPop,#edDlg,nav"))return;
+ let tn=null;const cp=document.caretPositionFromPoint?.(e.clientX,e.clientY);if(cp&&cp.offsetNode?.nodeType===3)tn=cp.offsetNode;else{const r=document.caretRangeFromPoint?.(e.clientX,e.clientY);if(r&&r.startContainer.nodeType===3)tn=r.startContainer}
+ let k=null;if(tn)for(const[kk,t]of ED.map)if(t===tn){k=kk;break}
+ if(!k){const el=e.target.closest("[data-edk]");if(el)k=el.dataset.edk}
+ e.preventDefault();e.stopPropagation();if(k&&ED.map.get(k)?.isConnected)edOpenPop(k,e.clientX,e.clientY);else toast("Ce texte est calculé automatiquement : il ne peut pas être modifié ici")},true);
 $("#prNew").addEventListener("click",()=>prOpen(null));
 function prFiltered(){const y=+$("#prY").value,by=$("#prBy").value,dec=$("#prDec").value;const okBy=x=>!by||(by==="autre"?prCol(x.par)==="#5f6368":norm(x.par||"")===norm(by)||by!=="Les deux"&&prCol(x.par)==="#7e57c2"),okDec=x=>!dec||(dec==="aucune"?!x.decision:x.decision===dec);
  return{y,F:prList().filter(x=>String(x.ym).startsWith(y+"-")&&okBy(x)&&okDec(x)),filt:[by&&("proposé par "+(by==="autre"?"autre":by)),dec&&("décision : "+(dec==="aucune"?"pas encore décidé":dec))].filter(Boolean)}}
@@ -1463,7 +1533,7 @@ function csv(){const H=["N° dossier","Prestation","Modèle","État","Date","Nom
 
 function refresh(){buildAns();filtersInit();dash();table();coutInit();params()}
 const TABS=["tableau-de-bord","prestations","cout-amicaliste","places","propositions","notes","import","parametrage","historique"],TABN={"tableau-de-bord":"Tableau de bord",prestations:"Tableau des prestations","cout-amicaliste":"Coût d'un amicaliste",places:"Places Boxers",propositions:"Propositions",notes:"Notes & tâches",import:"Import de données",parametrage:"Paramétrage",historique:"Historique"};
-function route(){window.scrollTo(0,0);const t0=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tableau-de-bord",t=t0;if(TOKEN&&t!==route.last){logA("Consultation",TABN[t]);ping()}route.last=t;if(t==="historique")histo();if(t==="places")plInit();if(t==="propositions")propInit();if(t==="notes")notesInit();for(const id of TABS)$("#v-"+id).hidden=id!==t;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.t===t)&&a.setAttribute("aria-current","page"));try{tabTitles()}catch(e){}}
+function route(){window.scrollTo(0,0);const t0=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tableau-de-bord",t=t0;if(TOKEN&&t!==route.last){logA("Consultation",TABN[t]);ping()}route.last=t;if(t==="historique")histo();if(t==="places")plInit();if(t==="propositions")propInit();if(t==="notes")notesInit();for(const id of TABS)$("#v-"+id).hidden=id!==t;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.t===t)&&a.setAttribute("aria-current","page"));try{tabTitles();edScan();edApply()}catch(e){}}
 window.addEventListener("hashchange",route);
 for(const id of["dYear","dModel","dPrest","dOld"])$("#"+id).addEventListener("change",dash);$("#dQ").addEventListener("input",dash);
 $("#dFocus").addEventListener("change",e=>{P.focus=e.target.value;store.set("am.params",P);dash()});
@@ -1623,7 +1693,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-05.4";
+const VERSION="2026-12-05.5";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
