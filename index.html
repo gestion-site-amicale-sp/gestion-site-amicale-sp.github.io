@@ -1351,7 +1351,8 @@ async function prPdf(mode,btn){const lbl=btn.innerHTML;btn.disabled=true;btn.tex
     doc.setFillColor(236,238,241);doc.roundedRect(cx+.8,cy+1.2,cw,ch,4,4,"F");doc.setFillColor(...rgb);doc.roundedRect(cx,cy,cw,ch,4,4,"F");doc.setFillColor(255,255,255);doc.rect(cx,cy+4,cw,ih-4,"F");doc.roundedRect(cx,cy,cw,8,4,4,"F");
     doc.addImage(art(col,emo(x)),"PNG",cx,cy,cw,ih);
     // badge
-    const bt=x.date?String(+x.date.slice(8)):String(+x.ym.slice(0,4)),bs=x.date?T(["JANV.","FÉVR.","MARS","AVR.","MAI","JUIN","JUIL.","AOÛT","SEPT.","OCT.","NOV.","DÉC."][+x.date.slice(5,7)-1]):"";doc.setFillColor(32,33,36);const bw=x.date?15:20,bh=x.date?14:10;doc.roundedRect(cx+cw-bw-3,cy+3,bw,bh,2.5,2.5,"F");doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(x.date?13:12);doc.text(bt,cx+cw-3-bw/2,cy+(x.date?10:10),{align:"center"});if(x.date){doc.setFontSize(6.5);doc.text(bs,cx+cw-3-bw/2,cy+14.3,{align:"center"})}
+    const MA=["JANV.","FÉVR.","MARS","AVR.","MAI","JUIN","JUIL.","AOÛT","SEPT.","OCT.","NOV.","DÉC."],mi=+(x.date||x.ym).slice(5,7)-1,bt=T(x.date?String(+x.date.slice(8)):MA[mi]),bs=T(x.date?MA[mi]:x.ym.slice(0,4));
+    doc.setFont("helvetica","bold");doc.setFontSize(x.date?13:10.5);const bw=Math.max(15,doc.getTextWidth(bt)+6),bh=14;doc.setFillColor(32,33,36);doc.roundedRect(cx+cw-bw-3,cy+3,bw,bh,2.5,2.5,"F");doc.setTextColor(255,255,255);doc.text(bt,cx+cw-3-bw/2,cy+10,{align:"center"});doc.setFontSize(6.5);doc.text(bs,cx+cw-3-bw/2,cy+14.3,{align:"center"});
     // texte
     doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(13);const tl=doc.splitTextToSize(T(x.titre||""),cw-8).slice(0,2);doc.text(tl,cx+cw/2,cy+ih+8,{align:"center"});let ty=cy+ih+8+tl.length*5.4;
     doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.text(T(x.date?"Évènement : "+new Date(x.date+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"Évènement : "+PR_MOIS[+x.ym.slice(5)-1]+" "+x.ym.slice(0,4)+" (date à fixer)"),cx+cw/2,ty,{align:"center"});ty+=4.3;
@@ -1710,7 +1711,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-05.6";
+const VERSION="2026-12-05.7";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
