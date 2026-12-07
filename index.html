@@ -670,7 +670,7 @@ let P=Object.assign(structuredClone(DEF),store.get("am.params")||{});P.views=P.v
 let D={general:[],participant:[],reponses:[],source:{}},BASE=null,GROUPS=[],ANS=new Map();
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2600)};
 const rembSet=()=>new Set(P.remb.split(",").map(norm).filter(Boolean));
-function statut(d){if(rembSet().has(norm(d.modele)))return d.reste>0?["À verser","s-pay"]:["Versé","s-ok"];if(!d.total)return["Gratuit","s-free"];if(d.reste<=0)return["Réglé","s-ok"];if(d.regle>0)return["Partiel","s-mid"];return["À régler","s-bad"]}
+function statut(d){if(isAnnul(d))return[/refus/i.test(d.etat)?"Refusé":"Annulé","s-free"];if(rembSet().has(norm(d.modele)))return d.reste>0?["À verser","s-pay"]:["Versé","s-ok"];if(!d.total)return["Gratuit","s-free"];if(d.reste<=0)return["Réglé","s-ok"];if(d.regle>0)return["Partiel","s-mid"];return["À régler","s-bad"]}
 const isOld=d=>d.date&&(Date.now()-new Date(d.date))/864e5>P.old;
 const isRemb=d=>rembSet().has(norm(d.modele));
 const opts=(el,vals,all)=>{const cur=el.value;el.innerHTML=`<option value="">${all}</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join("");if(vals.includes(cur))el.value=cur};
@@ -764,7 +764,7 @@ function seanceDate(t,ref){const s=norm(t);const m=s.match(/(?:^|\D)(\d{1,2})(?:
  if(!m[3]&&ref){const dt=Date.UTC(y,mo-1,+m[1]),r=Date.parse(ref);if(dt-r<-200*864e5)y++}return`${y}-${pad2(mo)}-${pad2(+m[1])}`}
 function seancesOf(d,parts){const S=new Set();for(const p of parts[d.n]||[]){const x=seanceDate(p.tarif,d.date);if(x)S.add(x)}return[...S].sort()}
 const fdateL=iso=>{try{return new Date(iso+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}catch(e){return iso}};
-function pfUpdate(L,G){const ins=G.reduce((t,d)=>t+(+d.inscrits||0),0);$("#pfRes").innerHTML=`<b>${int(L.length)}</b> ${$("#tGroup").value==="a"?"agent":"prestation"}${L.length>1?"s":""} · <b>${int(G.length)}</b> dossier${G.length>1?"s":""} · <b>${int(ins)}</b> inscrit${ins>1?"s":""}`;
+function pfUpdate(L,G){const ins=G.reduce((t,d)=>t+(+d.inscrits||0),0);$("#pfRes").innerHTML=`<b>${int(L.length)}</b> ${$("#tGroup").value==="a"?"agent":"prestation"}${L.length>1?"s":""} · <b>${int(G.length)}</b> dossier${G.length>1?"s":""} · <b>${int(ins)}</b> inscrit${ins>1?"s":""}${G.filter(isAnnul).length?` · <span title="Leur reste à payer n'est pas compté dans les dettes">🚫 ${G.filter(isAnnul).length} annulé${G.filter(isAnnul).length>1?"s":""}/refusé${G.filter(isAnnul).length>1?"s":""} (${eur(G.filter(isAnnul).reduce((t,d)=>t+(d._r||0),0))} non compté${G.filter(isAnnul).length>1?"s":""})</span>`:""}`;
  const sel=id=>$(id).selectedOptions[0]?.textContent.replace(/^📅\s*/,"").replace(/\s*·.*$/,"")||"",ch=[];
  if($("#q").value.trim())ch.push(["q",`🔍 « ${$("#q").value.trim()} »`]);if($("#tGroup").value!=="p")ch.push(["tGroup","🗂️ Par nom d'agent"]);if($("#tDate").value)ch.push(["tDate","📅 "+sel("#tDate")]);if($("#tSort").value!=="nom")ch.push(["tSort","↕️ "+sel("#tSort")]);
  if($("#tModel").value)ch.push(["tModel","Modèle : "+sel("#tModel")]);if($("#tEtat").value)ch.push(["tEtat","État : "+sel("#tEtat")]);if($("#tReste").checked)ch.push(["tReste","Avec un reste à payer"]);
@@ -1175,7 +1175,7 @@ $("#pfDel").addEventListener("click",()=>{const L=prList(),x=L.find(z=>z.id===PR
 $("#pfDup").addEventListener("click",()=>{PR_EDIT=null;$("#prDlgT").textContent="Nouvelle proposition (copie)";$("#pfDel").hidden=true;$("#pfDup").hidden=true;$("#pfD").value="";$("#pfDec").value="";$("#pfTr").checked=false;$("#pfT").focus()});
 let PP_G=null;
 function ppKid(p){return kidSet().has(norm(p.lien))||!p.lien&&p.age!=null&&p.age!==""&&+p.age<18}
-function ppPayOf(d){if(!d)return["—",9];if(isRemb(d))return["Remboursement",3];return(+d.reste||0)>0?(+d.regle||0)>0?["Payé en partie",1]:["Rien payé",0]:["Soldé",2]}
+function ppPayOf(d){if(!d)return["—",9];if(isAnnul(d))return[/refus/i.test(d.etat)?"Refusé":"Annulé",4];if(isRemb(d))return["Remboursement",3];return(+d.reste||0)>0?(+d.regle||0)>0?["Payé en partie",1]:["Rien payé",0]:["Soldé",2]}
 function ppData(g){const ps=personsOf(g),dos=Object.fromEntries(g.a.map(d=>[d.n,d])),T=tranches(),qs=[...new Set(ps.flatMap(p=>Object.keys(p.ans).filter(k=>k!=="__nom")))].filter(q=>isYN(ps,q));
  const trOf=a=>{if(a==null||a==="")return"Âge inconnu";const t=T.find(([x,y])=>+a>=x&&+a<=y);return t?`${t[0]} à ${t[1]} ans`:+a>=18?"Adultes":"Autre âge"};
  const who=$("#ppWho").value,pay=$("#ppPay").value,an=$("#ppAns").value;
@@ -1531,7 +1531,7 @@ function buildAns(){ANS=new Map();ANSD=new Map();for(const r of D.reponses||[]){
 
 function rowKey(kind,o,seen){let k=String(o.n);if(kind==="participant"){k+="|"+norm((o.nomP||"")+" "+(o.prenomP||""));seen[k]=(seen[k]||0)+1;if(seen[k]>1)k+="#"+seen[k]}return k}
 function mergeRows(kind,oldRows,newRows,spec){const lab=Object.fromEntries(spec.map(c=>[c[0],c[1]])),so={},sn={},map=new Map(),out=[...oldRows],pos=new Map();
- oldRows.forEach((o,i)=>{const k=rowKey(kind,o,so);map.set(k,o);pos.set(k,i)});const same=(a,b)=>(a==null||a==="")&&(b==null||b==="")||String(a)===String(b)||(typeof a==="number"||typeof b==="number")&&Math.abs(+a-+b)<.005;
+ oldRows.forEach((o,i)=>{const k=rowKey(kind,o,so);map.set(k,o._r!==undefined?{...o,reste:o._r}:o);pos.set(k,i)});const same=(a,b)=>(a==null||a==="")&&(b==null||b==="")||String(a)===String(b)||(typeof a==="number"||typeof b==="number")&&Math.abs(+a-+b)<.005;
  let added=0,nsame=0;const upd=[],newR=[];
  for(const r of newRows){const k=rowKey(kind,r,sn),o=map.get(k);if(!o){out.push(r);added++;newR.push(r);continue}
   const ch=[];const nr={...o};for(const f of Object.keys(r)){const a=o[f],b=r[f];if(b==null||b===""){continue}if(!same(a,b)){ch.push([f,a,b]);nr[f]=b}}
@@ -1586,7 +1586,10 @@ function saveParams(){
 function csv(){const H=["N° dossier","Prestation","Modèle","État","Date","Nom","Prénom","Inscrits","Total","Réglé","Reste","Statut","Règlement"];const q=v=>{v=String(v??"");return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
  return[H,...lastRows.map(d=>[d.n,d.libelle,d.modele,d.etat,fdate(d.date),d.nom,d.prenom,d.inscrits,String(d.total??"").replace(".",","),String(d.regle??"").replace(".",","),String(d.reste??"").replace(".",","),statut(d)[0],d.mode])].map(r=>r.map(q).join(";")).join("\n")}
 
-function refresh(){buildAns();filtersInit();dash();table();coutInit();params()}
+const isAnnul=d=>/annul|refus|d[ée]sist/i.test(String(d?.etat||""));
+function annulFix(){let n=0,m=0;for(const g of D.general||[]){if(isAnnul(g)){if(g._r===undefined){Object.defineProperty(g,"_r",{value:+g.reste||0,enumerable:false,writable:true,configurable:true});Object.defineProperty(g,"toJSON",{value(){const o={...this};o.reste=this._r;return o},enumerable:false,configurable:true});g.reste=0}n++;m+=g._r}else if(g._r!==undefined){g.reste=g._r;delete g._r;delete g.toJSON}}ANNUL={n,m};return n}
+let ANNUL={n:0,m:0};
+function refresh(){annulFix();buildAns();filtersInit();dash();table();coutInit();params()}
 const TABS=["tableau-de-bord","prestations","cout-amicaliste","places","propositions","notes","import","parametrage","historique"],TABN={"tableau-de-bord":"Tableau de bord",prestations:"Tableau des prestations","cout-amicaliste":"Coût d'un amicaliste",places:"Places Boxers",propositions:"Propositions",notes:"Notes & tâches",import:"Import de données",parametrage:"Paramétrage",historique:"Historique"};
 function route(){window.scrollTo(0,0);const t0=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tableau-de-bord",t=t0;if(TOKEN&&t!==route.last){logA("Consultation",TABN[t]);ping()}route.last=t;if(t==="historique")histo();if(t==="places")plInit();if(t==="propositions")propInit();if(t==="notes")notesInit();for(const id of TABS)$("#v-"+id).hidden=id!==t;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.t===t)&&a.setAttribute("aria-current","page"));try{tabTitles();edScan();edApply()}catch(e){}}
 window.addEventListener("hashchange",route);
@@ -1748,7 +1751,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-06.1";
+const VERSION="2026-12-07.1";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
