@@ -807,7 +807,7 @@ body.edit-mode [data-edk]{outline:1.5px dashed rgba(244,81,30,.55);outline-offse
   <div class="blk"><div class="bh">Journal des actions</div><div class="scroll"><table class="dt" id="journal"></table></div></div>
 </section>
 </main>
-<div class="gate" id="gate">
+<div class="gate lg-wait" id="gate">
   <form id="fLogin" autocomplete="on">
     <div class="lg-top"><img class="lg-logo" alt="" hidden><div><h2 class="lg-title">Gestion Site Amicale SP</h2><p class="nb lg-sub" id="gTxt" style="margin:0">Connecte-toi pour voir les données de l'Amicale.</p></div></div>
     <div class="lg-msg" hidden></div>
@@ -2336,7 +2336,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-16.1";
+const VERSION="2026-12-16.2";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
