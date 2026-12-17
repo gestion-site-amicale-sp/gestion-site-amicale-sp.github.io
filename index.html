@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gestion Site Amicale SP</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Amicale SP">
+<meta name="theme-color" content="#c62828">
 <script>try{var v=JSON.parse(localStorage.getItem("am.vue"));document.documentElement.dataset.vue=v||(innerWidth<760?"mobile":"pc")}catch(e){document.documentElement.dataset.vue=innerWidth<760?"mobile":"pc"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -414,13 +420,21 @@ tr.nv td,tr.drow.nv td{background:#fff59d!important}tr.drow.nvm td{background:#e
 .ed-style{flex-basis:100%;display:flex;gap:12px;flex-wrap:wrap;align-items:end;padding-top:8px;border-top:1px solid rgba(255,255,255,.2)}.ed-style .f{display:grid;gap:3px;font-size:12px;color:#dadce0}.ed-style select{min-height:34px;border-radius:8px}.ed-style .chk{color:#fff;font-size:13px}
 body.edit-mode [data-edk]{outline:1.5px dashed rgba(244,81,30,.55);outline-offset:2px;cursor:text!important}body.edit-mode [data-edk]:hover{outline:2px solid #f4511e;background:rgba(244,81,30,.07)}body.edit-mode nav a[data-t]{outline:1.5px dashed rgba(244,81,30,.55)}
 .ed-pop{position:fixed;z-index:70;background:var(--bg);color:inherit;border:2px solid #f4511e;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.3);padding:10px;width:min(420px,94vw);display:grid;gap:8px}.ed-pop textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:8px;resize:vertical;background:var(--bg);color:inherit}.ed-pop-b{display:flex;gap:6px}
+.wz-box{margin-top:10px;padding:10px;border:1px dashed var(--line);border-radius:12px;font-size:13px}.wz-box p{margin:4px 0 8px;line-height:1.35}.wz-bt{display:flex;gap:6px;flex-wrap:wrap}
+.wz-inv{position:fixed;left:12px;right:12px;bottom:14px;z-index:80;max-width:460px;margin:auto;display:flex;gap:10px;align-items:flex-start;background:#fff;color:#1f3864;border:2px solid #c62828;border-radius:16px;padding:12px 14px;box-shadow:0 12px 34px rgba(0,0,0,.25)}.wz-inv p{margin:4px 0 8px;font-size:13px;line-height:1.35}.wz-ic{font-size:28px;animation:wzRing 1.2s ease-in-out infinite}
+.wz-fx{position:fixed;inset:0;z-index:120;display:grid;place-items:center;background:rgba(0,0,0,.45)}.wz-card{background:#fff;color:#1f3864;border-radius:20px;padding:22px 24px;text-align:center;max-width:340px;width:86%;box-shadow:0 20px 60px rgba(0,0,0,.4);border:3px solid #c62828}.wz-card h3{margin:6px 0;color:#c62828;font-size:24px}.wz-card p{margin:0 0 14px;line-height:1.4}.wz-big{font-size:52px;animation:wzRing .5s ease-in-out infinite}
+body.wz-shake>:not(.wz-fx):not(.wz-inv):not(script){animation:wzShake .09s linear 9}.wz-fx .wz-card{animation:wzShake .09s linear 9}
+@keyframes wzShake{0%{transform:translate(0,0)}25%{transform:translate(-9px,4px)}50%{transform:translate(8px,-5px)}75%{transform:translate(-6px,-3px)}100%{transform:translate(0,0)}}
+@keyframes wzRing{0%,100%{transform:rotate(0)}25%{transform:rotate(-18deg)}75%{transform:rotate(18deg)}}
+body:has(#gate:not([hidden])) .wz-inv{display:none}
 </style>
 <link rel="preload" as="image" href="assets/logo-noel.webp">
 </head>
 <body>
 <header>
   <div id="meBox" hidden><button type="button" id="meBtn" class="me"><span class="me-dot" aria-hidden="true"></span><span id="meName"></span><span class="me-pen" aria-hidden="true">✎</span></button>
-   <form id="meEdit" hidden><label class="f" style="margin:8px 0 6px">Ton surnom<input id="meIn" maxlength="24" autocomplete="off" required></label><div style="display:flex;gap:6px"><button type="submit">Enregistrer</button><button type="button" class="ghost" id="meCancel">Annuler</button></div></form></div>
+   <form id="meEdit" hidden><label class="f" style="margin:8px 0 6px">Ton surnom<input id="meIn" maxlength="24" autocomplete="off" required></label><div style="display:flex;gap:6px"><button type="submit">Enregistrer</button><button type="button" class="ghost" id="meCancel">Annuler</button></div>
+   <div class="wz-box" id="wzBox"><b>📳 Wizz sur ce téléphone</b><p id="wzTxt">…</p><div class="wz-bt"><button type="button" id="wzOn">Activer les Wizz</button><button type="button" class="ghost" id="wzTest" hidden>Tester</button><button type="button" class="ghost" id="wzOff" hidden>Désactiver</button></div></div></form></div>
   <div class="brand"><span class="logo" aria-hidden="true">SP</span><h1>Gestion Site <br>Amicale SP</h1></div>
   <nav aria-label="Onglets">
     <a href="#tableau-de-bord" data-t="tableau-de-bord" style="--c:#1f5fbf"><i aria-hidden="true"></i>Tableau de bord</a>
@@ -832,6 +846,8 @@ try{fetch("https://zvrwiafminlzofoxsumf.supabase.co/rest/v1/rpc/amicale_login_st
 setTimeout(function(){g.classList.remove("lg-wait")},3000)})();
 </script>
 
+<div class="wz-inv" id="wzInv" hidden><span class="wz-ic">📳</span><div><b>Recevoir un Wizz à chaque mise à jour de la base ?</b><p id="wzInvTxt"></p><div class="wz-bt"><button type="button" id="wzInvOn">Activer</button><button type="button" class="ghost" id="wzInvNon">Plus tard</button></div></div></div>
+<div class="wz-fx" id="wzFx" hidden><div class="wz-card" role="alertdialog" aria-labelledby="wzFxT"><div class="wz-big">📳</div><h3 id="wzFxT">Wizz !</h3><p id="wzFxB"></p><div class="wz-bt" style="justify-content:center"><button type="button" id="wzFxVoir">Voir les nouveautés</button><button type="button" class="ghost" id="wzFxOk">Vu !</button></div></div></div>
 <div class="upd" id="upd" hidden>Une nouvelle version du site est disponible. <button type="button" id="updBtn">Recharger</button></div>
 <div class="toast" id="toast" role="status"></div>
 <button type="button" id="stBell" class="st-bell" hidden title="Changements de statut à reporter sur le site officiel"><span class="st-bell-i" aria-hidden="true">🔔</span><b id="stBellN">0</b><span id="stBellT"></span></button>
@@ -867,7 +883,7 @@ const rpc=(fn,args)=>fetch(API+fn,{method:"POST",headers:{apikey:KEY,"Content-Ty
 const NOMS={"ollivier.a":"Alban","loubet.j":"JuJu"};let PROFILS=null,ADMIN=false;const nomDe=l=>{const x=PROFILS&&PROFILS.find(p=>p.login===l);return(x&&x.surnom)||((P&&P.surnoms)||{})[l]||NOMS[l]||l};
 function showMe(){const b=$("#meBox");if(!b)return;b.hidden=!LOGIN;$("#meName").textContent=nomDe(LOGIN||"");$("#meBtn").title="Connecté avec le login "+(LOGIN||"")+" · clique pour changer ton surnom";$("#meBtn").setAttribute("aria-label","Surnom : "+nomDe(LOGIN||"")+". Changer mon surnom")}
 function majNoms(){showMe();try{detParamUI();applyTabs();renderTabsCfg();ntBadge();edScan();edApply();$("#edInfo").textContent=P.editHash?"":"Aucun code défini."}catch(e){}if(LOGIN){const o=(typeof ONLINE!=="undefined"?ONLINE:[]).filter(c=>c.login!==LOGIN).map(c=>nomDe(c.login));$("#whoName").textContent="Connecté : "+nomDe(LOGIN)+(o.length?" · en ligne aussi : "+o.join(", "):"")}try{renderOnline();renderJournal()}catch(e){}}
-let TOKEN=store.get("am.token"),LOGIN=store.get("am.login"),gateMode="login";
+let TOKEN=store.get("am.token"),LOGIN=null,gateMode="login";
 let P=Object.assign(structuredClone(DEF),store.get("am.params")||{});P.views=P.views||{};
 let D={general:[],participant:[],reponses:[],source:{}},BASE=null,GROUPS=[],ANS=new Map();
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2600)};
@@ -2155,7 +2171,7 @@ $("#pReset").addEventListener("click",()=>{P=structuredClone(DEF);store.set("am.
 $("#resetData").addEventListener("click",()=>{if(!BASE){toast("Exports d'origine indisponibles ici");return}D=structuredClone(BASE);store.set("am.data",null);refresh();preview("general");toast("Exports du 29/11/2026 rechargés")});
 route();params();
 const sync=(t,c)=>{const e=$("#sync");e.textContent=t;e.style.color=c||""};
-async function pushData(action,details){if(!TOKEN)return;sync("Sauvegarde en ligne…");try{const r=await rpc("amicale_ecrire",{p_token:TOKEN,p_contenu:D,p_parametres:null,p_action:action||null,p_details:details||null});if(r.erreur)throw new Error(r.erreur);D.source={...D.source,maj:r.maj,par:r.par};sync("✓ Sauvegardé en ligne","var(--ok)");toast("Import sauvegardé : visible par tes collègues")}catch(e){sync("Sauvegarde en ligne impossible","var(--bad)");toast("Sauvegarde en ligne impossible : "+e.message)}}
+async function pushData(action,details){if(!TOKEN)return;sync("Sauvegarde en ligne…");try{const r=await rpc("amicale_ecrire",{p_token:TOKEN,p_contenu:D,p_parametres:null,p_action:action||null,p_details:details||null});if(r.erreur)throw new Error(r.erreur);D.source={...D.source,maj:r.maj,par:r.par};sync("✓ Sauvegardé en ligne","var(--ok)");toast("Import sauvegardé : visible par tes collègues");if(action==="Import")wzEnvoyer(details||"nouvel import")}catch(e){sync("Sauvegarde en ligne impossible","var(--bad)");toast("Sauvegarde en ligne impossible : "+e.message)}}
 let pTimer;function pushParams(action,details){if(!TOKEN)return;clearTimeout(pTimer);pTimer=setTimeout(()=>rpc("amicale_ecrire",{p_token:TOKEN,p_contenu:null,p_parametres:P,p_action:action||null,p_details:details||null}).catch(()=>{}),action?0:600)}
 function logA(action,details){if(TOKEN)rpc("amicale_ecrire",{p_token:TOKEN,p_contenu:null,p_parametres:null,p_action:action,p_details:details||null}).catch(()=>{})}
 function gate(mode,msg,cls){gateMode=mode;$("#gate").hidden=false;$("#gL1").hidden=mode!=="login"&&mode!=="change";$("#gL2").hidden=$("#gL3").hidden=mode==="login";$("#gLogin").closest("label").hidden=mode==="change";$("#gCancel").hidden=mode!=="change";
@@ -2164,7 +2180,7 @@ function gate(mode,msg,cls){gateMode=mode;$("#gate").hidden=false;$("#gL1").hidd
  $("#gBtn").textContent=mode==="login"?(LG.btn||LG_DEF.btn):"Enregistrer le mot de passe";const g=$("#gMsg");g.textContent=msg||"";g.className="msg "+(cls||"e");(mode==="change"?$("#gPass"):mode==="define"?$("#gNew"):$("#gLogin")).focus()}
 async function load(){sync("Chargement…");try{const r=await rpc("amicale_lire",{p_token:TOKEN});if(r.erreur){TOKEN=null;store.set("am.token",null);store.set("am.data",null);gate("login","Ta session a expiré, reconnecte-toi.");return}
  LOGIN=r.login;ACCES=r.acces||null;applyAcces();showMe();$("#whoName").textContent="Connecté : "+nomDe(LOGIN);$("#gate").hidden=true;
- if(r.parametres)P=Object.assign(structuredClone(DEF),r.parametres,{views:r.parametres.views||{}});store.set("am.params",P);params();majNoms();loadProfils();checkAnnonce();
+ if(r.parametres)P=Object.assign(structuredClone(DEF),r.parametres,{views:r.parametres.views||{}});store.set("am.params",P);params();majNoms();loadProfils();checkAnnonce();wzApresLogin();
  D=r.contenu&&r.contenu.general?r.contenu:{general:[],participant:[],reponses:[],fiches:{},source:{}};D.reponses=D.reponses||[];D.fiches=D.fiches||{};D.participant=D.participant||[];
  if(r.maj)D.source={...D.source,maj:r.maj,par:r.par};store.set("am.data",D);
  sync(r.maj?`Données du ${new Date(r.maj).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})} par ${r.par}`:"Aucune donnée en ligne : importe les exports","");
@@ -2275,7 +2291,40 @@ function cout(){const who=$("#cAgent").value.trim(),y=$("#cYear").value,yr=d=>(!
 $("#cAgent").addEventListener("change",()=>{cout();if($("#cAgent").value)logA("Coût d'un amicaliste",$("#cAgent").value)});
 $("#cAgent").addEventListener("input",()=>{const v=$("#cAgent").value;if([...$("#cAgents").options].some(o=>o.value===v))cout()});
 $("#cYear").addEventListener("change",cout);
-$("#meBtn").addEventListener("click",()=>{const f=$("#meEdit");f.hidden=!f.hidden;if(!f.hidden){$("#meIn").value=nomDe(LOGIN);$("#meIn").focus();$("#meIn").select()}});
+
+/* ===== Wizz (notifications push) ===== */
+const WZ_PUB="BLk_9riZXgS0-hDG7Dhq4MscxQLrqcPYy1DZ5KviqMM6cLXm78dgGO97rf99Q0dZLLJDWYrQUV75J9LlioXsjnk",WZ_FN="https://zvrwiafminlzofoxsumf.supabase.co/functions/v1/amicale-wizz";
+const wzIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const wzApp=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const wzOk=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+let wzReg=null;
+async function wzSW(){if(!("serviceWorker" in navigator))return null;try{wzReg=wzReg||await navigator.serviceWorker.register("sw.js");return wzReg}catch(e){return null}}
+const wzKey=()=>{const b=atob(WZ_PUB.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((WZ_PUB.length+3)%4));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+const wzAppareil=()=>(wzIOS?"iPhone/iPad":/Android/.test(navigator.userAgent)?"Android":"Ordinateur")+(wzApp()?" (appli)":" (navigateur)");
+async function wzEtat(){if(wzIOS&&!wzApp())return"ecran";if(!wzOk())return"non";if(Notification.permission==="denied")return"refuse";const r=await wzSW();const sub=r&&await r.pushManager.getSubscription().catch(()=>null);return sub&&Notification.permission==="granted"?"actif":"inactif"}
+const WZ_TXT={ecran:"Sur iPhone, les Wizz marchent seulement depuis l'appli installée : touche <b>Partager</b> <span aria-hidden=\"true\">⬆️</span> puis <b>« Sur l'écran d'accueil »</b>, ouvre l'appli depuis la nouvelle icône <b>Amicale SP</b> et reviens ici.",non:"Ce navigateur ne gère pas les notifications. Sur iPhone, il faut iOS 16.4 ou plus récent.",refuse:"Les notifications sont bloquées. Va dans <b>Réglages → Notifications → Amicale SP</b> et autorise-les, puis reviens ici.",inactif:"Pas encore activés sur ce téléphone.",actif:"✅ Activés : ce téléphone vibrera à chaque mise à jour de la base."};
+async function wzUI(){const e=await wzEtat();$("#wzTxt").innerHTML=WZ_TXT[e];$("#wzOn").hidden=e!=="inactif";$("#wzTest").hidden=$("#wzOff").hidden=e!=="actif";return e}
+async function wzActiver(){try{if(!TOKEN){toast("Connecte-toi d'abord");return false}const p=await Notification.requestPermission();if(p!=="granted"){toast("Notifications refusées");await wzUI();return false}const r=await wzSW();if(!r)throw new Error("service indisponible");await navigator.serviceWorker.ready;let sub=await r.pushManager.getSubscription();if(!sub)sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:wzKey()});const x=await rpc("amicale_push_abo",{p_token:TOKEN,p_sub:sub.toJSON(),p_action:"ajouter",p_appareil:wzAppareil()});if(x.erreur)throw new Error(x.erreur);toast("📳 Wizz activés sur ce téléphone");store.set("am.wzabo",sub.endpoint);await wzUI();return true}catch(e){toast("Activation impossible : "+(e.message||e));await wzUI();return false}}
+async function wzDesactiver(){try{const r=await wzSW();const sub=r&&await r.pushManager.getSubscription();if(sub){await rpc("amicale_push_abo",{p_token:TOKEN,p_sub:sub.toJSON(),p_action:"retirer"});await sub.unsubscribe()}toast("Wizz désactivés sur ce téléphone")}catch(e){toast("Erreur : "+(e.message||e))}wzUI()}
+async function wzPost(body){const r=await fetch(WZ_FN,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({token:TOKEN,...body})});return r.json()}
+async function wzTester(){try{const r=await wzPost({test:true});if(r.erreur)throw new Error(r.erreur);toast(r.envoyes?"📳 Test envoyé : la notification arrive…":"Aucun appareil reçu"+(r.erreurs?.length?" ("+(r.erreurs[0].code||"")+")":""))}catch(e){toast("Test impossible : "+(e.message||e))}}
+let wzFile=[],wzT=null;
+function wzEnvoyer(details){if(!TOKEN)return;wzFile.push(details);clearTimeout(wzT);wzT=setTimeout(async()=>{const L=wzFile.splice(0);const nom=nomDe(LOGIN||"");const msg=L.length===1?`${nom} a mis à jour la base : ${L[0]}`:`${nom} a mis à jour la base (${L.length} imports) : ${L.join(" · ")}`;try{const r=await wzPost({message:msg.slice(0,230)});if(r.erreur)throw new Error(r.erreur);if(r.envoyes)toast(`📳 Wizz envoyé (${r.envoyes} appareil${r.envoyes>1?"s":""})`);else if(!r.abonnes)toast("📳 Personne n'a encore activé les Wizz")}catch(e){console.warn("Wizz",e)}},4000)}
+let wzCtx=null;
+function wzSon(){try{wzCtx=wzCtx||new (window.AudioContext||window.webkitAudioContext)();const c=wzCtx,t=c.currentTime;[0,.16,.32].forEach(d=>{const o=c.createOscillator(),g=c.createGain();o.type="square";o.frequency.setValueAtTime(520,t+d);o.frequency.exponentialRampToValueAtTime(260,t+d+.12);g.gain.setValueAtTime(.12,t+d);g.gain.exponentialRampToValueAtTime(.001,t+d+.14);o.connect(g).connect(c.destination);o.start(t+d);o.stop(t+d+.15)})}catch(e){}}
+function wzSecoue(d){d=d||{};$("#wzFxT").textContent=(d.titre||"Wizz !").replace(/^📳\s*/,"");$("#wzFxB").textContent=d.corps||"La base de données a été mise à jour.";$("#wzFx").hidden=false;document.body.classList.remove("wz-shake");void document.body.offsetWidth;document.body.classList.add("wz-shake");setTimeout(()=>document.body.classList.remove("wz-shake"),1000);wzSon();try{navigator.vibrate&&navigator.vibrate([120,60,120,60,260])}catch(e){}}
+async function wzAuto(){try{if(!wzOk()||Notification.permission!=="granted"||!TOKEN)return false;const r=await wzSW();if(!r)return false;await navigator.serviceWorker.ready;let sub=await r.pushManager.getSubscription();if(!sub)sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:wzKey()});if(store.get("am.wzabo")!==sub.endpoint){const x=await rpc("amicale_push_abo",{p_token:TOKEN,p_sub:sub.toJSON(),p_action:"ajouter",p_appareil:wzAppareil()});if(!x.erreur)store.set("am.wzabo",sub.endpoint)}return true}catch(e){return false}}
+let WZVU=null;
+async function wzVeille(init){if(!TOKEN||document.hidden)return;try{const r=await rpc("amicale_annonce",{p_token:TOKEN,p_action:"lire"});if(!r||r.erreur||!r.base_maj)return;const k="am.wzvu."+LOGIN,vu=localStorage.getItem(k),moi=nomDe(LOGIN||"");if(init||!vu){localStorage.setItem(k,r.base_maj);return}if(new Date(r.base_maj)>new Date(vu)){localStorage.setItem(k,r.base_maj);if(r.base_par&&r.base_par!==moi&&r.base_par!==LOGIN)wzSecoue({titre:`📳 Wizz de ${r.base_par} !`,corps:`${r.base_par} vient de mettre à jour la base de données.`})}}catch(e){}}
+setInterval(()=>wzVeille(false),60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)wzVeille(false)});
+async function wzApresLogin(){try{await wzSW();wzVeille(true);await wzAuto();const e=await wzEtat();const vu=+(localStorage.getItem("am.wzinv")||0);const mobile=wzIOS||/Android/.test(navigator.userAgent);if(mobile&&e!=="actif"&&e!=="non"&&(wzApp()&&e==="inactif"||Date.now()-vu>864e5)){$("#wzInvTxt").innerHTML=e==="ecran"?WZ_TXT.ecran:e==="refuse"?WZ_TXT.refuse:"Un seul appui sur « Activer » puis « Autoriser » : ton téléphone vibrera à chaque mise à jour, même appli fermée.";$("#wzInvOn").hidden=e!=="inactif";$("#wzInv").hidden=false}else $("#wzInv").hidden=true;if(e==="actif"&&TOKEN){const r=await wzSW();const sub=await r.pushManager.getSubscription();if(sub&&store.get("am.wzabo")!==sub.endpoint){await rpc("amicale_push_abo",{p_token:TOKEN,p_sub:sub.toJSON(),p_action:"ajouter",p_appareil:wzAppareil()});store.set("am.wzabo",sub.endpoint)}}}catch(e){}
+ if(/[?&]wizz=1/.test(location.search)){history.replaceState(null,"",location.pathname+location.hash);wzSecoue({titre:"📳 Wizz !",corps:"La base de données a été mise à jour."})}}
+$("#wzOn").addEventListener("click",wzActiver);$("#wzOff").addEventListener("click",wzDesactiver);$("#wzTest").addEventListener("click",wzTester);
+$("#wzInvOn").addEventListener("click",async()=>{if(await wzActiver())$("#wzInv").hidden=true});
+$("#wzInvNon").addEventListener("click",()=>{localStorage.setItem("am.wzinv",Date.now());$("#wzInv").hidden=true});
+$("#wzFxOk").addEventListener("click",()=>{$("#wzFx").hidden=true});$("#wzFxVoir").addEventListener("click",()=>location.reload());$("#wzFx").addEventListener("click",e=>{if(e.target.id==="wzFx")$("#wzFx").hidden=true});
+if("serviceWorker" in navigator){navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.wizz)wzSecoue(e.data.wizz)});wzSW()}
+$("#meBtn").addEventListener("click",()=>{const f=$("#meEdit");f.hidden=!f.hidden;if(!f.hidden){wzUI();$("#meIn").value=nomDe(LOGIN);$("#meIn").focus();$("#meIn").select()}});
 $("#meCancel").addEventListener("click",()=>{$("#meEdit").hidden=true});
 $("#meEdit").addEventListener("submit",async e=>{e.preventDefault();const v=$("#meIn").value.trim().slice(0,24);if(!v||!LOGIN)return;const r=await profilAct("surnom",LOGIN,v);if(r){$("#meEdit").hidden=true;toast("Surnom enregistré : "+v)}});
 async function loadProfils(){if(!TOKEN)return;try{const r=await rpc("amicale_profils",{p_token:TOKEN,p_action:"lister"});if(r.erreur)return;PROFILS=r.profils||[];ADMIN=!!r.admin;majNoms();renderProfils()}catch(e){}}
@@ -2336,7 +2385,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-16.2";
+const VERSION="2026-12-17.2";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
