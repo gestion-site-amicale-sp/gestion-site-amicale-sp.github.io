@@ -475,12 +475,11 @@ body:has(#gate:not([hidden])) .wz-inv{display:none}
 .xm-skip{position:absolute;top:14px;right:14px;z-index:4;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 body.xm-on main{transform:scale(.94);transition:none}body:not(.xm-on) main{transition:transform .6s cubic-bezier(.2,1.4,.4,1)}
 @media (prefers-reduced-motion:reduce){.xm-msg,.xm-cal{animation-duration:.01s!important;animation-delay:0s!important}.xm-deer0,.xm-deer1,.xm-d.td{animation:none}}
-.gate:has(.lg-cd:not([hidden])){align-content:center;gap:14px}
-.lg-cd{position:relative;z-index:2;text-align:center;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.45);transition:opacity .35s}.gate.lg-wait .lg-cd{opacity:0}
-.lg-cd-t{font-weight:900;font-size:clamp(18px,4vw,24px);margin-bottom:8px}
-.lg-cd-r{display:flex;gap:8px;justify-content:center}
-.lg-cd-b{min-width:66px;padding:8px 6px 6px;border-radius:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.lg-cd-b b{display:block;font-size:clamp(26px,6vw,36px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}.lg-cd-b span{font-size:12px;font-weight:700;opacity:.9}
+.lg-cd{position:relative;z-index:2;text-align:center;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.45);margin:2px 0 10px}
+.lg-cd-t{font-weight:900;font-size:15px;margin-bottom:6px}
+.lg-cd-r{display:flex;gap:6px;justify-content:center}.gate:not(.lg-c) .lg-cd{text-align:left}.gate:not(.lg-c) .lg-cd-r{justify-content:flex-start}
+.lg-cd-b{min-width:54px;padding:6px 4px 4px;border-radius:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.lg-cd-b b{display:block;font-size:24px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}.lg-cd-b span{font-size:12px;font-weight:700;opacity:.9}
 .gate:not(.lg-noel):not([class*="lg-th-"]) .lg-cd{color:var(--lg-main,#1f3864);text-shadow:none}.gate:not(.lg-noel):not([class*="lg-th-"]) .lg-cd-b{background:#fff;border-color:var(--line)}
 </style>
 <link rel="preload" as="image" href="assets/logo-noel.webp">
@@ -885,9 +884,8 @@ body.xm-on main{transform:scale(.94);transition:none}body:not(.xm-on) main{trans
 </section>
 </main>
 <div class="gate lg-wait" id="gate">
-  <div class="lg-cd" id="lgCd" hidden aria-live="off"></div>
   <form id="fLogin" autocomplete="on">
-    <div class="lg-top"><img class="lg-logo" alt="" hidden><div><h2 class="lg-title">Gestion Site Amicale SP</h2><p class="nb lg-sub" id="gTxt" style="margin:0">Connecte-toi pour voir les données de l'Amicale.</p></div></div>
+    <div class="lg-top"><img class="lg-logo" alt="" hidden><div><div class="lg-cd" id="lgCd" hidden aria-live="off"></div><h2 class="lg-title">Gestion Site Amicale SP</h2><p class="nb lg-sub" id="gTxt" style="margin:0">Connecte-toi pour voir les données de l'Amicale.</p></div></div>
     <div class="lg-msg" hidden></div>
     <label class="f">Identifiant<input type="text" id="gLogin" autocomplete="username" required></label>
     <label class="f" id="gL1">Mot de passe<input type="password" id="gPass" autocomplete="current-password"></label>
@@ -2594,7 +2592,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-21.7";
+const VERSION="2026-12-21.8";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
