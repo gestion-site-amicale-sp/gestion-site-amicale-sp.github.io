@@ -450,22 +450,38 @@ body:has(#gate:not([hidden])) .wz-inv{display:none}
 .am-mb{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:120px}.am-mb div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}.am-mb i{width:100%;border-radius:5px 5px 2px 2px;background:#34A853}.am-mb span{font-size:11px;color:var(--muted)}
 .am-fr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 0;font-size:13px}.am-fr small{color:var(--muted)}.am-fr i{height:8px;border-radius:99px;background:light-dark(#f1f3f4,#2a2c30);overflow:hidden}.am-fr u{display:block;height:100%;background:#e52592;border-radius:99px}.am-fr em{font-style:normal;font-size:12px;color:var(--muted);min-width:4em;text-align:right}
 .am-rw{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:13px}.am-rw:last-of-type{border-bottom:0}.am-pb{height:8px;border-radius:99px;background:#fce8e6;margin:10px 0 4px;overflow:hidden}.am-pb i{display:block;height:100%;background:#34A853}
-#xm{position:fixed;inset:0;z-index:200;overflow:hidden;background:radial-gradient(120% 90% at 50% 110%,#203a6b 0%,#0e1a3a 45%,#060b1d 100%);cursor:pointer;user-select:none}
-#xm::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-8vh;height:22vh;background:radial-gradient(60% 100% at 30% 100%,#e8f1ff 60%,transparent 61%),radial-gradient(70% 100% at 80% 100%,#f4f8ff 60%,transparent 61%);opacity:.95}
-.xm-c{position:absolute;inset:0;width:100%;height:100%}.xm-fx{position:fixed;inset:0;width:100%;height:100%;z-index:201;pointer-events:none}
-.xm-moon{position:absolute;top:7vh;right:9vw;width:min(18vw,110px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe6,#ffe9a8 60%,#f6d36b);box-shadow:0 0 60px 20px rgba(255,233,168,.35)}
-.xm-sl{position:absolute;left:0;top:0;height:auto;transform-origin:center;will-change:transform;filter:drop-shadow(0 0 10px rgba(255,236,170,.55))}
-.xm-deer0,.xm-deer1{animation:xmGal .35s ease-in-out infinite alternate}.xm-deer1{animation-delay:.17s}
-@keyframes xmGal{to{transform:translate(var(--x,0),-5px)}}
-.xm-deer0{--x:150px}.xm-deer1{--x:40px}
-.xm-msg{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%) scale(.4);opacity:0;text-align:center;color:#fff;animation:xmIn .7s cubic-bezier(.2,1.6,.4,1) .9s forwards;width:min(92vw,700px);z-index:2}
-.xm-big{font-weight:900;font-size:clamp(64px,16vw,150px);line-height:.95;background:linear-gradient(180deg,#fff 10%,#ffe082 55%,#ffb300);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(255,193,7,.55));letter-spacing:-.02em}
-.xm-sub{margin-top:10px;font-size:clamp(17px,3.6vw,26px);font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.6)}
-@keyframes xmIn{to{transform:translate(-50%,-50%) scale(1);opacity:1}}
-#xm.boom .xm-msg{animation:xmOut .5s ease-in forwards}@keyframes xmOut{from{transform:translate(-50%,-50%) scale(1);opacity:1}to{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
-.xm-skip{position:absolute;top:14px;right:14px;z-index:3;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#xm{position:fixed;inset:0;z-index:200;overflow:hidden;background:radial-gradient(120% 90% at 50% 110%,#203a6b 0%,#0e1a3a 45%,#060b1d 100%);cursor:pointer;user-select:none;display:grid;place-items:center}
+#xm::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-8vh;height:18vh;background:radial-gradient(60% 100% at 30% 100%,#e8f1ff 60%,transparent 61%),radial-gradient(70% 100% at 80% 100%,#f4f8ff 60%,transparent 61%);opacity:.95}
+.xm-c,.xm-fx{position:absolute;inset:0;width:100%;height:100%}.xm-fx{position:fixed;z-index:201;pointer-events:none}
+.xm-cal{position:relative;z-index:1;width:min(92vw,620px);padding:14px 14px 16px;border-radius:20px;background:linear-gradient(160deg,#b71c1c,#7f0000);border:4px solid #f5c542;box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 0 0 3px rgba(255,255,255,.12);transform:translateY(-8vh) scale(.6);opacity:0;animation:xmCal .7s cubic-bezier(.2,1.4,.4,1) .05s forwards}
+@keyframes xmCal{to{transform:translateY(-8vh) scale(1);opacity:1}}
+.xm-ct{text-align:center;color:#ffe082;font-weight:900;font-size:clamp(14px,3vw,20px);margin:0 0 10px;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.xm-g{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.xm-d{position:relative;aspect-ratio:1;border-radius:10px;background:#3e0b0b;perspective:500px;box-shadow:inset 0 0 10px rgba(0,0,0,.6)}
+.xm-in{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(16px,4.2vw,30px)}
+.xm-door{position:absolute;inset:0;border-radius:10px;background:linear-gradient(145deg,hsl(var(--h) 55% 42%),hsl(calc(var(--h) + 30) 60% 30%));border:2px solid rgba(255,224,130,.75);display:grid;place-items:center;transform-origin:left center;transition:transform .9s cubic-bezier(.3,1.3,.5,1);backface-visibility:hidden;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.xm-door b{color:#fff8e1;font-size:clamp(14px,3.6vw,26px);font-weight:900;text-shadow:0 2px 4px rgba(0,0,0,.5)}
+.xm-d.op .xm-door{transform:rotateY(-105deg);opacity:.5}
+.xm-d.td{z-index:2;animation:xmTd 1s ease-in-out infinite alternate}.xm-d.td .xm-door{border-color:#fff;box-shadow:0 0 18px 4px rgba(255,236,150,.9)}.xm-d.td .xm-in{background:radial-gradient(circle,#fff8d6 0%,#ffd54f 45%,#b71c1c 80%);border-radius:10px}.xm-d.td .xm-in b{color:#b71c1c;font-weight:900;font-size:clamp(16px,4vw,28px);text-shadow:0 0 8px #fff}
+.xm-d.td.open .xm-door{transform:rotateY(-115deg)}
+@keyframes xmTd{to{transform:scale(1.12)}}
+.xm-sl{position:absolute;left:0;top:0;z-index:3;opacity:0;transform-origin:center;will-change:transform;filter:drop-shadow(0 0 10px rgba(255,236,170,.6))}.xm-sv{display:block;width:100%;height:auto}
+.xm-deer0,.xm-deer1{animation:xmGal .3s ease-in-out infinite alternate}.xm-deer1{animation-delay:.15s}@keyframes xmGal{to{transform:translateY(-5px)}}
+.xm-msg{position:absolute;left:50%;bottom:9vh;transform:translate(-50%,0) scale(.4);opacity:0;text-align:center;color:#fff;animation:xmIn .7s cubic-bezier(.2,1.6,.4,1) 2.2s forwards;width:min(92vw,700px);z-index:2}
+.xm-big{font-weight:900;font-size:clamp(54px,12vw,120px);line-height:.95;background:linear-gradient(180deg,#fff 10%,#ffe082 55%,#ffb300);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(255,193,7,.55))}
+.xm-sub{margin-top:8px;font-size:clamp(16px,3.4vw,24px);font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+@keyframes xmIn{to{transform:translate(-50%,0) scale(1);opacity:1}}
+#xm.boom .xm-msg,#xm.boom .xm-cal{animation:xmOut .5s ease-in forwards}@keyframes xmOut{to{transform:translate(-50%,0) scale(2.4);opacity:0}}#xm.boom .xm-cal{animation-name:xmOut2}@keyframes xmOut2{from{transform:translateY(-8vh) scale(1);opacity:1}to{transform:translateY(-8vh) scale(2.2);opacity:0}}
+.xm-skip{position:absolute;top:14px;right:14px;z-index:4;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 body.xm-on main{transform:scale(.94);transition:none}body:not(.xm-on) main{transition:transform .6s cubic-bezier(.2,1.4,.4,1)}
-@media (prefers-reduced-motion:reduce){.xm-msg{animation-duration:.01s;animation-delay:0s}.xm-deer0,.xm-deer1{animation:none}}
+@media (prefers-reduced-motion:reduce){.xm-msg,.xm-cal{animation-duration:.01s!important;animation-delay:0s!important}.xm-deer0,.xm-deer1,.xm-d.td{animation:none}}
+.gate:has(.lg-cd:not([hidden])){align-content:center;gap:14px}
+.lg-cd{position:relative;z-index:2;text-align:center;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.45);transition:opacity .35s}.gate.lg-wait .lg-cd{opacity:0}
+.lg-cd-t{font-weight:900;font-size:clamp(18px,4vw,24px);margin-bottom:8px}
+.lg-cd-r{display:flex;gap:8px;justify-content:center}
+.lg-cd-b{min-width:66px;padding:8px 6px 6px;border-radius:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.lg-cd-b b{display:block;font-size:clamp(26px,6vw,36px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}.lg-cd-b span{font-size:12px;font-weight:700;opacity:.9}
+.gate:not(.lg-noel):not([class*="lg-th-"]) .lg-cd{color:var(--lg-main,#1f3864);text-shadow:none}.gate:not(.lg-noel):not([class*="lg-th-"]) .lg-cd-b{background:#fff;border-color:var(--line)}
 </style>
 <link rel="preload" as="image" href="assets/logo-noel.webp">
 </head>
@@ -869,6 +885,7 @@ body.xm-on main{transform:scale(.94);transition:none}body:not(.xm-on) main{trans
 </section>
 </main>
 <div class="gate lg-wait" id="gate">
+  <div class="lg-cd" id="lgCd" hidden aria-live="off"></div>
   <form id="fLogin" autocomplete="on">
     <div class="lg-top"><img class="lg-logo" alt="" hidden><div><h2 class="lg-title">Gestion Site Amicale SP</h2><p class="nb lg-sub" id="gTxt" style="margin:0">Connecte-toi pour voir les données de l'Amicale.</p></div></div>
     <div class="lg-msg" hidden></div>
@@ -2408,29 +2425,45 @@ $("#amNext").addEventListener("click",()=>{const L=AM.L,i=L.findIndex(x=>x.k===A
 
 /* ===== Animation de Noël à la connexion ===== */
 let XM_FRESH=false;
+const XM_ORD=[7,15,2,19,11,23,4,13,21,9,17,1,24,6,14,20,3,10,18,8,22,12,5,16],XM_IC=["🎁","⭐","🔔","❄️","🍪","🦌","🕯️","🧦","☃️","🍬","🎀","🌟","🧸","🥨","🎄","🍫","🛷","🌰","🎶","🧤","🍊","🪅","💫","🎅"];
+const XM_SLEIGH=`<svg class="xm-sv" viewBox="0 0 520 150" aria-hidden="true"><path d="M330 84 L270 70 M330 90 L150 72" stroke="#c9a227" stroke-width="2" fill="none"/>${[0,1].map(i=>{const x=150-i*110;return`<g transform="translate(${x},0)"><g class="xm-deer${i}"><ellipse cx="40" cy="70" rx="30" ry="13" fill="#8d5a3b"/><rect x="62" y="48" width="9" height="22" rx="4" fill="#8d5a3b" transform="rotate(20 66 60)"/><ellipse cx="76" cy="44" rx="11" ry="8" fill="#8d5a3b"/><circle cx="87" cy="45" r="${i?3:4}" fill="${i?"#3e2723":"#ff3b30"}"/><path d="M70 37 l-6-14 m3 7 l-7 0 M76 36 l2-15 m-1 7 l7-3" stroke="#d7b48a" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M20 80 l-8 18 M30 82 l-2 19 M52 81 l6 18 M60 78 l12 15" stroke="#6d4029" stroke-width="4" stroke-linecap="round"/><ellipse cx="13" cy="64" rx="6" ry="4" fill="#fff"/></g></g>`}).join("")}<g transform="translate(300,0)"><path d="M20 120 Q60 132 150 120 Q175 116 182 100" stroke="#c9a227" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M30 105 L44 120 M140 105 L130 120" stroke="#c9a227" stroke-width="4"/><path d="M14 64 Q12 106 40 108 L150 108 Q172 108 176 80 Q160 92 140 86 L130 64 Z" fill="#d32f2f"/><path d="M14 64 Q12 106 40 108 L150 108" stroke="#f5c542" stroke-width="4" fill="none"/><circle cx="62" cy="44" r="21" fill="#e53935"/><circle cx="62" cy="34" r="11" fill="#ffccbc"/><path d="M50 36 Q62 62 74 36 Z" fill="#fff"/><path d="M49 28 Q62 2 80 24 Z" fill="#e53935"/><circle cx="82" cy="24" r="5" fill="#fff"/><rect x="48" y="25" width="28" height="5" rx="2.5" fill="#fff"/><rect x="88" y="38" width="30" height="28" rx="4" fill="#43a047"/><rect x="100" y="38" width="6" height="28" fill="#fdd835"/><rect x="112" y="48" width="22" height="18" rx="3" fill="#1e88e5"/><rect x="121" y="48" width="4" height="18" fill="#fff"/><path d="M98 38 q4-9 8 0 q4-9 8 0" stroke="#fdd835" stroke-width="3" fill="none"/></g></svg>`;
 function xmasIntro(force){try{const n=new Date(),m=n.getMonth(),d=n.getDate();if(m!==11||d>25)return;const k=n.toISOString().slice(0,10);if(!force&&localStorage.getItem("am.xmas")===k)return;localStorage.setItem("am.xmas",k)}catch(e){return}
- if(document.getElementById("xm"))return;const n=new Date(),j=25-n.getDate(),red=matchMedia("(prefers-reduced-motion: reduce)").matches;
- const big=j===0?"Joyeux Noël !":j===1?"J-1":"J-"+j,sub=j===0?"🎅 Le Père Noël est passé ! Bonnes fêtes à toute l'Amicale":j===1?"🎄 C'est demain ! Plus qu'1 dodo avant Noël":`🎄 Plus que ${j} jours avant Noël !`;
+ if(document.getElementById("xm"))return;const today=new Date().getDate(),j=25-today,red=matchMedia("(prefers-reduced-motion: reduce)").matches,day=Math.min(24,today);
+ const big=j===0?"Joyeux Noël !":"J-"+j,sub=j===0?"🎅 Le Père Noël est passé ! Bonnes fêtes à toute l'Amicale":j===1?"🎄 C'est demain ! Plus qu'1 dodo avant Noël":`🎄 Plus que ${j} jours avant Noël !`;
  const ov=document.createElement("div");ov.id="xm";ov.setAttribute("role","dialog");ov.setAttribute("aria-label",sub);
- ov.innerHTML=`<canvas class="xm-c"></canvas><div class="xm-moon"></div><svg class="xm-sl" viewBox="0 0 520 150" aria-hidden="true"><g class="xm-rd"><path d="M330 84 L270 70 M330 90 L150 72" stroke="#c9a227" stroke-width="2" fill="none"/>${[0,1].map(i=>{const x=150-i*110;return`<g transform="translate(${x},0)" class="xm-deer${i}"><ellipse cx="40" cy="70" rx="30" ry="13" fill="#8d5a3b"/><rect x="62" y="48" width="9" height="22" rx="4" fill="#8d5a3b" transform="rotate(20 66 60)"/><ellipse cx="76" cy="44" rx="11" ry="8" fill="#8d5a3b"/><circle cx="87" cy="45" r="${i?3:4}" fill="${i?"#3e2723":"#ff3b30"}"/><path d="M70 37 l-6-14 m3 7 l-7 0 M76 36 l2-15 m-1 7 l7-3" stroke="#d7b48a" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M20 80 l-8 18 M30 82 l-2 19 M52 81 l6 18 M60 78 l12 15" stroke="#6d4029" stroke-width="4" stroke-linecap="round"/><ellipse cx="13" cy="64" rx="6" ry="4" fill="#fff"/></g>`}).join("")}</g><g class="xm-sleigh" transform="translate(300,0)"><path d="M20 120 Q60 132 150 120 Q175 116 182 100" stroke="#c9a227" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M30 105 L44 120 M140 105 L130 120" stroke="#c9a227" stroke-width="4"/><path d="M14 64 Q12 106 40 108 L150 108 Q172 108 176 80 Q160 92 140 86 L130 64 Z" fill="#d32f2f"/><path d="M14 64 Q12 106 40 108 L150 108" stroke="#f5c542" stroke-width="4" fill="none"/><circle cx="62" cy="44" r="21" fill="#e53935"/><circle cx="62" cy="34" r="11" fill="#ffccbc"/><path d="M50 36 Q62 62 74 36 Z" fill="#fff"/><path d="M49 28 Q62 2 80 24 Z" fill="#e53935"/><circle cx="82" cy="24" r="5" fill="#fff"/><rect x="48" y="25" width="28" height="5" rx="2.5" fill="#fff"/><rect x="88" y="38" width="30" height="28" rx="4" fill="#43a047"/><rect x="100" y="38" width="6" height="28" fill="#fdd835"/><rect x="112" y="48" width="22" height="18" rx="3" fill="#1e88e5"/><rect x="121" y="48" width="4" height="18" fill="#fff"/><path d="M98 38 q4-9 8 0 q4-9 8 0" stroke="#fdd835" stroke-width="3" fill="none"/></g></svg>
-  <div class="xm-msg"><div class="xm-big">${big}</div><div class="xm-sub">${esc(sub)}</div></div><button type="button" class="xm-skip">Passer ✕</button>`;
- document.body.appendChild(ov);const cv2=document.createElement("canvas");cv2.className="xm-fx";document.body.appendChild(cv2);const cx2=cv2.getContext("2d"),cv=ov.querySelector("canvas"),cx=cv.getContext("2d"),sl=ov.querySelector(".xm-sl"),dpr=Math.min(2,devicePixelRatio||1);let W,H;const rs=()=>{W=innerWidth;H=innerHeight;for(const [c,x] of [[cv,cx],[cv2,cx2]]){c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}};rs();addEventListener("resize",rs);
- const ST=Array.from({length:110},()=>({x:Math.random(),y:Math.random()*.75,r:Math.random()*1.4+.3,t:Math.random()*6})),P=[],C=["#fff7c2","#ffd54f","#ffffff","#ff5252","#69f0ae","#40c4ff"];
- const T0=performance.now(),FLY=red?900:2700,BOOM=red?1100:3300,END=red?1600:4300;let boom=false,done=false,raf;
- let gone=false;const fin=()=>{if(done)return;done=true;cancelAnimationFrame(raf);removeEventListener("resize",rs);ov.remove();cv2.remove();document.body.classList.remove("xm-on")};
- ov.querySelector(".xm-skip").onclick=fin;let off=0;ov.addEventListener("click",e=>{if(!e.target.closest(".xm-skip")&&!boom){const el=performance.now()-T0;if(el>500)off=Math.max(off,BOOM-el)}});
- document.body.classList.add("xm-on");
+ ov.innerHTML=`<canvas class="xm-c"></canvas><div class="xm-cal"><div class="xm-ct">✨ Calendrier de l'Avent de l'Amicale ✨</div><div class="xm-g">${XM_ORD.map(nb=>`<div class="xm-d${nb<day?" op":nb===day?" td":""}" style="--h:${(nb*47)%360}"><div class="xm-in">${nb===day?`<b>${nb}</b>`:XM_IC[nb-1]}</div><div class="xm-door"><b>${nb}</b></div></div>`).join("")}</div></div><div class="xm-sl">${XM_SLEIGH}</div><div class="xm-msg"><div class="xm-big">${big}</div><div class="xm-sub">${esc(sub)}</div></div><button type="button" class="xm-skip">Passer ✕</button>`;
+ document.body.appendChild(ov);const cv2=document.createElement("canvas");cv2.className="xm-fx";document.body.appendChild(cv2);
+ const cx2=cv2.getContext("2d"),cv=ov.querySelector("canvas"),cx=cv.getContext("2d"),sl=ov.querySelector(".xm-sl"),td=ov.querySelector(".xm-d.td"),dpr=Math.min(2,devicePixelRatio||1);let W,H;
+ const rs=()=>{W=innerWidth;H=innerHeight;for(const [c,x] of [[cv,cx],[cv2,cx2]]){c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}};rs();addEventListener("resize",rs);
+ const ST=Array.from({length:120},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.4+.3,t:Math.random()*6})),P=[],C=["#fff7c2","#ffd54f","#ffffff","#ff5252","#69f0ae","#40c4ff"];
+ const OPEN=red?100:700,OUT=red?300:1300,FLY=red?1000:3300,BOOM=red?1500:4900,END=red?2000:5900,T0=performance.now();let off=0,boom=false,done=false,raf;
+ const fin=()=>{if(done)return;done=true;cancelAnimationFrame(raf);removeEventListener("resize",rs);ov.remove();cv2.remove();document.body.classList.remove("xm-on")};
+ ov.querySelector(".xm-skip").onclick=fin;ov.addEventListener("click",e=>{if(!e.target.closest(".xm-skip")&&!boom){const el=performance.now()-T0;if(el>500)off=Math.max(off,BOOM-el)}});
+ document.body.classList.add("xm-on");setTimeout(()=>td?.classList.add("open"),OPEN);
+ const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;let prev=null;
+ const pos=(p,dr)=>{const cx0=W/2,cy0=H*.5,R=Math.min(W*.42,H*.62),rx=R,ry=R*.55,th0=Math.atan2((dr.y-cy0)/ry,(dr.x-cx0)/rx),th=th0-p*Math.PI*2.25,e=Math.min(1,p/.22),ee=ease(e);
+  const c={x:cx0+rx*Math.cos(th),y:cy0+ry*Math.sin(th)},end=Math.max(0,(p-.86)/.14);let x=dr.x+(c.x-dr.x)*ee,y=dr.y+(c.y-dr.y)*ee;x+=(cx0-x)*ease(end);y+=(cy0-y)*ease(end);return{x,y,s:(.08+.92*ee)*(1-.75*ease(end))}};
  const frame=now=>{const tt=now-T0+off;cx.clearRect(0,0,W,H);cx2.clearRect(0,0,W,H);
-  for(const s of ST){const a=.45+.55*Math.sin(tt/400+s.t);cx.globalAlpha=a*(boom?Math.max(0,1-(tt-BOOM)/600):1);cx.fillStyle="#fff";cx.beginPath();cx.arc(s.x*W,s.y*H,s.r,0,7);cx.fill()}
-  const sw=Math.min(560,W*.9),p=Math.min(1,tt/FLY),x=-sw+(W+sw*1.15)*p,y=H*.30-Math.sin(p*Math.PI)*H*.10+Math.sin(tt/180)*4;
-  if(p<1){sl.style.transform=`translate(${x}px,${y}px) rotate(${-6+p*8}deg)`;sl.style.width=sw+"px";for(let i=0;i<4;i++)P.push({x:x+sw*.62+Math.random()*10,y:y+sw*.2+Math.random()*12,vx:-1-Math.random()*1.5,vy:Math.random()*1.2-.2,l:1,c:C[(Math.random()*C.length)|0],r:Math.random()*2.2+.8})}else sl.style.opacity="0";
-  if(!boom&&tt>=BOOM){boom=true;ov.classList.add("boom");const bx=W/2,by=H*.5;for(let i=0;i<(red?40:260);i++){const a=Math.random()*Math.PI*2,v=Math.random()*14+3;P.push({x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:C[(Math.random()*C.length)|0],r:Math.random()*3.2+1,b:1})}}
-  for(let i=P.length-1;i>=0;i--){const q=P[i],g=q.b?cx2:cx;q.x+=q.vx;q.y+=q.vy;q.vy+=q.b?.12:.02;q.vx*=q.b?.97:.99;q.l-=q.b?.011:.018;if(q.l<=0){P.splice(i,1);continue}g.globalAlpha=q.l;g.fillStyle=q.c;g.beginPath();g.arc(q.x,q.y,q.r,0,7);g.fill()}
+  for(const s of ST){cx.globalAlpha=(.45+.55*Math.sin(tt/400+s.t))*(boom?Math.max(0,1-(tt-BOOM)/600):1);cx.fillStyle="#fff";cx.beginPath();cx.arc(s.x*W,s.y*H,s.r,0,7);cx.fill()}
+  const r=td?td.getBoundingClientRect():{left:W/2,top:H/2,width:0,height:0},dr={x:r.left+r.width/2,y:r.top+r.height/2},p=(tt-OUT)/(FLY-OUT+1300);
+  if(tt>=OUT&&p<1&&!boom){const a=pos(p,dr),b=pos(Math.min(1,p+.01),dr),dx=b.x-a.x,dy=b.y-a.y,sw=Math.min(380,W*.62)*a.s,fl=dx>0?-1:1,ang=Math.max(-28,Math.min(28,Math.atan2(dy,Math.abs(dx))*57.3*(dx>0?1:-1)));
+   sl.style.opacity="1";sl.style.width=sw+"px";sl.style.transform=`translate(${a.x-sw/2}px,${a.y-sw*.15}px) rotate(${ang}deg) scaleX(${fl})`;
+   const tx=a.x-fl*sw*.42,ty=a.y+sw*.05;for(let i=0;i<5;i++)P.push({x:tx+Math.random()*8,y:ty+Math.random()*10,vx:-dx*.05+Math.random()-.5,vy:Math.random()*.8,l:1,c:C[(Math.random()*C.length)|0],r:Math.random()*2.3+.8})}
+  else if(tt<OUT){sl.style.opacity="0"}else sl.style.opacity="0";
+  if(tt>OPEN&&tt<OUT+300&&td){for(let i=0;i<3;i++){const a=Math.random()*6.28,v=Math.random()*2+.5;P.push({x:dr.x,y:dr.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.9,c:"#fff3b0",r:Math.random()*2+.6})}}
+  if(!boom&&tt>=BOOM){boom=true;ov.classList.add("boom");sl.style.opacity="0";const bx=W/2,by=H*.5;for(let i=0;i<(red?40:280);i++){const a=Math.random()*Math.PI*2,v=Math.random()*14+3;P.push({x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:C[(Math.random()*C.length)|0],r:Math.random()*3.2+1,b:1})}}
+  for(let i=P.length-1;i>=0;i--){const q=P[i],g=q.b?cx2:cx;q.x+=q.vx;q.y+=q.vy;q.vy+=q.b?.12:.02;q.vx*=q.b?.97:.99;q.l-=q.b?.011:.02;if(q.l<=0){P.splice(i,1);continue}g.globalAlpha=q.l;g.fillStyle=q.c;g.beginPath();g.arc(q.x,q.y,q.r,0,7);g.fill()}
   if(boom){const k=(tt-BOOM)/500;if(k<1){cx2.globalAlpha=(1-k)*.9;cx2.strokeStyle="#fff3b0";cx2.lineWidth=14*(1-k)+2;cx2.beginPath();cx2.arc(W/2,H*.5,k*Math.hypot(W,H)*.45,0,7);cx2.stroke()}}
   cx.globalAlpha=1;cx2.globalAlpha=1;
-  if(boom){const k=Math.min(1,(tt-BOOM)/(END-BOOM)),r=k*k*Math.hypot(W,H)*.75,m=`radial-gradient(circle at 50% 50%,transparent ${r}px,#000 ${r+60}px)`;ov.style.webkitMaskImage=m;ov.style.maskImage=m;if(k>=1){ov.style.visibility="hidden";document.body.classList.remove("xm-on");if(!P.some(q=>q.b))return fin()}}
+  if(boom){const k=Math.min(1,(tt-BOOM)/(END-BOOM)),rr=k*k*Math.hypot(W,H)*.75,m=`radial-gradient(circle at 50% 50%,transparent ${rr}px,#000 ${rr+60}px)`;ov.style.webkitMaskImage=m;ov.style.maskImage=m;if(k>=1){ov.style.visibility="hidden";document.body.classList.remove("xm-on");if(!P.some(q=>q.b))return fin()}}
   raf=requestAnimationFrame(frame)};
  raf=requestAnimationFrame(frame);setTimeout(fin,END+2500)}
+/* compte à rebours sur la page de connexion */
+function lgCdTick(){const el=$("#lgCd");if(!el)return;const n=new Date(),y=n.getFullYear(),xm=new Date(y,11,25),show=n.getMonth()===11&&n.getDate()<=25;el.hidden=!show;if(!show)return;
+ if(n.getDate()===25){el.innerHTML=`<div class="lg-cd-t">🎄 Joyeux Noël à toute l'Amicale !</div>`;return}
+ let s=Math.max(0,Math.floor((xm-n)/1000));const d=Math.floor(s/86400);s-=d*86400;const h=Math.floor(s/3600);s-=h*3600;const mi=Math.floor(s/60);s-=mi*60;const b=(v,l)=>`<div class="lg-cd-b"><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`;
+ el.innerHTML=`<div class="lg-cd-t">🎅 Noël dans</div><div class="lg-cd-r">${b(d,d>1?"jours":"jour")}${b(h,"h")}${b(mi,"min")}${b(s,"s")}</div>`}
+lgCdTick();setInterval(()=>{if(!$("#gate").hidden)lgCdTick()},1000);
 
 function coutInit(){const ag={};for(const d of D.general){const k=agentKey(d);if(k)ag[k]=(ag[k]||0)+1}
  $("#cAgents").innerHTML=Object.keys(ag).sort((a,b)=>a.localeCompare(b,"fr")).map(k=>`<option value="${esc(k)}">${ag[k]} dossier${ag[k]>1?"s":""}</option>`).join("");
@@ -2561,7 +2594,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-21.6";
+const VERSION="2026-12-21.7";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
