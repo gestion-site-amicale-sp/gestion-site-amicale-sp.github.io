@@ -506,6 +506,7 @@ body.xm-on main{transform:scale(.94);transition:none}body:not(.xm-on) main{trans
 .pop-maj{background:#f3e8fd!important;border-color:#d7aefb!important}.pop-nv{background:#fff8e1!important;border-color:#fbbc04!important}.nv-pr{margin-top:6px}.nv-pr ul{margin:2px 0 0}.maj-pt{display:inline-block;font-size:11px;font-weight:800;padding:0 7px;border-radius:999px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
 #annPop .pop-box{max-height:88vh;overflow:auto}
 nav a.tb-hid{display:none!important}.tb-row.hid{opacity:.55}.tb-row.hid .tb-nm{text-decoration:line-through}.tb-eye,.tb-all{min-height:34px;min-width:38px;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px;white-space:nowrap}.tb-eye.off{background:#fce8e6;border-color:#f2b8b5}.tb-all{font-size:12.5px;font-weight:700}.tb-all.off{background:#fce8e6;border-color:#f2b8b5;color:#c5221f}.tb-eye.fx{display:inline-grid;place-items:center;opacity:.6;cursor:default}
+.imp-red{margin:-2px 0 8px;padding:10px 14px;border-radius:12px;background:#d93025;color:#fff;font-size:16px;font-weight:600;line-height:1.35;box-shadow:0 4px 14px rgba(217,48,37,.35);animation:impRed 1.2s ease-in-out 2}.imp-red b{font-weight:900}@keyframes impRed{50%{box-shadow:0 0 0 6px rgba(217,48,37,.25)}}
 </style>
 <link rel="preload" as="image" href="assets/logo-noel.webp">
 </head>
@@ -2722,7 +2723,8 @@ function impLast(){const I=D.imports||[];if(I.length){const L=I[I.length-1],t=ne
 function impNew(){if(ACCES==="distrib")return null;const L=impLast();if(!L||!L.par||L.par===LOGIN)return null;const vu=(P.vuImp||{})[LOGIN];return!vu||L.quand>vu?L:null}
 function impHtml(L){if(!L)return"";const d=new Date(L.quand),jour=d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}),h=d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}).replace(":","h");
  const LB={general:"Export général",participant:"Export participants"},det=L.g.map(x=>`<li>${LB[x.kind]||x.kind} : ${x.repl?`remplacement complet (${int(x.lignes)} lignes)`:`${x.aj} ajout${x.aj>1?"s":""}, ${x.maj} mise${x.maj>1?"s":""} à jour${x.pay?` dont ${x.pay} paiement${x.pay>1?"s":""} 💶`:""}`}</li>`).join("");
- return`<div class="imp-b"><div class="imp-t">📥 <b>${esc(nomDe(L.par))}</b> a fait l'import le <b>${jour}</b> à <b>${h}</b></div><div class="imp-n">${L.repl&&!L.ch?"Base remplacée en entier":L.ch?`Il y a eu <b>${L.ch}</b> changement${L.ch>1?"s":""}${L.pay?` dont <b>${L.pay}</b> paiement${L.pay>1?"s":""} 💶`:""}`:"Aucun changement : tout était déjà à jour"}</div>${det?`<ul>${det}</ul>`:""}</div>`}
+ const k=d.toDateString(),y=new Date(Date.now()-864e5).toDateString(),quand=k===new Date().toDateString()?"aujourd'hui":k===y?"hier":"le "+jour;
+ return`<div class="imp-b"><div class="imp-red" role="status">🔴 Importation faite par <b>${esc(nomDe(L.par))}</b> ${quand} à <b>${h}</b></div><div class="imp-n">${L.repl&&!L.ch?"Base remplacée en entier":L.ch?`Il y a eu <b>${L.ch}</b> changement${L.ch>1?"s":""}${L.pay?` dont <b>${L.pay}</b> paiement${L.pay>1?"s":""} 💶`:""}`:"Aucun changement : tout était déjà à jour"}</div>${det?`<ul>${det}</ul>`:""}</div>`}
 function chgPending(){const vu=(P.vuChg||{})[LOGIN];return(D.changes||[]).filter(b=>b.par!==LOGIN&&(!vu||b.quand>vu))}
 function chgHtml(B){const it=B.flatMap(b=>b.items.map(x=>({...x,quand:b.quand,par:b.par}))),pay=it.filter(x=>x.t==="paye").sort((a,b)=>b.solde-a.solde||b.montant-a.montant),nv=it.filter(x=>x.t==="nouveau"),md=it.filter(x=>x.t==="modif");
  const who=[...new Set(B.map(b=>nomDe(b.par)))].join(", "),last=B[B.length-1];let h=`<div class="chg-h">🔄 Depuis ta dernière visite <span>${B.length} import${B.length>1?"s":""} par ${esc(who)} · dernier le ${new Date(last.quand).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})}</span></div>`;
@@ -2756,7 +2758,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-23.2";
+const VERSION="2026-12-23.3";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
