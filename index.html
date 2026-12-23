@@ -472,7 +472,8 @@ body:has(#gate:not([hidden])) .wz-inv{display:none}
 .xm-sub{margin-top:8px;font-size:clamp(16px,3.4vw,24px);font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 @keyframes xmIn{to{transform:translate(-50%,0) scale(1);opacity:1}}
 #xm.boom .xm-msg,#xm.boom .xm-cal{animation:xmOut .5s ease-in forwards}@keyframes xmOut{to{transform:translate(-50%,0) scale(2.4);opacity:0}}#xm.boom .xm-cal{animation-name:xmOut2}@keyframes xmOut2{from{transform:translateY(-8vh) scale(1);opacity:1}to{transform:translateY(-8vh) scale(2.2);opacity:0}}
-.xm-skip{position:absolute;top:14px;right:14px;z-index:4;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.xm-bub{position:absolute;left:0;top:0;z-index:5;width:min(84vw,340px);padding:12px 16px 13px;border-radius:20px;background:#fff;color:#1f2937;font-size:15px;line-height:1.4;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 3px #f5c542;opacity:0;transition:opacity .35s;pointer-events:none;will-change:transform}.xm-bub.on{opacity:1}.xm-bub b{display:block;color:#c62828;font-size:12.5px;margin-bottom:3px;letter-spacing:.02em}.xm-bub i{position:absolute;left:var(--tx,50%);bottom:-13px;width:0;height:0;margin-left:-11px;border:11px solid transparent;border-top:14px solid #fff;border-bottom:0}.xm-bub.dn i{bottom:auto;top:-13px;border-top:0;border-bottom:14px solid #fff}
+.xm-skip{position:absolute;top:14px;right:14px;z-index:6;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 body.xm-on main{transform:scale(.94);transition:none}body:not(.xm-on) main{transition:transform .6s cubic-bezier(.2,1.4,.4,1)}
 @media (prefers-reduced-motion:reduce){.xm-msg,.xm-cal{animation-duration:.01s!important;animation-delay:0s!important}.xm-deer0,.xm-deer1,.xm-d.td{animation:none}}
 .lg-cd{position:relative;z-index:2;text-align:center;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.45);margin:2px 0 10px}
@@ -2595,7 +2596,8 @@ function xmasIntro(force,flip){try{const n=new Date(),m=n.getMonth(),d=n.getDate
  const cx2=cv2.getContext("2d"),cv=ov.querySelector("canvas"),cx=cv.getContext("2d"),sl=ov.querySelector(".xm-sl"),td=ov.querySelector(".xm-d.td"),dpr=Math.min(2,devicePixelRatio||1);let W,H;
  const rs=()=>{W=innerWidth;H=innerHeight;for(const [c,x] of [[cv,cx],[cv2,cx2]]){c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}};rs();addEventListener("resize",rs);
  const ST=Array.from({length:120},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.4+.3,t:Math.random()*6})),P=[],C=["#fff7c2","#ffd54f","#ffffff","#ff5252","#69f0ae","#40c4ff"];
- const OPEN=red?100:700,OUT=red?300:1300,FLY=red?1000:3300,BOOM=red?1500:4900,END=red?2000:5900,T0=performance.now();let off=0,boom=false,done=false,raf;
+ const BUB={23:"Ho ho ho ! Alban, JuJu… quelle équipe ! Toute l'année vous avez géré l'Amicale comme de vrais pros. Cette année, c'est vous qui méritez les plus beaux cadeaux ! 🎁",24:"Ho ho ho ! Mission accomplie, l'équipe ! Merci pour ce super boulot à deux. Ce soir on range les dossiers : Noël va vous faire un bien fou… vous l'avez bien mérité ! 🎄"}[today],XB=BUB&&!red?3200:0;
+ const OPEN=red?100:700,OUT=red?300:1300,FLY=(red?1000:3300)+XB,BOOM=(red?1500:4900)+XB,END=(red?2000:5900)+XB,T0=performance.now();let bub=null;if(BUB){bub=document.createElement("div");bub.className="xm-bub";bub.innerHTML=`<b>🎅 Le Père Noël</b>${esc(BUB)}<i></i>`;ov.appendChild(bub)}let off=0,boom=false,done=false,raf;
  const fin=()=>{if(done)return;done=true;cancelAnimationFrame(raf);removeEventListener("resize",rs);ov.remove();cv2.remove();document.body.classList.remove("xm-on")};
  ov.querySelector(".xm-skip").onclick=fin;ov.addEventListener("click",e=>{if(!e.target.closest(".xm-skip")&&!boom){const el=performance.now()-T0;if(el>500)off=Math.max(off,BOOM-el)}});
  document.body.classList.add("xm-on");setTimeout(()=>td?.classList.add("open"),OPEN);
@@ -2607,10 +2609,11 @@ function xmasIntro(force,flip){try{const n=new Date(),m=n.getMonth(),d=n.getDate
   const r=td?td.getBoundingClientRect():{left:W/2,top:H/2,width:0,height:0},dr={x:r.left+r.width/2,y:r.top+r.height/2},p=(tt-OUT)/(FLY-OUT+1300);
   if(tt>=OUT&&p<1&&!boom){const a=pos(p,dr),b=pos(Math.min(1,p+.01),dr),dx=b.x-a.x,dy=b.y-a.y,sw=Math.min(460,W*.8)*a.s,fl=dx>0?-1:1,ang=Math.max(-28,Math.min(28,Math.atan2(dy,Math.abs(dx))*57.3*(dx>0?1:-1)));
    sl.style.opacity="1";sl.style.width=sw+"px";sl.style.transform=`translate(${a.x-sw/2}px,${a.y-sw*.15}px) rotate(${ang}deg) scaleX(${fl})`;
+   if(bub){const on=p>.1;bub.classList.toggle("on",on);if(on){const bw=bub.offsetWidth,bh=bub.offsetHeight,hx=a.x-sw/2+sw*(fl>0?.79:.21),hy=a.y-sw*.15+sw*.1;let L=Math.max(10,Math.min(W-bw-10,hx-bw/2)),T=hy-bh-22,dn=false;if(T<10){T=a.y-sw*.15+sw*.36+18;dn=true}bub.classList.toggle("dn",dn);bub.style.transform=`translate(${L}px,${T}px)`;bub.style.setProperty("--tx",Math.max(18,Math.min(bw-18,hx-L))+"px")}}
    const tx=a.x+fl*sw*.46,ty=a.y+sw*.1;for(let i=0;i<5;i++)P.push({x:tx+Math.random()*8,y:ty+Math.random()*10,vx:-dx*.05+Math.random()-.5,vy:Math.random()*.8,l:1,c:C[(Math.random()*C.length)|0],r:Math.random()*2.3+.8})}
   else if(tt<OUT){sl.style.opacity="0"}else sl.style.opacity="0";
   if(tt>OPEN&&tt<OUT+300&&td){for(let i=0;i<3;i++){const a=Math.random()*6.28,v=Math.random()*2+.5;P.push({x:dr.x,y:dr.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.9,c:"#fff3b0",r:Math.random()*2+.6})}}
-  if(!boom&&tt>=BOOM){boom=true;ov.classList.add("boom");sl.style.opacity="0";const bx=W/2,by=H*.5;for(let i=0;i<(red?40:280);i++){const a=Math.random()*Math.PI*2,v=Math.random()*14+3;P.push({x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:C[(Math.random()*C.length)|0],r:Math.random()*3.2+1,b:1})}}
+  if(!boom&&tt>=BOOM){boom=true;ov.classList.add("boom");sl.style.opacity="0";bub?.classList.remove("on");const bx=W/2,by=H*.5;for(let i=0;i<(red?40:280);i++){const a=Math.random()*Math.PI*2,v=Math.random()*14+3;P.push({x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:C[(Math.random()*C.length)|0],r:Math.random()*3.2+1,b:1})}}
   for(let i=P.length-1;i>=0;i--){const q=P[i],g=q.b?cx2:cx;q.x+=q.vx;q.y+=q.vy;q.vy+=q.b?.12:.02;q.vx*=q.b?.97:.99;q.l-=q.b?.011:.02;if(q.l<=0){P.splice(i,1);continue}g.globalAlpha=q.l;g.fillStyle=q.c;g.beginPath();g.arc(q.x,q.y,q.r,0,7);g.fill()}
   if(boom){const k=(tt-BOOM)/500;if(k<1){cx2.globalAlpha=(1-k)*.9;cx2.strokeStyle="#fff3b0";cx2.lineWidth=14*(1-k)+2;cx2.beginPath();cx2.arc(W/2,H*.5,k*Math.hypot(W,H)*.45,0,7);cx2.stroke()}}
   cx.globalAlpha=1;cx2.globalAlpha=1;
@@ -2753,7 +2756,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-22.6";
+const VERSION="2026-12-23.1";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
