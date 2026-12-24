@@ -2699,8 +2699,8 @@ function xmasIntro(force,flip){try{const n=new Date(),m=n.getMonth(),d=n.getDate
  raf=requestAnimationFrame(frame);setTimeout(fin,END+2500)}
 /* 25 décembre : feu d'artifice « Joyeux Noël » à la connexion (aperçu : ajouter ?noel à l'adresse) */
 function noelFeu(){if(document.getElementById("xm"))return;const red=matchMedia("(prefers-reduced-motion: reduce)").matches,ov=document.createElement("div");ov.id="xm";ov.className="feu"+(red?" calme":"");ov.setAttribute("role","dialog");ov.setAttribute("aria-label","Joyeux Noël à toute l'Amicale !");
- ov.innerHTML=`<canvas class="xm-c"></canvas><div class="feu-t">Joyeux Noël !</div><div class="feu-s">🎄 à toute l'Amicale 🎄</div><button type="button" class="xm-skip">Passer ✕</button>`;document.body.appendChild(ov);document.body.classList.add("xm-on");
- const cv=ov.querySelector("canvas"),g=cv.getContext("2d"),dpr=Math.min(1.5,devicePixelRatio||1),P=[],F=[],L=[],PAL=[["#ff3b3b","#ffd6d6"],["#3ddc84","#d9ffe8"],["#ffc83a","#fff3c4"],["#ffffff","#cfe8ff"],["#4fc3f7","#e1f5fe"],["#ff7ad9","#ffe3f6"]];let W,H,raf,done=false,av=performance.now();const T0=av,TXT=3300,CHUTE=8600,FIN=11200;
+ ov.innerHTML=`<canvas class="xm-c"></canvas><div class="feu-t">Joyeux Noël !</div><div class="feu-s">${red?"😘 La bise JuJu 😘":"🎄 à toute l'Amicale 🎄"}</div><button type="button" class="xm-skip">Passer ✕</button>`;document.body.appendChild(ov);document.body.classList.add("xm-on");
+ const cv=ov.querySelector("canvas"),g=cv.getContext("2d"),dpr=Math.min(1.5,devicePixelRatio||1),P=[],F=[],L=[],PAL=[["#ff3b3b","#ffd6d6"],["#3ddc84","#d9ffe8"],["#ffc83a","#fff3c4"],["#ffffff","#cfe8ff"],["#4fc3f7","#e1f5fe"],["#ff7ad9","#ffe3f6"]];let W,H,raf,done=false,av=performance.now();const T0=av,TXT=3300,BISE=7000,CHUTE=11600,FIN=14200;
  const rs=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)};rs();addEventListener("resize",rs);
  const fin=()=>{if(done)return;done=true;cancelAnimationFrame(raf);removeEventListener("resize",rs);document.body.classList.remove("xm-on");ov.classList.add("sort");setTimeout(()=>ov.remove(),450)};
  ov.querySelector(".xm-skip").onclick=fin;if(red){setTimeout(fin,5000);return}
@@ -2708,13 +2708,16 @@ function noelFeu(){if(document.getElementById("xm"))return;const red=matchMedia(
  eclat=(x,y,o)=>{const c=PAL[(Math.random()*PAL.length)|0],t=o?.t??(Math.random()*4)|0,n=Math.min(130,60+W*.08),R=Math.min(W,H)*(.0075+Math.random()*.0035);
   for(let i=0;i<n;i++){let a=i/n*6.283,v=R*(.25+Math.sqrt(Math.random())*.9);if(t===1)v=R*(i%2?1:.6);if(t===2)v=R*(.55+.5*Math.abs(Math.cos(a*2.5)));P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,f:t===3?.0085:.013+Math.random()*.006,c:t===3?"#ffd27a":c[i%5?0:1],r:t===3?1.3:1.8,g:t===3?.045:.03,s:Math.random()<.35})}
   P.push({x,y,vx:0,vy:0,l:1,f:.09,c:"#fff",r:Math.min(W,H)*.05,g:0,h:1})},
- lettres=(x,y)=>{const c=document.createElement("canvas"),q=c.getContext("2d");c.width=W;c.height=H;const li=W<700?["Joyeux","Noël !"]:["Joyeux Noël !"];let z=Math.min(170,H*.24);const po=()=>q.font=`900 ${z}px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif`;po();while(Math.max(...li.map(t=>q.measureText(t).width))>W*.88&&z>20){z-=2;po()}
-  q.textAlign="center";q.textBaseline="middle";li.forEach((t,i)=>q.fillText(t,W/2,H*.4+(i-(li.length-1)/2)*z*1.05));const D=q.getImageData(0,0,W,H).data,pas=Math.max(3,Math.round(z/24)),C=["#ffc83a","#ffb300","#ffe082","#ffffff","#ff6b6b"];
-  for(let j=0;j<H;j+=pas)for(let i=0;i<W;i+=pas)if(D[(j*W+i)*4+3]>128)L.push({x,y,tx:i+(Math.random()-.5)*pas*.8,ty:j+(Math.random()-.5)*pas*.8,d:Math.random()*.25,c:C[(Math.random()*(Math.random()<.85?3:5))|0],r:pas*.3+Math.random()*pas*.18,p:Math.random()*6.28,vx:0,vy:0})};
+ points=li=>{const c=document.createElement("canvas"),q=c.getContext("2d"),O=[];c.width=W;c.height=H;let z=Math.min(170,H*.24);const po=()=>q.font=`900 ${z}px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif`;po();while(Math.max(...li.map(t=>q.measureText(t).width))>W*.88&&z>20){z-=2;po()}
+  q.textAlign="center";q.textBaseline="middle";li.forEach((t,i)=>q.fillText(t,W/2,H*.4+(i-(li.length-1)/2)*z*1.05));const D=q.getImageData(0,0,W,H).data,pas=Math.max(3,Math.round(z/24));
+  for(let j=0;j<H;j+=pas)for(let i=0;i<W;i+=pas)if(D[(j*W+i)*4+3]>128)O.push([i+(Math.random()-.5)*pas*.8,j+(Math.random()-.5)*pas*.8,pas*.3+Math.random()*pas*.18]);return O},
+ coul=C=>C[(Math.random()*(Math.random()<.85?3:5))|0],OR=["#ffc83a","#ffb300","#ffe082","#ffffff","#ff6b6b"],ROSE=["#ff5c8a","#ff8fb1","#ffc1d3","#ffffff","#ffc83a"],
+ lettres=(x,y)=>{for(const[i,j,r]of points(W<700?["Joyeux","Noël !"]:["Joyeux Noël !"]))L.push({x,y,tx:i,ty:j,d:Math.random()*.25,c:coul(OR),r,p:Math.random()*6.28,vx:0,vy:0})},
+ bise=()=>{const O=points(W<700?["La bise","JuJu ♥"]:["La bise JuJu ♥"]).sort(()=>Math.random()-.5),n=L.length;for(let i=n;i<O.length;i++){const m=L[(Math.random()*n)|0]||{x:W/2,y:H*.4};L.push({x:m.x,y:m.y,p:Math.random()*6.28,vx:0,vy:0})}L.length=O.length;L.forEach((q,i)=>{[q.tx,q.ty,q.r]=O[i];q.d=Math.random()*.4;q.c=coul(ROSE)});ov.querySelector(".feu-s").textContent="😘 Joyeux Noël JuJu 😘"};
  const SC=[];for(const[t,x,y]of[[100,.25,.32],[500,.74,.25],[950,.5,.45],[1400,.18,.5],[1700,.82,.42]])SC.push([t,()=>fusee(W*x,H*y)]);SC.push([2450,()=>fusee(W/2,H*.4,{d:46,txt:1})]);
  for(let t=3900;t<CHUTE-300;t+=520)SC.push([t,()=>{const b=Math.random()<.5;fusee(W*(b?.08+Math.random()*.25:.67+Math.random()*.25),H*(Math.random()<.5?.1+Math.random()*.1:.62+Math.random()*.1))}]);
  for(let i=0;i<9;i++)SC.push([CHUTE-500+i*150,()=>fusee(W*(.1+i*.1),H*(.18+Math.random()*.3),{d:40})]);
- ov.addEventListener("click",e=>{if(!e.target.closest(".xm-skip"))fusee(e.clientX,e.clientY,{d:30})});
+ SC.push([BISE,bise]);SC.sort((a,b)=>a[0]-b[0]);ov.addEventListener("click",e=>{if(!e.target.closest(".xm-skip"))fusee(e.clientX,e.clientY,{d:30})});
  const fr=now=>{if(done)return;const tt=now-T0,dt=Math.min(3,(now-av)/16.67);av=now;while(SC.length&&SC[0][0]<=tt)SC.shift()[1]();
   g.globalCompositeOperation="destination-out";g.globalAlpha=1;g.fillStyle=`rgba(0,0,0,${Math.min(.9,.2*dt)})`;g.fillRect(0,0,W,H);g.globalCompositeOperation="lighter";
   for(let i=F.length-1;i>=0;i--){const q=F[i];q.k+=dt/q.d;const e=1-Math.pow(1-Math.min(1,q.k),2.2),x=q.x+(q.tx-q.x)*e,y=H+(q.ty-H)*e;g.globalAlpha=1;g.fillStyle="#fff1b8";g.beginPath();g.arc(x,y,2.2,0,7);g.fill();P.push({x,y,vx:(Math.random()-.5)*.6,vy:Math.random()*.8,l:.7,f:.035,c:"#ffb74d",r:1.1,g:.01});if(q.k>=1){F.splice(i,1);eclat(q.tx,q.ty,q.o?.txt?{t:3}:null);if(q.o?.txt){lettres(q.tx,q.ty);ov.classList.add("dit")}}}
@@ -2862,7 +2865,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-24.3";
+const VERSION="2026-12-24.4";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
