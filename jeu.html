@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon-192.png">
+<title>Le Coffre de l'Amicale</title>
+<style>
+/* Couleurs : à adapter à celles de l'amicale */
+#coffre{
+  --fond:#0f3b46; --fond2:#0a2b34; --accent:#ffc83a; --texte:#f2f8f8;
+  --doux:#a9c6cb; --chiffre:#12303a; --roue:#f7fafa; --bon:#1f9d63;
+}
+body{margin:0;background:#0f3b46}
+#coffre,#coffre *{box-sizing:border-box}
+#coffre{max-width:520px;margin:0 auto;padding:28px 20px 24px;background:var(--fond);color:var(--texte);
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;overflow:hidden;position:relative}
+#coffre [hidden]{display:none!important}
+#coffre h1{margin:0;font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.02em;color:var(--texte)}
+#coffre p{margin:8px 0 0}
+#coffre .doux{color:var(--doux);font-size:15px}
+#coffre .demo{background:var(--accent);color:#2b2100;font-size:14px;font-weight:600;padding:8px 12px;border-radius:8px;margin:0 0 20px}
+#coffre .roues{display:flex;justify-content:center;gap:10px;margin:26px 0 20px;padding:16px 12px;background:var(--fond2);border-radius:16px}
+#coffre .roue{flex:1;max-width:92px;height:128px;border-radius:10px;background:var(--roue);overflow:hidden;position:relative;transition:background .3s}
+#coffre .roue::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,43,52,.6),transparent 32%,transparent 68%,rgba(10,43,52,.6))}
+#coffre .bande{will-change:transform}
+#coffre .bande span{display:block;height:80px;line-height:80px;font-size:62px;font-weight:800;color:var(--chiffre);font-variant-numeric:tabular-nums}
+#coffre .roue.bon{background:var(--bon)}
+#coffre .roue.bon span{color:#fff}
+#coffre label{display:block;font-weight:600;margin:0 0 6px}
+#coffre input{width:100%;height:52px;border:2px solid transparent;border-radius:10px;background:#fff;color:var(--chiffre);
+  font-family:inherit;font-weight:700;font-size:20px;text-align:center;letter-spacing:.12em;text-transform:uppercase}
+#coffre button{font-family:inherit;font-weight:700;font-size:18px;line-height:1.2;cursor:pointer;border:0;border-radius:10px}
+#coffre .principal{width:100%;min-height:56px;margin-top:12px;background:var(--accent);color:#2b2100}
+#coffre .principal:disabled{opacity:.55;cursor:default}
+#coffre .lien{background:none;color:var(--doux);font-size:15px;font-weight:500;text-decoration:underline;padding:12px}
+#coffre :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#coffre .message{min-height:54px;margin:0 0 6px}
+#coffre .message strong{display:block;font-size:22px;line-height:1.25}
+#coffre .message.gagne strong{color:var(--accent);font-size:28px}
+#coffre h2{font-size:16px;margin:26px 0 10px;color:var(--texte)}
+#coffre .jours{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#coffre .jour{background:var(--fond2);border-radius:8px;padding:5px 0 6px;font-size:12px;line-height:1.3;color:var(--doux)}
+#coffre .jour b{display:block;font-size:15px;color:var(--texte);font-variant-numeric:tabular-nums}
+#coffre .jour.auj{outline:2px solid var(--accent)}
+#coffre .jour.gagne{background:var(--accent);color:#2b2100}
+#coffre .jour.gagne b{color:#2b2100}
+#coffre .confetti{position:absolute;top:-14px;width:9px;height:14px;pointer-events:none;animation:cf-tombe linear forwards}
+@keyframes cf-tombe{to{transform:translateY(900px) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){#coffre .confetti{display:none}}
+</style>
+</head>
+<body>
+
+<div id="coffre">
+  <p class="demo" id="cf-demo" hidden>Mode test : parties illimitées, notées « test » dans le tableau du bureau</p>
+  <h1>Le Coffre de l'Amicale</h1>
+  <p class="doux">Trouvez la combinaison à 4 chiffres. Une chance par jour, pendant <span id="cf-duree">30</span> jours.</p>
+
+  <div class="roues" id="cf-roues" aria-hidden="true"></div>
+  <div class="message" id="cf-message" role="status" aria-live="polite"></div>
+
+  <form id="cf-connexion">
+    <label for="cf-code">Votre code personnel</label>
+    <input id="cf-code" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+    <button class="principal" type="submit" id="cf-entrer">Entrer</button>
+  </form>
+
+  <div id="cf-jeu" hidden>
+    <button class="principal" type="button" id="cf-jouer">Tourner les roues</button>
+    <button class="lien" type="button" id="cf-simuler" hidden>Test : voir un tirage gagnant</button>
+    <h2>Mes tirages</h2>
+    <div class="jours" id="cf-jours"></div>
+    <button class="lien" type="button" id="cf-quitter">Changer d'agent</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var API = "https://zvrwiafminlzofoxsumf.supabase.co/rest/v1/rpc/", CLE = "sb_publishable_KubiLJhcR8LWM_li0DGDtQ_YwBkDvgc";
+  var TEST = false;
+  var $ = function (id) { return document.getElementById("cf-" + id); };
+  var H = 80, FENETRE = 128;
+  var calme = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var code = "", etat = null, occupe = false;
+
+  /* ---------- Roues ---------- */
+  var roues = [];
+  for (var i = 0; i < 4; i++) {
+    var el = document.createElement("div"); el.className = "roue";
+    var b = document.createElement("div"); b.className = "bande";
+    [9,0,1,2,3,4,5,6,7,8,9,0,1].forEach(function (n) {
+      var s = document.createElement("span"); s.textContent = n; b.appendChild(s);
+    });
+    el.appendChild(b); $("roues").appendChild(el);
+    roues.push({ el: el, bande: b, p: 0, mode: "arret" });
+    dessiner(roues[i]);
+  }
+  function dessiner(r) {
+    r.bande.style.transform = "translateY(" + (-((r.p % 10) + 1) * H + (FENETRE - H) / 2) + "px)";
+  }
+  function boucle(t) {
+    var actif = false;
+    roues.forEach(function (r) {
+      if (r.mode === "arret") return;
+      actif = true;
+      if (r.mode === "libre") {
+        r.p += Math.min(t - (r.t || t), 50) / 1000 * 17; r.t = t;
+      } else {
+        var k = Math.min(1, (t - r.debut) / r.duree);
+        r.p = r.de + (r.vers - r.de) * (1 - Math.pow(1 - k, 3));
+        if (k === 1) { r.p = r.vers % 10; r.mode = "arret"; r.fini(); }
+      }
+      dessiner(r);
+    });
+    if (actif) requestAnimationFrame(boucle);
+  }
+  function lancer() {
+    roues.forEach(function (r) { r.el.classList.remove("bon"); if (!calme) { r.mode = "libre"; r.t = 0; } });
+    if (!calme) requestAnimationFrame(boucle);
+  }
+  function poser(tirage, bons) {
+    roues.forEach(function (r, i) {
+      r.mode = "arret"; r.p = tirage ? +tirage[i] : 0; dessiner(r);
+      r.el.classList.toggle("bon", !!(bons && bons[i]));
+    });
+  }
+  function arreter(tirage, bons) {
+    if (calme) { poser(tirage, bons); return Promise.resolve(); }
+    return Promise.all(roues.map(function (r, i) {
+      return new Promise(function (ok) {
+        setTimeout(function () {
+          r.de = r.p;
+          r.vers = Math.ceil(r.p / 10) * 10 + 10 + (+tirage[i]);
+          r.debut = performance.now(); r.duree = 1500; r.mode = "frein";
+          r.fini = function () { r.el.classList.toggle("bon", !!bons[i]); ok(); };
+        }, 500 + i * 650);
+      });
+    }));
+  }
+
+  /* ---------- Serveur : le tirage est fait par la base, jamais par la page ---------- */
+  function appeler(action, gagner) {
+    var corps = { p_code: code };
+    if (action === "jouer") corps.p_gagner = !!gagner;
+    return fetch(API + "jeu_" + action, { method: "POST", headers: { apikey: CLE, "Content-Type": "application/json" }, body: JSON.stringify(corps) })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .catch(function () { return { erreur: "La connexion a échoué. Vérifiez votre réseau, puis réessayez." }; });
+  }
+
+  /* ---------- Affichage ---------- */
+  function message(titre, detail, gagne) {
+    var m = $("message"); m.textContent = ""; m.classList.toggle("gagne", !!gagne);
+    var s = document.createElement("strong"); s.textContent = titre; m.appendChild(s);
+    if (detail) m.appendChild(document.createTextNode(detail));
+  }
+  function annoncer(r) {
+    if (r.gagne) {
+      message("Gagné ! " + r.tirage, "Votre lot : " + r.lot + ". Le bureau est informé par son tableau.", true);
+    } else {
+      var d = r.score === 0 ? "Aucun chiffre à la bonne place." :
+              r.score === 1 ? "1 chiffre à la bonne place." : r.score + " chiffres à la bonne place.";
+      message("Perdu avec le " + r.tirage, d + (TEST ? "" : etat.jour < etat.duree ? " Revenez demain." : " C'était le dernier jour."));
+    }
+  }
+  function calendrier() {
+    var z = $("jours"); z.textContent = "";
+    var par = {}; etat.jours.forEach(function (j) { par[j.jour] = j; });
+    for (var n = 1; n <= etat.duree; n++) {
+      var j = par[n], c = document.createElement("div"), b = document.createElement("b");
+      c.className = "jour" + (n === etat.jour ? " auj" : "") + (j && j.gagne ? " gagne" : "");
+      c.appendChild(document.createTextNode("J" + n));
+      b.textContent = j ? j.tirage : "–"; c.appendChild(b); z.appendChild(c);
+    }
+  }
+  function boutons() {
+    var joue = !!etat.aujourdhui && !TEST;
+    $("jouer").disabled = occupe || joue || !etat.ouvert;
+    $("jouer").textContent = occupe ? "Ça tourne…" : joue ? "Déjà joué aujourd'hui" : !etat.ouvert ? "Jeu fermé" : TEST && etat.aujourdhui ? "Rejouer (test)" : "Tourner les roues";
+    $("simuler").hidden = !TEST; $("simuler").disabled = occupe;
+    $("quitter").disabled = occupe;
+  }
+  function confettis() {
+    if (calme) return;
+    for (var i = 0; i < 70; i++) {
+      var c = document.createElement("i"); c.className = "confetti";
+      c.style.left = Math.random() * 100 + "%";
+      c.style.background = ["#ffc83a", "#ffffff", "#1f9d63", "#ff7a59"][i % 4];
+      c.style.animationDuration = 1.8 + Math.random() * 2 + "s";
+      c.style.animationDelay = Math.random() * .8 + "s";
+      c.onanimationend = function () { this.remove(); };
+      $("roues").parentNode.appendChild(c);
+    }
+  }
+
+  $("connexion").addEventListener("submit", function (e) {
+    e.preventDefault();
+    code = $("code").value.trim().toUpperCase();
+    if (!code) return;
+    $("entrer").disabled = true; $("entrer").textContent = "Vérification…";
+    appeler("etat").then(function (r) {
+      $("entrer").disabled = false; $("entrer").textContent = "Entrer";
+      if (r.erreur) return message("Accès impossible", r.erreur);
+      etat = r; TEST = !!r.test; $("demo").hidden = !TEST;
+      $("duree").textContent = r.duree;
+      $("connexion").hidden = true; $("jeu").hidden = false;
+      calendrier(); boutons();
+      if (r.aujourdhui) { poser(r.aujourdhui.tirage, r.aujourdhui.bons); annoncer(r.aujourdhui); }
+      else if (!r.ouvert) message("Bonjour " + r.prenom, r.info);
+      else if (TEST) message("Bonjour " + r.prenom, "Testez autant de fois que vous voulez.");
+      else message("Bonjour " + r.prenom, "Jour " + r.jour + " sur " + r.duree + ". À vous de jouer !");
+    });
+  });
+
+  function jouer(gagner) {
+    if (occupe) return;
+    occupe = true; boutons(); message("Les roues tournent…"); lancer();
+    appeler("jouer", gagner).then(function (r) {
+      if (r.erreur || !r.aujourdhui) {
+        occupe = false; poser(null); boutons();
+        return message("Tirage impossible", r.erreur || r.info || "Réessayez dans un instant.");
+      }
+      return arreter(r.aujourdhui.tirage, r.aujourdhui.bons).then(function () {
+        etat = r; occupe = false; calendrier(); boutons(); annoncer(r.aujourdhui);
+        if (r.aujourdhui.gagne) confettis();
+      });
+    });
+  }
+  $("jouer").addEventListener("click", function () { jouer(false); });
+  $("simuler").addEventListener("click", function () { jouer(true); });
+  $("quitter").addEventListener("click", function () {
+    code = ""; etat = null; $("code").value = ""; poser(null); $("message").textContent = "";
+    $("message").classList.remove("gagne");
+    $("jeu").hidden = true; TEST = false; $("demo").hidden = true; try { history.replaceState(null, "", location.pathname); } catch (e) {} $("connexion").hidden = false;
+  });
+
+  // Lien personnel : jeu.html#CODE
+  var lien = location.hash.slice(1);
+  if (/^[A-Za-z0-9]{6}$/.test(lien)) { $("code").value = lien.toUpperCase(); $("entrer").click(); }
+})();
+</script>
+</body>
+</html>
