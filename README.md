@@ -28,6 +28,6 @@ Chaque import et chaque paramétrage est sauvegardé dans une base Supabase prot
 - Onglet **Historique** : personnes connectées en temps réel (onglet consulté, activité) et journal de toutes les actions (connexions, imports, consultations, paramétrage, suppressions).
 - **Paramétrage → Supprimer toutes les données** : efface les imports pour tout le monde (confirmation en tapant SUPPRIMER). Comptes, paramétrage et historique sont conservés.
 
-## Jeu du coffre
+## Jeu du coffre de janvier
 
-Onglet **Jeu du coffre** : résultats, suivi par jour, agents et codes, réglages (numéro gagnant, dates, lots), texte du flash. Les agents jouent sur `jeu.html` avec leur code personnel, une fois par jour. Le tirage et le numéro gagnant restent dans la base Supabase (tables `jeu_*`).
+Onglet **Jeu du coffre** : résultats, suivi par jour, agents et codes, réglages (numéro gagnant, dates, lots), texte du flash. Les agents jouent sur `jeu.html` avec leur code personnel, une fois par jour ; dans l'appli, le jeu s'affiche après la connexion tant que la partie du jour n'est pas jouée. Le tirage et le numéro gagnant restent dans la base Supabase (tables `jeu_*`).
