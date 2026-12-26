@@ -523,6 +523,7 @@ body.xm-on main{transform:scale(.94);transition:none}body:not(.xm-on) main{trans
 nav a.tb-hid{display:none!important}.tb-row.hid{opacity:.55}.tb-row.hid .tb-nm{text-decoration:line-through}.tb-eye,.tb-all{min-height:34px;min-width:38px;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px;white-space:nowrap}.tb-eye.off{background:#fce8e6;border-color:#f2b8b5}.tb-all{font-size:12.5px;font-weight:700}.tb-all.off{background:#fce8e6;border-color:#f2b8b5;color:#c5221f}.tb-eye.fx{display:inline-grid;place-items:center;opacity:.6;cursor:default}
 .imp-red{margin:-2px 0 8px;padding:10px 14px;border-radius:12px;background:#d93025;color:#fff;font-size:16px;font-weight:600;line-height:1.35;box-shadow:0 4px 14px rgba(217,48,37,.35);animation:impRed 1.2s ease-in-out 2}.imp-red b{font-weight:900}@keyframes impRed{50%{box-shadow:0 0 0 6px rgba(217,48,37,.25)}}
 .pl-auto{display:inline-block;font-size:11px;font-weight:800;padding:0 7px;border-radius:999px;background:#fef7e0;color:#b06000;border:1px solid #fbbc04;vertical-align:1px}
+.pr-maj{margin:-4px 0 10px;color:#d93025;font-weight:700;font-size:14.5px}.pr-maj b{font-weight:900}
 </style>
 <link rel="preload" as="image" href="assets/logo-noel.webp">
 </head>
@@ -576,6 +577,7 @@ nav a.tb-hid{display:none!important}.tb-row.hid{opacity:.55}.tb-row.hid .tb-nm{t
 
 <section id="v-prestations" hidden>
   <h2>Tableau des prestations</h2>
+  <p class="pr-maj" id="prMaj" hidden></p>
   <p class="lede">Chaque prestation se déplie sur ses dossiers, avec les participants sous chaque dossier.</p>
   <div class="pf" role="search" aria-label="Recherche, tris et filtres des prestations">
    <div class="pf-top"><label class="pf-search"><span aria-hidden="true">🔍</span><input type="search" id="q" placeholder="Rechercher un nom, une prestation, un n° de dossier…" aria-label="Rechercher"></label>
@@ -1200,7 +1202,8 @@ async function sxPdf(g,btn){const lbl=btn.innerHTML;btn.disabled=true;btn.textCo
 function stCell(d,st,mob){const m=manSt(d),opt=`<select class="stSel" data-n="${d.n}" aria-label="Changer le statut"><option value="">${m?"↺ Remettre en automatique":"✏️ Changer le statut…"}</option>${ST_MAN.map(([l])=>`<option${m?.s===l?" selected":""}>${l}</option>`).join("")}</select>`;
  const rep=m?`<label class="st-rep${m.fait?" ok":""}" title="${m.fait?"Reporté sur le site officiel"+(m.faitLe?" le "+new Date(m.faitLe).toLocaleDateString("fr-FR"):""):"Pense à changer ce statut sur le site officiel de l'Amicale, puis coche"}"><input type="checkbox" class="stFait" data-n="${d.n}"${m.fait?" checked":""}> ${m.fait?"Reporté sur le site":"🔔 À reporter sur le site officiel"}</label>`:"";
  return`<span class="tag ${st[1]}">${st[0]}</span>${m?`<span class="st-was" title="Changé par ${esc(nomDe(m.par||""))} le ${new Date(m.le).toLocaleDateString("fr-FR")}">avant : ${esc(m.avant||"?")}</span>${m.com?`<span class="st-com">💬 ${esc(m.com)}</span>`:""}`:""}<div class="st-pick">${opt}</div>${rep}`}
-function table(){NVS=NV();
+function prMajTxt(){const el=$("#prMaj");if(!el)return;const L=impLast(),q=L?.quand||D.source?.maj;if(!q){el.hidden=true;return}const d=new Date(q);if(isNaN(d)){el.hidden=true;return}const k=d.toDateString(),j=k===new Date().toDateString()?"aujourd'hui":k===new Date(Date.now()-864e5).toDateString()?"hier":"le "+d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}),h=d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}).replace(":","h");el.innerHTML=`🔴 Données mises à jour ${j} à <b>${h}</b>${L?.par?` par <b>${esc(nomDe(L.par))}</b>`:""}`;el.hidden=false}
+function table(){NVS=NV();prMajTxt();
  const qn=x=>norm(x).replace(/œ/g,"oe").replace(/æ/g,"ae"),q=qn($("#q").value),m=$("#tModel").value,e=$("#tEtat").value,r=$("#tReste").checked,cg=$("#tChg").checked,nvF=$("#tNew").checked,openL=new Set([...document.querySelectorAll("#plist details.prest[open] .nm")].map(x=>x.firstChild?.textContent));
  const parts={};for(const p of D.participant)(parts[p.n]??=[]).push(p);const SE=new Map();
  {const ng=NVS.g.size,nm=NVS.gm.size,np=NVS.p.size;$("#tNewN").textContent=ng||nm||np?`(${[ng?ng+" nouveaux":"",nm?nm+" modifiés":"",np?np+" participants":""].filter(Boolean).join(", ")}${D.nouv?.g?.quand?" · import du "+fdate(D.nouv.g.quand.slice(0,10)):""})`:"(aucune)";}
@@ -2950,7 +2953,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-26.1";
+const VERSION="2026-12-26.2";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
