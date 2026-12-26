@@ -76,6 +76,8 @@ body{margin:0;background:#22304f}
     .map(function (c) { return { libelle: c[0], gagnant: !!c[1], poids: c[2] }; });
   var memoire = {}, cases, occupe = false, angle = 0, joueur = "";
   try { joueur = decodeURIComponent((/^#n=([^&]*)/.exec(location.hash) || [])[1] || "").slice(0, 40); } catch (e) {}
+  var TEST = /[#&]test=1(&|$)/.test(location.hash);
+  if (TEST) { $("regle").textContent = "Mode test : essais illimités, rien n'est compté ni enregistré."; document.querySelector("#roue .essai").textContent = "🧪 Mode test illimité"; }
 
   function lire() { try { return JSON.parse(localStorage.getItem(CLE)) || memoire; } catch (e) { return memoire; } }
   function ecrire(d) { memoire = d; try { localStorage.setItem(CLE, JSON.stringify(d)); } catch (e) {} }
@@ -137,10 +139,10 @@ body{margin:0;background:#22304f}
   /* Essais du jour, comptés par joueur dès le lancement (recharger la page n'en redonne pas) */
   function jour() { return new Date().toLocaleDateString("fr-CA"); }
   function essais(d) { return d.essais && d.essais.jour === jour() ? d.essais : { jour: jour(), n: {} }; }
-  function reste() { return Math.max(0, MAX - (essais(lire()).n["j:" + joueur] || 0)); }
+  function reste() { if (TEST) return Infinity; return Math.max(0, MAX - (essais(lire()).n["j:" + joueur] || 0)); }
   function bouton() {
     var r = reste(), b = $("tourner"); b.disabled = occupe || !r;
-    b.textContent = occupe ? "Ça tourne…" : !r ? "Plus d'essai aujourd'hui" : "Tourner la roue (" + r + (r > 1 ? " essais" : " essai") + ")";
+    b.textContent = occupe ? "Ça tourne…" : TEST ? "Tourner la roue (test illimité)" : !r ? "Plus d'essai aujourd'hui" : "Tourner la roue (" + r + (r > 1 ? " essais" : " essai") + ")";
   }
   function resultat(c) {
     var r = $("res"); $("resi").textContent = c.gagnant ? "🎉" : "😅"; $("rest").textContent = c.gagnant ? "Gagné : " + c.libelle + " !" : c.libelle;
@@ -163,17 +165,17 @@ body{margin:0;background:#22304f}
     if (!reste()) { bouton(); return message("Plus d'essai aujourd'hui", "Revenez demain !"); }
     occupe = true; cacher(); bouton(); message("La roue tourne…");
     var t = Math.random() * cases.reduce(function (n, c) { return n + c.poids; }, 0), i = cases.findIndex(function (c) { return (t -= c.poids) < 0; }), c = cases[i];
-    var d = lire(), e = essais(d); e.n["j:" + joueur] = (e.n["j:" + joueur] || 0) + 1; d.essais = e;
-    d.hist = [{ quand: new Date().toISOString(), joueur: joueur, libelle: c.libelle, gagnant: c.gagnant }].concat(d.hist || []).slice(0, 500); ecrire(d);
-    if (window.parent !== window) window.parent.postMessage({ roue: { libelle: c.libelle, gagnant: c.gagnant } }, location.origin);
+    if (!TEST) { var d = lire(), e = essais(d); e.n["j:" + joueur] = (e.n["j:" + joueur] || 0) + 1; d.essais = e;
+    d.hist = [{ quand: new Date().toISOString(), joueur: joueur, libelle: c.libelle, gagnant: c.gagnant }].concat(d.hist || []).slice(0, 500); ecrire(d); }
+    if (window.parent !== window) window.parent.postMessage({ roue: { libelle: c.libelle, gagnant: c.gagnant, test: TEST } }, location.origin);
     animer(i).then(function () {
       occupe = false; charger(); resultat(c); var r = reste();
-      message(c.gagnant ? "Gagné : " + c.libelle + " !" : c.libelle, (c.gagnant ? "Bravo ! " : "") + (r ? "Il vous reste " + r + " essai aujourd'hui." : "Vos " + MAX + " essais du jour sont utilisés. Revenez demain !"), c.gagnant);
+      message(c.gagnant ? "Gagné : " + c.libelle + " !" : c.libelle, (c.gagnant ? "Bravo ! " : "") + (TEST ? "Mode test : relancez autant que vous voulez." : r ? "Il vous reste " + r + " essai aujourd'hui." : "Vos " + MAX + " essais du jour sont utilisés. Revenez demain !"), c.gagnant);
     });
   });
   window.addEventListener("storage", function (e) { if (e.key === CLE && !occupe) charger(); });
   if (window.parent !== window && joueur) $("note").hidden = false;
-  charger(); message(joueur ? "Bonjour " + joueur : "Bonjour", reste() ? "À vous de tourner la roue !" : "Vos " + MAX + " essais du jour sont utilisés. Revenez demain !");
+  charger(); message(joueur ? "Bonjour " + joueur : "Bonjour", TEST ? "Mode test : tournez autant que vous voulez !" : reste() ? "À vous de tourner la roue !" : "Vos " + MAX + " essais du jour sont utilisés. Revenez demain !");
   document.addEventListener("visibilitychange", function () { if (!document.hidden && !occupe) bouton(); });
 })();
 </script>

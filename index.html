@@ -528,6 +528,7 @@ nav a.tb-hid{display:none!important}.tb-row.hid{opacity:.55}.tb-row.hid .tb-nm{t
 .rg-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.rg-2{grid-template-columns:1fr}}.rg-r{display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;font-weight:600}.rg-r small{color:var(--muted);font-weight:400}tr.rg-ok td{background:#e6f4ea}
 .jp-prev{display:block;width:100%;height:620px;margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#eef1f6}.jp-code{width:100%;margin-top:8px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre;resize:vertical}
 .mjx-sw{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 18px}.mjx-sw button{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;text-align:left;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;min-height:0}.mjx-sw button span{grid-row:span 2;font-size:34px}.mjx-sw button b{font-size:17px}.mjx-sw button small{color:var(--muted);font-size:12.5px}.mjx-sw button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);box-shadow:0 4px 14px color-mix(in srgb,var(--c) 25%,transparent)}.mjx-sw button.on b{color:var(--c)}.mjx-sw button[hidden]{display:none}@media(max-width:600px){.mjx-sw{grid-template-columns:1fr}}.mjx-t{font-size:20px;margin:4px 0 6px}
+.mjx-test{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:-6px 0 18px;padding:10px 14px;border-radius:14px;border:1px dashed #9334e6;background:#f3e8fd}.mjx-test span{flex:1 1 18em;font-size:13.5px;color:#4a148c}.mjx-test button{min-height:38px;padding:0 14px;border-radius:999px;background:#9334e6;color:#fff;border:0;font-weight:700;cursor:pointer}.mjx-test button:hover{filter:brightness(1.1)}
 </style>
 <link rel="preload" as="image" href="assets/logo-noel.webp">
 </head>
@@ -954,6 +955,7 @@ nav a.tb-hid{display:none!important}.tb-row.hid{opacity:.55}.tb-row.hid .tb-nm{t
   <h2>Mini-jeux</h2>
   <p class="lede">Les jeux de l'Amicale, avec leurs résultats, leurs réglages et leurs lots. Choisis le jeu :</p>
   <div class="mjx-sw" role="tablist" aria-label="Choix du mini-jeu"><button type="button" role="tab" data-j="jeu" style="--c:#0f6b78"><span>🔐</span><b>Jeu du coffre</b><small>Le code à 4 chiffres de janvier</small></button><button type="button" role="tab" data-j="roue" style="--c:#c62828"><span>🎡</span><b>Roue de la fortune</b><small>2 essais par jour, lots et gagnants</small></button></div>
+  <div class="mjx-test"><span>🧪 <b>Mode test</b> : joue autant que tu veux, sans limite par jour. Rien n'est compté dans les résultats ni les gagnants.</span><button type="button" id="mjtCode">🔐 Tester le coffre</button><button type="button" id="mjtRoue">🎡 Tester la roue</button></div>
 <div id="v-jeu" class="mjx-sub" hidden>
   <h3 class="mjx-t">Jeu du coffre de janvier</h3>
   <p class="lede">Chaque agent tourne les 4 roues une fois par jour. S'il tombe sur le numéro choisi par le bureau, chiffres dans l'ordre, il gagne le lot. Toutes les parties sont notées ici, gagnées ou perdues.</p>
@@ -2419,7 +2421,9 @@ const TABS=["tableau-de-bord","prestations","amicalistes","cout-amicaliste","aya
 function route(){window.scrollTo(0,0);if(location.hash==="#jeu"||location.hash==="#roue"){MJX=location.hash.slice(1);try{localStorage.setItem("am.mjx",MJX);history.replaceState(null,"","#minijeux")}catch(e){}}if(location.hash==="#planning"){try{history.replaceState(null,"","#notes")}catch(e){}}let t0=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tableau-de-bord";if(ACCES==="distrib"&&!ACC_OK.includes(t0)){t0="tableau-de-bord";try{history.replaceState(null,"","#tableau-de-bord")}catch(e){}}const t=t0;if(t==="parametrage")lgEdRender();if(t==="distributeur")dsLoad();if(t==="minijeux")mjxShow();if(t==="ayants")adRender();if(t==="amicalistes")amRender();if(t==="import")adImpSrc();if(t==="notes")ntRender();if(TOKEN&&t!==route.last){logA("Consultation",TABN[t]);ping()}route.last=t;if(t==="historique")histo();if(t==="places")plInit();if(t==="propositions")propInit();if(t==="notes"){notesInit();majInit()}for(const id of TABS)$("#v-"+id).hidden=id!==t;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.t===t)&&a.setAttribute("aria-current","page"));try{tabTitles();edScan();edApply()}catch(e){}}
 /* ===== Onglet Mini-jeux : choix du jeu ===== */
 let MJX=(()=>{try{return localStorage.getItem("am.mjx")||"jeu"}catch(e){return"jeu"}})();
-function mjxShow(j){if(j)MJX=j;if(ACCES==="distrib")MJX="roue";try{localStorage.setItem("am.mjx",MJX)}catch(e){}document.querySelectorAll(".mjx-sw button").forEach(b=>{const on=b.dataset.j===MJX;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);b.hidden=ACCES==="distrib"&&b.dataset.j==="jeu"});$("#v-jeu").hidden=MJX!=="jeu";$("#v-roue").hidden=MJX!=="roue";if(MJX==="jeu")jxLoad();else roLoad()}
+function mjxShow(j){if(j)MJX=j;if(ACCES==="distrib")MJX="roue";try{localStorage.setItem("am.mjx",MJX)}catch(e){}document.querySelectorAll(".mjx-sw button").forEach(b=>{const on=b.dataset.j===MJX;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);b.hidden=ACCES==="distrib"&&b.dataset.j==="jeu"});$("#mjtCode").hidden=ACCES==="distrib";$("#v-jeu").hidden=MJX!=="jeu";$("#v-roue").hidden=MJX!=="roue";if(MJX==="jeu")jxLoad();else roLoad()}
+$("#mjtCode").addEventListener("click",async()=>{try{const r=await rpc("amicale_jeu_test",{p_token:TOKEN});if(!r||r.erreur||!r.code)return toast("⚠️ "+(r?.erreur||"Test impossible pour le moment"));JT_ON=false;jxOpen(r.code)}catch(e){toast("Connexion impossible, réessaie")}});
+$("#mjtRoue").addEventListener("click",()=>{JT_ON=false;$("#roFr").src=roUrl()+"&test=1";$("#roPop").hidden=false;$("#roPop").focus()});
 document.querySelector(".mjx-sw").addEventListener("click",e=>{const b=e.target.closest("button[data-j]");if(b)mjxShow(b.dataset.j)});
 /* ===== Jeu du coffre ===== */
 let JX=null,JXM="res";const JX_URL=new URL("jeu.html",location.href.split(/[?#]/)[0]).href;
@@ -2529,7 +2533,7 @@ $("#roCsv").addEventListener("click",()=>{const H=RO_F,q=v=>{v=String(v??"");if(
 ["#roFP","#roFJ","#roFA"].forEach(k=>$(k).addEventListener("change",()=>roHistC()));$("#roMaj").addEventListener("click",()=>roHistC(true));$("#roRaz").addEventListener("click",roRaz);
 window.addEventListener("storage",e=>{if(e.key==="am.roue")roRender()});
 /* Chaque tour est noté dans le journal partagé de l'appli */
-window.addEventListener("message",e=>{if(e.origin!==location.origin||![$("#roTab"),$("#roFr")].some(f=>f.contentWindow===e.source))return;const r=e.data&&e.data.roue;if(r&&typeof r.libelle==="string"){logA("Roue de la fortune",(r.gagnant?"Gagné : ":"Perdu : ")+r.libelle.slice(0,40)+DEV_SEP+devLabel());RO_C=null}});
+window.addEventListener("message",e=>{if(e.origin!==location.origin||![$("#roTab"),$("#roFr")].some(f=>f.contentWindow===e.source))return;const r=e.data&&e.data.roue;if(r&&r.test)return;if(r&&typeof r.libelle==="string"){logA("Roue de la fortune",(r.gagnant?"Gagné : ":"Perdu : ")+r.libelle.slice(0,40)+DEV_SEP+devLabel());RO_C=null}});
 /* ===== Appareil utilisé (type · navigateur · repère) ===== */
 function devLabel(){const u=navigator.userAgent,os=/iPhone/.test(u)?"iPhone":/iPad/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)?"iPad":/Android/.test(u)?(/Mobile/.test(u)?"Android":"Tablette Android"):/Windows/.test(u)?"PC Windows":/Mac OS X/.test(u)?"Mac":/Linux/.test(u)?"PC Linux":"Appareil",
  br=/Edg\//.test(u)?"Edge":/SamsungBrowser/.test(u)?"Samsung Internet":/OPR\//.test(u)?"Opera":/CriOS|Chrome\//.test(u)?"Chrome":/FxiOS|Firefox\//.test(u)?"Firefox":/Safari\//.test(u)?"Safari":"Navigateur",app=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
@@ -3076,7 +3080,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-26.6";
+const VERSION="2026-12-26.7";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
