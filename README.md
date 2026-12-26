@@ -31,3 +31,7 @@ Chaque import et chaque paramétrage est sauvegardé dans une base Supabase prot
 ## Jeu du coffre de janvier
 
 Onglet **Jeu du coffre** : résultats, suivi par jour, agents et codes, réglages (numéro gagnant, dates, lots), texte du flash. Les agents jouent sur `jeu.html` avec leur code personnel, une fois par jour ; dans l'appli, le jeu s'affiche après la connexion tant que la partie du jour n'est pas jouée. Le tirage et le numéro gagnant restent dans la base Supabase (tables `jeu_*`).
+
+## Jeux test pour le site de l'Amicale
+
+Après la connexion, une fenêtre propose deux jeux à tester : le code à trouver (`jeu.html`) et la roue de la fortune (`roue.html`). La roue appelle les fonctions `roue_etat` et `roue_tourner` de la base Supabase ; tant qu'elles n'existent pas, elle fonctionne en essai, avec des lots d'exemple et sans rien enregistrer.
