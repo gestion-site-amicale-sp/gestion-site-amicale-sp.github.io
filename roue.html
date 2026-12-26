@@ -17,16 +17,12 @@ body{margin:0;background:#22304f}
 #roue .doux{color:var(--doux);font-size:15px}
 #roue .essai{margin:14px 0 0;padding:9px 12px;border-radius:10px;background:var(--accent);color:#2b2100;font-weight:600;font-size:15px}
 #roue svg{display:block;width:100%;max-width:400px;margin:16px auto 8px;overflow:visible}
-#rf-disque{transform-origin:200px 200px;transform-box:view-box}
 #roue .message{min-height:76px;margin:0 0 8px}
 #roue .message strong{display:block;font-size:22px;line-height:1.3}
 #roue .message.gagne strong{color:var(--accent);font-size:28px}
-#roue label{display:block;font-weight:600;margin:0 0 6px}
-#roue input{width:100%;height:52px;border:0;border-radius:10px;background:#fff;color:#22304f;font-family:inherit;font-weight:700;font-size:20px;text-align:center;letter-spacing:.12em;text-transform:uppercase}
 #roue button{font-family:inherit;font-weight:700;font-size:18px;line-height:1.2;cursor:pointer;border:0;border-radius:10px}
 #roue .principal{width:100%;min-height:56px;margin-top:12px;background:#c62828;color:#fff}
 #roue .principal:disabled{opacity:.55;cursor:default}
-#roue .lien{background:none;color:var(--doux);font-size:15px;font-weight:500;text-decoration:underline;padding:12px}
 #roue :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 #roue h2{font-size:16px;margin:24px 0 8px}
 #roue ul{list-style:none;margin:0;padding:0;text-align:left}
@@ -37,8 +33,8 @@ body{margin:0;background:#22304f}
 <body>
 <div id="roue">
   <h1>Roue de la fortune</h1>
-  <p class="doux" id="rf-regle">Tournez la roue de l'Amicale et tentez de gagner un lot.</p>
-  <p class="essai" id="rf-essai" hidden></p>
+  <p class="doux" id="rf-regle">Tournez la roue de l'Amicale et tentez de gagner un lot. 2 essais par personne et par jour.</p>
+  <p class="essai">Version d'essai : les lots sont fictifs.</p>
   <svg viewBox="0 0 400 400" role="img" aria-label="Roue de la fortune">
     <circle cx="200" cy="200" r="197" fill="#ffd54f"/>
     <g id="rf-disque"></g>
@@ -46,29 +42,28 @@ body{margin:0;background:#22304f}
     <path d="M182 -6h36l-18 40z" fill="#fff" stroke="#22304f" stroke-width="4" stroke-linejoin="round"/>
   </svg>
   <div class="message" id="rf-message" role="status" aria-live="polite"></div>
-  <form id="rf-connexion">
-    <label for="rf-code">Votre code personnel</label>
-    <input id="rf-code" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
-    <button class="principal" type="submit" id="rf-entrer">Entrer</button>
-  </form>
-  <div id="rf-jeu" hidden>
-    <button class="principal" type="button" id="rf-tourner">Tourner la roue</button>
-    <p class="doux">Les cases n'ont pas toutes la même chance de sortir.</p>
-    <div id="rf-hist" hidden><h2>Mes derniers tours</h2><ul id="rf-liste"></ul></div>
-    <button class="lien" type="button" id="rf-quitter">Changer d'agent</button>
-  </div>
+  <button class="principal" type="button" id="rf-tourner">Tourner la roue</button>
+  <p class="doux">Les cases n'ont pas toutes la même chance de sortir.</p>
+  <div id="rf-hist" hidden><h2>Derniers tours</h2><ul id="rf-liste"></ul></div>
 </div>
 <script>
 (function () {
-  var API = "https://zvrwiafminlzofoxsumf.supabase.co/rest/v1/rpc/", CLE = "sb_publishable_KubiLJhcR8LWM_li0DGDtQ_YwBkDvgc";
-  var $ = function (id) { return document.getElementById("rf-" + id); };
+  /* Roue autonome : ni code, ni base de données. Lots et historique sont gardés dans ce navigateur (clé am.roue),
+     partagés avec l'onglet « Roue de la fortune » de l'appli. */
+  var MAX = 2, CLE = "am.roue", NS = "http://www.w3.org/2000/svg", $ = function (id) { return document.getElementById("rf-" + id); };
   var calme = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var DUREE = calme ? 0 : 5200, NS = "http://www.w3.org/2000/svg";
-  // Lots d'exemple : utilisés tant que la base ne fournit pas les vrais réglages
+  var DUREE = calme ? 2500 : 5200, TOURS = calme ? 1 : 6;
   var EXEMPLE = [["Gros lot", 1, 2], ["Pas cette fois", 0, 20], ["Boisson offerte", 1, 10], ["Presque !", 0, 20], ["Goodies Amicale", 1, 8], ["Dommage", 0, 20], ["Café offert", 1, 15], ["Perdu", 0, 20]]
-    .map(function (c, i) { return { id: "c" + (i + 1), libelle: c[0], gagnant: !!c[1], poids: c[2] }; });
-  var code = "", etat = null, occupe = false, angle = 0, local = [];
+    .map(function (c) { return { libelle: c[0], gagnant: !!c[1], poids: c[2] }; });
+  var memoire = {}, cases, occupe = false, angle = 0, joueur = "";
+  try { joueur = decodeURIComponent((/^#n=(.*)/.exec(location.hash) || [])[1] || "").slice(0, 40); } catch (e) {}
 
+  function lire() { try { return JSON.parse(localStorage.getItem(CLE)) || memoire; } catch (e) { return memoire; } }
+  function ecrire(d) { memoire = d; try { localStorage.setItem(CLE, JSON.stringify(d)); } catch (e) {} }
+  function lots() {
+    var c = lire().cases;
+    return Array.isArray(c) && c.length > 1 && c.some(function (x) { return x.poids > 0; }) ? c : EXEMPLE;
+  }
   function lignes(t) {
     if (t.length < 13 || t.indexOf(" ") < 0) return [t];
     var m = t.split(" "), best = null;
@@ -87,88 +82,63 @@ body{margin:0;background:#22304f}
       p.setAttribute("fill", c.gagnant ? ["#c62828", "#0b7a74"][k++ % 2] : (i % 4 === 1 ? "#33456d" : "#41568a"));
       p.setAttribute("stroke", "#ffd54f"); p.setAttribute("stroke-width", "2"); g.appendChild(p);
       var L = lignes(c.libelle), max = Math.max.apply(null, L.map(function (x) { return x.length; }));
-      var f = Math.min(20, 228 / max, n > 9 ? 15 : 20);
+      var f = Math.min(20, 205 / max, n > 9 ? 15 : 20);
       L.forEach(function (x, j) {
         var t = document.createElementNS(NS, "text");
-        t.setAttribute("transform", "rotate(" + (i * pas - 90) + " 200 200) translate(376 " + (200 + f * .35 + (j - (L.length - 1) / 2) * f * 1.1) + ")");
+        t.setAttribute("transform", "rotate(" + (i * pas - 90) + " 200 200) translate(360 " + (200 + f * .35 + (j - (L.length - 1) / 2) * f * 1.1) + ")");
         t.setAttribute("text-anchor", "end"); t.setAttribute("font-size", f); t.setAttribute("font-weight", "700"); t.setAttribute("fill", "#fff");
         t.textContent = x; g.appendChild(t);
       });
     });
   }
-  function tourner(id) {
-    var n = etat.cases.length, pas = 360 / n, i = etat.cases.findIndex(function (c) { return c.id === id; });
-    var cible = -i * pas + (Math.random() - .5) * pas * .7;
-    var reste = (((cible - angle) % 360) + 360) % 360;
-    angle += (calme ? 0 : 360 * 6) + reste;
-    var g = $("disque"); g.style.transition = calme ? "none" : "transform " + DUREE / 1000 + "s cubic-bezier(.12,.72,.1,1)";
-    g.style.transform = "rotate(" + angle + "deg)";
-    return new Promise(function (ok) { setTimeout(ok, DUREE + 100); });
+  function animer(i) {
+    var pas = 360 / cases.length, de = angle, cible = -i * pas + (Math.random() - .5) * pas * .7;
+    var vers = de + 360 * TOURS + ((cible - de) % 360 + 360) % 360, debut = performance.now(), g = $("disque");
+    return new Promise(function (ok) {
+      (function image() {
+        var k = Math.min(1, (performance.now() - debut) / DUREE);
+        angle = de + (vers - de) * (1 - Math.pow(1 - k, 4));
+        g.setAttribute("transform", "rotate(" + angle + " 200 200)");
+        if (k < 1) requestAnimationFrame(image); else { angle = vers % 360; ok(); }
+      })();
+    });
   }
-
-  /* Le tirage est fait par la base. Tant qu'elle n'a pas la roue (404), la page passe en essai, sans rien enregistrer. */
-  function appeler(action) {
-    return fetch(API + "roue_" + action, { method: "POST", headers: { apikey: CLE, "Content-Type": "application/json" }, body: JSON.stringify({ p_code: code }) })
-      .then(function (r) { if (r.status === 404) return essai(action); if (!r.ok) throw 0; return r.json(); })
-      .catch(function () { return { erreur: "La connexion a échoué. Vérifiez votre réseau, puis réessayez." }; });
-  }
-  function essai(action) {
-    var r = { prenom: "", test: true, horsLigne: true, ouvert: true, cases: EXEMPLE, parties: local };
-    if (action === "tourner") {
-      var t = EXEMPLE.reduce(function (s, c) { return s + c.poids; }, 0) * Math.random(), c = EXEMPLE.find(function (x) { return (t -= x.poids) < 0; }) || EXEMPLE[1];
-      local.unshift({ quand: new Date().toISOString(), libelle: c.libelle, gagnant: c.gagnant }); local.length = Math.min(local.length, 10); r.resultat = c;
-    }
-    return r;
-  }
-
   function message(titre, detail, gagne) {
-    var m = $("message"), s = document.createElement("strong"); m.textContent = ""; m.classList.toggle("gagne", !!gagne);
-    s.textContent = titre; m.appendChild(s); if (detail) m.appendChild(document.createTextNode(detail));
+    var m = $("message"), t = document.createElement("strong"); m.textContent = ""; m.classList.toggle("gagne", !!gagne);
+    t.textContent = titre; m.appendChild(t); if (detail) m.appendChild(document.createTextNode(detail));
   }
-  function afficher() {
-    $("essai").hidden = !etat.test;
-    $("essai").textContent = etat.horsLigne ? "Version d'essai : lots d'exemple, résultats non enregistrés." : "Mode test : les tours ne comptent pas, les lots sont fictifs.";
-    $("tourner").disabled = occupe || !etat.ouvert;
-    $("tourner").textContent = occupe ? "Ça tourne…" : etat.ouvert ? "Tourner la roue" : "Pas de tour disponible";
-    $("quitter").disabled = occupe;
-    var u = $("liste"); u.textContent = ""; $("hist").hidden = !etat.parties.length;
-    etat.parties.forEach(function (p) {
+  function historique() {
+    var L = (lire().hist || []).slice(0, 8), u = $("liste"); u.textContent = ""; $("hist").hidden = !L.length;
+    L.forEach(function (p) {
       var li = document.createElement("li"), a = document.createElement("span"), b = document.createElement(p.gagnant ? "b" : "span");
       a.textContent = new Date(p.quand).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }); b.textContent = p.libelle;
       li.appendChild(a); li.appendChild(b); u.appendChild(li);
     });
   }
-  $("connexion").addEventListener("submit", function (e) {
-    e.preventDefault(); code = $("code").value.trim().toUpperCase(); if (!code) return;
-    $("entrer").disabled = true; $("entrer").textContent = "Vérification…";
-    appeler("etat").then(function (r) {
-      $("entrer").disabled = false; $("entrer").textContent = "Entrer";
-      if (r.erreur) return message("Accès impossible", r.erreur);
-      etat = r; dessiner(r.cases); $("connexion").hidden = true; $("jeu").hidden = false; afficher();
-      message("Bonjour" + (r.prenom ? " " + r.prenom : ""), r.ouvert ? "À vous de tourner la roue !" : r.info);
-    });
-  });
+  /* Essais du jour, comptés par joueur dès le lancement (recharger la page n'en redonne pas) */
+  function jour() { return new Date().toLocaleDateString("fr-CA"); }
+  function essais(d) { return d.essais && d.essais.jour === jour() ? d.essais : { jour: jour(), n: {} }; }
+  function reste() { return Math.max(0, MAX - (essais(lire()).n["j:" + joueur] || 0)); }
+  function bouton() {
+    var r = reste(), b = $("tourner"); b.disabled = occupe || !r;
+    b.textContent = occupe ? "Ça tourne…" : !r ? "Plus d'essai aujourd'hui" : "Tourner la roue (" + r + (r > 1 ? " essais" : " essai") + ")";
+  }
+  function charger() { cases = lots(); dessiner(cases); historique(); bouton(); }
   $("tourner").addEventListener("click", function () {
-    if (occupe || !etat) return;
-    occupe = true; afficher(); message("La roue tourne…");
-    appeler("tourner").then(function (r) {
-      if (r.erreur || !r.resultat) { occupe = false; if (!r.erreur) etat = r; afficher(); return message("Tour impossible", r.erreur || r.info || "Réessayez dans un instant."); }
-      if (JSON.stringify(r.cases) !== JSON.stringify(etat.cases)) { etat.cases = r.cases; dessiner(r.cases); }
-      return tourner(r.resultat.id).then(function () {
-        etat = r; occupe = false; afficher();
-        var g = r.resultat.gagnant;
-        message(g ? "Gagné : " + r.resultat.libelle + " !" : r.resultat.libelle, r.test ? "C'est un essai, vous pouvez rejouer." : (g ? "Voyez avec le bureau pour récupérer votre lot. " : "") + (r.info || ""), g);
-      });
+    if (occupe) return;
+    if (!reste()) { bouton(); return message("Plus d'essai aujourd'hui", "Revenez demain !"); }
+    occupe = true; bouton(); message("La roue tourne…");
+    var t = Math.random() * cases.reduce(function (n, c) { return n + c.poids; }, 0), i = cases.findIndex(function (c) { return (t -= c.poids) < 0; }), c = cases[i];
+    var d = lire(), e = essais(d); e.n["j:" + joueur] = (e.n["j:" + joueur] || 0) + 1; d.essais = e;
+    d.hist = [{ quand: new Date().toISOString(), joueur: joueur, libelle: c.libelle, gagnant: c.gagnant }].concat(d.hist || []).slice(0, 500); ecrire(d);
+    animer(i).then(function () {
+      occupe = false; charger(); var r = reste();
+      message(c.gagnant ? "Gagné : " + c.libelle + " !" : c.libelle, (c.gagnant ? "Bravo ! " : "") + (r ? "Il vous reste " + r + " essai aujourd'hui." : "Vos " + MAX + " essais du jour sont utilisés. Revenez demain !"), c.gagnant);
     });
   });
-  $("quitter").addEventListener("click", function () {
-    code = ""; etat = null; local = []; $("code").value = ""; $("message").textContent = ""; $("essai").hidden = true; $("jeu").hidden = true; $("connexion").hidden = false;
-    try { history.replaceState(null, "", location.pathname); } catch (e) {}
-  });
-  dessiner(EXEMPLE);
-  // Dans l'appli de gestion, le code vient de la session ; sinon lien personnel roue.html#CODE
-  var lien = location.hash.slice(1);
-  if (/^[A-Za-z0-9]{6}$/.test(lien)) { if (window.parent !== window) $("quitter").hidden = true; $("code").value = lien.toUpperCase(); $("entrer").click(); }
+  window.addEventListener("storage", function (e) { if (e.key === CLE && !occupe) charger(); });
+  charger(); message(joueur ? "Bonjour " + joueur : "Bonjour", reste() ? "À vous de tourner la roue !" : "Vos " + MAX + " essais du jour sont utilisés. Revenez demain !");
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && !occupe) bouton(); });
 })();
 </script>
 </body>

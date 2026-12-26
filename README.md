@@ -34,4 +34,4 @@ Onglet **Jeu du coffre** : résultats, suivi par jour, agents et codes, réglage
 
 ## Jeux test pour le site de l'Amicale
 
-Après la connexion, une fenêtre propose deux jeux à tester : le code à trouver (`jeu.html`) et la roue de la fortune (`roue.html`). La roue appelle les fonctions `roue_etat` et `roue_tourner` de la base Supabase ; tant qu'elles n'existent pas, elle fonctionne en essai, avec des lots d'exemple et sans rien enregistrer.
+Après la connexion, une fenêtre propose deux jeux à tester : le code à trouver (`jeu.html`) et la roue de la fortune (`roue.html`). La roue marche sans base de données : lots et historique sont gardés dans le navigateur de chacun (clé `am.roue`) et se règlent dans l'onglet **Roue de la fortune**.
