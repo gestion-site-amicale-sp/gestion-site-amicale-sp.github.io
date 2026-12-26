@@ -526,6 +526,7 @@ nav a.tb-hid{display:none!important}.tb-row.hid{opacity:.55}.tb-row.hid .tb-nm{t
 .pr-maj{margin:-4px 0 10px;color:#d93025;font-weight:700;font-size:14.5px}.pr-maj b{font-weight:900}
 .ro-h{margin:20px 0 8px;font-size:16px}.ro-dev{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;background:#e8f0fe;color:#1a56b8;white-space:nowrap;margin:1px 0}
 .rg-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.rg-2{grid-template-columns:1fr}}.rg-r{display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;font-weight:600}.rg-r small{color:var(--muted);font-weight:400}tr.rg-ok td{background:#e6f4ea}
+.jp-prev{display:block;width:100%;height:620px;margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#eef1f6}.jp-code{width:100%;margin-top:8px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre;resize:vertical}
 </style>
 <link rel="preload" as="image" href="assets/logo-noel.webp">
 </head>
@@ -985,7 +986,13 @@ nav a.tb-hid{display:none!important}.tb-row.hid{opacity:.55}.tb-row.hid .tb-nm{t
    <div class="jx-form"><label class="f">Numéro gagnant (4 chiffres)<input type="text" id="jxNum" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="ex. 0427"></label><label class="f">Premier jour<input type="date" id="jxDeb" required></label><label class="f">Nombre de jours<input type="number" id="jxDur" min="1" max="60" required></label></div>
    <div class="jx-form"><label class="f">Lot pour 4 bons chiffres<input type="text" id="jxL4" maxlength="120" placeholder="ex. Un bon d'achat"></label><label class="f">Lot pour 3 bons chiffres (facultatif)<input type="text" id="jxL3" maxlength="120" placeholder="Vide = aucun lot"></label><label class="f">Lot pour 2 bons chiffres (facultatif)<input type="text" id="jxL2" maxlength="120" placeholder="Vide = aucun lot"></label></div>
    <p class="nb" id="jxProba"></p><button type="submit">Enregistrer les réglages</button><p class="nb">Sans numéro gagnant, le jeu reste fermé aux agents. Le numéro n'est jamais envoyé dans la page du jeu.</p></form></div>
-  <div class="jx-v" data-v="flash" hidden><div class="panel"><h3>📣 Flash nouveautés de janvier</h3><p class="nb">Texte prêt à publier sur le site de l'Amicale. Il suit tes réglages (dates et lots).</p><div class="jx-flash" id="jxFlash"></div><button type="button" id="jxFlashC">Copier le texte</button></div></div>
+  <div class="jx-v" data-v="flash" hidden><div class="panel"><h3>📣 Flash nouveautés de janvier</h3><p class="nb">Texte prêt à publier sur le site de l'Amicale. Il suit tes réglages (dates et lots).</p><div class="jx-flash" id="jxFlash"></div><button type="button" id="jxFlashC">Copier le texte</button></div>
+   <div class="panel" style="margin-top:14px"><h3>🪟 Pop-up pour le site de l'Amicale</h3><p class="nb">Le même flash en fenêtre qui s'ouvre toute seule sur le site officiel. Copie le code et colle-le dans un bloc « HTML personnalisé » (ou « Code ») de la page d'accueil. Il suit tes réglages (dates et lots).</p>
+    <div class="ctrl"><label class="f">Titre<input type="text" id="jpTitre" maxlength="60" value="Le jeu du coffre de janvier"></label><label class="f">Affichage<select id="jpFreq"><option value="jour">Une fois par jour</option><option value="fois">Une seule fois</option><option value="tjs">À chaque visite</option></select></label><label class="f">Délai avant ouverture<select id="jpDel"><option value="0">Tout de suite</option><option value="1500" selected>1,5 seconde</option><option value="4000">4 secondes</option></select></label><label class="f">Couleur<input type="color" id="jpCol" value="#c62828"></label></div>
+    <div class="ds-act"><button type="button" id="jpVoir">👁 Voir l'aperçu</button><button type="button" class="ghost" id="jpCopy">📋 Copier le code HTML</button></div>
+    <iframe id="jpPrev" class="jp-prev" title="Aperçu du pop-up" hidden></iframe>
+    <details style="margin-top:10px"><summary class="nb" style="cursor:pointer">Voir le code</summary><textarea id="jpCode" class="jp-code" readonly rows="8" aria-label="Code HTML du pop-up"></textarea></details>
+    <p class="nb">Si le site n'accepte pas les scripts, publie plutôt le texte du flash ci-dessus.</p></div></div>
 </section>
 
 </main>
@@ -2422,9 +2429,59 @@ function jxRender(){if(!JX)return;const c=JX.config,V=JX.parties.filter(p=>!p.te
  $("#jxSuiviN").textContent=G.length?"Une ligne par agent, une colonne par jour. En vert, les chiffres trouvés ; case vide = pas joué.":"";
  $("#jxGrid").innerHTML=G.length?`<thead><tr><th>Agent</th><th>Parties</th>${D0.map(d=>`<th${d===au?' style="color:#0f6b78"':""}>${d.slice(8)}/${d.slice(5,7)}</th>`).join("")}</tr></thead><tbody>${G.map(a=>`<tr><td><b>${esc((a.nom+" "+a.prenom).trim())}</b></td><td>${V.filter(p=>p.a===a.id).length}</td>${D0.map(d=>{const p=by.get(a.id+"|"+d);return p?`<td${p.lot?' class="jx-g"':""}>${jxDig(p)}</td>`:`<td></td>`}).join("")}</tr>`).join("")}</tbody>`:`<tbody><tr><td class="gd-empty">Ajoute d'abord les agents dans « Agents et codes ».</td></tr></tbody>`;
  $("#jxAg").innerHTML=A.length?`<thead><tr><th>Agent</th><th>Code</th><th></th></tr></thead><tbody>${A.map(a=>`<tr data-id="${a.id}"><td><b>${esc((a.nom+" "+a.prenom).trim())}</b></td><td class="jx-code">${esc(a.code)}</td><td><div class="acts"><button type="button" class="ghost" data-x="lien">Copier le lien</button><button type="button" class="ghost" data-x="code">Nouveau code</button>${ADMIN?`<button type="button" class="ghost" data-x="rejouer" title="Permet de rejouer aujourd'hui">🔁 Rejouer aujourd'hui</button>`:""}<button type="button" class="ghost" data-x="retirer">Retirer</button></div></td></tr>`).join("")}</tbody>`:"";
- $("#jxFlash").textContent=jxFlash();$("#jxRejTous").hidden=!ADMIN;jxProba()}
+ $("#jxFlash").textContent=jxFlash();jpMaj();$("#jxRejTous").hidden=!ADMIN;jxProba()}
 function jxFlash(){const c=JX.config,l=d=>new Date(d+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"}),L=[[4,c.lot4],[3,c.lot3],[2,c.lot2]].filter(x=>x[1]);
  return`🎁 NOUVEAU : LE JEU DU COFFRE DE JANVIER\n\nLe bureau a caché une combinaison à 4 chiffres. À vous de la trouver !\n\n📅 Du ${l(c.debut)} au ${l(jxDay(c.debut,c.duree-1))}\n🎰 Une chance par jour : tournez les 4 roues\n🏆 Les 4 bons chiffres dans l'ordre ? Vous gagnez le lot !${L.length?"\n\nÀ gagner :\n"+L.map(x=>`• ${x[0]} bons chiffres : ${x[1]}`).join("\n"):""}\n\nPour jouer, munissez-vous de votre code personnel remis par le bureau :\n${JX_URL}\n\nJeu gratuit réservé aux amicalistes. Bonne chance à tous !`}
+
+/* ===== Pop-up du jeu pour le site officiel ===== */
+function jxPopHtml(){if(!JX)return"";const c=JX.config,h=t=>String(t??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])),l=d=>new Date(d+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"}),
+ L=[[4,c.lot4],[3,c.lot3],[2,c.lot2]].filter(x=>x[1]),col=$("#jpCol").value||"#c62828",fq=$("#jpFreq").value,del=+$("#jpDel").value||0,titre=$("#jpTitre").value.trim()||"Le jeu du coffre de janvier",fin=jxDay(c.debut,c.duree-1),cle="amicale-jeu-"+c.debut;
+ return`<\!-- Pop-up « ${h(titre)} » : Amicale des Sapeurs-Pompiers de Cadillac-Béguey -->
+<div id="amj-pop" role="dialog" aria-modal="true" aria-labelledby="amj-t" hidden>
+<style>
+#amj-pop{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,14,30,.6);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+#amj-pop[hidden]{display:none}
+#amj-pop .amj-b{position:relative;width:100%;max-width:440px;max-height:92vh;overflow:auto;border-radius:22px;background:#fff;color:#1f2937;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.45);animation:amjIn .5s cubic-bezier(.2,1.4,.4,1)}
+#amj-pop .amj-h{padding:22px 20px 18px;background:linear-gradient(160deg,${col},#1f1f2e);color:#fff;border-radius:22px 22px 0 0}
+#amj-pop .amj-i{font-size:52px;line-height:1;display:block;animation:amjBob 1.6s ease-in-out infinite alternate}
+#amj-pop .amj-n{display:inline-block;margin-top:6px;padding:2px 12px;border-radius:999px;background:#ffd54f;color:#3b2a00;font-size:12px;font-weight:800;letter-spacing:.06em}
+#amj-pop h2{margin:8px 0 0;font-size:26px;line-height:1.15;font-weight:900;color:#fff}
+#amj-pop .amj-c{padding:16px 20px 20px}
+#amj-pop p{margin:0 0 10px;font-size:15.5px;line-height:1.45}
+#amj-pop .amj-d{display:inline-block;margin-bottom:10px;padding:6px 12px;border-radius:10px;background:#f1f3f4;font-weight:700;font-size:14.5px}
+#amj-pop ul{list-style:none;margin:6px 0 12px;padding:0;text-align:left}
+#amj-pop li{display:flex;gap:10px;align-items:center;padding:7px 10px;margin-bottom:6px;border-radius:10px;background:#fff8e1;font-size:14.5px}
+#amj-pop li b{flex:none;min-width:78px;color:${col}}
+#amj-pop .amj-go{display:block;margin:12px 0 6px;padding:14px;border-radius:12px;background:${col};color:#fff!important;font-size:18px;font-weight:800;text-decoration:none}
+#amj-pop .amj-go:hover{filter:brightness(1.1)}
+#amj-pop .amj-s{font-size:12.5px;color:#6b7280;margin:6px 0 0}
+#amj-pop .amj-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+#amj-pop .amj-x:focus-visible,#amj-pop .amj-go:focus-visible{outline:3px solid #ffd54f;outline-offset:2px}
+@keyframes amjIn{from{transform:scale(.7);opacity:0}}@keyframes amjBob{to{transform:translateY(-6px) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){#amj-pop .amj-b,#amj-pop .amj-i{animation:none}}
+</style>
+<div class="amj-b">
+<div class="amj-h"><button type="button" class="amj-x" aria-label="Fermer">✕</button><span class="amj-i" aria-hidden="true">🎁</span><span class="amj-n">NOUVEAU</span><h2 id="amj-t">${h(titre)}</h2></div>
+<div class="amj-c">
+<p>Le bureau a caché une combinaison à <b>4 chiffres</b>. À vous de la trouver !</p>
+<span class="amj-d">📅 Du ${h(l(c.debut))} au ${h(l(fin))}</span>
+<p>🎰 Une chance par jour : tournez les 4 roues.</p>
+${L.length?`<ul>${L.map(x=>`<li><b>${x[0]} chiffres</b><span>${h(x[1])}</span></li>`).join("")}</ul>`:""}
+<a class="amj-go" href="${h(JX_URL)}" target="_blank" rel="noopener">🔐 Je tente ma chance</a>
+<p class="amj-s">Munissez-vous de votre code personnel remis par le bureau. Jeu gratuit réservé aux amicalistes.</p>
+</div></div></div>
+<scr${""}ipt>
+(function(){var p=document.getElementById("amj-pop");if(!p)return;var K="${cle}",F="${fq}",fin="${fin}",auj=new Date().toLocaleDateString("fr-CA");
+if(auj>fin)return;try{var v=localStorage.getItem(K);if(F==="fois"&&v)return;if(F==="jour"&&v===auj)return}catch(e){}
+function fermer(){p.hidden=true;document.removeEventListener("keydown",esc);try{localStorage.setItem(K,auj)}catch(e){}}
+function esc(e){if(e.key==="Escape")fermer()}
+p.querySelector(".amj-x").addEventListener("click",fermer);p.addEventListener("click",function(e){if(e.target===p)fermer()});
+setTimeout(function(){p.hidden=false;document.addEventListener("keydown",esc);p.querySelector(".amj-x").focus()},${del});})();
+<\/script>`}
+function jpMaj(){const t=$("#jpCode");if(t)t.value=jxPopHtml()}
+$("#jpVoir").addEventListener("click",()=>{const f=$("#jpPrev"),c=jxPopHtml().replace(/localStorage\.getItem\(K\)/,"null").replace(/setTimeout\(function\(\)\{/,"setTimeout(function(){").replace(/,\d+\);\}\)\(\);/,",200);})();");if(!c)return toast("Charge d'abord le jeu");f.hidden=false;f.srcdoc=`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;min-height:100vh;font-family:system-ui;background:#eef1f6"><div style="padding:30px;color:#9aa3b2"><h1 style="margin:0 0 10px;color:#c5cad3">Site de l'Amicale</h1><p>Aperçu : le pop-up s'ouvre par-dessus la page du site.</p><button onclick="location.reload()" style="padding:8px 14px;border-radius:8px;border:1px solid #c5cad3;background:#fff;cursor:pointer">Rejouer l'ouverture</button></div>${c}</body></html>`;f.scrollIntoView({block:"nearest",behavior:"smooth"})});
+$("#jpCopy").addEventListener("click",()=>{const c=jxPopHtml();if(!c)return toast("Charge d'abord le jeu");jpMaj();jxClip(c,"Code du pop-up copié : colle-le dans un bloc HTML du site")});
+["#jpTitre","#jpFreq","#jpDel","#jpCol"].forEach(k=>$(k).addEventListener("input",()=>{jpMaj();if(!$("#jpPrev").hidden)$("#jpVoir").click()}));
 $("#jxRejTous").addEventListener("click",async()=>{if(confirm("Réinitialiser les parties d'aujourd'hui pour tout le monde ? Elles restent dans l'historique (marquées réinitialisées) et chacun pourra rejouer aujourd'hui.")&&await jxDo("rejouer",{}))toast("🔁 Tout le monde peut rejouer aujourd'hui")});
 async function jxClip(t,m){try{await navigator.clipboard.writeText(t);toast(m)}catch(e){toast("Copie refusée par le navigateur")}}
 $("#v-jeu").addEventListener("click",async e=>{const m=e.target.closest(".jx-menu button");if(m){JXM=m.dataset.m;document.querySelectorAll(".jx-menu button").forEach(b=>b.classList.toggle("on",b===m));document.querySelectorAll(".jx-v").forEach(v=>v.hidden=v.dataset.v!==JXM);return}
@@ -3009,7 +3066,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-26.4";
+const VERSION="2026-12-26.5";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
