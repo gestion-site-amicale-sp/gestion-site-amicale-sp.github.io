@@ -527,6 +527,7 @@ nav a.tb-hid{display:none!important}.tb-row.hid{opacity:.55}.tb-row.hid .tb-nm{t
 .ro-h{margin:20px 0 8px;font-size:16px}.ro-dev{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;background:#e8f0fe;color:#1a56b8;white-space:nowrap;margin:1px 0}
 .rg-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.rg-2{grid-template-columns:1fr}}.rg-r{display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;font-weight:600}.rg-r small{color:var(--muted);font-weight:400}tr.rg-ok td{background:#e6f4ea}
 .jp-prev{display:block;width:100%;height:620px;margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#eef1f6}.jp-code{width:100%;margin-top:8px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre;resize:vertical}
+.mjx-sw{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 18px}.mjx-sw button{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;text-align:left;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;min-height:0}.mjx-sw button span{grid-row:span 2;font-size:34px}.mjx-sw button b{font-size:17px}.mjx-sw button small{color:var(--muted);font-size:12.5px}.mjx-sw button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);box-shadow:0 4px 14px color-mix(in srgb,var(--c) 25%,transparent)}.mjx-sw button.on b{color:var(--c)}.mjx-sw button[hidden]{display:none}@media(max-width:600px){.mjx-sw{grid-template-columns:1fr}}.mjx-t{font-size:20px;margin:4px 0 6px}
 </style>
 <link rel="preload" as="image" href="assets/logo-noel.webp">
 </head>
@@ -546,8 +547,7 @@ nav a.tb-hid{display:none!important}.tb-row.hid{opacity:.55}.tb-row.hid .tb-nm{t
     <a href="#propositions" data-t="propositions" style="--c:#0f9d58"><i aria-hidden="true"></i>Propositions</a>
     <a href="#notes" data-t="notes" style="--c:#f4511e"><i aria-hidden="true"></i>Planning</a>
     <a href="#distributeur" data-t="distributeur" style="--c:#6d4c41"><i aria-hidden="true"></i>Distributeur</a>
-    <a href="#jeu" data-t="jeu" style="--c:#0f6b78"><i aria-hidden="true"></i>Jeu du coffre de janvier</a>
-    <a href="#roue" data-t="roue" style="--c:#c62828"><i aria-hidden="true"></i>Roue de la fortune</a>
+    <a href="#minijeux" data-t="minijeux" style="--c:#0f6b78"><i aria-hidden="true"></i>Mini-jeux</a>
     <a href="#import" data-t="import" style="--c:#e07b00"><i aria-hidden="true"></i>Import de données</a>
     <a href="#parametrage" data-t="parametrage" style="--c:#7b3fb0"><i aria-hidden="true"></i>Paramétrage</a>
     <a href="#historique" data-t="historique" style="--c:#00838f"><i aria-hidden="true"></i>Historique</a>
@@ -950,26 +950,12 @@ nav a.tb-hid{display:none!important}.tb-row.hid{opacity:.55}.tb-row.hid .tb-nm{t
   <div class="blk"><div class="bh">Journal des actions</div><div class="scroll"><table class="dt" id="journal"></table></div></div>
 </section>
 
-<section id="v-roue" hidden>
-  <h2>Roue de la fortune</h2>
-  <p class="lede">Version d'essai du jeu pour le site de l'Amicale : 2 essais par personne et par jour. « Qui a joué » montre tout le monde ; l'historique de tous les jeux est commun à tous les appareils ; les lots restent sur cet appareil.</p>
-  <div class="ro-menu" role="group" aria-label="Menus de la roue"><button type="button" data-m="jouer" class="on">🎡 Jouer</button><button type="button" data-m="suivi" id="roSuiviB">👀 Qui a joué</button><button type="button" data-m="gagn" id="roGagnB">🏆 Gagnants</button><button type="button" data-m="hist">📋 Historique</button><button type="button" data-m="lots">🎁 Lots et chances</button></div>
-  <div class="ro-v" data-v="jouer"><iframe id="roTab" title="Roue de la fortune"></iframe></div>
-  <div class="ro-v" data-v="suivi" hidden><p class="nb">Les deux jeux, pour tous les comptes de l'appli et sur tous les appareils.</p><div class="scroll"><table class="gd-t" id="roQui"></table></div><h3 style="margin:22px 0 8px">Tous les passages</h3><div class="scroll"><table class="gd-t" id="roPass"></table></div></div>
-  <div class="ro-v" data-v="gagn" hidden><p class="nb">Tout ce qui a été gagné, à la roue et au jeu du code, sur tous les appareils. Coche « Lot remis » quand le lot a été donné.</p><div class="ds-kpis" id="rgK"></div>
-   <div class="ctrl"><label class="f">Jeu<select id="rgFJ"><option value="">Les deux jeux</option><option value="roue">🎡 Roue</option><option value="code">🔐 Code à trouver</option></select></label><label class="f">Lot<select id="rgFR"><option value="">Remis ou non</option><option value="non">⏳ À remettre</option><option value="oui">✅ Remis</option></select></label><button type="button" class="ghost" id="rgCsv">Télécharger (Excel)</button><button type="button" class="ghost" id="rgMaj">↻ Actualiser</button></div>
-   <div class="rg-2"><div><h3 class="ro-h">🎁 Par lot</h3><div class="scroll"><table class="gd-t" id="rgLot"></table></div></div><div><h3 class="ro-h">👤 Par gagnant</h3><div class="scroll"><table class="gd-t" id="rgPer"></table></div></div></div>
-   <h3 class="ro-h">🏆 Tous les gains</h3><div class="scroll"><table class="gd-t" id="rgAll"></table></div></div>
-  <div class="ro-v" data-v="hist" hidden><p class="nb">Tous les jeux de tous les agents, quel que soit l'appareil où ils se connectent : par agent, par appareil, puis le détail.</p><div class="ds-kpis" id="roK"></div>
-   <div class="ctrl"><label class="f">Personne<select id="roFP"></select></label><label class="f">Jeu<select id="roFJ"><option value="">Tous les jeux</option><option value="roue">🎡 Roue</option><option value="code">🔐 Code à trouver</option><option value="vu">👀 Panneau vu</option><option value="rz">🔁 Réinitialisations</option></select></label><label class="f">Appareil<select id="roFA"></select></label><button type="button" class="ghost" id="roCsv">Télécharger (Excel)</button><button type="button" class="ghost" id="roMaj">↻ Actualiser</button><button type="button" class="ghost" id="roRaz">🔁 Remettre à zéro les essais du jour (cet appareil)</button></div>
-   <h3 class="ro-h">👤 Par agent</h3><div class="scroll"><table class="gd-t" id="roAg"></table></div>
-   <h3 class="ro-h">📱 Par appareil</h3><div class="scroll"><table class="gd-t" id="roAp"></table></div>
-   <h3 class="ro-h">📋 Détail</h3><div class="scroll"><table class="gd-t" id="roRes"></table></div></div>
-  <div class="ro-v" data-v="lots" hidden><form class="panel" id="roForm" autocomplete="off"><h3>🎁 Lots et chances</h3><p class="nb">Plus le nombre de la colonne « Chance » est grand, plus la case sort souvent. Entre 4 et 12 cases.</p><div class="scroll"><table class="gd-t" id="roLots"></table></div><div class="ds-act" style="margin-top:12px"><button type="submit">Enregistrer</button><button type="button" class="ghost" id="roPlus">Ajouter une case</button><button type="button" class="ghost" id="roDef">Remettre l'exemple</button></div></form></div>
-</section>
-
-<section id="v-jeu" hidden>
-  <h2>Jeu du coffre de janvier</h2>
+<section id="v-minijeux" hidden>
+  <h2>Mini-jeux</h2>
+  <p class="lede">Les jeux de l'Amicale, avec leurs résultats, leurs réglages et leurs lots. Choisis le jeu :</p>
+  <div class="mjx-sw" role="tablist" aria-label="Choix du mini-jeu"><button type="button" role="tab" data-j="jeu" style="--c:#0f6b78"><span>🔐</span><b>Jeu du coffre</b><small>Le code à 4 chiffres de janvier</small></button><button type="button" role="tab" data-j="roue" style="--c:#c62828"><span>🎡</span><b>Roue de la fortune</b><small>2 essais par jour, lots et gagnants</small></button></div>
+<div id="v-jeu" class="mjx-sub" hidden>
+  <h3 class="mjx-t">Jeu du coffre de janvier</h3>
   <p class="lede">Chaque agent tourne les 4 roues une fois par jour. S'il tombe sur le numéro choisi par le bureau, chiffres dans l'ordre, il gagne le lot. Toutes les parties sont notées ici, gagnées ou perdues.</p>
   <div class="panel jx-test"><p><b>Ta partie du jour</b> : une seule chance par jour, comptée dans les résultats.</p><button type="button" id="jxJouer">🎰 Jouer ma partie du jour</button><button type="button" class="ghost" id="jtOuvrir">🎡 Choisir un jeu test</button></div>
   <div class="jx-menu" role="group" aria-label="Menus du jeu"><button type="button" data-m="res" class="on">🏆 Résultats</button><button type="button" data-m="suivi">📅 Suivi par jour</button><button type="button" data-m="agents">👥 Agents et codes</button><button type="button" data-m="regl">⚙️ Réglages</button><button type="button" data-m="flash">📣 Flash janvier</button></div>
@@ -993,6 +979,24 @@ nav a.tb-hid{display:none!important}.tb-row.hid{opacity:.55}.tb-row.hid .tb-nm{t
     <iframe id="jpPrev" class="jp-prev" title="Aperçu du pop-up" hidden></iframe>
     <details style="margin-top:10px"><summary class="nb" style="cursor:pointer">Voir le code</summary><textarea id="jpCode" class="jp-code" readonly rows="8" aria-label="Code HTML du pop-up"></textarea></details>
     <p class="nb">Si le site n'accepte pas les scripts, publie plutôt le texte du flash ci-dessus.</p></div></div>
+</div>
+<div id="v-roue" class="mjx-sub" hidden>
+  <h3 class="mjx-t">Roue de la fortune</h3>
+  <p class="lede">Version d'essai du jeu pour le site de l'Amicale : 2 essais par personne et par jour. « Qui a joué » montre tout le monde ; l'historique de tous les jeux est commun à tous les appareils ; les lots restent sur cet appareil.</p>
+  <div class="ro-menu" role="group" aria-label="Menus de la roue"><button type="button" data-m="jouer" class="on">🎡 Jouer</button><button type="button" data-m="suivi" id="roSuiviB">👀 Qui a joué</button><button type="button" data-m="gagn" id="roGagnB">🏆 Gagnants</button><button type="button" data-m="hist">📋 Historique</button><button type="button" data-m="lots">🎁 Lots et chances</button></div>
+  <div class="ro-v" data-v="jouer"><iframe id="roTab" title="Roue de la fortune"></iframe></div>
+  <div class="ro-v" data-v="suivi" hidden><p class="nb">Les deux jeux, pour tous les comptes de l'appli et sur tous les appareils.</p><div class="scroll"><table class="gd-t" id="roQui"></table></div><h3 style="margin:22px 0 8px">Tous les passages</h3><div class="scroll"><table class="gd-t" id="roPass"></table></div></div>
+  <div class="ro-v" data-v="gagn" hidden><p class="nb">Tout ce qui a été gagné, à la roue et au jeu du code, sur tous les appareils. Coche « Lot remis » quand le lot a été donné.</p><div class="ds-kpis" id="rgK"></div>
+   <div class="ctrl"><label class="f">Jeu<select id="rgFJ"><option value="">Les deux jeux</option><option value="roue">🎡 Roue</option><option value="code">🔐 Code à trouver</option></select></label><label class="f">Lot<select id="rgFR"><option value="">Remis ou non</option><option value="non">⏳ À remettre</option><option value="oui">✅ Remis</option></select></label><button type="button" class="ghost" id="rgCsv">Télécharger (Excel)</button><button type="button" class="ghost" id="rgMaj">↻ Actualiser</button></div>
+   <div class="rg-2"><div><h3 class="ro-h">🎁 Par lot</h3><div class="scroll"><table class="gd-t" id="rgLot"></table></div></div><div><h3 class="ro-h">👤 Par gagnant</h3><div class="scroll"><table class="gd-t" id="rgPer"></table></div></div></div>
+   <h3 class="ro-h">🏆 Tous les gains</h3><div class="scroll"><table class="gd-t" id="rgAll"></table></div></div>
+  <div class="ro-v" data-v="hist" hidden><p class="nb">Tous les jeux de tous les agents, quel que soit l'appareil où ils se connectent : par agent, par appareil, puis le détail.</p><div class="ds-kpis" id="roK"></div>
+   <div class="ctrl"><label class="f">Personne<select id="roFP"></select></label><label class="f">Jeu<select id="roFJ"><option value="">Tous les jeux</option><option value="roue">🎡 Roue</option><option value="code">🔐 Code à trouver</option><option value="vu">👀 Panneau vu</option><option value="rz">🔁 Réinitialisations</option></select></label><label class="f">Appareil<select id="roFA"></select></label><button type="button" class="ghost" id="roCsv">Télécharger (Excel)</button><button type="button" class="ghost" id="roMaj">↻ Actualiser</button><button type="button" class="ghost" id="roRaz">🔁 Remettre à zéro les essais du jour (cet appareil)</button></div>
+   <h3 class="ro-h">👤 Par agent</h3><div class="scroll"><table class="gd-t" id="roAg"></table></div>
+   <h3 class="ro-h">📱 Par appareil</h3><div class="scroll"><table class="gd-t" id="roAp"></table></div>
+   <h3 class="ro-h">📋 Détail</h3><div class="scroll"><table class="gd-t" id="roRes"></table></div></div>
+  <div class="ro-v" data-v="lots" hidden><form class="panel" id="roForm" autocomplete="off"><h3>🎁 Lots et chances</h3><p class="nb">Plus le nombre de la colonne « Chance » est grand, plus la case sort souvent. Entre 4 et 12 cases.</p><div class="scroll"><table class="gd-t" id="roLots"></table></div><div class="ds-act" style="margin-top:12px"><button type="submit">Enregistrer</button><button type="button" class="ghost" id="roPlus">Ajouter une case</button><button type="button" class="ghost" id="roDef">Remettre l'exemple</button></div></form></div>
+</div>
 </section>
 
 </main>
@@ -1724,6 +1728,8 @@ function ntPopHtml(due,nw){const t=ntToday();let h="";if(due.length)h+=`<div cla
  if(nw.length)h+=`<div class="pop-notes" style="background:#e8f0fe;border-color:#aecbfa"><b>✍️ ${nw.length} nouvelle${nw.length>1?"s":""} note${nw.length>1?"s":""} de ${esc([...new Set(nw.map(x=>nomDe(x.par)))].join(", "))}</b><ul>${nw.slice(0,8).map(x=>`<li>${ntTy(x)[0]} <b>${esc(x.titre)}</b>${x.date?" · "+fdate(x.date):""}</li>`).join("")}</ul></div>`;return h}
 /* ===== Journal des modifications du site ===== */
 const MAJ_SEED=[
+["2026-12-26","Mini-jeux","Onglets Jeu du coffre et Roue de la fortune réunis dans un seul onglet Mini-jeux"],
+["2026-12-26","Mini-jeux","Gagnants, historique par agent et par appareil, remise à zéro des parties du jour, pop-up du jeu pour le site officiel"],
 ["2026-12-22","Paramétrage","Masquer / afficher un onglet (👁 pour soi, 👥 pour tout le monde par l'administrateur)"],
 ["2026-12-22","Planning","Lien cliquable (🔗 Voir) et coche 📢 Pop-up sur chaque modification du site"],
 ["2026-12-22","Planning","Journal « Modifications apportées au site » (qui, quelle partie, état) et fenêtre de connexion enrichie : nouvelles inscriptions, nouveautés du site, tâches à faire"],
@@ -2159,7 +2165,7 @@ const isAnnul=d=>/annul|refus|d[ée]sist/i.test(String(d?.etat||""));
 const isDetSup=d=>!!(P&&P.dettesSup&&P.dettesSup[d?.n]);
 const ST_MAN=[["Réglé","s-ok",1],["Payé en partie","s-mid",0],["À régler","s-bad",0],["Versé","s-ok",1],["À verser","s-pay",0],["Annulé","s-free",1],["Refusé","s-free",1]];
 const manSt=d=>P?.statutsMan?.[d?.n]||null,isManZero=d=>{const m=manSt(d);return!!m&&!!ST_MAN.find(x=>x[0]===m.s)?.[2]},stPend=d=>{const m=manSt(d);return!!m&&!m.fait};
-let ACCES=null;const ACC_OK=["tableau-de-bord","distributeur","roue"];
+let ACCES=null;const ACC_OK=["tableau-de-bord","distributeur","minijeux"];
 function applyAcces(){const lim=ACCES==="distrib";document.querySelectorAll("nav a[data-t]").forEach(a=>{a.hidden=(lim&&!ACC_OK.includes(a.dataset.t))});document.documentElement.classList.toggle("acc-lim",lim);if(lim){$("#stBell").hidden=true;$("#stPop").hidden=true}}
 const DS_DEF=()=>({articles:[["Coca-Cola",1,.55],["Coca-Cola Zéro",1,.55],["Ice Tea pêche",1,.5],["Orangina",1,.6],["Oasis Tropical",1,.55],["Fanta Orange",1,.5],["Perrier",1,.5],["Eau Cristaline 50 cl",.5,.2]].map(([nom,pv,pa],i)=>({id:"a"+(i+1),nom,pv,pa,cap:20})),reserve:{},machine:{},mvts:[]});
 let DS=null,DSM="recap",DS_MAJ=null,DS_IMG=null;const DS_SUG=[["Coca-Cola",1,.55],["Coca-Cola Zéro",1,.55],["Coca-Cola Cherry",1,.6],["Pepsi",1,.5],["Pepsi Max",1,.5],["Sprite",1,.5],["7Up",1,.5],["Fanta Orange",1,.5],["Fanta Citron",1,.5],["Orangina",1,.6],["Schweppes Agrumes",1,.6],["Schweppes Indian Tonic",1,.6],["Ice Tea pêche",1,.5],["Lipton Green",1,.55],["Oasis Tropical",1,.55],["Oasis Pomme cassis",1,.55],["Minute Maid Orange",1,.6],["Capri-Sun",.8,.35],["Perrier",1,.5],["San Pellegrino",1,.5],["Eau Cristaline 50 cl",.5,.2],["Evian 50 cl",.8,.35],["Red Bull",2,1.2],["Monster",2,1.3],["Dr Pepper",1,.6],["Kit Kat",1,.45],["Lion",1,.45],["Twix",1,.45],["Mars",1,.45],["Snickers",1,.45],["Kinder Bueno",1,.7],["Kinder Bueno Dark",1,.7],["M&M's",1,.7],["Nature Valley (barre)",1,.45],["Tagada",1,.6],["Schtroumpfs",1,.6],["Schtroumpfs Pik",1,.6],["Gaufre chocolat",1,.4],["Chips Lay's",1,.45]];
@@ -2409,8 +2415,12 @@ let ANNUL={n:0,m:0};
 function detParamUI(){const c=$("#pShowDet");if(!c)return;c.checked=P.showDetSup??true;const L=Object.entries(P.dettesSup||{});$("#pDetList").innerHTML=L.length?`<div class="nb" style="margin-bottom:6px">${L.length} dette${L.length>1?"s":""} supprimée${L.length>1?"s":""} à la main · ${eur(L.reduce((t,[,v])=>t+(+v.montant||0),0))}</div><table class="gd-t" style="width:auto"><thead><tr><th>Agent</th><th>Prestation</th><th>Montant</th><th>Supprimée par</th><th></th></tr></thead><tbody>${L.map(([n,v])=>`<tr><td style="text-align:left">${esc(v.nom||"")} <span class="nb">n° ${esc(n)}</span></td><td style="text-align:left">${esc(v.lib||"")}</td><td><s>${eur(+v.montant||0)}</s></td><td>${esc(nomDe(v.par||""))} · ${new Date(v.le).toLocaleDateString("fr-FR")}</td><td><button type="button" class="ghost detBack" data-n="${esc(n)}" style="min-height:30px;padding:0 10px">Remettre</button></td></tr>`).join("")}</tbody></table>`:`<div class="nb">Aucune dette supprimée à la main.</div>`;
  $("#pDetList").querySelectorAll(".detBack").forEach(b=>b.onclick=()=>{detSupSet(b.dataset.n,false);detParamUI()})}
 function refresh(){annulFix();try{detParamUI()}catch(e){}buildAns();filtersInit();dash();table();coutInit();if(!$("#v-amicalistes").hidden)amRender();params()}
-const TABS=["tableau-de-bord","prestations","amicalistes","cout-amicaliste","ayants","places","propositions","notes","distributeur","jeu","roue","import","parametrage","historique"],TABN={"tableau-de-bord":"Tableau de bord",prestations:"Tableau des prestations",amicalistes:"Amicalistes","cout-amicaliste":"Coût d'un amicaliste",ayants:"Ouvrants droit & ayants droit",places:"Places Boxers",propositions:"Propositions",notes:"Planning",distributeur:"Distributeur de boissons",jeu:"Jeu du coffre de janvier",roue:"Roue de la fortune",import:"Import de données",parametrage:"Paramétrage",historique:"Historique"};
-function route(){window.scrollTo(0,0);if(location.hash==="#planning"){try{history.replaceState(null,"","#notes")}catch(e){}}let t0=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tableau-de-bord";if(ACCES==="distrib"&&!ACC_OK.includes(t0)){t0="tableau-de-bord";try{history.replaceState(null,"","#tableau-de-bord")}catch(e){}}const t=t0;if(t==="parametrage")lgEdRender();if(t==="distributeur")dsLoad();if(t==="jeu")jxLoad();if(t==="roue")roLoad();if(t==="ayants")adRender();if(t==="amicalistes")amRender();if(t==="import")adImpSrc();if(t==="notes")ntRender();if(TOKEN&&t!==route.last){logA("Consultation",TABN[t]);ping()}route.last=t;if(t==="historique")histo();if(t==="places")plInit();if(t==="propositions")propInit();if(t==="notes"){notesInit();majInit()}for(const id of TABS)$("#v-"+id).hidden=id!==t;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.t===t)&&a.setAttribute("aria-current","page"));try{tabTitles();edScan();edApply()}catch(e){}}
+const TABS=["tableau-de-bord","prestations","amicalistes","cout-amicaliste","ayants","places","propositions","notes","distributeur","minijeux","import","parametrage","historique"],TABN={"tableau-de-bord":"Tableau de bord",prestations:"Tableau des prestations",amicalistes:"Amicalistes","cout-amicaliste":"Coût d'un amicaliste",ayants:"Ouvrants droit & ayants droit",places:"Places Boxers",propositions:"Propositions",notes:"Planning",distributeur:"Distributeur de boissons",minijeux:"Mini-jeux",import:"Import de données",parametrage:"Paramétrage",historique:"Historique"};
+function route(){window.scrollTo(0,0);if(location.hash==="#jeu"||location.hash==="#roue"){MJX=location.hash.slice(1);try{localStorage.setItem("am.mjx",MJX);history.replaceState(null,"","#minijeux")}catch(e){}}if(location.hash==="#planning"){try{history.replaceState(null,"","#notes")}catch(e){}}let t0=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tableau-de-bord";if(ACCES==="distrib"&&!ACC_OK.includes(t0)){t0="tableau-de-bord";try{history.replaceState(null,"","#tableau-de-bord")}catch(e){}}const t=t0;if(t==="parametrage")lgEdRender();if(t==="distributeur")dsLoad();if(t==="minijeux")mjxShow();if(t==="ayants")adRender();if(t==="amicalistes")amRender();if(t==="import")adImpSrc();if(t==="notes")ntRender();if(TOKEN&&t!==route.last){logA("Consultation",TABN[t]);ping()}route.last=t;if(t==="historique")histo();if(t==="places")plInit();if(t==="propositions")propInit();if(t==="notes"){notesInit();majInit()}for(const id of TABS)$("#v-"+id).hidden=id!==t;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.t===t)&&a.setAttribute("aria-current","page"));try{tabTitles();edScan();edApply()}catch(e){}}
+/* ===== Onglet Mini-jeux : choix du jeu ===== */
+let MJX=(()=>{try{return localStorage.getItem("am.mjx")||"jeu"}catch(e){return"jeu"}})();
+function mjxShow(j){if(j)MJX=j;if(ACCES==="distrib")MJX="roue";try{localStorage.setItem("am.mjx",MJX)}catch(e){}document.querySelectorAll(".mjx-sw button").forEach(b=>{const on=b.dataset.j===MJX;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);b.hidden=ACCES==="distrib"&&b.dataset.j==="jeu"});$("#v-jeu").hidden=MJX!=="jeu";$("#v-roue").hidden=MJX!=="roue";if(MJX==="jeu")jxLoad();else roLoad()}
+document.querySelector(".mjx-sw").addEventListener("click",e=>{const b=e.target.closest("button[data-j]");if(b)mjxShow(b.dataset.j)});
 /* ===== Jeu du coffre ===== */
 let JX=null,JXM="res";const JX_URL=new URL("jeu.html",location.href.split(/[?#]/)[0]).href;
 async function jxDo(action,data){try{const r=await rpc("amicale_jeu",{p_token:TOKEN,p_action:action,p_data:data||{}});if(r.erreur||!r.config){toast("⚠️ "+(r.erreur||"Le jeu ne répond pas"));return null}JX=r;$("#jxSync").textContent="";jxRender();return r}catch(e){$("#jxSync").textContent="⚠️ Hors ligne : impossible de charger le jeu.";return null}}
@@ -3066,7 +3076,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-26.5";
+const VERSION="2026-12-26.6";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
