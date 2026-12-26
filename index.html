@@ -522,6 +522,7 @@ body.xm-on main{transform:scale(.94);transition:none}body:not(.xm-on) main{trans
 #annPop .pop-box{max-height:88vh;overflow:auto}
 nav a.tb-hid{display:none!important}.tb-row.hid{opacity:.55}.tb-row.hid .tb-nm{text-decoration:line-through}.tb-eye,.tb-all{min-height:34px;min-width:38px;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px;white-space:nowrap}.tb-eye.off{background:#fce8e6;border-color:#f2b8b5}.tb-all{font-size:12.5px;font-weight:700}.tb-all.off{background:#fce8e6;border-color:#f2b8b5;color:#c5221f}.tb-eye.fx{display:inline-grid;place-items:center;opacity:.6;cursor:default}
 .imp-red{margin:-2px 0 8px;padding:10px 14px;border-radius:12px;background:#d93025;color:#fff;font-size:16px;font-weight:600;line-height:1.35;box-shadow:0 4px 14px rgba(217,48,37,.35);animation:impRed 1.2s ease-in-out 2}.imp-red b{font-weight:900}@keyframes impRed{50%{box-shadow:0 0 0 6px rgba(217,48,37,.25)}}
+.pl-auto{display:inline-block;font-size:11px;font-weight:800;padding:0 7px;border-radius:999px;background:#fef7e0;color:#b06000;border:1px solid #fbbc04;vertical-align:1px}
 </style>
 <link rel="preload" as="image" href="assets/logo-noel.webp">
 </head>
@@ -1213,7 +1214,7 @@ function table(){NVS=NV();
  const AG=$("#tGroup").value==="a",by={};
  for(const d of G){if(AG){const k=agentKey(d)||"—";(by[k]??={l:k,m:"Agent",c:"",a:[],agent:true}).a.push(d)}else(by[d.libelle||"—"]??={l:d.libelle||"—",m:d.modele,c:d.categorie,a:[]}).a.push(d)}
  if(AG)for(const g of Object.values(by)){const np=new Set(g.a.map(d=>d.libelle)).size;g.c=np+" prestation"+(np>1?"s":"")}
- if(!AG)for(const l of Object.keys(by)){const S0=P.placements?.[l];if(!Array.isArray(S0?.matchs)||S0.matchs.length<2)continue;const g0=by[l],ns=new Set(g0.a.map(d=>d.n)),ids=new Set(S0.matchs.map(m=>m.id));
+ if(!AG)for(const l of Object.keys(by)){const S0=P.placements?.[l];if(!Array.isArray(S0?.matchs)||S0.matchs.length<2)continue;plAutoWho(l,S0);const g0=by[l],ns=new Set(g0.a.map(d=>d.n)),ids=new Set(S0.matchs.map(m=>m.id));
   const ppl=plPeople(l,{...S0,bebe:false}).filter(p=>ns.has(p.n)),who=S0.who||{},wOf=p=>ids.has(who[p.k])?who[p.k]:"",fm={};for(const p of ppl){const w=wOf(p);if(w)(fm[p.n]??=new Set()).add(w)}
   const bk={};for(const p of ppl){let w=wOf(p);if(!w&&fm[p.n]?.size===1)w=[...fm[p.n]][0];(bk[w]??=[]).push(p)}
   delete by[l];const ref=g0.a.map(d=>d.date).filter(Boolean).sort()[0],td=ntToday();
@@ -1326,7 +1327,7 @@ function plMatchUI(l,S0,all,fc){const cnt=id=>all.filter(p=>S0.who[p.k]===id).le
  const seg=(keys,cur)=>`<span class="pl-seg" data-k="${esc(keys.join("§"))}">${S0.matchs.map(m=>`<button type="button" data-w="${m.id}" class="${cur===m.id?"on":""}" title="${esc(m.nom)}">${esc(plShort(m))}</button>`).join("")}<button type="button" data-w="" class="${cur===""?"on":""} non" title="Non affecté">—</button></span>`;
  const fams=[],fi={};for(const p of all){if(!(p.n in fi)){fi[p.n]=fams.length;fams.push({n:p.n,nom:p.fam,ps:[]})}fams[fi[p.n]].ps.push(p)}const q=norm($("#plWhoQ").value);
  const wsc=$("#plWho").scrollTop;$("#plWho").innerHTML=fams.filter(f=>!q||norm(f.nom+" "+f.ps.map(p=>p.nom+" "+p.prenom).join(" ")).includes(q)).map(f=>{const ws=new Set(f.ps.map(p=>S0.who[p.k]||"")),fw=ws.size===1?[...ws][0]:null;
-  return`<div class="pl-wf" style="--fc:${fc(f.n)}"><div class="pl-wh"><b>${esc(f.nom)}</b> <span class="nb">n° ${f.n} · ${f.ps.length} pers.</span>${seg(f.ps.map(p=>p.k),fw)}${f.ps.length===1?`<button type="button" class="pl-x" data-k="${esc(f.ps[0].k)}" title="Retirer cette place (annulée)" aria-label="Retirer la place de ${esc(f.ps[0].nom+" "+f.ps[0].prenom)}">✕</button>`:""}</div>${f.ps.length>1?f.ps.map(p=>`<div class="pl-wp"><span>${esc(p.nom)} ${esc(p.prenom)} <span class="nb">${esc(p.lien)}${p.age!=null&&p.age!==""?" · "+p.age+" ans":""}</span></span>${seg([p.k],S0.who[p.k]||"")}<button type="button" class="pl-x" data-k="${esc(p.k)}" title="Retirer cette place (annulée)" aria-label="Retirer la place de ${esc(p.nom+" "+p.prenom)}">✕</button></div>`).join(""):""}</div>`}).join("")||`<div class="gd-empty">Aucun participant.</div>`;
+  return`<div class="pl-wf" style="--fc:${fc(f.n)}"><div class="pl-wh"><b>${esc(f.nom)}</b>${f.ps.some(p=>S0.autoWho?.[p.k])?` <span class="pl-auto" title="Placé automatiquement dans le prochain match">⚡ auto</span>`:""} <span class="nb">n° ${f.n} · ${f.ps.length} pers.</span>${seg(f.ps.map(p=>p.k),fw)}${f.ps.length===1?`<button type="button" class="pl-x" data-k="${esc(f.ps[0].k)}" title="Retirer cette place (annulée)" aria-label="Retirer la place de ${esc(f.ps[0].nom+" "+f.ps[0].prenom)}">✕</button>`:""}</div>${f.ps.length>1?f.ps.map(p=>`<div class="pl-wp"><span>${esc(p.nom)} ${esc(p.prenom)}${S0.autoWho?.[p.k]?` <span class="pl-auto" title="Placé automatiquement dans le prochain match le ${fdate(S0.autoWho[p.k])}">⚡ auto</span>`:""} <span class="nb">${esc(p.lien)}${p.age!=null&&p.age!==""?" · "+p.age+" ans":""}</span></span>${seg([p.k],S0.who[p.k]||"")}<button type="button" class="pl-x" data-k="${esc(p.k)}" title="Retirer cette place (annulée)" aria-label="Retirer la place de ${esc(p.nom+" "+p.prenom)}">✕</button></div>`).join(""):""}</div>`}).join("")||`<div class="gd-empty">Aucun participant.</div>`;
  $("#plWho").scrollTop=wsc;$("#plWho").querySelectorAll(".pl-x").forEach(b=>b.onclick=()=>{const p=all.find(q=>q.k===b.dataset.k);if(p)plRetirer(S0,p)});$("#plWho").querySelectorAll(".pl-seg button").forEach(b=>b.onclick=()=>{const keys=b.parentElement.dataset.k.split("§");plSetWho(S0,keys,b.dataset.w);plSave();plRender()});
 }
 function plRetirer(S0,p){if(!confirm(`Retirer la place de ${(p.nom+" "+p.prenom).trim()} (dossier n° ${p.n}) ?\nÀ utiliser pour une place annulée : la personne disparaît du plan et des listes. Tu pourras la remettre dans « Places retirées ».`))return;S0.out??={};S0.out[p.k]={le:new Date().toISOString(),par:LOGIN};delete S0.who[p.k];for(const m of S0.matchs){delete m.a[p.k];if(m.billets)delete m.billets[p.k]}if(PL_SEL?.k===p.k)PL_SEL=null;plSave("Placement Boxers","Place annulée retirée : "+(p.nom+" "+p.prenom).trim()+" · n° "+p.n);toast("Place retirée");plRender()}
@@ -1355,8 +1356,13 @@ function plParse(txt){const out=[],bad=[],SD={nord:"N",sud:"S",est:"E",ouest:"O"
   const tn=t.length<=3?"Tribune "+t:t.charAt(0).toUpperCase()+t.slice(1);for(const n of nums)out.push({t:tn,r,n})}
  return{seats:out,bad}}
 function plInit(){const sel=$("#plPrest"),libs=plPrestOptions(),cur=sel.value||P.plPrest;sel.innerHTML=libs.length?libs.map(l=>`<option>${esc(l)}</option>`).join(""):`<option value="">Importe d'abord l'export général</option>`;sel.value=libs.includes(cur)?cur:(libs[0]||"");plRender()}
+/* nouvelles entrées sans match → prochain match à venir */
+function plNext(S0){const td=ntToday();return(S0?.matchs||[]).map(m=>({m,d:evDate(m.nom,td)})).filter(x=>x.d&&x.d>=td&&!x.m.lock).sort((a,b)=>a.d.localeCompare(b.d))[0]?.m||null}
+function plAutoWho(l,S0){if(!Array.isArray(S0?.matchs)||S0.matchs.length<2||!TOKEN)return 0;const nx=plNext(S0);if(!nx)return 0;const ids=new Set(S0.matchs.map(m=>m.id));let ch=0;S0.who??={};S0.autoWho??={};
+ for(const p of plPeople(l,{...S0,bebe:false})){if(ids.has(S0.who[p.k]))continue;S0.who[p.k]=nx.id;S0.autoWho[p.k]=ntToday();ch++}
+ if(ch){store.set("am.params",P);pushParams("Placement Boxers",`${ch} nouvelle${ch>1?"s":""} entrée${ch>1?"s":""} placée${ch>1?"s":""} dans « ${nx.nom} »`)}return ch}
 function plRender(){const l=$("#plPrest").value;if(!l){$("#plPlan").innerHTML=`<div class="gd-empty">Pas de prestation.</div>`;return}
- const S0=plState(l),st=plCur(S0),all=plPeople(l,S0),people=all.filter(p=>S0.who[p.k]===st.id),seats=plSeatsSorted(st),seatSet=new Set(seats.map(plSeatId));
+ plAutoWho(l,plState(l));const S0=plState(l),st=plCur(S0),all=plPeople(l,S0),people=all.filter(p=>S0.who[p.k]===st.id),seats=plSeatsSorted(st),seatSet=new Set(seats.map(plSeatId));
  for(const [k,sid] of Object.entries(st.a))if(!seatSet.has(sid)||!people.some(p=>p.k===k))delete st.a[k];
  $("#plBebe").checked=!!S0.bebe;plLogoUI();
  const byK=Object.fromEntries(people.map(p=>[p.k,p])),occ={};for(const [k,sid] of Object.entries(st.a))occ[sid]=k;
@@ -2944,7 +2950,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-24.5";
+const VERSION="2026-12-26.1";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
