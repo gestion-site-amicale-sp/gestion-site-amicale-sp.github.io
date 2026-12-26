@@ -44,6 +44,7 @@ body{margin:0;background:#22304f}
   <div class="message" id="rf-message" role="status" aria-live="polite"></div>
   <button class="principal" type="button" id="rf-tourner">Tourner la roue</button>
   <p class="doux">Les cases n'ont pas toutes la même chance de sortir.</p>
+  <p class="doux" id="rf-note" hidden>Vos résultats sont visibles par le bureau dans l'appli.</p>
   <div id="rf-hist" hidden><h2>Derniers tours</h2><ul id="rf-liste"></ul></div>
 </div>
 <script>
@@ -131,12 +132,14 @@ body{margin:0;background:#22304f}
     var t = Math.random() * cases.reduce(function (n, c) { return n + c.poids; }, 0), i = cases.findIndex(function (c) { return (t -= c.poids) < 0; }), c = cases[i];
     var d = lire(), e = essais(d); e.n["j:" + joueur] = (e.n["j:" + joueur] || 0) + 1; d.essais = e;
     d.hist = [{ quand: new Date().toISOString(), joueur: joueur, libelle: c.libelle, gagnant: c.gagnant }].concat(d.hist || []).slice(0, 500); ecrire(d);
+    if (window.parent !== window) window.parent.postMessage({ roue: { libelle: c.libelle, gagnant: c.gagnant } }, location.origin);
     animer(i).then(function () {
       occupe = false; charger(); var r = reste();
       message(c.gagnant ? "Gagné : " + c.libelle + " !" : c.libelle, (c.gagnant ? "Bravo ! " : "") + (r ? "Il vous reste " + r + " essai aujourd'hui." : "Vos " + MAX + " essais du jour sont utilisés. Revenez demain !"), c.gagnant);
     });
   });
   window.addEventListener("storage", function (e) { if (e.key === CLE && !occupe) charger(); });
+  if (window.parent !== window && joueur) $("note").hidden = false;
   charger(); message(joueur ? "Bonjour " + joueur : "Bonjour", reste() ? "À vous de tourner la roue !" : "Vos " + MAX + " essais du jour sont utilisés. Revenez demain !");
   document.addEventListener("visibilitychange", function () { if (!document.hidden && !occupe) bouton(); });
 })();
