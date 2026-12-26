@@ -31,6 +31,19 @@ body{margin:0;background:#22304f}
 #roue .flash{animation:rfSeg .4s ease-in-out 8 alternate}
 @keyframes rfSeg{to{fill:#ffe082}}
 #roue .conf{position:absolute;inset:-20px;pointer-events:none;z-index:4;width:calc(100% + 40px);height:calc(100% + 40px)}
+#roue .res .ico{position:relative}#roue .ico.cl{display:flex;justify-content:center;gap:0;height:56px;align-items:flex-end}
+#roue .ico.cl i{font-style:normal;font-size:46px;display:inline-block;transform-origin:50% 100%}
+#roue .ico.cl i:first-child{animation:rfClA .9s ease-in-out infinite}#roue .ico.cl i:last-child{animation:rfClB .9s ease-in-out infinite}
+#roue .ico.cl em{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-style:normal;font-size:22px;opacity:0;animation:rfSpl .9s ease-out infinite}
+@keyframes rfClA{0%,100%{transform:rotate(-8deg) translateX(-6px)}45%,55%{transform:rotate(18deg) translateX(8px)}}
+@keyframes rfClB{0%,100%{transform:scaleX(-1) rotate(-8deg) translateX(-6px)}45%,55%{transform:scaleX(-1) rotate(18deg) translateX(8px)}}
+@keyframes rfSpl{0%,40%{opacity:0;transform:translateX(-50%) scale(.4)}55%{opacity:1;transform:translateX(-50%) scale(1.2)}100%{opacity:0;transform:translateX(-50%) translateY(-14px) scale(.8)}}
+#roue .ico.cf svg{width:74px;height:74px;display:block;margin:0 auto}
+#roue .ico.cf .st{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;opacity:0;animation:rfSt 2s ease-in-out infinite}
+#roue .res:not(.gagne) .ico.cf .st{stroke:#9aa3b2}
+#roue .ico.cf .st:nth-of-type(2){animation-delay:.6s}#roue .ico.cf .st:nth-of-type(3){animation-delay:1.2s}
+@keyframes rfSt{0%{opacity:0;transform:translateY(8px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){#roue .ico.cl i,#roue .ico.cl em,#roue .ico.cf .st{animation:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){#roue .res.on,#roue .res.on b,#roue .flash{animation:none}}
 #roue .message{min-height:76px;margin:0 0 8px}
 #roue .message strong{display:block;font-size:22px;line-height:1.3}
@@ -85,6 +98,15 @@ body{margin:0;background:#22304f}
     var c = lire().cases;
     return Array.isArray(c) && c.length > 1 && c.some(function (x) { return x.poids > 0; }) ? c : EXEMPLE;
   }
+  var CAFE = '<svg viewBox="0 0 80 80" aria-hidden="true"><path class="st" d="M30 22c-4-5 4-8 0-14"/><path class="st" d="M40 22c-4-5 4-8 0-14"/><path class="st" d="M50 22c-4-5 4-8 0-14"/><path d="M16 34h44v14c0 12-10 20-22 20S16 60 16 48z" fill="#7b4a2e"/><path d="M60 38h4a8 8 0 0 1 0 16h-5" fill="none" stroke="#7b4a2e" stroke-width="5"/><ellipse cx="38" cy="34" rx="22" ry="6" fill="#4e2c17"/><path d="M20 33c3-9 10-6 13-10 3 5 9 2 12 7 4-3 9 0 11 4-6 4-30 5-36-1z" fill="#fffaf0"/><path d="M28 30c4-3 8 1 12-2" stroke="#e8dcc8" stroke-width="2" fill="none"/><ellipse cx="38" cy="70" rx="28" ry="5" fill="#c9cdd6"/></svg>';
+  function ico(c) {
+    var l = String(c.libelle || "").toLowerCase();
+    if (/bi[eè]re|boisson|verre|ap[eé]ro/.test(l)) return { e: "🍻", h: '<i>🍺</i><em>✨</em><i>🍺</i>', k: "cl" };
+    if (/caf[eé]|cappu|chocolat chaud/.test(l)) return { e: "☕", h: CAFE, k: "cf" };
+    var T = [[/gros lot|jackpot|super lot/, "💰"], [/goodies|t-?shirt|tee|casquette|sweat/, "🧢"], [/chocolat|bonbon|friandise/, "🍫"], [/cin[eé]/, "🎬"], [/repas|resto|pizza|burger/, "🍽️"], [/bon|cadeau|ch[eè]que/, "🎁"], [/presque/, "🤏"], [/dommage/, "😢"], [/perdu/, "🙈"], [/pas cette fois|rejoue|retente/, "😅"]];
+    for (var i = 0; i < T.length; i++) if (T[i][0].test(l)) return { e: T[i][1], h: T[i][1], k: "" };
+    return c.gagnant ? { e: "🎉", h: "🎉", k: "" } : { e: "😅", h: "😅", k: "" };
+  }
   function lignes(t) {
     if (t.length < 13 || t.indexOf(" ") < 0) return [t];
     var m = t.split(" "), best = null;
@@ -102,11 +124,13 @@ body{margin:0;background:#22304f}
       p.setAttribute("d", "M200 200L" + r((i - .5) * pas) + "A188 188 0 0 1 " + r((i + .5) * pas) + "z");
       p.setAttribute("fill", c.gagnant ? ["#c62828", "#0b7a74"][k++ % 2] : (i % 4 === 1 ? "#33456d" : "#41568a"));
       p.setAttribute("stroke", "#ffd54f"); p.setAttribute("stroke-width", "2"); p.setAttribute("data-i", i); g.appendChild(p);
+      var em = document.createElementNS(NS, "text"); em.setAttribute("transform", "rotate(" + (i * pas - 90) + " 200 200) translate(360 " + (200 + 7) + ") rotate(90)");
+      em.setAttribute("text-anchor", "middle"); em.setAttribute("font-size", n > 9 ? 17 : 21); em.textContent = ico(c).e; g.appendChild(em);
       var L = lignes(c.libelle), max = Math.max.apply(null, L.map(function (x) { return x.length; }));
-      var f = Math.min(20, 205 / max, n > 9 ? 15 : 20);
+      var f = Math.min(19, 190 / max, n > 9 ? 14 : 19);
       L.forEach(function (x, j) {
         var t = document.createElementNS(NS, "text");
-        t.setAttribute("transform", "rotate(" + (i * pas - 90) + " 200 200) translate(360 " + (200 + f * .35 + (j - (L.length - 1) / 2) * f * 1.1) + ")");
+        t.setAttribute("transform", "rotate(" + (i * pas - 90) + " 200 200) translate(338 " + (200 + f * .35 + (j - (L.length - 1) / 2) * f * 1.1) + ")");
         t.setAttribute("text-anchor", "end"); t.setAttribute("font-size", f); t.setAttribute("font-weight", "700"); t.setAttribute("fill", "#fff");
         t.textContent = x; g.appendChild(t);
       });
@@ -145,7 +169,7 @@ body{margin:0;background:#22304f}
     b.textContent = occupe ? "Ça tourne…" : TEST ? "Tourner la roue (test illimité)" : !r ? "Plus d'essai aujourd'hui" : "Tourner la roue (" + r + (r > 1 ? " essais" : " essai") + ")";
   }
   function resultat(c) {
-    var r = $("res"); $("resi").textContent = c.gagnant ? "🎉" : "😅"; $("rest").textContent = c.gagnant ? "Gagné : " + c.libelle + " !" : c.libelle;
+    var r = $("res"), I = ico(c), ic = $("resi"); ic.className = "ico" + (I.k ? " " + I.k : ""); ic.innerHTML = I.h; $("rest").textContent = c.gagnant ? "Gagné : " + c.libelle + " !" : c.libelle;
     r.classList.toggle("gagne", !!c.gagnant); r.classList.remove("on"); r.hidden = false; void r.offsetWidth; r.classList.add("on");
     var i = cases.indexOf(c), seg = $("disque").querySelector('path[data-i="' + i + '"]'); if (seg) { seg.classList.remove("flash"); void seg.getBoundingClientRect(); seg.classList.add("flash"); }
     if (c.gagnant && !calme) confettis();
