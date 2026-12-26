@@ -75,7 +75,7 @@ body{margin:0;background:#22304f}
   var EXEMPLE = [["Gros lot", 1, 2], ["Pas cette fois", 0, 20], ["Boisson offerte", 1, 10], ["Presque !", 0, 20], ["Goodies Amicale", 1, 8], ["Dommage", 0, 20], ["Café offert", 1, 15], ["Perdu", 0, 20]]
     .map(function (c) { return { libelle: c[0], gagnant: !!c[1], poids: c[2] }; });
   var memoire = {}, cases, occupe = false, angle = 0, joueur = "";
-  try { joueur = decodeURIComponent((/^#n=(.*)/.exec(location.hash) || [])[1] || "").slice(0, 40); } catch (e) {}
+  try { joueur = decodeURIComponent((/^#n=([^&]*)/.exec(location.hash) || [])[1] || "").slice(0, 40); } catch (e) {}
 
   function lire() { try { return JSON.parse(localStorage.getItem(CLE)) || memoire; } catch (e) { return memoire; } }
   function ecrire(d) { memoire = d; try { localStorage.setItem(CLE, JSON.stringify(d)); } catch (e) {} }
