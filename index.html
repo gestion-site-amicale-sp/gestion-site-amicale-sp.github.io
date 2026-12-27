@@ -571,6 +571,7 @@ html[data-vue=mobile] #v-prets .em-l thead{display:none}html[data-vue=mobile] #v
 @media(max-width:900px){.hb-w{grid-template-columns:minmax(0,1fr)}.hb-st{position:static}}html[data-vue=mobile] .hb-w{grid-template-columns:minmax(0,1fr)}html[data-vue=mobile] .hb-st{position:static}
 .tb-neu{display:inline-flex;align-items:center;gap:5px;min-height:34px;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer}.tb-neu input{width:18px;height:18px;margin:0}.tb-neu.on{color:#d93025}
 @media(max-width:700px){.tb-neu span{display:none}.tb-neu::after{content:"🆕"}}html[data-vue=mobile] .tb-neu span{display:none}html[data-vue=mobile] .tb-neu::after{content:"🆕"}
+.hb-lh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.hb-lh h3{margin-bottom:6px}
 </style>
 <link rel="preload" as="image" href="assets/logo-noel.webp">
 </head>
@@ -757,7 +758,7 @@ html[data-vue=mobile] #v-prets .em-l thead{display:none}html[data-vue=mobile] #v
    <p class="lede">Crée les vêtements de l'Amicale à deux : choisis les couleurs, place les logos et les textes, puis validez ensemble avant d'envoyer la fiche à l'imprimeur.</p>
    <h3>➕ Nouveau modèle</h3>
    <div class="hb-new" id="hbNew"></div>
-   <h3>Nos modèles</h3>
+   <div class="hb-lh"><h3>Nos modèles</h3><button type="button" class="ghost" id="hbPdfAll">📄 Exporter tous les modèles (PDF)</button></div>
    <p class="nb" id="hbSync"></p>
    <div class="hb-list" id="hbList"></div>
   </div>
@@ -2705,6 +2706,28 @@ async function hbSave(){clearTimeout(hbT);if(!HB.m||!HB.dirty||!TOKEN||HB.conf)r
 async function hbAtt(){await hbSave();for(let i=0;i<40&&HB.saving;i++)await new Promise(r=>setTimeout(r,150));if(HB.dirty&&!HB.conf)await hbSave();return!HB.dirty}
 async function hbList(){if(!TOKEN)return;try{const r=await rpc("amicale_habits",{p_token:TOKEN,p_action:"lister"});if(r.erreur||!r.modeles)throw new Error(r.erreur||r.message||"liste indisponible");HB.L=r.modeles;$("#hbSync").textContent="";hbHome()}catch(e){$("#hbSync").textContent="⚠️ "+(e.message||"Hors ligne")}}
 const hbOk=a=>Object.keys(a||{}).length;
+
+/* ===== Export PDF de tous les modèles, un par page ===== */
+async function hbPdfAll(btn){if(!HB.L.length)return toast("Aucun modèle à exporter");const old=btn.textContent;btn.disabled=true;btn.textContent="⏳ Préparation…";const keep=HB.img;
+ try{const J=await libPdf(),T=pdfTxt,doc=new J({orientation:"landscape",unit:"mm",format:"a4"});hbFonts();await new Promise(r=>setTimeout(r,1500));await document.fonts.ready;
+  const M=[];for(const[k,m]of HB.L.entries()){btn.textContent=`⏳ Modèle ${k+1} / ${HB.L.length}…`;const r=await rpc("amicale_habits",{p_token:TOKEN,p_action:"lire",p_id:m.id});if(!r||r.erreur||!r.data?.dessin)continue;
+   HB.img={};for(const[k2,u]of Object.entries(r.data.images||{}))if(/^(data:image\/|assets\/)/.test(u))try{HB.img[k2]=await hbImg(u)}catch(e){}
+   const cv=hbTenue(r.data.dessin,1,"#ffffff");M.push({...m,data:r.data,avis:r.avis||{},jpg:cv.toDataURL("image/jpeg",.9),W:cv.width,H:cv.height})}
+  HB.img=keep;if(!M.length)throw new Error("modèles illisibles");
+  const tete=(t,d)=>{doc.setFillColor(179,38,30);doc.rect(0,0,297,16,"F");doc.setTextColor(255);doc.setFont("helvetica","bold");doc.setFontSize(15);doc.text(T(t).slice(0,62),10,10.5);doc.setFontSize(10);doc.text(T(d),287,10.5,{align:"right"});doc.setTextColor(32,33,36)},
+   pied=n=>{doc.setFontSize(8);doc.setFont("helvetica","normal");doc.setTextColor(120);doc.text(T("Amicale des Sapeurs-Pompiers de Cadillac-Béguey · Habillement Caserne"),10,203);doc.text(T(`Page ${n}`),287,203,{align:"right"});doc.setTextColor(32,33,36)},
+   fit=(m,x,y,w,h)=>{const r=Math.min(w/m.W,h/m.H),a=m.W*r,b=m.H*r;doc.addImage(m.jpg,"JPEG",x+(w-a)/2,y+(h-b)/2,a,b,undefined,"FAST")};
+  // couverture et sommaire (8 vignettes par page)
+  const per=8;let pg=1;for(let s0=0;s0<M.length;s0+=per){if(s0){doc.addPage();pg++}tete(s0?"Nos modèles (suite)":"Habillement Caserne : nos modèles",new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}));
+   if(!s0){doc.setFont("helvetica","bold");doc.setFontSize(22);doc.text(T(`${M.length} modèle${M.length>1?"s":""}`),10,30);doc.setFont("helvetica","normal");doc.setFontSize(11);doc.text(T("Un modèle par page, devant et dos de chaque vêtement."),10,37)}
+   M.slice(s0,s0+per).forEach((m,k)=>{const x=10+(k%4)*70,y=44+Math.floor(k/4)*76;doc.setDrawColor(220);doc.roundedRect(x,y,67,70,2,2,"S");fit(m,x+2,y+2,63,52);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text(T(m.data.nom||m.nom).slice(0,40),x+3,y+60);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.text(T(`${m.data.dessin.genre||""} · ${m.data.statut||"En création"}`).slice(0,48),x+3,y+65)});pied(pg)}
+  // une page par modèle
+  M.forEach(m=>{doc.addPage();pg++;const D=m.data.dessin,ok=hbOk(m.avis)>1;tete(m.data.nom||m.nom,ok?"VALIDÉ À DEUX":(m.data.statut||"En création").toUpperCase());const r=Math.min(277/m.W,150/m.H);fit(m,10,20,277,150);
+   const nf=n=>`${hbNc(n)} (${String(n).toUpperCase()})`,G=D.g[D.pcs[0]],av=Object.keys(m.avis||{}).map(l=>`${nomDe(l)} le ${new Date(m.avis[l]).toLocaleDateString("fr-FR")}`).join(" ; ");
+   doc.autoTable({startY:20+Math.min(150,m.H*r)+4,margin:{left:10,right:10},theme:"grid",styles:{fontSize:9,cellPadding:1.6},columnStyles:{0:{fontStyle:"bold",cellWidth:38},2:{fontStyle:"bold",cellWidth:38}},body:[["Vêtements",D.pcs.map(p=>HB_P[p].l).join(", "),"Couleur principale",nf(G.c.corps)],["Marquages",`${D.el.length} (textes et logos)`,"Couleur des détails",nf(G.c.bords)],["Consignes",m.data.boutique?.note||m.data.boutique?.notes||"-","Validation",av||"En attente"]].map(r=>r.map(T))});pied(pg)});
+  doc.save("habillement-tous-les-modeles.pdf");toast(`📄 PDF prêt : ${M.length} modèle${M.length>1?"s":""}`);logA("Habillement",`Export PDF de ${M.length} modèle(s)`)}
+ catch(e){toast("⚠️ Export impossible : "+(e.message||e))}finally{HB.img=keep;btn.disabled=false;btn.textContent=old}}
+$("#hbPdfAll").addEventListener("click",e=>hbPdfAll(e.currentTarget));
 /* miniatures manquantes (modèles créés hors de l'éditeur) */
 let HB_TH=false;async function hbThumbs(){if(HB_TH||!TOKEN)return;const L=HB.L.filter(m=>!/^data:image\//.test(m.apercu||""));if(!L.length)return;HB_TH=true;try{hbFonts();await new Promise(r=>setTimeout(r,1800));await document.fonts.ready;
  for(const m of L){const r=await rpc("amicale_habits",{p_token:TOKEN,p_action:"lire",p_id:m.id});if(!r||r.erreur||!r.data?.dessin||HB.m)continue;const keep=HB.img;HB.img={};for(const[k,u]of Object.entries(r.data.images||{}))if(/^(data:image\/|assets\/)/.test(u))try{HB.img[k]=await hbImg(u)}catch(e){}
@@ -3469,7 +3492,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-27.2";
+const VERSION="2026-12-27.3";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
