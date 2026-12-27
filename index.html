@@ -545,7 +545,7 @@ nav a.tb-hid{display:none!important}.tb-row.hid{opacity:.55}.tb-row.hid .tb-nm{t
 .em-b{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap}
 #v-prets .adx-t td{vertical-align:top}#v-prets .adx-t td.nw{white-space:nowrap}#v-prets .adx-t th[data-s]{cursor:pointer;white-space:nowrap}#v-prets .adx-t th.on{color:var(--tl)}
 #emTxt{width:100%;min-height:150px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:2px dashed var(--line);border-radius:12px;background:var(--bg);color:var(--ink);box-sizing:border-box}
-nav a.tb-new:not([aria-current=page]){animation:tbNew 1.1s ease-in-out infinite}nav a.tb-new:not([aria-current=page])::after{content:"NOUVEAU";margin-left:auto;padding:1px 7px;border-radius:999px;background:#d93025;color:#fff;font-size:10px;font-weight:900;letter-spacing:.03em}
+nav a.tb-new:not([aria-current=page]){animation:tbNew 1.1s ease-in-out infinite}nav a.tb-etq::after{content:"NOUVEAU";margin-left:auto;padding:1px 7px;border-radius:999px;background:#d93025;color:#fff;font-size:10px;font-weight:900;letter-spacing:.03em}
 @keyframes tbNew{50%{background:color-mix(in srgb,#d93025 22%,transparent);box-shadow:0 0 0 2px #d93025}}@media(prefers-reduced-motion:reduce){nav a.tb-new:not([aria-current=page]){animation:none;box-shadow:0 0 0 2px #d93025}}
 #emTabs{overflow-y:hidden}.em-st{margin:0 0 12px;padding-left:20px}.em-st li{margin:5px 0}
 @media(max-width:700px){#v-prets .em-l thead{display:none}#v-prets .em-l tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}#v-prets .em-l td{display:block;border:0;padding:3px 4px}}
@@ -1519,10 +1519,10 @@ function applyTabs(){if(!LOGIN)return;const c=tbCfg(),nav=document.querySelector
  for(const t of ord){const a=nav.querySelector(`a[data-t="${t}"]`);if(a){nav.appendChild(a);const d=TAB_DEF.find(d=>d.t===t);setTimeout(tabTitles,0);a.style.setProperty("--c",c.couleurs[t]||d.c);const tn=[...a.childNodes].filter(n=>n.nodeType===3).pop(),lb=(c.noms[t]||"").trim()||d.l;if(tn)tn.nodeValue=lb;else a.append(lb);a.title=c.noms[t]?d.l+" (renommé)":"";a.classList.toggle("tb-hid",tbHid(c,t))}}
  const cur=(location.hash||"").slice(1);if(cur&&tbHid(c,cur)&&TAB_DEF.some(d=>d.t===cur)){const f=[...nav.querySelectorAll("a[data-t]")].find(a=>!a.hidden&&!a.classList.contains("tb-hid"));if(f)location.hash="#"+f.dataset.t}
  tbNeuf()}
-/* onglets nouveaux : clignotent pour chaque personne jusqu'à sa première visite */
-const TB_NEUF=["prets"];
-function tbNeuf(vu){if(!LOGIN)return;const V=(P.vuOnglets||{})[LOGIN]||[];if(vu&&TB_NEUF.includes(vu)&&!V.includes(vu)){P.vuOnglets={...(P.vuOnglets||{}),[LOGIN]:[...V,vu]};store.set("am.params",P);pushParams()}
- for(const t of TB_NEUF)document.querySelector(`nav a[data-t="${t}"]`)?.classList.toggle("tb-new",!((P.vuOnglets||{})[LOGIN]||[]).includes(t))}
+/* onglets nouveaux : étiquette « NOUVEAU » pour tous jusqu'à la date indiquée (incluse), et clignotement pour chaque personne jusqu'à sa première visite */
+const TB_NEUF={prets:"2027-01-10"};
+function tbNeuf(vu){if(!LOGIN)return;const V=(P.vuOnglets||{})[LOGIN]||[];if(vu&&TB_NEUF[vu]&&!V.includes(vu)){P.vuOnglets={...(P.vuOnglets||{}),[LOGIN]:[...V,vu]};store.set("am.params",P);pushParams()}
+ const j=new Date().toLocaleDateString("sv-SE");for(const t in TB_NEUF){const a=document.querySelector(`nav a[data-t="${t}"]`),on=j<=TB_NEUF[t];a?.classList.toggle("tb-etq",on);a?.classList.toggle("tb-new",on&&!((P.vuOnglets||{})[LOGIN]||[]).includes(t))}}
 function tbOrder(){const c=tbCfg();return[...c.ordre.filter(t=>TAB_DEF.some(d=>d.t===t)),...TAB_DEF.map(d=>d.t).filter(t=>!c.ordre.includes(t))]}
 let tbT=null;function tbSave(d){applyTabs();renderTabsCfg();store.set("am.params",P);clearTimeout(tbT);tbT=setTimeout(()=>pushParams("Onglets",d||"Personnalisation des onglets"),700)}
 function renderTabsCfg(){const box=$("#tbList");if(!box||!LOGIN)return;const c=tbCfg(),ord=tbOrder();
