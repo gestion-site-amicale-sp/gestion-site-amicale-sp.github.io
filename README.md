@@ -35,3 +35,7 @@ Onglet **Jeu du coffre** : résultats, suivi par jour, agents et codes, réglage
 ## Jeux test pour le site de l'Amicale
 
 Après la connexion, une fenêtre propose deux jeux à tester : le code à trouver (`jeu.html`) et la roue de la fortune (`roue.html`). La roue marche sans base de données : lots et historique sont gardés dans le navigateur de chacun (clé `am.roue`) et se règlent dans l'onglet **Roue de la fortune**.
+
+## Prêt d'objets
+
+Onglet **Prêt d'objets** : qui a réservé ou emprunté quoi, quand et combien de temps, avec une vue par objet, une vue par personne et un export Excel. Pour mettre à jour : **📥 Mettre à jour**, puis coller la page « Liste des emprunts et des réservations » du site de l'Amicale. Les lignes sont gardées dans la base en ligne, jamais dans ce dépôt.
