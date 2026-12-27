@@ -529,6 +529,17 @@ nav a.tb-hid{display:none!important}.tb-row.hid{opacity:.55}.tb-row.hid .tb-nm{t
 .jp-prev{display:block;width:100%;height:620px;margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#eef1f6}.jp-code{width:100%;margin-top:8px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre;resize:vertical}
 .mjx-sw{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 18px}.mjx-sw button{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;text-align:left;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;min-height:0}.mjx-sw button span{grid-row:span 2;font-size:34px}.mjx-sw button b{font-size:17px}.mjx-sw button small{color:var(--muted);font-size:12.5px}.mjx-sw button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);box-shadow:0 4px 14px color-mix(in srgb,var(--c) 25%,transparent)}.mjx-sw button.on b{color:var(--c)}.mjx-sw button[hidden]{display:none}@media(max-width:600px){.mjx-sw{grid-template-columns:1fr}}.mjx-t{font-size:20px;margin:4px 0 6px}
 .mjx-test{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:-6px 0 18px;padding:10px 14px;border-radius:14px;border:1px dashed #9334e6;background:#f3e8fd}.mjx-test span{flex:1 1 18em;font-size:13.5px;color:#4a148c}.mjx-test button{min-height:38px;padding:0 14px;border-radius:999px;background:#9334e6;color:#fff;border:0;font-weight:700;cursor:pointer}.mjx-test button:hover{filter:brightness(1.1)}
+.lg-cd.ny .lg-ny-t{font-size:15px;letter-spacing:.01em}
+.lg-ny-y{display:inline-block;padding:0 8px;border-radius:8px;font-weight:900;background:linear-gradient(100deg,#b8860b 0%,#fff3b0 35%,#f5c542 50%,#fff8d6 65%,#b8860b 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lgNyShine 2.4s linear infinite;text-shadow:none;filter:drop-shadow(0 0 6px rgba(255,213,79,.55))}
+@keyframes lgNyShine{to{background-position:-220% 0}}
+.gate .lg-cd.ny .lg-cd-b{position:relative;min-width:50px;padding:6px 4px 4px;border-radius:10px;background:linear-gradient(180deg,#2b2b3d 0%,#181826 49.5%,#0e0e18 50.5%,#1b1b2b 100%)!important;border:1px solid rgba(245,197,66,.75)!important;box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12),0 0 12px rgba(245,197,66,.25);perspective:300px;overflow:hidden}
+.gate .lg-cd.ny .lg-cd-b::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 6px);height:1px;background:rgba(0,0,0,.6);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.gate .lg-cd.ny .lg-cd-b b{font-size:24px;letter-spacing:.02em;background:linear-gradient(180deg,#fff8d6 0%,#ffd54f 55%,#e0a800 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;font-variant-numeric:tabular-nums}
+.gate .lg-cd.ny .lg-cd-b span{color:#f5d77a;opacity:1;text-shadow:none;letter-spacing:.04em;text-transform:uppercase;font-size:9.5px}
+.gate .lg-cd.ny .lg-cd-b.flip b{display:block;animation:lgFlip .55s cubic-bezier(.3,1.4,.5,1)}
+@keyframes lgFlip{0%{transform:rotateX(90deg);opacity:.2}60%{transform:rotateX(-12deg);opacity:1}100%{transform:rotateX(0)}}
+.gate .lg-cd.ny .lg-cd-b:last-child{border-color:#ff8a80!important;box-shadow:0 6px 16px rgba(0,0,0,.45),0 0 14px rgba(255,138,128,.35)}
+@media (prefers-reduced-motion:reduce){.lg-ny-y,.gate .lg-cd.ny .lg-cd-b.flip b{animation:none}}
 </style>
 <link rel="preload" as="image" href="assets/logo-noel.webp">
 </head>
@@ -2944,10 +2955,14 @@ function noelFeu(){if(document.getElementById("xm"))return;const red=matchMedia(
  raf=requestAnimationFrame(fr);setTimeout(fin,FIN+1500)}
 if(/[?&]noel\b/.test(location.search))setTimeout(noelFeu,300);
 /* compte à rebours sur la page de connexion */
-function lgCdTick(){const el=$("#lgCd");if(!el)return;const n=new Date(),y=n.getFullYear(),xm=new Date(y,11,25),show=n.getMonth()===11&&n.getDate()<=25;el.hidden=!show;if(!show)return;
- if(n.getDate()===25){el.innerHTML=`<div class="lg-cd-t">🎄 Joyeux Noël à toute l'Amicale !</div>`;return}
- let s=Math.max(0,Math.floor((xm-n)/1000));const d=Math.floor(s/86400);s-=d*86400;const h=Math.floor(s/3600);s-=h*3600;const mi=Math.floor(s/60);s-=mi*60;const b=(v,l)=>`<div class="lg-cd-b"><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`;
- el.innerHTML=`<div class="lg-cd-t">🎅 Noël dans</div><div class="lg-cd-r">${b(d,d>1?"jours":"jour")}${b(h,"h")}${b(mi,"min")}${b(s,"s")}</div>`}
+function lgCdTick(){const el=$("#lgCd");if(!el)return;const n=new Date(),y=n.getFullYear(),m=n.getMonth(),dj=n.getDate(),noel=m===11&&dj<=25,ny=m===11&&dj>25,bonne=m===0&&dj<=6;
+ el.hidden=!(noel||ny||bonne);if(el.hidden)return;const mode=noel?"noel":ny?"ny":"bonne";el.classList.toggle("ny",mode!=="noel");
+ if(mode==="noel"&&dj===25){if(el.dataset.m!=="n25"){el.dataset.m="n25";el.innerHTML=`<div class="lg-cd-t">🎄 Joyeux Noël à toute l'Amicale !</div>`}return}
+ if(mode==="bonne"){if(el.dataset.m!=="b"+y){el.dataset.m="b"+y;el.innerHTML=`<div class="lg-cd-t lg-ny-t">🎆 Bonne année <span class="lg-ny-y">${y}</span> à toute l'Amicale ! 🥂</div>`}return}
+ const cible=mode==="noel"?new Date(y,11,25):new Date(y+1,0,1);let s=Math.max(0,Math.floor((cible-n)/1000));const d=Math.floor(s/86400);s-=d*86400;const h=Math.floor(s/3600);s-=h*3600;const mi=Math.floor(s/60);s-=mi*60;
+ const V=[[d,d>1?"jours":"jour"],[h,"h"],[mi,"min"],[s,"s"]];
+ if(el.dataset.m!==mode){el.dataset.m=mode;el.innerHTML=`<div class="lg-cd-t${mode==="ny"?" lg-ny-t":""}">${mode==="ny"?`🎆 Compte à rebours vers <span class="lg-ny-y">${y+1}</span> 🥂`:"🎅 Noël dans"}</div><div class="lg-cd-r">${V.map(()=>`<div class="lg-cd-b"><b></b><span></span></div>`).join("")}</div>`}
+ el.querySelectorAll(".lg-cd-b").forEach((bx,k)=>{const v=String(V[k][0]).padStart(2,"0"),b=bx.querySelector("b");if(b.textContent!==v){if(b.textContent&&mode==="ny"){bx.classList.remove("flip");void bx.offsetWidth;bx.classList.add("flip")}b.textContent=v}bx.querySelector("span").textContent=V[k][1]})}
 lgCdTick();setInterval(()=>{if(!$("#gate").hidden)lgCdTick()},1000);
 
 function coutInit(){const ag={};for(const d of D.general){const k=agentKey(d);if(k)ag[k]=(ag[k]||0)+1}
@@ -3080,7 +3095,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-26.7";
+const VERSION="2026-12-27.1";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
