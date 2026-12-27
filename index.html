@@ -1216,6 +1216,7 @@ function famRender(){const el=$("#dFam");if(!el)return;
  <div><h4>Par tranche d'âge</h4><div class="fam-tr">${tr.map(([l,n])=>`<div><span>${l}</span><b>${n}</b><i style="--w:${F.kids.length?n/F.kids.length*100:0}%"></i></div>`).join("")}</div></div></div>
  <details class="fam-l"><summary>📋 Liste des ${int(ks.length)} enfants triés par âge</summary><div class="scroll"><table class="gd-t"><thead><tr><th>Enfant</th><th class="num">Âge</th><th>Amicaliste (parent)</th><th>Prestations</th></tr></thead><tbody>${ks.map(k=>`<tr><td><b>${esc(k.nom)}</b></td><td class="num">${k.now==null?"?":k.now+" an"+(k.now>1?"s":"")}</td><td>${esc(k.par)}</td><td class="nb">${esc([...k.pres].slice(0,4).join(", "))}${k.pres.size>4?"…":""}</td></tr>`).join("")}</tbody></table></div></details>`}
 /* carré « Cette semaine » : prestations, prêts et évènements des 7 prochains jours */
+const wkL=x=>new Date(x+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
 function wkRender(){const el=$("#dWeek");if(!el)return;const t=ntToday(),f=ntAdd(t,6),inW=x=>x&&x>=t&&x<=f,P1=[],P2=[],P3=[];
  const parts={};for(const p of D.participant||[])(parts[p.n]??=[]).push(p);const byL={};for(const d of D.general||[]){if(isAnnul(d))continue;(byL[d.libelle||"—"]??=[]).push(d)}
  for(const[l,A]of Object.entries(byL)){const ref=A.map(d=>d.date).filter(Boolean).sort()[0],S0=P.placements?.[l];
@@ -1223,14 +1224,14 @@ function wkRender(){const el=$("#dWeek");if(!el)return;const t=ntToday(),f=ntAdd
   const M=new Map(),add=(x,d)=>{if(inW(x)){(M.get(x)||M.set(x,new Map()).get(x)).set(d.n,d)}};
   const man=(P.prestDates||{})[l]||evDate(l,ref);for(const d of A){for(const x of seancesOf(d,parts))add(x,d);if(man)add(man,d)}
   for(const[x,N]of M){const pp=[...N.values()].reduce((n,d)=>n+((parts[d.n]||[]).length||+d.inscrits||1),0);P1.push({d:x,t:l,s:`${N.size} dossier${N.size>1?"s":""} · ${pp} personne${pp>1?"s":""}`,go:"prestations"})}}
- const E=D.prets||[];for(const g of emGroup(E.filter(x=>x.k==="r"&&inW(x.deb))))P2.push({d:g.deb,t:g.o.map(emLab).join(", "),s:`📅 Réservé par ${g.nom}${emEnd(g.x)!==g.deb?" · jusqu'au "+fdate(emEnd(g.x)):""}`,go:"prets"});
+ const E=D.prets||[];for(const g of emGroup(E.filter(x=>x.k==="r"&&x.deb<=f&&emEnd(x)>=t))){const e=emEnd(g.x),dj=g.deb<t;P2.push({d:dj?t:g.deb,t:g.o.map(emLab).join(", "),s:`📅 Réservation · ${g.nom} · ${g.deb===e?"le "+fdate(e):(dj?"depuis le ":"du ")+fdate(g.deb)+" au "+fdate(e)}${dj?" (en cours)":""}`,go:"prets"})}
  for(const g of emGroup(E.filter(x=>x.k==="e"&&!x.fin&&inW(x.prevue))))P2.push({d:g.x.prevue,t:g.o.map(emLab).join(", "),s:`↩️ Retour prévu · ${g.nom}`,go:"prets"});
  const ret=emGroup(E.filter(x=>x.k==="e"&&emStat(x)[0]==="retard"&&!x.fin)).length;
  for(const x of prList())if(x.decision!=="Refusé"&&inW(x.date))P3.push({d:x.date,t:"🎟️ "+(x.titre||"Sortie"),s:[x.decision||"Proposition",x.par?"par "+x.par:""].filter(Boolean).join(" · "),go:"propositions"});
  for(const x of ntList())if(!x.fait&&x.type==="visio"&&inW(x.date))P3.push({d:x.date,t:"🎥 "+(x.titre||"Visio"),s:[x.heure?x.heure.replace(":","h"):"",x.pour||""].filter(Boolean).join(" · "),go:"notes"});
  const day=x=>{const D0=new Date(x+"T12:00:00");return`<span class="wk-d${x===t?" tdy":""}">${x===t?"auj.":D0.toLocaleDateString("fr-FR",{weekday:"short"}).replace(".","")}<b>${D0.getDate()}</b>${D0.toLocaleDateString("fr-FR",{month:"short"}).replace(".","")}</span>`};
  const box=(c,i,l,L,vide,foot)=>{L.sort((a,b)=>a.d.localeCompare(b.d)||a.t.localeCompare(b.t,"fr"));return`<div class="wk-b" style="--c:${c}"><div class="wk-h"><span aria-hidden="true">${i}</span>${l}<b>${L.length}</b></div><ul class="wk-l">${L.length?L.map(x=>`<li><a class="wk-i" href="#${x.go}">${day(x.d)}<span class="wk-t"><b>${esc(x.t)}</b>${x.s?`<small>${esc(x.s)}</small>`:""}</span></a></li>`).join(""):`<li class="wk-e">${vide}</li>`}</ul>${foot||""}</div>`};
- el.innerHTML=`<div class="gd-ct"><span class="gd-dot" style="--g:#c5221f"></span>📅 Cette semaine<span class="gd-hint">du ${fdate(t)} au ${fdate(f)} · clique pour ouvrir</span></div><div class="wk-g">${box("#2e8b57","🎫","Prestations",P1,"Aucune prestation cette semaine.")}${box("#00897b","🤝","Prêts d'objets",P2,"Aucune réservation ni retour prévu.",ret?`<a class="wk-f" href="#prets">⏰ ${ret} emprunt${ret>1?"s":""} en retard, pas encore rendu${ret>1?"s":""}</a>`:"")}${box("#7e57c2","🎉","Évènements",P3,"Aucune sortie ni visio prévue.")}</div>`}
+ el.innerHTML=`<div class="gd-ct"><span class="gd-dot" style="--g:#c5221f"></span>📅 Cette semaine : du ${wkL(t)} au ${wkL(f)}<span class="gd-hint">clique sur une ligne pour l'ouvrir</span></div><div class="wk-g">${box("#2e8b57","🎫","Prestations",P1,"Aucune prestation cette semaine.")}${box("#00897b","🤝","Réservations et prêts",P2,"Aucune réservation ni retour prévu.",ret?`<a class="wk-f" href="#prets">⏰ ${ret} emprunt${ret>1?"s":""} en retard, pas encore rendu${ret>1?"s":""}</a>`:"")}${box("#7e57c2","🎉","Évènements",P3,"Aucune sortie ni visio prévue.")}</div>`}
 function dash(){famRender();try{wkRender()}catch(e){console.error(e)}
  const y=$("#dYear").value,m=$("#dModel").value;
  const G0=D.general.filter(d=>(!y||d.date?.startsWith(y))&&(!m||d.modele===m));
@@ -3517,7 +3518,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-27.4";
+const VERSION="2026-12-27.5";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
