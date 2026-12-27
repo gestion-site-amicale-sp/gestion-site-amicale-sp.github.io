@@ -39,3 +39,11 @@ Après la connexion, une fenêtre propose deux jeux à tester : le code à trouv
 ## Prêt d'objets
 
 Onglet **Prêt d'objets** : qui a réservé ou emprunté quoi, quand et combien de temps, avec une vue par objet, une vue par personne et un export Excel. Pour mettre à jour : **📥 Mettre à jour**, puis coller la page « Liste des emprunts et des réservations » du site de l'Amicale. Les lignes sont gardées dans la base en ligne, jamais dans ce dépôt.
+
+## Habillement Caserne
+
+Onglet **Habillement Caserne** : atelier pour créer à deux les vêtements de l'Amicale (T-shirt, short, sweat, jogging). Coupe, matière, couleurs, logos, textes, remarques, double validation, prix et quantités, fiche de production en PDF. Les modèles sont dans la table Supabase `habillement`, lue et écrite uniquement par la fonction `amicale_habits` après connexion.
+
+## Étiquette « Nouveau »
+
+Tout nouvel onglet porte l'étiquette **NOUVEAU** pendant deux semaines. La case **Nouveau** de **Paramétrage → Onglets** l'ajoute ou l'enlève pour tout le monde.
