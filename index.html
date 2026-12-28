@@ -2145,13 +2145,10 @@ async function artPdf(g,R,btn){const lbl=btn.innerHTML;btn.disabled=true;btn.tex
   [[66,133,244],[234,67,53],[251,188,4],[52,168,83]].forEach((c,i)=>{doc.setFillColor(...c);doc.rect(i*W/4,0,W/4,3,"F")});
   doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(95,99,104);doc.text("Récap par article",14,11);doc.setFontSize(16);doc.setTextColor(32,33,36);doc.text(T(g.l),14,19);pdfDateTag(doc,19,g.l,16);
   doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(95,99,104);doc.text(T(`${R.rows.length} commandes · ${R.sum.length} articles — Édité le ${new Date().toLocaleString("fr-FR",{dateStyle:"long",timeStyle:"short"})} par ${nomDe(LOGIN||"")}`),14,25);
-  const body=[];for(const s of R.sum){body.push([{content:T(s.a),styles:{fontStyle:"bold"}},{content:String(s.n),styles:{fontStyle:"bold",halign:"center",fontSize:12}},T(s.hasSz?s.sz.map(([z,n])=>(z==="?"?"non précisée":z)+" x "+n).join("   ·   "):"-")])}
-  doc.autoTable({startY:29,head:[["Article","Nombre","Tailles"]],body,foot:[["Total",String(R.rows.length),""]],theme:"grid",styles:{font:"helvetica",fontSize:10,cellPadding:2.4,textColor:[32,33,36],lineColor:[218,220,224],lineWidth:.15,valign:"middle"},headStyles:{fillColor:[66,133,244],textColor:255,fontStyle:"bold"},footStyles:{fillColor:[241,243,244],textColor:[32,33,36],fontStyle:"bold"},columnStyles:{1:{cellWidth:24,halign:"center"}},margin:{left:14,right:14},
-   didDrawCell:h=>{if(h.section==="body"&&h.column.index===0){doc.setFillColor(...hex(col[h.row.index%col.length]));doc.rect(h.cell.x,h.cell.y,1.6,h.cell.height,"F")}}});
-  doc.autoTable({startY:doc.lastAutoTable.finalY+8,head:[["Article","Taille","Personnalisation","Agent (dossier)","Bénéficiaire","Commentaire"]],body:R.rows.map(r=>[T(r.art),r.size||(/veste|tee|sweat|polo|tenue/i.test(r.art)?"à demander":""),T(r.perso),T(r.agent+" n° "+r.d.n),T((r.p.nomP||"")+" "+(r.p.prenomP||"")),T(r.com)]),theme:"grid",
-   styles:{font:"helvetica",fontSize:8.3,cellPadding:1.7,textColor:[32,33,36],lineColor:[218,220,224],lineWidth:.15,valign:"middle"},headStyles:{fillColor:[32,33,36],textColor:255,fontStyle:"bold"},columnStyles:{0:{fontStyle:"bold",cellWidth:40},1:{halign:"center",fontStyle:"bold",cellWidth:17},2:{cellWidth:26},5:{textColor:[95,99,104],fontSize:7.5}},margin:{left:14,right:14,bottom:13},
-   didParseCell:h=>{if(h.section==="body"&&h.column.index===1&&h.cell.raw==="à demander"){h.cell.styles.textColor=[197,34,31];h.cell.styles.fontSize=7.5}},
-   didDrawCell:h=>{if(h.section==="body"&&h.column.index===0){const i=R.sum.findIndex(s=>s.a===R.rows[h.row.index].art);doc.setFillColor(...hex(col[i%col.length]));doc.rect(h.cell.x,h.cell.y,1.6,h.cell.height,"F")}}});
+  /* juste : article, taille, agent, bénéficiaire */
+  doc.autoTable({startY:30,head:[["Article","Taille","Agent","Bénéficiaire"]],body:R.rows.filter(r=>!isAnnul(r.d)).map(r=>[T(r.art),r.size||"",T(r.agent),T(((r.p.nomP||"").toUpperCase()+" "+(r.p.prenomP||"")).trim())]),theme:"grid",
+   styles:{font:"helvetica",fontSize:10,cellPadding:2.2,textColor:[32,33,36],lineColor:[218,220,224],lineWidth:.15,valign:"middle"},headStyles:{fillColor:[32,33,36],textColor:255,fontStyle:"bold"},columnStyles:{0:{fontStyle:"bold"},1:{halign:"center",fontStyle:"bold",cellWidth:20}},margin:{left:14,right:14,bottom:13},alternateRowStyles:{fillColor:[248,249,250]},
+   didDrawCell:h=>{if(h.section==="body"&&h.column.index===0){const rr=R.rows.filter(r=>!isAnnul(r.d))[h.row.index],i=R.sum.findIndex(s=>s.a===rr.art);doc.setFillColor(...hex(col[i%col.length]));doc.rect(h.cell.x,h.cell.y,1.6,h.cell.height,"F")}}});
   const n=doc.internal.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(95,99,104);doc.text(T("Gestion Site Amicale SP · Récap par article · "+g.l),14,H-6);doc.text(`Page ${i} / ${n}`,W-14,H-6,{align:"right"})}
   const fn="articles-"+(norm(g.l).replace(/œ/g,"oe").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""))+fnDate()+"_"+new Date().toISOString().slice(0,10)+".pdf";doc.save(fn);logA("Export PDF articles",g.l);toast("PDF téléchargé : "+fn)}
  catch(e){console.error(e);toast("Impossible de créer le PDF (connexion internet ?)")}finally{btn.disabled=false;btn.innerHTML=lbl}}
@@ -3628,7 +3625,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-28.16";
+const VERSION="2026-12-28.17";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
