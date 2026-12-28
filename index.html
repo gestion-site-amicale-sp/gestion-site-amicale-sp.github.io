@@ -3213,6 +3213,8 @@ function statsRender(){const box=$("#stBox");if(!box||!ST)return;const per=+$("#
    <div class="st-sub">Onglets les plus consultés</div>${Tb.length?`<div class="st-bars t">${Tb.map(([a,n])=>`<div><span>${esc(a)}</span><span class="st-tr"><i style="width:${Math.round(n/mT*100)}%"></i></span><b>${n}</b></div>`).join("")}</div>`:`<div class="nb">—</div>`}</div>`}).join(""):`<div class="gd-empty">Pas encore de données.</div>`}
 $("#stPer").addEventListener("change",statsRender);
 async function histo(){if(!TOKEN)return;statsLoad();try{const r=await rpc("amicale_journal",{p_token:TOKEN,p_limite:1000});if(r.erreur)return;JOURNAL=r.journal||[];
+ /* seulement les personnes qui ont un compte (pas les identifiants inconnus tapés à la connexion) */
+ if(!PROFILS?.length)try{await loadProfils()}catch(e){}let KN=new Set((PROFILS||[]).map(p=>p.login));if(!KN.size)KN=new Set(JOURNAL.filter(j=>j.action!=="Connexion refusée").map(j=>j.login));JOURNAL=JOURNAL.filter(j=>KN.has(j.login));
  opts($("#hWho"),uniq(JOURNAL.map(j=>j.login)),"Tout le monde");opts($("#hAct"),uniq(JOURNAL.map(j=>j.action)),"Toutes");renderJournal();renderOnline()}catch(e){}}
 function renderJournal(){const w=$("#hWho").value,a=$("#hAct").value,q=norm($("#hQ").value);
  const J=JOURNAL.filter(j=>(!w||j.login===w)&&(!a||j.action===a)&&(!q||norm(j.action+" "+(j.details||"")+" "+j.login).includes(q)));
@@ -3599,7 +3601,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-28.9";
+const VERSION="2026-12-28.10";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
