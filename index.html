@@ -578,6 +578,13 @@ html[data-vue=mobile] #v-prets .em-l thead{display:none}html[data-vue=mobile] #v
 .hb-sw .hb-no{background:#fff linear-gradient(135deg,transparent 45%,#d93025 45%,#d93025 55%,transparent 55%)!important;border:1px dashed #80868b}
 .pr-rest{margin:8px 0 10px;border:1px solid #f9ab0066;background:#fff8e1;border-radius:12px;padding:0}.pr-rest>summary{display:block!important;grid-template-columns:none!important;cursor:pointer;padding:8px 12px;font-weight:700;color:#8a5a00;list-style:none}.pr-rest>summary::-webkit-details-marker{display:none}.pr-rest>summary *{display:inline!important}.pr-rest>summary::before{content:"▸ ";}.pr-rest[open]>summary::before{content:"▾ "}
 .pr-rest-b{padding:0 12px 10px}.pr-rest-t{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.pr-rest ol{margin:0;padding-left:26px;columns:2 260px;column-gap:24px}.pr-rest li{padding:2px 0;break-inside:avoid;font-size:13.5px}.pr-rest li .tag{margin-left:6px;font-size:11px;padding:1px 7px;border-radius:99px}.pr-rest-no{margin:6px 0}
+.em-imp{color:#c5221f;font-weight:800}
+.emc-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.emc-top .ghost{min-height:38px;min-width:38px;padding:4px 12px;font-size:16px}.emc-m{font-size:19px;text-transform:capitalize;min-width:170px;text-align:center}.emc-lg{margin-left:auto;font-size:12.5px;color:#5f6368;display:flex;align-items:center;gap:5px;flex-wrap:wrap}.emc-lg i{display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--c);margin-left:8px}
+.emc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.emc-h{font-weight:800;font-size:12.5px;text-align:center;color:#5f6368;padding:4px 0;text-transform:uppercase}
+.emc-d{min-height:96px;border:1px solid #e0e3e7;border-radius:10px;padding:5px;background:var(--bg,#fff);display:flex;flex-direction:column;gap:3px;min-width:0}.emc-d.we{background:#f8f9fa}.emc-d.emc-x{border:0;background:transparent}.emc-d.tdy{border:2px solid #c5221f;box-shadow:0 0 0 3px #c5221f22}.emc-d.vide .emc-n{color:#9aa0a6}
+.emc-n{font-weight:800;font-size:14px;line-height:1}.emc-w{display:none;font-weight:600;color:#5f6368}.emc-d.tdy .emc-n{color:#c5221f}
+.emc-e{background:color-mix(in srgb,var(--c) 14%,#fff);border-left:4px solid var(--c);border-radius:6px;padding:3px 5px;font-size:11.5px;line-height:1.2;min-width:0}.emc-e b{display:block;color:var(--c);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.emc-e span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#3c4043}.emc-e.st{border-top-left-radius:2px}.emc-e:not(.st){opacity:.92}
+@media (max-width:760px){.emc{grid-template-columns:1fr}.emc-h,.emc-x,.emc-d.vide{display:none}.emc-d{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:flex-start}.emc-n{width:100%;font-size:13px}.emc-w{display:inline}.emc-n::after{content:""}.emc-e{flex:1 1 100%;font-size:13px}.emc-lg{margin-left:0}}
 .hb-cd{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-height:0}.hb-cd:empty{display:none}.hb-cd .hb-dd{width:18px;height:18px}.hb-cd small{font-size:11.5px;color:#5f6368;font-weight:700;margin-left:2px}
 .hb-thb{position:absolute;top:8px;left:8px;z-index:2;border-radius:99px;width:34px;height:34px;padding:0;font-size:16px;background:#fff;border:1px solid #dadce0;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .hb-c img{object-fit:contain;background:#f1f3f6}
@@ -754,7 +761,7 @@ html[data-vue=mobile] #v-prets .em-l thead{display:none}html[data-vue=mobile] #v
   <div class="adx-head"><div><h2>Prêt d'objets</h2><p class="nb" id="emSrc"></p></div>
    <div class="adx-seg" id="emKind" role="group" aria-label="Réservations ou emprunts"><button type="button" data-v="" class="on">Tout</button><button type="button" data-v="r">Réservations</button><button type="button" data-v="e">Emprunts</button></div></div>
   <div id="emKpi" class="adx-kpi"></div>
-  <div class="adx-tabs" id="emTabs" role="tablist" aria-label="Vues"><button type="button" role="tab" data-p="liste" class="on">📋 Qui a pris quoi</button><button type="button" role="tab" data-p="objet">📦 Par objet</button><button type="button" role="tab" data-p="pers">👤 Par personne</button><button type="button" role="tab" data-p="maj">📥 Mettre à jour</button></div>
+  <div class="adx-tabs" id="emTabs" role="tablist" aria-label="Vues"><button type="button" role="tab" data-p="cal" class="on">🗓️ Planning du mois</button><button type="button" role="tab" data-p="liste">📋 Qui a pris quoi</button><button type="button" role="tab" data-p="objet">📦 Par objet</button><button type="button" role="tab" data-p="pers">👤 Par personne</button><button type="button" role="tab" data-p="maj">📥 Mettre à jour</button></div>
   <div class="adx-card" id="emVue">
    <div class="adx-bar">
     <input type="search" id="emQ" placeholder="Rechercher un nom ou un objet…" aria-label="Rechercher un nom ou un objet">
@@ -1889,6 +1896,7 @@ function ntPopHtml(due,nw){const t=ntToday();let h="";if(due.length)h+=`<div cla
  if(nw.length)h+=`<div class="pop-notes" style="background:#e8f0fe;border-color:#aecbfa"><b>✍️ ${nw.length} nouvelle${nw.length>1?"s":""} note${nw.length>1?"s":""} de ${esc([...new Set(nw.map(x=>nomDe(x.par)))].join(", "))}</b><ul>${nw.slice(0,8).map(x=>`<li>${ntTy(x)[0]} <b>${esc(x.titre)}</b>${x.date?" · "+fdate(x.date):""}</li>`).join("")}</ul></div>`;return h}
 /* ===== Journal des modifications du site ===== */
 const MAJ_SEED=[
+["2026-12-29","Prêt d'objets","Planning du mois (une case par jour) et heure de l'importation en rouge"],
 ["2026-12-28","Habillement","Miniatures des modèles = vue d'ensemble, mises à jour toutes seules ; bouton 🖼️ pour la refaire"],
 ["2026-12-28","Prestations","Étrennes : liste « Il reste … » des ouvrants droit qui n'ont pas encore fait leurs étrennes"],
 ["2026-12-28","Habillement","Vue de profil pour tous les vêtements ; liseré du tee-shirt du bas jusqu'à l'aisselle puis jusqu'au col"],
@@ -2593,7 +2601,7 @@ const TABS=["tableau-de-bord","prestations","amicalistes","cout-amicaliste","aya
 function route(){window.scrollTo(0,0);if(location.hash==="#jeu"||location.hash==="#roue"){MJX=location.hash.slice(1);try{localStorage.setItem("am.mjx",MJX);history.replaceState(null,"","#minijeux")}catch(e){}}if(location.hash==="#planning"){try{history.replaceState(null,"","#notes")}catch(e){}}let t0=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tableau-de-bord";if(ACCES==="distrib"&&!ACC_OK.includes(t0)){t0="tableau-de-bord";try{history.replaceState(null,"","#tableau-de-bord")}catch(e){}}const t=t0;if(t==="parametrage")lgEdRender();if(t==="distributeur")dsLoad();if(t==="minijeux")mjxShow();if(t==="ayants")adRender();if(t==="amicalistes")amRender();if(t==="import")adImpSrc();if(t==="prets")emRender();if(t==="habits")hbRoute();else if(HB.m)hbSave();tbNeuf(t);if(t==="notes")ntRender();if(TOKEN&&t!==route.last){logA("Consultation",TABN[t]);ping()}route.last=t;if(t==="historique")histo();if(t==="places")plInit();if(t==="propositions")propInit();if(t==="notes"){notesInit();majInit()}for(const id of TABS)$("#v-"+id).hidden=id!==t;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.t===t)&&a.setAttribute("aria-current","page"));try{tabTitles();edScan();edApply()}catch(e){}}
 /* ===== Onglet Prêt d'objets : réservations et emprunts =====
    Les lignes sont dans D.prets (base en ligne protégée), jamais dans le dépôt public. */
-const EM={p:"liste",k:"",s:"deb",d:-1};
+const EM={p:"cal",k:"",s:"deb",d:-1};
 const emIso=x=>{const m=String(x||"").match(/^(\d\d)-(\d\d)-(\d{4})$/);return m?`${m[3]}-${m[2]}-${m[1]}`:""};
 const emAuj=()=>new Date().toLocaleDateString("sv-SE");
 function emParse(txt){const t=String(txt||"").replace(/[\r\n]+/g," ").replace(/\u00a0/g," "),d="\\d\\d-\\d\\d-\\d{4}",out=[];
@@ -2619,13 +2627,27 @@ const emBad=s=>`<span class="em-b ${s[2]}">${esc(s[1])}</span>`,emDates=(a,b)=>a
 function emTable(cols,rows,cls){if(!cols.some(c=>c[0]===EM.s)){EM.s=cols[0][0];EM.d=1}const v=r=>r[EM.s];rows.sort((a,b)=>{const x=v(a),y=v(b);return(typeof x==="number"?x-y:String(x??"").localeCompare(String(y??""),"fr"))*EM.d||String(a.nom).localeCompare(String(b.nom),"fr")});
  return`<table class="adx-t adx-l ${cls||""}"><thead><tr>${cols.map(c=>`<th${c[3]?` data-s="${c[0]}" class="${EM.s===c[0]?"on":""}"`:""}>${c[1]}${EM.s===c[0]&&c[3]?(EM.d>0?" ▲":" ▼"):""}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td class="${c[4]||""}">${c[2](r)}</td>`).join("")}</tr>`).join("")}</tbody></table>`}
 function emAgg(L,key){const M=new Map();for(const x of L){const k=norm(key(x));if(!M.has(k))M.set(k,{nom:key(x),L:[]});M.get(k).L.push(x)}return[...M.values()].map(g=>({...g,n:emGroup(g.L).length,jours:g.L.reduce((t,x)=>t+emJ(x),0),der:g.L.map(x=>x.deb).sort().pop(),ret:g.L.filter(x=>x.k==="e"&&emStat(x)[0]==="retard").length}))}
-function emRender(){if(!$("#emKpi"))return;const A=D.prets||[],S=D.source||{};$("#emSrc").textContent=A.length?`${int(A.length)} lignes · mises à jour le ${fdate(S.pretsDate)||"?"}${S.pretsPar?" par "+nomDe(S.pretsPar):""}`:"Aucune donnée pour le moment : ouvre « Mettre à jour ».";
+/* planning du mois : une case par jour, un bandeau par prêt */
+let EMM=null;
+function emCal(L){const a=emAuj();if(!EMM)EMM=a.slice(0,7);const[y,mo]=EMM.split("-").map(Number),d1=new Date(y,mo-1,1),nd=new Date(y,mo,0).getDate(),dec=(d1.getDay()+6)%7,ds=n=>`${EMM}-${String(n).padStart(2,"0")}`,m0=ds(1),m1=ds(nd);
+ const fe=g=>g.x.k==="e"&&!g.x.fin&&emEnd(g.x)<a?a:emEnd(g.x),G=emGroup(L).filter(g=>g.deb<=m1&&fe(g)>=m0).sort((p,q)=>p.deb.localeCompare(q.deb)||p.nom.localeCompare(q.nom,"fr")),col=g=>g.x.k==="r"?"#3949ab":g.st[0]==="retard"?"#c5221f":"#00897b";
+ const lab=new Date(y,mo-1,15).toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
+ $("#emCnt").innerHTML=`<b>${int(G.length)}</b> prêt${G.length>1?"s":""} en ${esc(lab)}`;
+ let h=`<div class="emc-top"><button type="button" class="ghost" data-mo="-1" aria-label="Mois précédent">‹</button><b class="emc-m">${esc(lab)}</b><button type="button" class="ghost" data-mo="1" aria-label="Mois suivant">›</button><button type="button" class="ghost" data-mo="0">Aujourd'hui</button><span class="emc-lg"><i style="--c:#3949ab"></i>Réservation <i style="--c:#00897b"></i>Emprunt <i style="--c:#c5221f"></i>En retard · ▶ départ · ↩ retour prévu</span></div><div class="emc" role="grid" aria-label="Planning de ${esc(lab)}">`+["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"].map(j=>`<div class="emc-h" role="columnheader">${j}</div>`).join("");
+ for(let i=0;i<dec;i++)h+=`<div class="emc-d emc-x" aria-hidden="true"></div>`;
+ for(let n=1;n<=nd;n++){const d=ds(n),J=G.filter(g=>g.deb<=d&&fe(g)>=d),we=(dec+n-1)%7>4;
+  h+=`<div class="emc-d${d===a?" tdy":""}${we?" we":""}${J.length?"":" vide"}" role="gridcell" aria-label="${n} ${esc(lab)} : ${J.length} prêt${J.length>1?"s":""}"><span class="emc-n">${n}<small class="emc-w"> ${["lundi","mardi","mercredi","jeudi","vendredi","samedi","dimanche"][(dec+n-1)%7]}</small></span>${J.map(g=>{const st=g.deb===d,fi=emEnd(g.x)===d,lt=d>emEnd(g.x);return`<div class="emc-e${st?" st":""}${fi?" fi":""}" style="--c:${col(g)}" title="${esc(g.nom+" · "+g.o.map(emLab).join(", ")+" · "+emDates(g.deb,emEnd(g.x)).replace(/<[^>]+>/g,""))}"><b>${st?"▶ ":fi?"↩ ":lt?"⏰ ":""}${esc(g.o.map(emLab).join(", "))}</b><span>${esc(g.nom)}</span></div>`}).join("")}</div>`}
+ const fin=(dec+nd)%7;if(fin)for(let i=fin;i<7;i++)h+=`<div class="emc-d emc-x" aria-hidden="true"></div>`;
+ $("#emOut").innerHTML=h+`</div>`}
+$("#emOut").addEventListener("click",e=>{const b=e.target.closest("button[data-mo]");if(!b)return;const v=+b.dataset.mo;if(!v)EMM=emAuj().slice(0,7);else{const[y,m]=EMM.split("-").map(Number),d=new Date(y,m-1+v,1);EMM=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`}emRender()});
+function emRender(){if(!$("#emKpi"))return;const A=D.prets||[],S=D.source||{};$("#emSrc").innerHTML=A.length?`<span class="em-imp">🔴 Importation faite${S.pretsPar?" par "+esc(nomDe(S.pretsPar)):""} le ${S.pretsQuand?new Date(S.pretsQuand).toLocaleString("fr-FR",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}).replace(":","h"):esc(fdateL?fdateL(S.pretsDate):fdate(S.pretsDate))||"?"}</span> · ${int(A.length)} lignes`:"Aucune donnée pour le moment : ouvre « Mettre à jour ».";
  opts($("#emCat"),uniq(A.map(x=>x.cat)),"Toutes");opts($("#emAn"),uniq(A.map(x=>x.deb.slice(0,4))).reverse(),"Toutes");
  document.querySelectorAll("#emKind button").forEach(b=>{b.classList.toggle("on",b.dataset.v===EM.k);b.setAttribute("aria-pressed",b.dataset.v===EM.k)});document.querySelectorAll("#emTabs button").forEach(b=>{b.classList.toggle("on",b.dataset.p===EM.p);b.setAttribute("aria-selected",b.dataset.p===EM.p)});
  const R=A.filter(x=>x.k==="r"),E=A.filter(x=>x.k==="e"),gr=emGroup(R),ge=emGroup(E),nb=(G,s)=>G.filter(g=>g.st[0]===s).length;
  $("#emKpi").innerHTML=[["#3949ab","📅","Réservations",gr.length,R.length+" objets réservés"],["#00897b","🤝","Emprunts",ge.length,E.length+" objets empruntés"],["#188038","▶️","En cours",nb([...gr,...ge],"cours"),"aujourd'hui"],["#1a73e8","⏭️","À venir",nb(gr,"avenir"),"réservations"],["#b06000","⏰","Retards",nb(ge,"retard"),"emprunts rendus ou à rendre"]].map(([c,i,l,v,s])=>`<div class="adx-k" style="--c:${c}"><span class="i" aria-hidden="true">${i}</span><div><span class="l">${l}</span><b>${int(v)}</b><small>${esc(s)}</small></div></div>`).join("");
  $("#emMaj").hidden=EM.p!=="maj";$("#emVue").hidden=EM.p==="maj";if(EM.p==="maj")return;
  const L=emRows();if(!L.length){$("#emCnt").textContent="";$("#emOut").innerHTML=`<div class="gd-empty">${A.length?"Rien ne correspond à ces filtres.":"Aucune réservation ni emprunt enregistré."}</div>`;return}
+ if(EM.p==="cal")return emCal(L);
  if(EM.p==="liste"){const G=emGroup(L);$("#emCnt").innerHTML=`<b>${int(G.length)}</b> prêt${G.length>1?"s":""} · ${int(L.length)} objet${L.length>1?"s":""}`;
   $("#emOut").innerHTML=emTable([["nom","Qui",g=>`<b>${esc(g.nom)}</b>`,1],["o","Quoi",g=>g.o.map(x=>`<span class="em-o">${esc(emLab(x))}</span>`).join("")],["deb","Quand",g=>emDates(g.deb,emEnd(g.x)),1,"nw"],["jours","Durée",g=>`<b>${emJt(g.jours)}</b>`,1,"nw"],["k","Type",g=>g.x.k==="r"?"Réservation":"Emprunt",0,"nw"],["st","Situation",g=>emBad(g.st)]],G,"em-l")}
  else{const ob=EM.p==="objet",G=emAgg(L,ob?emLab:x=>x.nom),nx=g=>{const a=emAuj(),y=g.L.filter(x=>x.k==="e"?!x.fin:emEnd(x)>=a).sort((p,q)=>p.deb.localeCompare(q.deb))[0];return y?`${ob?esc(y.nom):esc(emLab(y))} <span class="nb">${emDates(y.deb,emEnd(y))}</span>`:"—"};
@@ -2645,7 +2667,7 @@ $("#emGo").addEventListener("click",async()=>{const L=emLire().L,z=$("#emRepl").
  try{/* on repart de la version en ligne pour ne pas écraser l'import d'un collègue */
   const r=await rpc("amicale_lire",{p_token:TOKEN});if(!r||r.erreur||!r.contenu||!r.contenu.general)throw new Error(r?.erreur||"données en ligne illisibles");
   D=r.contenu;D.reponses=D.reponses||[];D.fiches=D.fiches||{};D.participant=D.participant||[];
-  const m=emMerge(z?[]:D.prets||[],L);D.prets=m.L;D.source={...D.source,pretsDate:emAuj(),pretsPar:LOGIN};store.set("am.data",D);refresh();
+  const m=emMerge(z?[]:D.prets||[],L);D.prets=m.L;D.source={...D.source,pretsDate:emAuj(),pretsQuand:new Date().toISOString(),pretsPar:LOGIN};store.set("am.data",D);refresh();
   await pushData("Prêt d'objets",`${m.add} ajoutée(s), ${m.maj} mise(s) à jour`);$("#emTxt").value="";$("#emRepl").checked=false;emLire();$("#emLu").textContent=`✅ ${m.add} ligne(s) ajoutée(s), ${m.maj} mise(s) à jour. Total : ${m.L.length}.`}catch(e){$("#emGo").disabled=false;toast("⚠️ Rien n'a été modifié : "+(e.message||e))}});
 /* ===== Onglet Habillement Caserne : atelier de création à deux =====
    Modèles dans la table « habillement » (fonction amicale_habits). Repère de dessin : 600 x 700 par face. */
@@ -3632,7 +3654,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-28.18";
+const VERSION="2026-12-29.1";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
