@@ -3198,7 +3198,7 @@ function statsCompute(){const ev=(ST?.ev||[]).map(([l,q,a,d])=>({l,t:Date.parse(
   if(e.a==="Consultation"&&e.d)s.tabs[e.d]=(s.tabs[e.d]||0)+1;else if(!PASS.has(e.a))s.act[e.a]=(s.act[e.a]||0)+1}
  for(const[l,s]of Object.entries(S))if(s.cur){s.ses.push({a:s.cur.a,b:Math.max(s.cur.last,open[l]||0),live:!!open[l]});s.cur=null}return S}
 function statsRender(){const box=$("#stBox");if(!box||!ST)return;const per=+$("#stPer").value||0,from=per?Date.now()-per*864e5:0,S=statsCompute(),cols=["#1a73e8","#d81b60","#34A853","#F9AB00","#9334e6"];
- const logins=uniq([...(ST.comptes||[]).map(c=>c.login),...Object.keys(S)]).filter(l=>S[l]);
+ const KC=new Set([...(ST.comptes||[]).map(c=>c.login),...(PROFILS||[]).map(p=>p.login)]),logins=uniq([...(ST.comptes||[]).map(c=>c.login),...Object.keys(S)]).filter(l=>S[l]&&(KC.size?KC.has(l):S[l].ev.some(e=>e.a!=="Connexion refusée")));
  box.innerHTML=logins.length?logins.map((l,i)=>{const s=S[l],ses=s.ses.filter(x=>x.a>=from),tot=ses.reduce((t,x)=>t+(x.b-x.a),0),evs=s.ev.filter(e=>e.t>=from);
   const act={},tabs={};for(const e of evs){if(e.a==="Consultation"&&e.d)tabs[e.d]=(tabs[e.d]||0)+1;else if(!["Connexion","Première connexion","Déconnexion","Déconnexion automatique","Consultation","Ouverture prestation","Ouverture agent","Connexion refusée"].includes(e.a))act[e.a]=(act[e.a]||0)+1}
   const nAct=Object.values(act).reduce((a,b)=>a+b,0),A=Object.entries(act).sort((a,b)=>b[1]-a[1]),Tb=Object.entries(tabs).sort((a,b)=>b[1]-a[1]).slice(0,5),mA=Math.max(1,...A.map(x=>x[1])),mT=Math.max(1,...Tb.map(x=>x[1]));
@@ -3601,7 +3601,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-28.10";
+const VERSION="2026-12-28.11";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
