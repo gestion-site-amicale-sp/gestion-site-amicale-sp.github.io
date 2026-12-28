@@ -576,6 +576,12 @@ html[data-vue=mobile] #v-prets .em-l thead{display:none}html[data-vue=mobile] #v
 .hb-z{padding:10px 0;border-bottom:1px solid var(--line)}.hb-z:last-child{border-bottom:0}.hb-z>b{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;margin-bottom:6px}.hb-z>b small{font-weight:600;color:var(--mute)}
 .hb-sw{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.hb-sw button{width:30px;height:30px;min-height:0;padding:0;border-radius:50%;border:1px solid rgba(0,0,0,.3);background:var(--k)}.hb-sw button.on{outline:3px solid var(--tl);outline-offset:2px}.hb-sw input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 .hb-sw .hb-no{background:#fff linear-gradient(135deg,transparent 45%,#d93025 45%,#d93025 55%,transparent 55%)!important;border:1px dashed #80868b}
+.hb-cd{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-height:0}.hb-cd:empty{display:none}.hb-cd .hb-dd{width:18px;height:18px}.hb-cd small{font-size:11.5px;color:#5f6368;font-weight:700;margin-left:2px}
+.hb-cw{position:relative;display:grid}.hb-cw .hb-c{height:100%}.hb-xpb{position:absolute;top:8px;right:8px;z-index:2;border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:800;background:#b3261e;color:#fff;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);min-height:32px}.hb-xpb:hover{filter:brightness(1.1)}
+.hb-xp{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:12px}.hb-xp[hidden]{display:none}.hb-xpd{background:var(--bg,#fff);color:var(--ink);border-radius:18px;padding:16px 18px;width:min(640px,100%);max-height:88vh;overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.hb-xh{display:flex;align-items:center;justify-content:space-between;gap:8px}.hb-xh h3{margin:0;font-size:17px}.hb-xh span{display:flex;gap:6px}.hb-xh .ghost{min-height:32px;padding:4px 10px;font-size:12.5px}
+.hb-xm{border:1px solid var(--line,#dadce0);border-radius:12px;padding:10px 12px;margin:10px 0}.hb-xc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.hb-xc label.chk{display:inline-flex;align-items:center;gap:6px;border:1px solid #dadce0;border-radius:99px;padding:4px 10px 4px 6px;font-size:12.5px;font-weight:700;cursor:pointer}.hb-xc label.chk.on{border-color:#b3261e;background:#fce8e6}
+.hb-xf{position:sticky;bottom:-16px;background:var(--bg,#fff);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 2px;flex-wrap:wrap}#hbXpGo{background:#b3261e;color:#fff;border:0;border-radius:99px;padding:10px 18px;font-weight:800}#hbXpGo:disabled{opacity:.5}
 .hb-decl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.hb-decl>b{font-size:13px;margin-right:4px}.hb-decl button{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:5px 11px 5px 6px;font-size:12.5px;font-weight:700;min-height:34px;background:var(--bg,#fff);border:1px solid #dadce0;color:inherit}.hb-decl button.on{border-color:#b3261e;box-shadow:0 0 0 2px #b3261e33;background:#fce8e6}.hb-decl small{flex-basis:100%;color:#5f6368;font-size:12px}
 .hb-dd{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--a) 55%,var(--b) 55%);border:1px solid #0003;flex:none}
 .hb-v{display:inline-block!important;width:auto!important;font-size:11px;font-weight:700;color:#5f6368;background:#f1f3f4;border-radius:99px;padding:1px 7px;margin-left:4px;font-variant-numeric:tabular-nums;transition:background .15s,color .15s}.hb-v.on{background:#b3261e;color:#fff}
@@ -777,7 +783,7 @@ html[data-vue=mobile] #v-prets .em-l thead{display:none}html[data-vue=mobile] #v
    <p class="lede">Crée les vêtements de l'Amicale à deux : choisis les couleurs, place les logos et les textes, puis validez ensemble avant d'envoyer la fiche à l'imprimeur.</p>
    <h3>➕ Nouveau modèle</h3>
    <div class="hb-new" id="hbNew"></div>
-   <div class="hb-lh"><h3>Nos modèles</h3><button type="button" class="ghost" id="hbPdfAll">📄 Exporter tous les modèles (PDF)</button></div>
+   <div class="hb-lh"><h3>Nos modèles</h3><button type="button" class="ghost" id="hbPdfAll">📄 Exporter des modèles (PDF)</button></div>
    <p class="nb" id="hbSync"></p>
    <div class="hb-list" id="hbList"></div>
   </div>
@@ -788,6 +794,7 @@ html[data-vue=mobile] #v-prets .em-l thead{display:none}html[data-vue=mobile] #v
    <div class="adx-card hb-pan"><div class="adx-tabs" id="hbTabs" role="tablist"><button type="button" role="tab" data-p="col">Vêtement</button><button type="button" role="tab" data-p="el">Logos et textes</button><button type="button" role="tab" data-p="duo">À deux</button><button type="button" role="tab" data-p="prod">Production</button></div><div id="hbPan"></div></div></div>
   </div>
   <input type="file" id="hbFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+  <div class="hb-xp" id="hbXp" hidden><div class="hb-xpd" role="dialog" aria-modal="true" aria-labelledby="hbXpT"><div class="hb-xh"><h3 id="hbXpT">📄 Exporter en PDF</h3><button type="button" class="ghost" id="hbXpX" aria-label="Fermer">✕</button></div><p class="nb">Coche les couleurs à mettre dans le PDF : une page par couleur, plus une planche avec toutes les couleurs choisies.</p><div id="hbXpL"></div><div class="hb-xf"><span class="nb" id="hbXpN"></span><button type="button" id="hbXpGo">📄 Créer le PDF</button></div></div></div>
 </section>
 
 <section id="v-distributeur" hidden>
@@ -1872,6 +1879,7 @@ function ntPopHtml(due,nw){const t=ntToday();let h="";if(due.length)h+=`<div cla
  if(nw.length)h+=`<div class="pop-notes" style="background:#e8f0fe;border-color:#aecbfa"><b>✍️ ${nw.length} nouvelle${nw.length>1?"s":""} note${nw.length>1?"s":""} de ${esc([...new Set(nw.map(x=>nomDe(x.par)))].join(", "))}</b><ul>${nw.slice(0,8).map(x=>`<li>${ntTy(x)[0]} <b>${esc(x.titre)}</b>${x.date?" · "+fdate(x.date):""}</li>`).join("")}</ul></div>`;return h}
 /* ===== Journal des modifications du site ===== */
 const MAJ_SEED=[
+["2026-12-28","Habillement","Bouton 📄 PDF sur chaque modèle, avec choix des couleurs à exporter, et pastilles de toutes les couleurs sur chaque modèle"],
 ["2026-12-28","Habillement","Déclinaisons de couleurs dans un même modèle (CIS CADI 32 · Noir & Rouge en 9 couleurs), aussi dans l'export PDF"],
 ["2026-12-28","Habillement","Option « Sans couleur » pour le corps, les manches, le col et les bords ; crans sur les curseurs des logos et textes"],
 ["2026-12-27","Tableau de bord","Carré « Cette semaine » : prestations, prêts d'objets et évènements des 7 prochains jours"],
@@ -2757,35 +2765,57 @@ async function hbList(){if(!TOKEN)return;try{const r=await rpc("amicale_habits",
 const hbOk=a=>Object.keys(a||{}).length;
 
 /* ===== Export PDF de tous les modèles, un par page ===== */
-async function hbPdfAll(btn){if(!HB.L.length)return toast("Aucun modèle à exporter");const old=btn.textContent;btn.disabled=true;btn.textContent="⏳ Préparation…";const keep=HB.img;
- try{const J=await libPdf(),T=pdfTxt,doc=new J({orientation:"landscape",unit:"mm",format:"a4"});hbFonts();await new Promise(r=>setTimeout(r,1500));await document.fonts.ready;
-  const M=[];for(const[k,m]of HB.L.entries()){btn.textContent=`⏳ Modèle ${k+1} / ${HB.L.length}…`;const r=await rpc("amicale_habits",{p_token:TOKEN,p_action:"lire",p_id:m.id});if(!r||r.erreur||!r.data?.dessin)continue;
+/* ===== Export PDF : un modèle (bouton 📄 de chaque case) ou tous, avec choix des couleurs ===== */
+const HB_XP={L:[]};
+async function hbXpOpen(ids){const dlg=$("#hbXp");dlg.hidden=false;$("#hbXpL").innerHTML='<div class="gd-empty">⏳ Chargement des modèles…</div>';$("#hbXpGo").disabled=true;HB_XP.L=[];
+ for(const id of ids){const m=HB.L.find(x=>x.id===id);try{const r=await rpc("amicale_habits",{p_token:TOKEN,p_action:"lire",p_id:id});if(r&&!r.erreur&&r.data?.dessin)HB_XP.L.push({m:{...m,id},r,on:[null,...(r.data.dessin.decl||[]).map((v,i)=>i)]})}catch(e){}if(dlg.hidden)return}
+ $("#hbXpT").textContent=HB_XP.L.length===1?"📄 Exporter « "+(HB_XP.L[0].r.data.nom||HB_XP.L[0].m.nom)+" »":"📄 Exporter "+HB_XP.L.length+" modèles";hbXpUI();$("#hbXpGo").disabled=!HB_XP.L.length}
+function hbXpUI(){$("#hbXpL").innerHTML=HB_XP.L.map((x,k)=>{const D=x.r.data.dessin,g0=D.g[D.pcs[0]],C=[[null,(D.decl||[]).length?"Modèle de base":"Couleur du modèle",g0.c.corps,D.declAcc||g0.c.bords],...(D.decl||[]).map((v,i)=>[i,v.nom,v.corps,v.acc])];
+  return`<div class="hb-xm"><div class="hb-xh"><b>${esc(x.r.data.nom||x.m.nom)}</b>${C.length>1?`<span><button type="button" class="ghost" data-xk="${k}" data-xa="tout">Tout</button><button type="button" class="ghost" data-xk="${k}" data-xa="rien">Aucune</button></span>`:""}</div><div class="hb-xc">${C.map(([i,n,a,b])=>`<label class="chk${x.on.includes(i)?" on":""}"><input type="checkbox" data-xk="${k}" data-xi="${i??""}" ${x.on.includes(i)?"checked":""}>${hbDot(a,b)}${esc(n)}</label>`).join("")}</div></div>`}).join("")||'<div class="gd-empty">Aucun modèle lisible.</div>';
+ const n=HB_XP.L.reduce((t,x)=>t+x.on.length,0);$("#hbXpN").textContent=n?`${n} couleur${n>1?"s":""} choisie${n>1?"s":""}, une page par couleur`:"Choisis au moins une couleur";$("#hbXpGo").disabled=!n}
+$("#hbXpL").addEventListener("change",e=>{const t=e.target;if(t.dataset.xk==null)return;const x=HB_XP.L[+t.dataset.xk],i=t.dataset.xi===""?null:+t.dataset.xi;x.on=x.on.filter(v=>v!==i);if(t.checked)x.on.push(i);x.on.sort((a,b)=>(a??-1)-(b??-1));hbXpUI()});
+$("#hbXpL").addEventListener("click",e=>{const b=e.target.closest("button[data-xa]");if(!b)return;const x=HB_XP.L[+b.dataset.xk];x.on=b.dataset.xa==="tout"?[null,...(x.r.data.dessin.decl||[]).map((v,i)=>i)]:[];hbXpUI()});
+$("#hbXpX").addEventListener("click",()=>{$("#hbXp").hidden=true});$("#hbXp").addEventListener("click",e=>{if(e.target.id==="hbXp")$("#hbXp").hidden=true});
+$("#hbXpGo").addEventListener("click",e=>hbPdfGo(e.currentTarget));
+$("#hbPdfAll").addEventListener("click",()=>{if(!HB.L.length)return toast("Aucun modèle à exporter");hbXpOpen(HB.L.map(m=>m.id))});
+$("#hbList").addEventListener("click",e=>{const b=e.target.closest("button[data-xp]");if(!b)return;e.stopPropagation();hbXpOpen([b.dataset.xp])},true);
+async function hbPdfGo(btn){const P=HB_XP.L.filter(x=>x.on.length);if(!P.length)return;const old=btn.textContent;btn.disabled=true;btn.textContent="⏳ Préparation…";const keep=HB.img;
+ try{const J=await libPdf(),T=pdfTxt,doc=new J({orientation:"landscape",unit:"mm",format:"a4"});hbFonts();await new Promise(r=>setTimeout(r,1200));await document.fonts.ready;
+  const M=[];for(const[k,x]of P.entries()){btn.textContent=`⏳ Modèle ${k+1} / ${P.length}…`;const r=x.r,DD=r.data.dessin;
    HB.img={};for(const[k2,u]of Object.entries(r.data.images||{}))if(/^(data:image\/|assets\/)/.test(u))try{HB.img[k2]=await hbImg(u)}catch(e){}
-   const cv=hbTenue(r.data.dessin,1,"#ffffff"),DD=r.data.dessin,V=(DD.decl||[]).length?[[null,"Modèle de base"],...DD.decl.map((v,i)=>[i,v.nom])].map(([i,n])=>{const c=hbTenue(hbVD(DD,i),.4,"#ffffff");return{nom:n,jpg:c.toDataURL("image/jpeg",.85),W:c.width,H:c.height}}):[];M.push({...m,data:r.data,avis:r.avis||{},jpg:cv.toDataURL("image/jpeg",.9),W:cv.width,H:cv.height,V})}
-  HB.img=keep;if(!M.length)throw new Error("modèles illisibles");
+   const V=x.on.map(i=>{const D=hbVD(DD,i),c=hbTenue(D,1,"#ffffff"),t=x.on.length>1?hbTenue(D,.4,"#ffffff"):null;return{i,D,nom:i==null?(DD.decl?.length?"Modèle de base":""):DD.decl[i].nom,jpg:c.toDataURL("image/jpeg",.9),W:c.width,H:c.height,pt:t&&{jpg:t.toDataURL("image/jpeg",.85),W:t.width,H:t.height}}});
+   M.push({...x.m,data:r.data,avis:r.avis||{},V})}
+  HB.img=keep;
   const tete=(t,d)=>{doc.setFillColor(179,38,30);doc.rect(0,0,297,16,"F");doc.setTextColor(255);doc.setFont("helvetica","bold");doc.setFontSize(15);doc.text(T(t).slice(0,62),10,10.5);doc.setFontSize(10);doc.text(T(d),287,10.5,{align:"right"});doc.setTextColor(32,33,36)},
    pied=n=>{doc.setFontSize(8);doc.setFont("helvetica","normal");doc.setTextColor(120);doc.text(T("Amicale des Sapeurs-Pompiers de Cadillac-Béguey · Habillement Caserne"),10,203);doc.text(T(`Page ${n}`),287,203,{align:"right"});doc.setTextColor(32,33,36)},
    fit=(m,x,y,w,h)=>{const r=Math.min(w/m.W,h/m.H),a=m.W*r,b=m.H*r;doc.addImage(m.jpg,"JPEG",x+(w-a)/2,y+(h-b)/2,a,b,undefined,"FAST")};
-  // couverture et sommaire (8 vignettes par page)
-  const per=8;let pg=1;for(let s0=0;s0<M.length;s0+=per){if(s0){doc.addPage();pg++}tete(s0?"Nos modèles (suite)":"Habillement Caserne : nos modèles",new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}));
-   if(!s0){doc.setFont("helvetica","bold");doc.setFontSize(22);doc.text(T(`${M.length} modèle${M.length>1?"s":""}`),10,30);doc.setFont("helvetica","normal");doc.setFontSize(11);doc.text(T("Un modèle par page, devant et dos de chaque vêtement."),10,37)}
-   M.slice(s0,s0+per).forEach((m,k)=>{const x=10+(k%4)*70,y=44+Math.floor(k/4)*76;doc.setDrawColor(220);doc.roundedRect(x,y,67,70,2,2,"S");fit(m,x+2,y+2,63,52);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text(T(m.data.nom||m.nom).slice(0,40),x+3,y+60);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.text(T(`${m.data.dessin.genre||""} · ${m.data.statut||"En création"}`).slice(0,48),x+3,y+65)});pied(pg)}
-  // une page par modèle
-  M.forEach(m=>{doc.addPage();pg++;const D=m.data.dessin,ok=hbOk(m.avis)>1;tete(m.data.nom||m.nom,ok?"VALIDÉ À DEUX":(m.data.statut||"En création").toUpperCase());const r=Math.min(277/m.W,150/m.H);fit(m,10,20,277,150);
-   const nf=n=>`${hbNc(n)} (${String(n).toUpperCase()})`,G=D.g[D.pcs[0]],av=Object.keys(m.avis||{}).map(l=>`${nomDe(l)} le ${new Date(m.avis[l]).toLocaleDateString("fr-FR")}`).join(" ; ");
-   doc.autoTable({startY:20+Math.min(150,m.H*r)+4,margin:{left:10,right:10},theme:"grid",styles:{fontSize:9,cellPadding:1.6},columnStyles:{0:{fontStyle:"bold",cellWidth:38},2:{fontStyle:"bold",cellWidth:38}},body:[["Vêtements",D.pcs.map(p=>HB_P[p].l).join(", "),"Couleur principale",nf(G.c.corps)],["Marquages",`${D.el.length} (textes et logos)`,"Couleur des détails",nf(G.c.bords)],["Consignes",m.data.boutique?.note||m.data.boutique?.notes||"-","Validation",av||"En attente"]].map(r=>r.map(T))});pied(pg);
-   if(m.V.length){doc.addPage();pg++;tete((m.data.nom||m.nom)+" : déclinaisons",`${m.V.length} COULEURS`);m.V.forEach((v,k)=>{const x=10+(k%3)*93,y=20+Math.floor(k/3)*61;doc.setDrawColor(220);doc.roundedRect(x,y,90,58,2,2,"S");fit(v,x+2,y+2,86,47);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text(T(v.nom),x+45,y+54.5,{align:"center"})});pied(pg)}});
-  doc.save("habillement-tous-les-modeles.pdf");toast(`📄 PDF prêt : ${M.length} modèle${M.length>1?"s":""}`);logA("Habillement",`Export PDF de ${M.length} modèle(s)`)}
+  let pg=0;const page=()=>{if(pg)doc.addPage();pg++};
+  // sommaire si plusieurs modèles
+  if(M.length>1){const per=8;for(let s0=0;s0<M.length;s0+=per){page();tete(s0?"Nos modèles (suite)":"Habillement Caserne : nos modèles",new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}));
+   if(!s0){doc.setFont("helvetica","bold");doc.setFontSize(22);doc.text(T(`${M.length} modèles`),10,30);doc.setFont("helvetica","normal");doc.setFontSize(11);doc.text(T("Une page par modèle et par couleur choisie, devant et dos de chaque vêtement."),10,37)}
+   M.slice(s0,s0+per).forEach((m,k)=>{const x=10+(k%4)*70,y=44+Math.floor(k/4)*76,n=m.V.length;doc.setDrawColor(220);doc.roundedRect(x,y,67,70,2,2,"S");fit(m.V[0],x+2,y+2,63,52);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text(T(m.data.nom||m.nom).slice(0,40),x+3,y+60);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.text(T(`${m.data.dessin.genre||""} · ${n} couleur${n>1?"s":""}`).slice(0,48),x+3,y+65)});pied(pg)}}
+  // une page par modèle et par couleur, puis la planche des couleurs
+  M.forEach(m=>{const ok=hbOk(m.avis)>1,av=Object.keys(m.avis||{}).map(l=>`${nomDe(l)} le ${new Date(m.avis[l]).toLocaleDateString("fr-FR")}`).join(" ; "),nm=m.data.nom||m.nom,nf=n=>`${hbNc(n)} (${String(n).toUpperCase()})`;
+   for(const v of m.V){page();const D=v.D,G=D.g[D.pcs[0]];tete(nm+(v.nom?" · "+v.nom:""),ok?"VALIDÉ À DEUX":(m.data.statut||"En création").toUpperCase());const r=Math.min(277/v.W,132/v.H);fit(v,10,20,277,132);
+    const acc=v.i==null?(D.declAcc||G.c.bords):m.data.dessin.decl[v.i].acc;
+    doc.autoTable({startY:20+Math.min(132,v.H*r)+4,pageBreak:"avoid",rowPageBreak:"avoid",margin:{left:10,right:10},theme:"grid",styles:{fontSize:9,cellPadding:1.6},columnStyles:{0:{fontStyle:"bold",cellWidth:38},2:{fontStyle:"bold",cellWidth:38}},body:[["Vêtements",D.pcs.map(p=>HB_P[p].l).join(", "),"Couleur du tissu",nf(G.c.corps)],["Marquages",`${D.el.length} (textes et logos)`,"Couleur des marquages",nf(acc)],["Consignes",String(m.data.boutique?.note||m.data.boutique?.notes||"-").slice(0,260),"Validation",av||"En attente"]].map(r=>r.map(T))});pied(pg)}
+   const W=m.V.filter(v=>v.pt);for(let s0=0;s0<W.length;s0+=9){page();tete(nm+" : couleurs"+(s0?" (suite)":""),`${W.length} COULEURS`);W.slice(s0,s0+9).forEach((v,k)=>{const x=10+(k%3)*93,y=20+Math.floor(k/3)*61;doc.setDrawColor(220);doc.roundedRect(x,y,90,58,2,2,"S");fit(v.pt,x+2,y+2,86,47);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text(T(v.nom||"Modèle"),x+45,y+54.5,{align:"center"})});pied(pg)}});
+  const fn=M.length===1?"habillement-"+norm(M[0].data.nom||M[0].nom).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".pdf":"habillement-modeles.pdf",nc=M.reduce((t,m)=>t+m.V.length,0);
+  doc.save(fn);$("#hbXp").hidden=true;toast(`📄 PDF prêt : ${M.length} modèle${M.length>1?"s":""}, ${nc} couleur${nc>1?"s":""}`);logA("Habillement",`Export PDF : ${M.map(m=>(m.data.nom||m.nom)+" ("+m.V.length+" couleur"+(m.V.length>1?"s":"")+")").join(", ")}`)}
  catch(e){toast("⚠️ Export impossible : "+(e.message||e))}finally{HB.img=keep;btn.disabled=false;btn.textContent=old}}
-$("#hbPdfAll").addEventListener("click",e=>hbPdfAll(e.currentTarget));
 /* miniatures manquantes (modèles créés hors de l'éditeur) */
 let HB_TH=false;async function hbThumbs(){if(HB_TH||!TOKEN)return;const L=HB.L.filter(m=>!/^data:image\//.test(m.apercu||""));if(!L.length)return;HB_TH=true;try{hbFonts();await new Promise(r=>setTimeout(r,1800));await document.fonts.ready;
  for(const m of L){const r=await rpc("amicale_habits",{p_token:TOKEN,p_action:"lire",p_id:m.id});if(!r||r.erreur||!r.data?.dessin||HB.m)continue;const keep=HB.img;HB.img={};for(const[k,u]of Object.entries(r.data.images||{}))if(/^(data:image\/|assets\/)/.test(u))try{HB.img[k]=await hbImg(u)}catch(e){}
   const D=r.data.dessin,n=(D.pcs.some(p=>p==="tshirt"||p==="short")?1:0)+(D.pcs.some(p=>p==="sweat"||p==="pantalon")?1:0),ap=hbTenue(D,.3/n).toDataURL("image/webp",.8);HB.img=keep;
   const w=await rpc("amicale_habits",{p_token:TOKEN,p_action:"ecrire",p_id:m.id,p_data:{...r.data,apercu:ap},p_maj:r.maj});if(w&&!w.erreur&&!w.conflit){m.apercu=ap;m.maj=w.maj;m.par=w.par}}
  if(!HB.m)hbHome()}catch(e){}finally{HB_TH=false}}
-function hbHome(){setTimeout(hbThumbs,50);$("#hbNew").innerHTML=HB_G.map(([l],i)=>`<button type="button" data-i="${i}">${esc(l)}</button>`).join("");
- $("#hbList").innerHTML=HB.L.map(m=>`<button type="button" class="hb-c" data-id="${m.id}">${/^data:image\//.test(m.apercu||"")?`<img src="${esc(m.apercu)}" alt="">`:'<span class="hb-ph">👕</span>'}<b>${esc(m.nom)}</b><span><span class="hb-tag s-free">${esc(m.statut||"En création")}</span>${hbOk(m.avis)>1?'<span class="hb-tag s-ok">✓ Validé à deux</span>':hbOk(m.avis)?`<span class="hb-tag s-mid">Validé par ${esc(Object.keys(m.avis).map(nomDe).join(", "))}</span>`:""}</span><small>${esc(m.genre||"")}${m.ncoms?` · 💬 ${m.ncoms}`:""}<br>Modifié par ${esc(nomDe(m.par||""))} le ${new Date(m.maj).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})}</small></button>`).join("")||'<div class="gd-empty">Aucun modèle pour le moment. Choisis un vêtement ci-dessus pour commencer.</div>'}
+/* pastilles des couleurs de chaque modèle (toutes ses déclinaisons) dans la liste */
+const HB_DC={};let HB_DCQ=false;
+const hbCdHtml=c=>c?c.map(([n,a,b])=>`<span class="hb-dd" style="--a:${a};--b:${b}" title="${esc(n)}"></span>`).join("")+(c.length>1?`<small>${c.length} couleurs</small>`:""):"";
+async function hbDots(){if(HB_DCQ||!TOKEN)return;HB_DCQ=true;try{for(const m of HB.L){if(HB_DC[m.id]?.maj===m.maj)continue;try{const r=await rpc("amicale_habits",{p_token:TOKEN,p_action:"lire",p_id:m.id}),D=r?.data?.dessin;if(!D)continue;const g0=D.g[D.pcs[0]];
+ HB_DC[m.id]={maj:m.maj,c:[[(D.decl||[]).length?"Modèle de base":"Couleur du modèle",g0.c.corps==="none"?"#ffffff":g0.c.corps,D.declAcc||g0.c.bords],...(D.decl||[]).map(v=>[v.nom,v.corps,v.acc])]};const el=document.querySelector(`.hb-cd[data-cd="${m.id}"]`);if(el)el.innerHTML=hbCdHtml(HB_DC[m.id].c)}catch(e){}}}finally{HB_DCQ=false}}
+function hbHome(){setTimeout(hbThumbs,50);setTimeout(hbDots,400);$("#hbNew").innerHTML=HB_G.map(([l],i)=>`<button type="button" data-i="${i}">${esc(l)}</button>`).join("");
+ $("#hbList").innerHTML=HB.L.map(m=>`<div class="hb-cw"><button type="button" class="hb-xpb" data-xp="${m.id}" title="Exporter ce modèle en PDF" aria-label="Exporter ${esc(m.nom)} en PDF">📄 PDF</button><button type="button" class="hb-c" data-id="${m.id}">${/^data:image\//.test(m.apercu||"")?`<img src="${esc(m.apercu)}" alt="">`:'<span class="hb-ph">👕</span>'}<b>${esc(m.nom)}</b><span class="hb-cd" data-cd="${m.id}">${hbCdHtml(HB_DC[m.id]?.maj===m.maj?HB_DC[m.id].c:null)}</span><span><span class="hb-tag s-free">${esc(m.statut||"En création")}</span>${hbOk(m.avis)>1?'<span class="hb-tag s-ok">✓ Validé à deux</span>':hbOk(m.avis)?`<span class="hb-tag s-mid">Validé par ${esc(Object.keys(m.avis).map(nomDe).join(", "))}</span>`:""}</span><small>${esc(m.genre||"")}${m.ncoms?` · 💬 ${m.ncoms}`:""}<br>Modifié par ${esc(nomDe(m.par||""))} le ${new Date(m.maj).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})}</small></button></div>`).join("")||'<div class="gd-empty">Aucun modèle pour le moment. Choisis un vêtement ci-dessus pour commencer.</div>'}
 function hbFonts(){if(!$("#hbFt")){const l=document.createElement("link");l.id="hbFt";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?"+HB_FT.filter(f=>f[0]!=="Manrope").map(f=>"family="+f[0].replace(/ /g,"+")+(f[1]===700?":wght@700":"")).join("&")+"&display=swap";l.onload=()=>Promise.all(HB_FT.map(f=>document.fonts.load(hbFont(f[0]),"Aé1"))).then(()=>{hbPaint()}).catch(()=>{});document.head.appendChild(l)}}
 function hbShow(m,data,coms,avis){HB.m=m;HB.D=data.dessin;HB.B={tailles:{},...(data.boutique||{})};HB.IM={...(data.images||{})};HB.img={};HB.sent=Object.keys(HB.IM).sort().join();HB.coms=coms||[];HB.avis=avis||{};HB.sel=null;HB.vi=null;HB.conf=false;HB.dirty=false;HB.drag=null;HB.hist=[JSON.stringify(HB.D)];HB.hi=0;if(HB.pc!=="tout"&&!HB.D.pcs.includes(HB.pc)||HB.D.pcs.length<2)HB.pc=HB.D.pcs[0];$("#hbNom").value=data.nom||"";$("#hbCf").hidden=true;$("#hbHome").hidden=true;$("#hbEd").hidden=false;hbUndoUI();hbSv(m.id?`Modifié par ${nomDe(m.par||"")}`:"");hbFonts();hbUI();Object.entries(HB.IM).forEach(([k,u])=>/^(data:image\/|assets\/[\w.-]+\.(png|webp|jpe?g|svg)$)/.test(u)&&hbImg(u).then(i=>{HB.img[k]=i;hbPaint()}).catch(()=>{}))}
 async function hbOpen(id,q){try{const r=await rpc("amicale_habits",{p_token:TOKEN,p_action:"lire",p_id:id});if(r.erreur||!r.data){if(!q)toast("⚠️ "+(r.erreur||"Modèle illisible"));return false}hbShow({id:r.id,maj:r.maj,par:r.par},r.data,r.coms,r.avis);return true}catch(e){if(!q)toast("⚠️ Hors ligne");return false}}
@@ -3549,8 +3579,8 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-28.4";
-async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
+const VERSION="2026-12-28.6";
+async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="2026-12-28.6"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
 if(TOKEN)load();else{refresh();gate("login")}
