@@ -331,6 +331,8 @@ html[data-vue=mobile] nav#navMain.open a{animation:tlIn .35s cubic-bezier(.2,.9,
 @media (prefers-reduced-motion:reduce){.gd-play *,#v-tableau-de-bord .gd-dot,#v-tableau-de-bord .wk-d.tdy{animation:none!important}}
 .od-on{display:inline-flex!important;align-items:center;white-space:pre;--oh:1.22em}.od-c{display:inline-block;height:var(--oh);line-height:var(--oh);white-space:pre}.od{display:inline-block;height:var(--oh);overflow:hidden;line-height:var(--oh)}.od-r{display:flex;flex-direction:column;transform:translateY(0);will-change:transform}.od-r>span{display:block;height:var(--oh);line-height:var(--oh);text-align:center}
 .od-go .od-r{transform:translateY(calc(-1 * var(--oh) * var(--y)));transition:transform 1.5s cubic-bezier(.15,.85,.25,1.04) var(--dl,0ms)}
+.gd h2#finding::before{transform-origin:50% 50%}.gd h2#finding.gd-roue::before{animation:gdRoue 2.2s cubic-bezier(.2,.75,.25,1.08) both}
+@keyframes gdRoue{0%{transform:rotate(0) scale(1)}12%{transform:rotate(-25deg) scale(1.1)}85%{transform:rotate(1100deg) scale(1.18)}100%{transform:rotate(1080deg) scale(1)}}
 .mc-new{margin-left:8px;padding:1px 8px;border-radius:999px;background:#d93025;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.03em;vertical-align:2px;animation:mcNew 1.6s ease-in-out infinite}@keyframes mcNew{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}@media (prefers-reduced-motion:reduce){.mc-new{animation:none}}
 .mcal .mc-navs{display:flex;gap:6px;align-items:center}.mc-auj{font-size:12.5px!important;font-weight:700!important}
 .mc-two{display:grid;grid-template-columns:1fr 1fr;gap:28px}.mc-t{display:block;text-align:center;text-transform:capitalize;font-size:15px;margin:2px 0 4px}
@@ -1390,6 +1392,10 @@ function dNavRender(){const el=$("#dNav");if(!el)return;const T=[...document.que
   parametrage:()=>["⚙️","paramétrage","comptes & réglages"],historique:()=>["🕘","historique","qui a fait quoi"]};
  el.innerHTML=T.map(a=>{const k=a.dataset.t,c=a.style.getPropertyValue("--c")||"#5f6368",lab=(()=>{const c=a.cloneNode(true);c.querySelectorAll("span,i").forEach(x=>x.remove());return c.textContent.replace(/NOUVEAU/g,"").trim()})(),[v,u,sub]=q(info[k]||(()=>["→","",""]),["→","",""]);
   return`<a class="gd-tile" href="#${k}" style="--c:${c};--d:${(T.indexOf(a)*45)}ms"><span class="tl-l">${esc(lab)}</span><b class="tl-v">${v}</b><span class="tl-u">${esc(u)}</span><small class="tl-s">${esc(sub)}</small><i class="tl-go" aria-hidden="true">→</i></a>`}).join("")}
+/* la roue du titre « Tableau de bord · Amicale » tourne, une fois les fenêtres des mini-jeux fermées */
+const gdPopOuvert=()=>[...document.querySelectorAll(".jx-pop,#xmasIntro,.xm-intro,#nvPop,.nv-pop")].some(x=>!x.hidden&&getComputedStyle(x).display!=="none"&&getComputedStyle(x).visibility!=="hidden");
+function gdRoue(){const h=$("#finding"),sec=$("#v-tableau-de-bord");if(!h||!sec||sec.hidden||matchMedia("(prefers-reduced-motion:reduce)").matches)return;if(gdPopOuvert()){gdRoue.att=true;return}gdRoue.att=false;h.classList.remove("gd-roue");void h.offsetWidth;h.classList.add("gd-roue");clearTimeout(gdRoue.t);gdRoue.t=setTimeout(()=>h.classList.remove("gd-roue"),2600)}
+new MutationObserver(()=>{if(gdRoue.att&&!gdPopOuvert())setTimeout(gdRoue,250)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["hidden","class","style"]});
 /* chiffres qui défilent façon compteur (rouleaux de 0 à 9) */
 function odo(el,d0=0){if(!el||el.dataset.odo||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const t=el.dataset.fin||el.textContent;if(!/\d/.test(t)||t.length>22)return;el.dataset.odo=1;el.setAttribute("aria-label",t);
  const ch=[...t],nd=ch.filter(c=>/\d/.test(c)).length,h0=el.offsetHeight;let k=0;if(h0)el.style.minHeight=h0+"px";
@@ -1408,7 +1414,7 @@ function gdCount(el){if(el.dataset.cnt)return;const t=el.textContent,m=t.match(/
 function gdPlay(){GD_PLAY=false;const sec=$("#v-tableau-de-bord");if(!sec||sec.hidden||matchMedia("(prefers-reduced-motion:reduce)").matches)return;sec.classList.remove("gd-play");void sec.offsetWidth;sec.classList.add("gd-play");
  sec.querySelectorAll(".wk-h>b").forEach((b,i)=>odo(b,300+i*120));sec.querySelectorAll(".tl-v").forEach((b,i)=>odo(b,450+i*45));sec.querySelectorAll(".gd-k b").forEach((b,i)=>odo(b,600+i*120));
  sec.querySelectorAll(".gd-k .bar>i,.gd-k .bar>span").forEach(b=>{const w=b.style.width;if(!w)return;b.style.transition="none";b.style.width="0";void b.offsetWidth;b.style.transition="width 1.1s cubic-bezier(.2,.8,.2,1) .35s";b.style.width=w});
- clearTimeout(gdPlay.t);gdPlay.t=setTimeout(()=>sec.classList.remove("gd-play"),2600)}
+ clearTimeout(gdPlay.t);gdPlay.t=setTimeout(()=>sec.classList.remove("gd-play"),2600);setTimeout(gdRoue,1200)}
 function dash(){famRender();try{wkRender()}catch(e){console.error(e)}try{mcalRender()}catch(e){console.error(e)}try{dNavRender()}catch(e){console.error(e)}if(GD_PLAY)setTimeout(()=>{if(GD_PLAY&&location.hash.replace("#","")in{"":1,"tableau-de-bord":1})gdPlay()},60);
  const y=$("#dYear").value,m=$("#dModel").value;
  const G0=D.general.filter(d=>(!y||d.date?.startsWith(y))&&(!m||d.modele===m));
@@ -3819,7 +3825,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-29.14";
+const VERSION="2026-12-29.15";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
