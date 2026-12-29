@@ -271,6 +271,7 @@ table.dt tbody tr:hover td{background:color-mix(in srgb,#1f5fbf 6%,var(--bg))}
 .gd-chips{display:flex;gap:8px;flex-wrap:wrap;min-height:6px;margin-bottom:12px}
 .gd-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 8px 5px 12px;border-radius:999px;background:light-dark(#e8f0fe,#1e2a3f);color:light-dark(#1967d2,#8ab4f8);font-weight:700;font-size:13.5px;border:0;cursor:pointer;font-family:inherit}.gd-chip i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:light-dark(#d2e3fc,#2b3d5c)}.gd-chip:hover i{background:var(--gb);color:#fff}
 .gd-chip.clear{background:transparent;color:var(--gm);text-decoration:underline;padding:5px 6px}
+.mc-new{margin-left:8px;padding:1px 8px;border-radius:999px;background:#d93025;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.03em;vertical-align:2px;animation:mcNew 1.6s ease-in-out infinite}@keyframes mcNew{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}@media (prefers-reduced-motion:reduce){.mc-new{animation:none}}
 .mcal .mc-navs{display:flex;gap:6px;align-items:center}.mc-auj{font-size:12.5px!important;font-weight:700!important}
 .mc-two{display:grid;grid-template-columns:1fr 1fr;gap:28px}.mc-t{display:block;text-align:center;text-transform:capitalize;font-size:15px;margin:2px 0 4px}
 .mcal .mc-d{aspect-ratio:auto;height:44px;font-size:14.5px}
@@ -1288,7 +1289,7 @@ function mcalMonth(M,a,A){const[y,mo]=M.split("-").map(Number),nd=new Date(y,mo,
  return{h:h+`</div></div>`,occ}}
 function mcalRender(){const el=$("#dCal");if(!el)return;const A=D.prets||[];if(!A.length){el.hidden=true;return}el.hidden=false;const a=emAuj();if(!MCM)MCM=a.slice(0,7);
  const[y,mo]=MCM.split("-").map(Number),n2=new Date(y,mo,1),M2=`${n2.getFullYear()}-${String(n2.getMonth()+1).padStart(2,"0")}`,X=mcalMonth(MCM,a,A),Y=mcalMonth(M2,a,A);
- el.innerHTML=`<div class="gd-ct"><span class="gd-dot" style="--g:#3949ab"></span>🗓️ Locations<span class="gd-hint mc-navs"><button type="button" class="mc-nav" data-mc="-1" aria-label="Mois précédent">‹</button><button type="button" class="mc-nav mc-auj" data-mc="0">Ce mois-ci</button><button type="button" class="mc-nav" data-mc="1" aria-label="Mois suivant">›</button></span></div><div class="mc-two">${X.h}<div class="mc-2e">${Y.h}</div></div><div class="mc-lg"><span><i style="--c:#3949ab"></i>Réservation (clignote)</span><span><i style="--c:#00897b"></i>Emprunt</span><span><i style="--c:#c5221f"></i>En retard</span><span class="nb"><span class="mc-o1">${X.occ} jour${X.occ>1?"s":""} occupé${X.occ>1?"s":""}</span><span class="mc-o2"> · ${X.occ+Y.occ} sur les 2 mois</span></span></div>`}
+ el.innerHTML=`<div class="gd-ct"><span class="gd-dot" style="--g:#3949ab"></span>🗓️ Locations<span class="mc-new">NOUVEAU</span><span class="gd-hint mc-navs"><button type="button" class="mc-nav" data-mc="-1" aria-label="Mois précédent">‹</button><button type="button" class="mc-nav mc-auj" data-mc="0">Ce mois-ci</button><button type="button" class="mc-nav" data-mc="1" aria-label="Mois suivant">›</button></span></div><div class="mc-two">${X.h}<div class="mc-2e">${Y.h}</div></div><div class="mc-lg"><span><i style="--c:#3949ab"></i>Réservation (clignote)</span><span><i style="--c:#00897b"></i>Emprunt</span><span><i style="--c:#c5221f"></i>En retard</span><span class="nb"><span class="mc-o1">${X.occ} jour${X.occ>1?"s":""} occupé${X.occ>1?"s":""}</span><span class="mc-o2"> · ${X.occ+Y.occ} sur les 2 mois</span></span></div>`}
 
 $("#dCal").addEventListener("click",e=>{const b=e.target.closest("button[data-mc]");if(!b)return;e.preventDefault();if(b.dataset.mc==="0"){MCM=emAuj().slice(0,7);return mcalRender()}const[y,m]=MCM.split("-").map(Number),d=new Date(y,m-1+(+b.dataset.mc),1);MCM=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;mcalRender()});
 function dash(){famRender();try{wkRender()}catch(e){console.error(e)}try{mcalRender()}catch(e){console.error(e)}
@@ -3683,7 +3684,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-29.4";
+const VERSION="2026-12-29.5";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
