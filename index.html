@@ -334,6 +334,7 @@ html[data-vue=mobile] nav#navMain.open a{animation:tlIn .35s cubic-bezier(.2,.9,
 .gd h2#finding::before{transform-origin:50% 50%}.gd h2#finding.gd-roue::before{animation:gdRoue 2.2s cubic-bezier(.2,.75,.25,1.08) both}
 @keyframes gdRoue{0%{transform:rotate(0) scale(1)}12%{transform:rotate(-25deg) scale(1.1)}85%{transform:rotate(1100deg) scale(1.18)}100%{transform:rotate(1080deg) scale(1)}}
 .ro-emo{width:64px!important;text-align:center;font-size:20px!important;padding:4px!important}
+.jx-pop .jt-box button.jt-ok{background:#2e7d32!important;color:#fff!important;animation:none!important;opacity:.9}.jt-obl{margin:4px 0 0;font-weight:800;color:#ffd400;text-align:center}
 .mc-new{margin-left:8px;padding:1px 8px;border-radius:999px;background:#d93025;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.03em;vertical-align:2px;animation:mcNew 1.6s ease-in-out infinite}@keyframes mcNew{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}@media (prefers-reduced-motion:reduce){.mc-new{animation:none}}
 .mcal .mc-navs{display:flex;gap:6px;align-items:center}.mc-auj{font-size:12.5px!important;font-weight:700!important}
 .mc-two{display:grid;grid-template-columns:1fr 1fr;gap:28px}.mc-t{display:block;text-align:center;text-transform:capitalize;font-size:15px;margin:2px 0 4px}
@@ -2064,6 +2065,7 @@ function ntPopHtml(due,nw){const t=ntToday();let h="";if(due.length)h+=`<div cla
  if(nw.length)h+=`<div class="pop-notes" style="background:#e8f0fe;border-color:#aecbfa"><b>✍️ ${nw.length} nouvelle${nw.length>1?"s":""} note${nw.length>1?"s":""} de ${esc([...new Set(nw.map(x=>nomDe(x.par)))].join(", "))}</b><ul>${nw.slice(0,8).map(x=>`<li>${ntTy(x)[0]} <b>${esc(x.titre)}</b>${x.date?" · "+fdate(x.date):""}</li>`).join("")}</ul></div>`;return h}
 /* ===== Journal des modifications du site ===== */
 const MAJ_SEED=[
+["2026-12-29","Mini-jeux","Les 2 mini-jeux sont obligatoires à la connexion : le second s'ouvre tout seul après le premier"],
 ["2026-12-29","Mini-jeux","Roue : emoji personnalisable pour chaque case ; nouveau lot Bisous avec pluie de bisous"],
 ["2026-12-29","Tableau de bord","Tableau de bord animé : entrée en cascade, chiffres qui défilent, calendrier qui se dévoile"],
 ["2026-12-29","Tableau de bord","Nouvelle présentation : planning en premier, tuiles Accès rapide vers chaque onglet, analyse détaillée repliable"],
@@ -3322,8 +3324,11 @@ async function roSuivi(){const T=$("#roQui");if(!TOKEN||ACCES==="distrib")return
  T.innerHTML=`<thead><tr><th>Personne</th><th>Panneau vu</th><th>Roue de la fortune</th><th>Code à trouver</th></tr></thead><tbody>${logins.map(l=>{const f=k=>L.find(x=>x.l===l&&x.k===k),v=f("vu");return`<tr><td><b>${esc(nomDe(l))}</b></td><td>${v?"✅ "+d(v):"❌ Pas encore"}</td><td>${cel(f("roue"))}</td><td>${cel(f("code"))}</td></tr>`}).join("")}</tbody>`;
  $("#roPass").innerHTML=`<thead><tr><th>Date</th><th>Personne</th><th>Jeu</th><th>Résultat</th></tr></thead><tbody>${L.slice(0,200).map(x=>`<tr${x.g?' class="jx-g"':""}><td>${d(x)}</td><td>${esc(x.l?nomDe(x.l):x.n)}</td><td>${{vu:"👀 Panneau",roue:"🎡 Roue",code:"🔐 Code"}[x.k]}</td><td>${esc(x.t)}</td></tr>`).join("")||'<tr><td colspan="4" class="gd-empty">Personne n\'a encore joué.</td></tr>'}</tbody>`}
 /* Choix du jeu test après la connexion : code à trouver ou roue de la fortune */
-let JT_ON=false;
-function jtOpen(){JT_ON=false;$("#jtPop").hidden=false;$("#jtPop").focus()}
+let JT_ON=false,JT_CUR=null;const JT_FAIT={code:false,roue:false};
+/* les deux mini-jeux sont obligatoires : on en fait un, puis l'autre s'ouvre tout seul ; « Plus tard » n'apparaît qu'une fois les deux faits */
+function jtMaj(){const d=JT_FAIT;$("#jtCode").classList.toggle("jt-ok",d.code);$("#jtRoue").classList.toggle("jt-ok",d.roue);$("#jtCode").innerHTML=d.code?"✅ Le code à trouver · fait":"🔐 Le code à trouver";$("#jtRoue").innerHTML=d.roue?"✅ La roue de la fortune · faite":"🎡 La roue de la fortune";
+ const n=(d.code?1:0)+(d.roue?1:0);$("#jtNon").hidden=n<2;$("#jtNon").textContent=n<2?"Plus tard":"Fermer";let o=$("#jtOblig");if(!o){o=document.createElement("p");o.id="jtOblig";o.className="jt-obl";$("#jtNon").before(o)}o.textContent=n===0?"Les 2 jeux sont à faire : choisis par lequel commencer.":n===1?"Encore un jeu, et c'est fini !":"Bravo, les 2 jeux sont faits !"}
+function jtOpen(){JT_ON=false;jtMaj();$("#jtPop").hidden=false;$("#jtPop").focus()}
 /* Entrée après la connexion : l'écran se fissure, vole en éclats et le panneau surgit en fondu */
 function jtExplose(){jtOpen();if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  const P0=$("#jtPop"),c=document.createElement("canvas"),W=innerWidth,H=innerHeight,r=Math.min(devicePixelRatio||1,2),x=c.getContext("2d"),cx=W/2,cy=H/2,R=Math.hypot(W,H)*.56,NA=16,RG=[0,.13,.3,.55,1.05],F=[],T1=420,T2=1500;
@@ -3336,10 +3341,12 @@ function jtExplose(){jtOpen();if(matchMedia("(prefers-reduced-motion: reduce)").
   for(const f of F){const g=u*(1+f.z*.4);x.save();x.translate(f.mx+f.vx*g,f.my+f.vy*g+.0009*u*u);x.rotate(f.w*u);const e=1+u*.0004*(f.z+.2);x.scale(e,e);x.beginPath();x.moveTo(...f.p[0]);x.lineTo(...f.p[1]);x.lineTo(...f.p[2]);x.closePath();
    x.globalAlpha=al*(u?f.o:.35);x.fillStyle=`hsl(${f.h} 55% ${u?55+f.z*30:30}%)`;x.fill();if(f.l<front){x.globalAlpha=al;x.strokeStyle="#fff";x.lineWidth=1.6;x.stroke()}x.restore()}
   requestAnimationFrame(im)})()}
-function jtRetour(){if(JT_ON&&TOKEN)jtOpen()}
-async function jtJouer(f){const m=JX_MOI||await jxMoi();if(!m?.code)return toast(m?"Tu n'es pas inscrit au jeu":"Connexion impossible, réessaie");$("#jtPop").hidden=true;JT_ON=true;f(m.code)}
+function jtLance(j){if(j==="code")return jtJouer(jxOpen);JT_CUR="roue";$("#jtPop").hidden=true;JT_ON=true;$("#roFr").src=roUrl();$("#roPop").hidden=false;$("#roPop").focus()}
+function jtRetour(){if(!(JT_ON&&TOKEN))return;JT_ON=false;if(JT_CUR)JT_FAIT[JT_CUR]=true;const nx=!JT_FAIT.code?"code":!JT_FAIT.roue?"roue":null;
+ if(nx){toast(nx==="roue"?"🎡 Place à la roue de la fortune !":"🔐 Place au code à trouver !");setTimeout(()=>jtLance(nx),500)}else{toast("🎉 Les 2 mini-jeux sont faits, merci !");logA("Jeux test","Les 2 jeux faits"+DEV_SEP+devLabel())}}
+async function jtJouer(f){const m=JX_MOI||await jxMoi();if(!m?.code)return toast(m?"Tu n'es pas inscrit au jeu":"Connexion impossible, réessaie");$("#jtPop").hidden=true;JT_ON=true;JT_CUR="code";f(m.code)}
 $("#jtCode").addEventListener("click",()=>jtJouer(jxOpen));
-$("#jtRoue").addEventListener("click",()=>{$("#jtPop").hidden=true;JT_ON=true;$("#roFr").src=roUrl();$("#roPop").hidden=false;$("#roPop").focus()});
+$("#jtRoue").addEventListener("click",()=>jtLance("roue"));
 $("#jtNon").addEventListener("click",()=>{$("#jtPop").hidden=true});
 $("#jtOuvrir").addEventListener("click",jtOpen);
 $("#roX").addEventListener("click",()=>{$("#roPop").hidden=true;$("#roFr").src="about:blank";jtRetour()});
@@ -3828,7 +3835,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-29.16";
+const VERSION="2026-12-29.17";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
