@@ -271,6 +271,10 @@ table.dt tbody tr:hover td{background:color-mix(in srgb,#1f5fbf 6%,var(--bg))}
 .gd-chips{display:flex;gap:8px;flex-wrap:wrap;min-height:6px;margin-bottom:12px}
 .gd-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 8px 5px 12px;border-radius:999px;background:light-dark(#e8f0fe,#1e2a3f);color:light-dark(#1967d2,#8ab4f8);font-weight:700;font-size:13.5px;border:0;cursor:pointer;font-family:inherit}.gd-chip i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:light-dark(#d2e3fc,#2b3d5c)}.gd-chip:hover i{background:var(--gb);color:#fff}
 .gd-chip.clear{background:transparent;color:var(--gm);text-decoration:underline;padding:5px 6px}
+.mcal{max-width:360px}.mc-nav{border:1px solid var(--line,#dadce0);background:transparent;border-radius:8px;min-height:30px;min-width:30px;padding:0 8px;font-size:16px;font-weight:800;color:inherit}.mc-m{display:inline-block;min-width:118px;text-align:center;text-transform:capitalize;color:var(--ink,#202124)}
+.mc-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}.mc-h{font-size:11px;font-weight:800;color:#5f6368;text-align:center}
+.mc-d{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;font-size:13px;font-weight:700;color:#3c4043;background:#f1f3f4;text-decoration:none}.mc-d.on{color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.35)}.mc-d.tdy{outline:2px solid #c5221f;outline-offset:1px}.mc-d:hover{filter:brightness(1.08)}
+.mc-lg{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:12px;color:#5f6368;align-items:center}.mc-lg i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:4px;vertical-align:-1px}.mc-lg .nb{margin-left:auto}
 .wk-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.wk-b{border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--c) 7%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 30%,transparent);min-width:0;display:flex;flex-direction:column}
 .wk-h{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--c);margin-bottom:8px}.wk-h b{margin-left:auto;background:var(--c);color:#fff;border-radius:99px;min-width:26px;text-align:center;padding:1px 8px;font-size:14px}
 .wk-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;flex:1}.wk-i{display:flex;gap:10px;align-items:flex-start;padding:7px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--gl);cursor:pointer;text-decoration:none;color:inherit}.wk-i:hover{border-color:var(--c)}
@@ -648,6 +652,7 @@ html[data-vue=mobile] #v-prets .em-l thead{display:none}html[data-vue=mobile] #v
   <div class="gd-head"><div><h2 id="finding">Chargement…</h2><p class="lede" id="findsub"></p></div></div>
   <div class="gd-kpis" id="kpis"></div>
   <div class="gd-card" id="dWeek"></div>
+  <div class="gd-card mcal" id="dCal"></div>
   <div class="gd-card fam" id="dFam"></div>
   <div class="gd-row">
     <div class="gd-card"><div class="gd-ct"><span class="gd-dot" style="--g:#4285F4"></span>Où en sont les paiements</div><div id="dDonut"></div></div>
@@ -1264,7 +1269,20 @@ function wkRender(){const el=$("#dWeek");if(!el)return;const t=ntToday(),f=ntAdd
  const day=x=>{const D0=new Date(x+"T12:00:00");return`<span class="wk-d${x===t?" tdy":""}">${x===t?"auj.":D0.toLocaleDateString("fr-FR",{weekday:"short"}).replace(".","")}<b>${D0.getDate()}</b>${D0.toLocaleDateString("fr-FR",{month:"short"}).replace(".","")}</span>`};
  const box=(c,i,l,L,vide,foot)=>{L.sort((a,b)=>a.d.localeCompare(b.d)||a.t.localeCompare(b.t,"fr"));return`<div class="wk-b" style="--c:${c}"><div class="wk-h"><span aria-hidden="true">${i}</span>${l}<b>${L.length}</b></div><ul class="wk-l">${L.length?L.map(x=>`<li><a class="wk-i" href="#${x.go}">${day(x.d)}<span class="wk-t"><b>${esc(x.t)}</b>${x.s?`<small>${esc(x.s)}</small>`:""}</span></a></li>`).join(""):`<li class="wk-e">${vide}</li>`}</ul>${foot||""}</div>`};
  el.innerHTML=`<div class="gd-ct"><span class="gd-dot" style="--g:#c5221f"></span>📅 Cette semaine : du ${wkL(t)} au ${wkL(f)}<span class="gd-hint">clique sur une ligne pour l'ouvrir</span></div><div class="wk-g">${box("#2e8b57","🎫","Prestations",P1,"Aucune prestation cette semaine.")}${box("#00897b","🤝","Réservations et prêts",P2,"Aucune réservation ni retour prévu.",ret?`<a class="wk-f" href="#prets">⏰ ${ret} emprunt${ret>1?"s":""} en retard, pas encore rendu${ret>1?"s":""}</a>`:"")}${box("#7e57c2","🎉","Évènements",P3,"Aucune sortie ni visio prévue.")}</div>`}
-function dash(){famRender();try{wkRender()}catch(e){console.error(e)}
+/* petit calendrier des prêts d'objets sur le tableau de bord : une couleur par jour occupé */
+let MCM=null;
+function mcalRender(){const el=$("#dCal");if(!el)return;const A=D.prets||[];if(!A.length){el.hidden=true;return}el.hidden=false;const a=emAuj();if(!MCM)MCM=a.slice(0,7);
+ const[y,mo]=MCM.split("-").map(Number),nd=new Date(y,mo,0).getDate(),dec=(new Date(y,mo-1,1).getDay()+6)%7,ds=n=>`${MCM}-${String(n).padStart(2,"0")}`,m0=ds(1),m1=ds(nd);
+ const fe=x=>x.k==="e"&&!x.fin&&emEnd(x)<a?a:emEnd(x),L=A.filter(x=>x.deb<=m1&&fe(x)>=m0),lab=new Date(y,mo-1,15).toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
+ let h=`<div class="gd-ct"><span class="gd-dot" style="--g:#3949ab"></span>🗓️ Locations du mois<span class="gd-hint"><button type="button" class="mc-nav" data-mc="-1" aria-label="Mois précédent">‹</button><b class="mc-m">${esc(lab)}</b><button type="button" class="mc-nav" data-mc="1" aria-label="Mois suivant">›</button></span></div><div class="mc-g">`+["L","M","M","J","V","S","D"].map(j=>`<span class="mc-h">${j}</span>`).join("");
+ for(let i=0;i<dec;i++)h+=`<span></span>`;
+ let occ=0;for(let n=1;n<=nd;n++){const d=ds(n),J=L.filter(x=>x.deb<=d&&fe(x)>=d),r=J.some(x=>x.k==="r"),e=J.some(x=>x.k==="e"&&!(x.prevue&&x.prevue<d&&!x.fin)),t=J.some(x=>x.k==="e"&&!x.fin&&x.prevue&&x.prevue<d);if(J.length)occ++;
+  const c=[r&&"#3949ab",e&&"#00897b",t&&"#c5221f"].filter(Boolean),bg=c.length>1?`linear-gradient(135deg,${c.map((k,i)=>`${k} ${i*100/c.length}% ${(i+1)*100/c.length}%`).join(",")})`:c[0]||"";
+  const tip=J.length?uniq(J.map(x=>emLab(x)+" · "+x.nom)).join("\n"):"Libre";
+  h+=`<a href="#prets" class="mc-d${d===a?" tdy":""}${J.length?" on":""}" style="${bg?`background:${bg}`:""}" title="${esc(n+" : "+tip)}" aria-label="${n} : ${J.length?J.length+" prêt"+(J.length>1?"s":""):"libre"}">${n}</a>`}
+ el.innerHTML=h+`</div><div class="mc-lg"><span><i style="--c:#3949ab"></i>Réservation</span><span><i style="--c:#00897b"></i>Emprunt</span><span><i style="--c:#c5221f"></i>En retard</span><span class="nb">${occ} jour${occ>1?"s":""} occupé${occ>1?"s":""}</span></div>`}
+$("#dCal").addEventListener("click",e=>{const b=e.target.closest("button[data-mc]");if(!b)return;e.preventDefault();const[y,m]=MCM.split("-").map(Number),d=new Date(y,m-1+(+b.dataset.mc),1);MCM=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;mcalRender()});
+function dash(){famRender();try{wkRender()}catch(e){console.error(e)}try{mcalRender()}catch(e){console.error(e)}
  const y=$("#dYear").value,m=$("#dModel").value;
  const G0=D.general.filter(d=>(!y||d.date?.startsWith(y))&&(!m||d.modele===m));
  const ps=$("#dPrest"),libs=uniq(G0.map(d=>d.libelle)),cp=ps.value;ps.innerHTML=`<option value="">Toutes</option>`+libs.map(l=>`<option>${esc(l)}</option>`).join("");ps.value=libs.includes(cp)?cp:"";
@@ -1897,6 +1915,7 @@ function ntPopHtml(due,nw){const t=ntToday();let h="";if(due.length)h+=`<div cla
  if(nw.length)h+=`<div class="pop-notes" style="background:#e8f0fe;border-color:#aecbfa"><b>✍️ ${nw.length} nouvelle${nw.length>1?"s":""} note${nw.length>1?"s":""} de ${esc([...new Set(nw.map(x=>nomDe(x.par)))].join(", "))}</b><ul>${nw.slice(0,8).map(x=>`<li>${ntTy(x)[0]} <b>${esc(x.titre)}</b>${x.date?" · "+fdate(x.date):""}</li>`).join("")}</ul></div>`;return h}
 /* ===== Journal des modifications du site ===== */
 const MAJ_SEED=[
+["2026-12-29","Tableau de bord","Petit calendrier des locations du mois (couleur les jours occupés)"],
 ["2026-12-29","Prêt d'objets","Planning du mois (une case par jour) et heure de l'importation en rouge"],
 ["2026-12-28","Habillement","Miniatures des modèles = vue d'ensemble, mises à jour toutes seules ; bouton 🖼️ pour la refaire"],
 ["2026-12-28","Prestations","Étrennes : liste « Il reste … » des ouvrants droit qui n'ont pas encore fait leurs étrennes"],
@@ -3655,7 +3674,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-29.2";
+const VERSION="2026-12-29.3";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
