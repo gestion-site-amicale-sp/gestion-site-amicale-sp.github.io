@@ -293,6 +293,20 @@ html[data-vue=mobile] nav#navMain.open a i{width:22px;height:22px;border-radius:
 html[data-vue=mobile] nav#navMain.open a[aria-current=page]{background:var(--c);color:#fff;border-color:var(--c)}
 html[data-vue=mobile] nav#navMain.open a.tb-etq::after{position:absolute;top:4px;right:4px;margin:0;font-size:8.5px;padding:1px 5px}
 html[data-vue=mobile] nav#navMain.open a .nt-bdg{position:absolute;top:4px;left:4px}
+/* tuiles Accès rapide en couleur, animées */
+.gd-tile{border:0!important;color:#fff!important;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 82%,#fff) 0%,var(--c) 55%,color-mix(in srgb,var(--c) 78%,#000) 100%)!important;box-shadow:0 3px 10px color-mix(in srgb,var(--c) 35%,transparent);animation:tlIn .5s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--d,0ms)}
+.gd-tile::before{inset:0;width:auto!important;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 48%,transparent 66%)!important;transform:translateX(-120%);transition:none}
+.gd-tile:hover::before,.gd-tile:focus-visible::before{transform:translateX(120%);transition:transform .7s ease}
+.gd-tile::after{content:"";position:absolute;right:-26px;bottom:-26px;width:92px;height:92px;border-radius:50%;background:rgba(255,255,255,.12);transition:transform .35s ease}
+.gd-tile:hover::after{transform:scale(1.35)}
+.gd-tile:hover,.gd-tile:focus-visible{transform:translateY(-3px) scale(1.02)!important;box-shadow:0 10px 24px color-mix(in srgb,var(--c) 45%,transparent)!important}
+.gd-tile:active{transform:scale(.97)!important}
+.gd-tile .tl-l{color:rgba(255,255,255,.92)}.gd-tile .tl-u{color:#fff}.gd-tile .tl-s{color:rgba(255,255,255,.85)}.gd-tile .tl-v{text-shadow:0 2px 6px rgba(0,0,0,.18)}
+.gd-tile .tl-go{color:#fff;opacity:.75;transition:transform .25s,opacity .25s}.gd-tile:hover .tl-go{opacity:1;transform:translateX(4px)}
+.gd-tile .tl-v{display:inline-block;animation:tlPop .6s ease-out both;animation-delay:calc(var(--d,0ms) + .25s)}
+@keyframes tlIn{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}@keyframes tlPop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+html[data-vue=mobile] nav#navMain.open a{animation:tlIn .35s cubic-bezier(.2,.9,.3,1.2) both!important}html[data-vue=mobile] nav#navMain.open a:nth-child(3n+2){animation-delay:.04s!important}html[data-vue=mobile] nav#navMain.open a:nth-child(3n){animation-delay:.08s!important}
+@media (prefers-reduced-motion:reduce){.gd-tile,.gd-tile .tl-v,html[data-vue=mobile] nav#navMain.open a{animation:none!important}.gd-tile::before{display:none}}
 .mc-new{margin-left:8px;padding:1px 8px;border-radius:999px;background:#d93025;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.03em;vertical-align:2px;animation:mcNew 1.6s ease-in-out infinite}@keyframes mcNew{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}@media (prefers-reduced-motion:reduce){.mc-new{animation:none}}
 .mcal .mc-navs{display:flex;gap:6px;align-items:center}.mc-auj{font-size:12.5px!important;font-weight:700!important}
 .mc-two{display:grid;grid-template-columns:1fr 1fr;gap:28px}.mc-t{display:block;text-align:center;text-transform:capitalize;font-size:15px;margin:2px 0 4px}
@@ -1350,7 +1364,7 @@ function dNavRender(){const el=$("#dNav");if(!el)return;const T=[...document.que
   import:()=>{const d=S.date||S.generalDate||"";return["📥","import de données",d?"dernier : "+fdate(d):"mettre à jour"]},
   parametrage:()=>["⚙️","paramétrage","comptes & réglages"],historique:()=>["🕘","historique","qui a fait quoi"]};
  el.innerHTML=T.map(a=>{const k=a.dataset.t,c=a.style.getPropertyValue("--c")||"#5f6368",lab=(()=>{const c=a.cloneNode(true);c.querySelectorAll("span,i").forEach(x=>x.remove());return c.textContent.replace(/NOUVEAU/g,"").trim()})(),[v,u,sub]=q(info[k]||(()=>["→","",""]),["→","",""]);
-  return`<a class="gd-tile" href="#${k}" style="--c:${c}"><span class="tl-l">${esc(lab)}</span><b class="tl-v">${v}</b><span class="tl-u">${esc(u)}</span><small class="tl-s">${esc(sub)}</small><i class="tl-go" aria-hidden="true">→</i></a>`}).join("")}
+  return`<a class="gd-tile" href="#${k}" style="--c:${c};--d:${(T.indexOf(a)*45)}ms"><span class="tl-l">${esc(lab)}</span><b class="tl-v">${v}</b><span class="tl-u">${esc(u)}</span><small class="tl-s">${esc(sub)}</small><i class="tl-go" aria-hidden="true">→</i></a>`}).join("")}
 function dash(){famRender();try{wkRender()}catch(e){console.error(e)}try{mcalRender()}catch(e){console.error(e)}try{dNavRender()}catch(e){console.error(e)}
  const y=$("#dYear").value,m=$("#dModel").value;
  const G0=D.general.filter(d=>(!y||d.date?.startsWith(y))&&(!m||d.modele===m));
@@ -3760,7 +3774,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-29.9";
+const VERSION="2026-12-29.10";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
