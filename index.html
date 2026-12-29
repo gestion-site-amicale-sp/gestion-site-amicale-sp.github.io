@@ -271,6 +271,17 @@ table.dt tbody tr:hover td{background:color-mix(in srgb,#1f5fbf 6%,var(--bg))}
 .gd-chips{display:flex;gap:8px;flex-wrap:wrap;min-height:6px;margin-bottom:12px}
 .gd-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 8px 5px 12px;border-radius:999px;background:light-dark(#e8f0fe,#1e2a3f);color:light-dark(#1967d2,#8ab4f8);font-weight:700;font-size:13.5px;border:0;cursor:pointer;font-family:inherit}.gd-chip i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:light-dark(#d2e3fc,#2b3d5c)}.gd-chip:hover i{background:var(--gb);color:#fff}
 .gd-chip.clear{background:transparent;color:var(--gm);text-decoration:underline;padding:5px 6px}
+#v-tableau-de-bord.gd-sq .gd-card,#v-tableau-de-bord.gd-sq .gd-k,#v-tableau-de-bord.gd-sq .wk-b,#v-tableau-de-bord.gd-sq .wk-i,#v-tableau-de-bord.gd-sq .gd-ana{border-radius:6px}#v-tableau-de-bord.gd-sq .mc-d{border-radius:4px}#v-tableau-de-bord.gd-sq .wk-d{border-radius:4px}
+.gd-sec{display:flex;align-items:center;gap:10px;margin:22px 0 8px;font-size:12.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#3c4043}.gd-sec span{display:inline-grid;place-items:center;width:28px;height:22px;background:#202124;color:#fff;border-radius:3px;font-size:11px;letter-spacing:0}.gd-sec::after{content:"";flex:1;height:1px;background:var(--line,#dadce0)}
+.gd-nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:8px}
+.gd-tile{position:relative;display:grid;grid-template-rows:auto auto auto 1fr;gap:1px;min-height:116px;padding:12px 14px 12px 16px;border:1px solid var(--line,#dadce0);border-radius:6px;background:var(--bg,#fff);color:inherit;text-decoration:none;overflow:hidden;transition:border-color .15s,box-shadow .15s,transform .15s}
+.gd-tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}.gd-tile:hover,.gd-tile:focus-visible{border-color:var(--c);box-shadow:0 4px 14px color-mix(in srgb,var(--c) 22%,transparent);transform:translateY(-1px)}
+.tl-l{padding-right:20px;font-size:11.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}.tl-v{font-size:28px;line-height:1.1;font-weight:900;font-variant-numeric:tabular-nums;margin-top:4px}.tl-u{font-size:12.5px;font-weight:700;color:#3c4043}.tl-s{font-size:11.5px;color:#5f6368;align-self:end}
+.tl-go{position:absolute;right:10px;top:10px;font-style:normal;font-weight:900;color:var(--c);opacity:.5}.gd-tile:hover .tl-go{opacity:1}
+.gd-ana{margin-top:22px;border:1px solid var(--line,#dadce0);background:var(--bg,#fff);padding:0}.gd-ana>summary{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;list-style:none;font-size:12.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#3c4043}.gd-ana>summary::-webkit-details-marker{display:none}
+.gd-ana>summary span{display:inline-grid;place-items:center;width:28px;height:22px;background:#202124;color:#fff;border-radius:3px;font-size:11px;letter-spacing:0}.gd-ana>summary small{font-weight:600;letter-spacing:0;text-transform:none;color:#5f6368;font-size:12.5px}.gd-ana>summary i{margin-left:auto;font-style:normal;transition:transform .2s}.gd-ana[open]>summary i{transform:rotate(180deg)}
+.gd-ana[open]{padding:0 14px 14px}.gd-ana[open]>summary{margin:0 -14px 10px;border-bottom:1px solid var(--line,#dadce0)}
+@media (max-width:640px){.gd-nav{grid-template-columns:1fr 1fr}.gd-tile{min-height:104px;padding:10px 10px 10px 13px}.tl-v{font-size:23px}.gd-ana>summary small{display:none}}
 .mc-new{margin-left:8px;padding:1px 8px;border-radius:999px;background:#d93025;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.03em;vertical-align:2px;animation:mcNew 1.6s ease-in-out infinite}@keyframes mcNew{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}@media (prefers-reduced-motion:reduce){.mc-new{animation:none}}
 .mcal .mc-navs{display:flex;gap:6px;align-items:center}.mc-auj{font-size:12.5px!important;font-weight:700!important}
 .mc-two{display:grid;grid-template-columns:1fr 1fr;gap:28px}.mc-t{display:block;text-align:center;text-transform:capitalize;font-size:15px;margin:2px 0 4px}
@@ -655,13 +666,18 @@ html[data-vue=mobile] #v-prets .em-l thead{display:none}html[data-vue=mobile] #v
 </header>
 <main>
 <div class="src" id="src"></div>
-<section id="v-tableau-de-bord" class="gd">
-  <div class="gd-fbar" id="gdFbar"><button type="button" class="gd-fb-t" id="gdFbT" aria-expanded="true" aria-controls="gdFbB"><span class="gd-fb-i" aria-hidden="true">⚙️</span><b>Filtres</b><span class="gd-fb-s" id="gdFsum"></span><i aria-hidden="true">▾</i></button>
-   <div class="gd-fb-b" id="gdFbB"><div class="gd-filters"><label class="f">Année<select id="dYear"></select></label><label class="f">Modèle<select id="dModel"></select></label><label class="f">Prestation<select id="dPrest"></select></label><label class="f">Statut (familles)<select id="dStF"><option value="">Tous</option><option value="ami">Amicalistes</option><option value="vet">Vétérans</option><option value="non">Non amicalistes</option></select></label><button type="button" class="ghost gd-fb-r" id="gdFReset">↺ Tout effacer</button></div><div class="gd-chips" id="dChips" aria-live="polite"></div></div></div>
+<section id="v-tableau-de-bord" class="gd gd-sq">
   <div class="gd-head"><div><h2 id="finding">Chargement…</h2><p class="lede" id="findsub"></p></div></div>
-  <div class="gd-kpis" id="kpis"></div>
+  <h3 class="gd-sec"><span>01</span>Planning</h3>
   <div class="gd-card" id="dWeek"></div>
   <div class="gd-card mcal" id="dCal"></div>
+  <h3 class="gd-sec"><span>02</span>Accès rapide</h3>
+  <div class="gd-nav" id="dNav"></div>
+  <h3 class="gd-sec"><span>03</span>Chiffres clés</h3>
+  <div class="gd-kpis" id="kpis"></div>
+  <details class="gd-ana" id="dAna"><summary><span>04</span>Analyse détaillée<small>familles · paiements · prestations · relances</small><i aria-hidden="true">▾</i></summary>
+  <div class="gd-fbar" id="gdFbar"><button type="button" class="gd-fb-t" id="gdFbT" aria-expanded="true" aria-controls="gdFbB"><span class="gd-fb-i" aria-hidden="true">⚙️</span><b>Filtres</b><span class="gd-fb-s" id="gdFsum"></span><i aria-hidden="true">▾</i></button>
+   <div class="gd-fb-b" id="gdFbB"><div class="gd-filters"><label class="f">Année<select id="dYear"></select></label><label class="f">Modèle<select id="dModel"></select></label><label class="f">Prestation<select id="dPrest"></select></label><label class="f">Statut (familles)<select id="dStF"><option value="">Tous</option><option value="ami">Amicalistes</option><option value="vet">Vétérans</option><option value="non">Non amicalistes</option></select></label><button type="button" class="ghost gd-fb-r" id="gdFReset">↺ Tout effacer</button></div><div class="gd-chips" id="dChips" aria-live="polite"></div></div></div>
   <div class="gd-card fam" id="dFam"></div>
   <div class="gd-row">
     <div class="gd-card"><div class="gd-ct"><span class="gd-dot" style="--g:#4285F4"></span>Où en sont les paiements</div><div id="dDonut"></div></div>
@@ -674,6 +690,8 @@ html[data-vue=mobile] #v-prets .em-l thead{display:none}html[data-vue=mobile] #v
     <div class="gd-card"><div class="gd-ct"><span class="gd-dot" style="--g:#4285F4"></span>État des dossiers<span class="gd-hint">Clique pour filtrer</span></div><div id="etats"></div>
       <div class="gd-ct" style="margin-top:18px"><span class="gd-dot" style="--g:#EA4335"></span>Qui coûte le plus à l'Amicale</div><div id="dTop"></div></div>
   </div>
+
+  </details>
 </section>
 
 <section id="v-prestations" hidden>
@@ -1293,8 +1311,26 @@ function mcalRender(){const el=$("#dCal");if(!el)return;const A=D.prets||[];if(!
  const[y,mo]=MCM.split("-").map(Number),n2=new Date(y,mo,1),M2=`${n2.getFullYear()}-${String(n2.getMonth()+1).padStart(2,"0")}`,X=mcalMonth(MCM,a,A),Y=mcalMonth(M2,a,A);
  el.innerHTML=`<div class="gd-ct"><span class="gd-dot" style="--g:#3949ab"></span>🗓️ Locations<span class="mc-new">NOUVEAU</span><span class="gd-hint mc-navs"><button type="button" class="mc-nav" data-mc="-1" aria-label="Mois précédent">‹</button><button type="button" class="mc-nav mc-auj" data-mc="0">Ce mois-ci</button><button type="button" class="mc-nav" data-mc="1" aria-label="Mois suivant">›</button></span></div><div class="mc-two">${X.h}<div class="mc-2e">${Y.h}</div></div><div class="mc-lg"><span><i style="--c:#3949ab"></i>Réservation (clignote)</span><span><i style="--c:#00897b"></i>Emprunt</span><span><i style="--c:#c5221f"></i>En retard</span><span class="nb"><span class="mc-o1">${X.occ} jour${X.occ>1?"s":""} occupé${X.occ>1?"s":""}</span><span class="mc-o2"> · ${X.occ+Y.occ} sur les 2 mois</span></span></div>`}
 
+$("#dAna").open=store.get("am.ana")===true;$("#dAna").addEventListener("toggle",e=>{store.set("am.ana",e.target.open);if(e.target.open)try{dash()}catch(x){}});
 $("#dCal").addEventListener("click",e=>{const b=e.target.closest("button[data-mc]");if(!b)return;e.preventDefault();if(b.dataset.mc==="0"){MCM=emAuj().slice(0,7);return mcalRender()}const[y,m]=MCM.split("-").map(Number),d=new Date(y,m-1+(+b.dataset.mc),1);MCM=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;mcalRender()});
-function dash(){famRender();try{wkRender()}catch(e){console.error(e)}try{mcalRender()}catch(e){console.error(e)}
+/* tableau de bord : tuiles carrées « Accès rapide » vers chaque onglet */
+function dNavRender(){const el=$("#dNav");if(!el)return;const T=[...document.querySelectorAll('nav a[data-t]')].filter(a=>a.dataset.t!=="tableau-de-bord"&&!a.classList.contains("tb-hid")&&!a.hidden&&getComputedStyle(a).display!=="none");
+ const t=ntToday(),q=(f,d)=>{try{return f()}catch(e){return d}},E=D.prets||[],S=D.source||{};
+ const info={prestations:()=>{const n=uniq((D.general||[]).filter(d=>!isAnnul(d)).map(d=>d.libelle)).length,r=(D.general||[]).filter(d=>!isAnnul(d)&&+d.reste>0).length;return[int(n),"prestations",r?`${int(r)} dossier${r>1?"s":""} à relancer`:"tout est réglé"]},
+  amicalistes:()=>{const n=(D.od||[]).filter(o=>adStC(o.statut)==="ami").length;return[int(n),"amicalistes",n?"stats par personne":"importe les ouvrants droit"]},
+  "cout-amicaliste":()=>["€","coût par amicaliste","détail des dépenses"],
+  ayants:()=>[int((D.od||[]).length),"ouvrants droit",S.odDate?"export du "+fdate(S.odDate):"à importer"],
+  places:()=>{const l="Match des boxers de Bx",S0=P.placements?.[l],nx=S0&&plNext(S0),n=nx?Object.entries(S0.who||{}).filter(([k,w])=>w===nx.id&&!S0.out?.[k]).length:0;return[nx?int(n):"—",nx?"places · "+nx.nom.replace(/^Match du /,"match du "):"places Boxers",nx?"répartition & plan":"aucun match à venir"]},
+  propositions:()=>{const L=prList(),n=L.filter(x=>!x.decision||x.decision==="En attente").length;return[int(n),"en attente",`${int(L.length)} proposition${L.length>1?"s":""} au total`]},
+  notes:()=>{const L=ntAFaire(),r=L.filter(x=>x.date&&x.date<t).length;return[int(L.length),"tâche"+(L.length>1?"s":"")+" à faire",r?`${r} en retard`:"rien en retard"]},
+  prets:()=>{const a=emAuj(),c=E.filter(x=>x.deb<=a&&emEnd(x)>=a).length,r=emGroup(E.filter(x=>x.k==="e"&&emStat(x)[0]==="retard"&&!x.fin)).length;return[int(c),"objet"+(c>1?"s sortis":" sorti"),r?`⏰ ${r} en retard`:"aucun retard"]},
+  habits:()=>[HB.L?.length?int(HB.L.length):"👕","modèle"+((HB.L?.length||0)>1?"s":"")+" de tenue","déclinaisons & PDF"],
+  distributeur:()=>["🥤","distributeur","stocks & ventes"],minijeux:()=>["🎰","mini-jeux","coffre & roue"],
+  import:()=>{const d=S.date||S.generalDate||"";return["📥","import de données",d?"dernier : "+fdate(d):"mettre à jour"]},
+  parametrage:()=>["⚙️","paramétrage","comptes & réglages"],historique:()=>["🕘","historique","qui a fait quoi"]};
+ el.innerHTML=T.map(a=>{const k=a.dataset.t,c=a.style.getPropertyValue("--c")||"#5f6368",lab=(()=>{const c=a.cloneNode(true);c.querySelectorAll("span,i").forEach(x=>x.remove());return c.textContent.replace(/NOUVEAU/g,"").trim()})(),[v,u,sub]=q(info[k]||(()=>["→","",""]),["→","",""]);
+  return`<a class="gd-tile" href="#${k}" style="--c:${c}"><span class="tl-l">${esc(lab)}</span><b class="tl-v">${v}</b><span class="tl-u">${esc(u)}</span><small class="tl-s">${esc(sub)}</small><i class="tl-go" aria-hidden="true">→</i></a>`}).join("")}
+function dash(){famRender();try{wkRender()}catch(e){console.error(e)}try{mcalRender()}catch(e){console.error(e)}try{dNavRender()}catch(e){console.error(e)}
  const y=$("#dYear").value,m=$("#dModel").value;
  const G0=D.general.filter(d=>(!y||d.date?.startsWith(y))&&(!m||d.modele===m));
  const ps=$("#dPrest"),libs=uniq(G0.map(d=>d.libelle)),cp=ps.value;ps.innerHTML=`<option value="">Toutes</option>`+libs.map(l=>`<option>${esc(l)}</option>`).join("");ps.value=libs.includes(cp)?cp:"";
@@ -1942,6 +1978,7 @@ function ntPopHtml(due,nw){const t=ntToday();let h="";if(due.length)h+=`<div cla
  if(nw.length)h+=`<div class="pop-notes" style="background:#e8f0fe;border-color:#aecbfa"><b>✍️ ${nw.length} nouvelle${nw.length>1?"s":""} note${nw.length>1?"s":""} de ${esc([...new Set(nw.map(x=>nomDe(x.par)))].join(", "))}</b><ul>${nw.slice(0,8).map(x=>`<li>${ntTy(x)[0]} <b>${esc(x.titre)}</b>${x.date?" · "+fdate(x.date):""}</li>`).join("")}</ul></div>`;return h}
 /* ===== Journal des modifications du site ===== */
 const MAJ_SEED=[
+["2026-12-29","Tableau de bord","Nouvelle présentation : planning en premier, tuiles Accès rapide vers chaque onglet, analyse détaillée repliable"],
 ["2026-12-29","Prestations","Boxers : cases à cocher pour retirer des places ; un bébé suit maintenant le match de sa famille"],
 ["2026-12-29","Tableau de bord","Petit calendrier des locations du mois (couleur les jours occupés)"],
 ["2026-12-29","Prêt d'objets","Planning du mois (une case par jour) et heure de l'importation en rouge"],
@@ -3702,7 +3739,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-29.7";
+const VERSION="2026-12-29.8";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
