@@ -333,6 +333,7 @@ html[data-vue=mobile] nav#navMain.open a{animation:tlIn .35s cubic-bezier(.2,.9,
 .od-go .od-r{transform:translateY(calc(-1 * var(--oh) * var(--y)));transition:transform 1.5s cubic-bezier(.15,.85,.25,1.04) var(--dl,0ms)}
 .gd h2#finding::before{transform-origin:50% 50%}.gd h2#finding.gd-roue::before{animation:gdRoue 2.2s cubic-bezier(.2,.75,.25,1.08) both}
 @keyframes gdRoue{0%{transform:rotate(0) scale(1)}12%{transform:rotate(-25deg) scale(1.1)}85%{transform:rotate(1100deg) scale(1.18)}100%{transform:rotate(1080deg) scale(1)}}
+.ro-emo{width:64px!important;text-align:center;font-size:20px!important;padding:4px!important}
 .mc-new{margin-left:8px;padding:1px 8px;border-radius:999px;background:#d93025;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.03em;vertical-align:2px;animation:mcNew 1.6s ease-in-out infinite}@keyframes mcNew{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}@media (prefers-reduced-motion:reduce){.mc-new{animation:none}}
 .mcal .mc-navs{display:flex;gap:6px;align-items:center}.mc-auj{font-size:12.5px!important;font-weight:700!important}
 .mc-two{display:grid;grid-template-columns:1fr 1fr;gap:28px}.mc-t{display:block;text-align:center;text-transform:capitalize;font-size:15px;margin:2px 0 4px}
@@ -2063,6 +2064,7 @@ function ntPopHtml(due,nw){const t=ntToday();let h="";if(due.length)h+=`<div cla
  if(nw.length)h+=`<div class="pop-notes" style="background:#e8f0fe;border-color:#aecbfa"><b>✍️ ${nw.length} nouvelle${nw.length>1?"s":""} note${nw.length>1?"s":""} de ${esc([...new Set(nw.map(x=>nomDe(x.par)))].join(", "))}</b><ul>${nw.slice(0,8).map(x=>`<li>${ntTy(x)[0]} <b>${esc(x.titre)}</b>${x.date?" · "+fdate(x.date):""}</li>`).join("")}</ul></div>`;return h}
 /* ===== Journal des modifications du site ===== */
 const MAJ_SEED=[
+["2026-12-29","Mini-jeux","Roue : emoji personnalisable pour chaque case ; nouveau lot Bisous avec pluie de bisous"],
 ["2026-12-29","Tableau de bord","Tableau de bord animé : entrée en cascade, chiffres qui défilent, calendrier qui se dévoile"],
 ["2026-12-29","Tableau de bord","Nouvelle présentation : planning en premier, tuiles Accès rapide vers chaque onglet, analyse détaillée repliable"],
 ["2026-12-29","Prestations","Boxers : cases à cocher pour retirer des places ; un bébé suit maintenant le match de sa famille"],
@@ -3253,7 +3255,8 @@ function roRender(){if(!$('.ro-v[data-v="hist"]').hidden)roHistC();return;const 
  $("#roK").innerHTML=[["#5f6368","Tours joués",H.length],["#b26a00","Lots gagnés",g],["#1a73e8","Taux de gain",H.length?Math.round(g/H.length*100)+" %":"–"]].map(([k,l,v])=>`<div class="ds-k" style="--c:${k}"><span>${l}</span><b>${v}</b></div>`).join("");
  $("#roRes").innerHTML=`<thead><tr><th>Date</th><th>Joueur</th><th>Résultat</th></tr></thead><tbody>${H.map(p=>`<tr${p.gagnant?' class="jx-g"':""}><td>${esc(roQd(p))}</td><td>${esc(p.joueur||"–")}</td><td>${p.gagnant?"🏆 <b>Gagné</b> : ":""}${esc(p.libelle)}</td></tr>`).join("")||'<tr><td colspan="3" class="gd-empty">Aucun tour joué sur cet appareil.</td></tr>'}</tbody>`}
 function roPct(){const t=RO_L.reduce((n,c)=>n+(+c.poids||0),0);document.querySelectorAll("#roLots .ro-p").forEach((e,i)=>{e.textContent=t?((+RO_L[i].poids||0)/t*100).toLocaleString("fr-FR",{maximumFractionDigits:1})+" %":"–"})}
-function roLots(){$("#roLots").innerHTML=`<thead><tr><th>Case</th><th>Gagnante</th><th>Chance</th><th>Soit</th><th></th></tr></thead><tbody>${RO_L.map((c,i)=>`<tr data-i="${i}"><td><input type="text" data-k="libelle" maxlength="24" required value="${esc(c.libelle)}" aria-label="Nom de la case ${i+1}"></td><td><input type="checkbox" data-k="gagnant"${c.gagnant?" checked":""} aria-label="Case ${i+1} gagnante"></td><td><input type="number" data-k="poids" min="0" max="999" step="1" required value="${+c.poids}" aria-label="Chance de la case ${i+1}"></td><td class="ro-p"></td><td><button type="button" class="ghost" data-del="${i}">Retirer</button></td></tr>`).join("")}</tbody>`;roPct()}
+const RO_EMO=["🎁","💰","🍻","☕","🍫","🧢","🎬","🍽️","💋","😘","🎉","🏆","⭐","🍀","🚒","🔥","🧯","🎟️","🍕","🍦","🎮","😅","😢","🙈","🤏","🔄","❌"];
+function roLots(){$("#roLots").innerHTML=`<thead><tr><th>Emoji</th><th>Case</th><th>Gagnante</th><th>Chance</th><th>Soit</th><th></th></tr></thead><tbody>${RO_L.map((c,i)=>`<tr data-i="${i}"><td><input type="text" class="ro-emo" data-k="emoji" list="roEmoL" maxlength="12" value="${esc(c.emoji||"")}" placeholder="auto" aria-label="Emoji de la case ${i+1}" title="Tape ou colle un emoji, ou choisis-en un dans la liste. Vide = emoji automatique"></td><td><input type="text" data-k="libelle" maxlength="24" required value="${esc(c.libelle)}" aria-label="Nom de la case ${i+1}"></td><td><input type="checkbox" data-k="gagnant"${c.gagnant?" checked":""} aria-label="Case ${i+1} gagnante"></td><td><input type="number" data-k="poids" min="0" max="999" step="1" required value="${+c.poids}" aria-label="Chance de la case ${i+1}"></td><td class="ro-p"></td><td><button type="button" class="ghost" data-del="${i}">Retirer</button></td></tr>`).join("")}</tbody>`;if(!$("#roEmoL")){const d=document.createElement("datalist");d.id="roEmoL";d.innerHTML=RO_EMO.map(x=>`<option value="${x}"></option>`).join("");document.body.appendChild(d)}roPct()}
 function roSave(d){try{localStorage.setItem("am.roue",JSON.stringify({...roGet(),...d}));return true}catch(e){toast("⚠️ Enregistrement impossible dans ce navigateur");return false}}
 $("#v-roue").addEventListener("click",e=>{const m=e.target.closest(".ro-menu button");if(m){document.querySelectorAll(".ro-menu button").forEach(b=>b.classList.toggle("on",b===m));document.querySelectorAll(".ro-v").forEach(v=>v.hidden=v.dataset.v!==m.dataset.m);roRender();if(m.dataset.m==="suivi")roSuivi();if(m.dataset.m==="gagn")rgRender();return}
  const d=e.target.closest("button[data-del]");if(d){if(RO_L.length<=4)return toast("Il faut au moins 4 cases");RO_L.splice(+d.dataset.del,1);roLots()}});
@@ -3825,7 +3828,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-29.15";
+const VERSION="2026-12-29.16";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
