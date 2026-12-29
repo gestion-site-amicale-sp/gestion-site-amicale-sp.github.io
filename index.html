@@ -282,6 +282,17 @@ table.dt tbody tr:hover td{background:color-mix(in srgb,#1f5fbf 6%,var(--bg))}
 .gd-ana>summary span{display:inline-grid;place-items:center;width:28px;height:22px;background:#202124;color:#fff;border-radius:3px;font-size:11px;letter-spacing:0}.gd-ana>summary small{font-weight:600;letter-spacing:0;text-transform:none;color:#5f6368;font-size:12.5px}.gd-ana>summary i{margin-left:auto;font-style:normal;transition:transform .2s}.gd-ana[open]>summary i{transform:rotate(180deg)}
 .gd-ana[open]{padding:0 14px 14px}.gd-ana[open]>summary{margin:0 -14px 10px;border-bottom:1px solid var(--line,#dadce0)}
 @media (max-width:640px){.gd-nav{grid-template-columns:1fr 1fr}.gd-tile{min-height:104px;padding:10px 10px 10px 13px}.tl-v{font-size:23px}.gd-ana>summary small{display:none}}
+.nav-tog{display:none}
+html[data-vue=mobile] .nav-tog{display:flex;align-items:center;gap:10px;width:100%;position:sticky;top:0;z-index:30;margin:0;padding:11px 14px;border:1px solid var(--line,#dadce0);border-left:6px solid var(--c,#1f5fbf);border-radius:6px;background:var(--panel,#fff);color:var(--ink);font-size:15.5px;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.08);min-height:50px}
+html[data-vue=mobile] .nav-tog>i{width:12px;height:12px;border-radius:3px;background:var(--c,#1f5fbf);flex:none}html[data-vue=mobile] .nav-tog>b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:900}
+html[data-vue=mobile] .nav-tog-m{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:4px;background:#202124;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+html[data-vue=mobile] nav#navMain{display:none!important}
+html[data-vue=mobile] nav#navMain.open{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;position:static;margin:8px 0 4px;padding:8px;border:1px solid var(--line,#dadce0);border-radius:6px;background:var(--panel,#fff);box-shadow:0 8px 24px rgba(0,0,0,.14);overflow:visible}
+html[data-vue=mobile] nav#navMain.open a{position:relative;flex-direction:column;justify-content:center;align-items:center;gap:7px;min-height:84px;padding:10px 6px;border-radius:5px;border:1px solid color-mix(in srgb,var(--c) 30%,transparent);background:color-mix(in srgb,var(--c) 7%,#fff);font-size:12.5px;line-height:1.2;text-align:center;white-space:normal;box-shadow:none;animation:none}
+html[data-vue=mobile] nav#navMain.open a i{width:22px;height:22px;border-radius:5px}
+html[data-vue=mobile] nav#navMain.open a[aria-current=page]{background:var(--c);color:#fff;border-color:var(--c)}
+html[data-vue=mobile] nav#navMain.open a.tb-etq::after{position:absolute;top:4px;right:4px;margin:0;font-size:8.5px;padding:1px 5px}
+html[data-vue=mobile] nav#navMain.open a .nt-bdg{position:absolute;top:4px;left:4px}
 .mc-new{margin-left:8px;padding:1px 8px;border-radius:999px;background:#d93025;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.03em;vertical-align:2px;animation:mcNew 1.6s ease-in-out infinite}@keyframes mcNew{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}@media (prefers-reduced-motion:reduce){.mc-new{animation:none}}
 .mcal .mc-navs{display:flex;gap:6px;align-items:center}.mc-auj{font-size:12.5px!important;font-weight:700!important}
 .mc-two{display:grid;grid-template-columns:1fr 1fr;gap:28px}.mc-t{display:block;text-align:center;text-transform:capitalize;font-size:15px;margin:2px 0 4px}
@@ -642,7 +653,8 @@ html[data-vue=mobile] #v-prets .em-l thead{display:none}html[data-vue=mobile] #v
    <form id="meEdit" hidden><label class="f" style="margin:8px 0 6px">Ton surnom<input id="meIn" maxlength="24" autocomplete="off" required></label><div style="display:flex;gap:6px"><button type="submit">Enregistrer</button><button type="button" class="ghost" id="meCancel">Annuler</button></div>
    <div class="wz-box" id="wzBox"><b>📳 Wizz sur ce téléphone</b><p id="wzTxt">…</p><div class="wz-bt"><button type="button" id="wzOn">Activer les Wizz</button><button type="button" class="ghost" id="wzTest" hidden>Tester</button><button type="button" class="ghost" id="wzOff" hidden>Désactiver</button></div></div></form></div>
   <div class="brand"><span class="logo" aria-hidden="true">SP</span><h1>Gestion Site <br>Amicale SP</h1></div>
-  <nav aria-label="Onglets">
+  <button type="button" class="nav-tog" id="navTog" aria-expanded="false" aria-controls="navMain"><i id="navCurI" aria-hidden="true"></i><b id="navCur">Tableau de bord</b><span class="nav-tog-m"><span aria-hidden="true">▦</span> Onglets</span></button>
+  <nav aria-label="Onglets" id="navMain">
     <a href="#tableau-de-bord" data-t="tableau-de-bord" style="--c:#1f5fbf"><i aria-hidden="true"></i>Tableau de bord</a>
     <a href="#prestations" data-t="prestations" style="--c:#2e8b57"><i aria-hidden="true"></i>Prestations</a>
     <a href="#amicalistes" data-t="amicalistes" style="--c:#1a73e8"><i aria-hidden="true"></i>Amicalistes</a>
@@ -1311,6 +1323,15 @@ function mcalRender(){const el=$("#dCal");if(!el)return;const A=D.prets||[];if(!
  const[y,mo]=MCM.split("-").map(Number),n2=new Date(y,mo,1),M2=`${n2.getFullYear()}-${String(n2.getMonth()+1).padStart(2,"0")}`,X=mcalMonth(MCM,a,A),Y=mcalMonth(M2,a,A);
  el.innerHTML=`<div class="gd-ct"><span class="gd-dot" style="--g:#3949ab"></span>🗓️ Locations<span class="mc-new">NOUVEAU</span><span class="gd-hint mc-navs"><button type="button" class="mc-nav" data-mc="-1" aria-label="Mois précédent">‹</button><button type="button" class="mc-nav mc-auj" data-mc="0">Ce mois-ci</button><button type="button" class="mc-nav" data-mc="1" aria-label="Mois suivant">›</button></span></div><div class="mc-two">${X.h}<div class="mc-2e">${Y.h}</div></div><div class="mc-lg"><span><i style="--c:#3949ab"></i>Réservation (clignote)</span><span><i style="--c:#00897b"></i>Emprunt</span><span><i style="--c:#c5221f"></i>En retard</span><span class="nb"><span class="mc-o1">${X.occ} jour${X.occ>1?"s":""} occupé${X.occ>1?"s":""}</span><span class="mc-o2"> · ${X.occ+Y.occ} sur les 2 mois</span></span></div>`}
 
+/* menu des onglets sur mobile : un bouton avec l'onglet en cours, qui ouvre une grille de tuiles carrées */
+(()=>{const nv=$("#navMain"),tg=$("#navTog");if(!nv||!tg)return;
+ const cur=()=>{const a=nv.querySelector("a[aria-current=page]")||nv.querySelector("a");if(!a)return;const c=a.cloneNode(true);c.querySelectorAll("span,i").forEach(x=>x.remove());$("#navCur").textContent=c.textContent.trim();tg.style.setProperty("--c",a.style.getPropertyValue("--c")||"#1f5fbf")};
+ const set=o=>{nv.classList.toggle("open",o);tg.setAttribute("aria-expanded",o);document.documentElement.classList.toggle("nav-ouvert",o)};
+ tg.addEventListener("click",e=>{e.stopPropagation();set(!nv.classList.contains("open"))});
+ nv.addEventListener("click",e=>{if(e.target.closest("a"))set(false)});
+ document.addEventListener("click",e=>{if(nv.classList.contains("open")&&!e.target.closest("#navMain,#navTog"))set(false)});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nv.classList.contains("open")){set(false);tg.focus()}});
+ new MutationObserver(cur).observe(nv,{subtree:true,attributes:true,attributeFilter:["aria-current"]});addEventListener("hashchange",()=>setTimeout(cur,50));cur()})();
 $("#dAna").open=store.get("am.ana")===true;$("#dAna").addEventListener("toggle",e=>{store.set("am.ana",e.target.open);if(e.target.open)try{dash()}catch(x){}});
 $("#dCal").addEventListener("click",e=>{const b=e.target.closest("button[data-mc]");if(!b)return;e.preventDefault();if(b.dataset.mc==="0"){MCM=emAuj().slice(0,7);return mcalRender()}const[y,m]=MCM.split("-").map(Number),d=new Date(y,m-1+(+b.dataset.mc),1);MCM=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;mcalRender()});
 /* tableau de bord : tuiles carrées « Accès rapide » vers chaque onglet */
@@ -2725,7 +2746,7 @@ function emCal(L){const a=emAuj();if(!EMM)EMM=a.slice(0,7);const[y,mo]=EMM.split
  const fin=(dec+nd)%7;if(fin)for(let i=fin;i<7;i++)h+=`<div class="emc-d emc-x" aria-hidden="true"></div>`;
  $("#emOut").innerHTML=h+`</div>`}
 $("#emOut").addEventListener("click",e=>{const b=e.target.closest("button[data-mo]");if(!b)return;const v=+b.dataset.mo;if(!v)EMM=emAuj().slice(0,7);else{const[y,m]=EMM.split("-").map(Number),d=new Date(y,m-1+v,1);EMM=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`}emRender()});
-function emRender(){if(!$("#emKpi"))return;const A=D.prets||[],S=D.source||{};$("#emSrc").innerHTML=A.length?`<span class="em-imp">🔴 Importation faite${S.pretsPar?" par "+esc(nomDe(S.pretsPar)):""} le ${S.pretsQuand?new Date(S.pretsQuand).toLocaleString("fr-FR",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}).replace(":","h"):esc(fdateL?fdateL(S.pretsDate):fdate(S.pretsDate))||"?"}</span> · ${int(A.length)} lignes`:"Aucune donnée pour le moment : ouvre « Mettre à jour ».";
+function emRender(){if(!$("#emKpi"))return;const A=D.prets||[],S=D.source||{};$("#emSrc").innerHTML=A.length?`<span class="em-imp">🔴 Importation faite${S.pretsPar?" par "+esc(nomDe(S.pretsPar)):""} le ${S.pretsQuand?new Date(S.pretsQuand).toLocaleString("fr-FR",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}).replace(":","h"):S.pretsDate?esc(fdate(S.pretsDate)):"?"}</span> · ${int(A.length)} lignes`:"Aucune donnée pour le moment : ouvre « Mettre à jour ».";
  opts($("#emCat"),uniq(A.map(x=>x.cat)),"Toutes");opts($("#emAn"),uniq(A.map(x=>x.deb.slice(0,4))).reverse(),"Toutes");
  document.querySelectorAll("#emKind button").forEach(b=>{b.classList.toggle("on",b.dataset.v===EM.k);b.setAttribute("aria-pressed",b.dataset.v===EM.k)});document.querySelectorAll("#emTabs button").forEach(b=>{b.classList.toggle("on",b.dataset.p===EM.p);b.setAttribute("aria-selected",b.dataset.p===EM.p)});
  const R=A.filter(x=>x.k==="r"),E=A.filter(x=>x.k==="e"),gr=emGroup(R),ge=emGroup(E),nb=(G,s)=>G.filter(g=>g.st[0]===s).length;
@@ -3739,7 +3760,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-29.8";
+const VERSION="2026-12-29.9";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
