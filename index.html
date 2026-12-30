@@ -2096,6 +2096,7 @@ function ntPopHtml(due,nw){const t=ntToday();let h="";if(due.length)h+=`<div cla
  if(nw.length)h+=`<div class="pop-notes" style="background:#e8f0fe;border-color:#aecbfa"><b>✍️ ${nw.length} nouvelle${nw.length>1?"s":""} note${nw.length>1?"s":""} de ${esc([...new Set(nw.map(x=>nomDe(x.par)))].join(", "))}</b><ul>${nw.slice(0,8).map(x=>`<li>${ntTy(x)[0]} <b>${esc(x.titre)}</b>${x.date?" · "+fdate(x.date):""}</li>`).join("")}</ul></div>`;return h}
 /* ===== Journal des modifications du site ===== */
 const MAJ_SEED=[
+["2026-12-30","Prêt d'objets","Import : les prêts qui ne figurent plus dans l'export (de la date de l'import à la dernière location) sont supprimés"],
 ["2026-12-30","Mini-jeux","Interrupteur pour activer ou désactiver la fenêtre des mini-jeux à la connexion"],
 ["2026-12-29","Mini-jeux","Les 2 mini-jeux sont obligatoires à la connexion : le second s'ouvre tout seul après le premier"],
 ["2026-12-29","Mini-jeux","Roue : emoji personnalisable pour chaque case ; nouveau lot Bisous avec pluie de bisous"],
@@ -2821,10 +2822,13 @@ const emId=x=>[norm(x.nom),norm(x.objet),x.ex].join("|"),emKey=x=>x.k+"|"+emId(x
 const emEnd=x=>x.fin||x.prevue||x.deb;
 const emJ=x=>{const f=x.k==="e"&&!x.fin&&emEnd(x)<emAuj()?emAuj():emEnd(x);return Math.max(1,Math.round((Date.parse(f)-Date.parse(x.deb))/864e5)+1)};
 const emJt=n=>`${int(n)} jour${n>1?"s":""}`;
-function emMerge(old,neuf){const M=new Map(old.map(x=>[emKey(x),x]));let add=0,maj=0;for(const x of neuf){const k=emKey(x),o=M.get(k);if(!o)add++;else if(JSON.stringify(o)!==JSON.stringify(x))maj++;M.set(k,x)}
+/* l'export couvre la période de la date de l'import jusqu'à la dernière location : ce qui n'y figure plus dans cette période est supprimé */
+function emMerge(old,neuf,sup=true){const NK=new Set(neuf.map(emKey)),a0=emAuj(),a1=neuf.reduce((m,x)=>{const e=emEnd(x)||x.deb||"";return e>m?e:m},""),del=[];
+ if(sup&&neuf.length&&a1)old=old.filter(x=>{const c=x.deb&&x.deb>=a0&&x.deb<=a1&&!NK.has(emKey(x));if(c)del.push(x);return!c});
+ const M=new Map(old.map(x=>[emKey(x),x]));let add=0,maj=0;for(const x of neuf){const k=emKey(x),o=M.get(k);if(!o)add++;else if(JSON.stringify(o)!==JSON.stringify(x))maj++;M.set(k,x)}
  /* une réservation devenue un emprunt (même personne, même objet, dates communes) ne compte qu'une fois */
  const E=new Map();for(const x of M.values())if(x.k==="e")E.set(emId(x),[...(E.get(emId(x))||[]),x]);
- return{L:[...M.values()].filter(x=>x.k==="e"||!(E.get(emId(x))||[]).some(y=>y.deb<=emEnd(x)&&emEnd(y)>=x.deb)),add,maj}}
+ return{L:[...M.values()].filter(x=>x.k==="e"||!(E.get(emId(x))||[]).some(y=>y.deb<=emEnd(x)&&emEnd(y)>=x.deb)),add,maj,del,a0,a1}}
 function emStat(x){const a=emAuj();if(x.k==="e"){if(/restitu/i.test(x.type)&&x.fin)return x.retard?["retard",`Rendu avec ${emJt(x.retard)} de retard`,"s-mid"]:["fini","Rendu","s-ok"];if(x.prevue&&x.prevue<a)return["retard","En retard, pas rendu","s-bad"];return["cours","Emprunt en cours","s-pay"]}
  return x.deb>a?["avenir","À venir","s-pay"]:emEnd(x)>=a?["cours","En cours","s-ok"]:["fini","Terminé","s-free"]}
 function emRows(){const q=norm($("#emQ").value),st=$("#emSt").value,c=$("#emCat").value,y=$("#emAn").value;return(D.prets||[]).filter(x=>(!EM.k||x.k===EM.k)&&(!c||x.cat===c)&&(!y||x.deb.slice(0,4)===y)&&(!st||emStat(x)[0]===st)&&(!q||q.split(" ").every(w=>norm(x.nom+" "+x.objet+" "+x.cat).includes(w))))}
@@ -2874,8 +2878,10 @@ $("#emGo").addEventListener("click",async()=>{const L=emLire().L,z=$("#emRepl").
  try{/* on repart de la version en ligne pour ne pas écraser l'import d'un collègue */
   const r=await rpc("amicale_lire",{p_token:TOKEN});if(!r||r.erreur||!r.contenu||!r.contenu.general)throw new Error(r?.erreur||"données en ligne illisibles");
   D=r.contenu;D.reponses=D.reponses||[];D.fiches=D.fiches||{};D.participant=D.participant||[];
-  const m=emMerge(z?[]:D.prets||[],L);D.prets=m.L;D.source={...D.source,pretsDate:emAuj(),pretsQuand:new Date().toISOString(),pretsPar:LOGIN};store.set("am.data",D);refresh();
-  await pushData("Prêt d'objets",`${m.add} ajoutée(s), ${m.maj} mise(s) à jour`);$("#emTxt").value="";$("#emRepl").checked=false;emLire();$("#emLu").textContent=`✅ ${m.add} ligne(s) ajoutée(s), ${m.maj} mise(s) à jour. Total : ${m.L.length}.`}catch(e){$("#emGo").disabled=false;toast("⚠️ Rien n'a été modifié : "+(e.message||e))}});
+  let m=emMerge(z?[]:D.prets||[],L);
+  if(m.del.length&&!confirm(`${m.del.length} prêt${m.del.length>1?"s":""} entre le ${fdate(m.a0)} et le ${fdate(m.a1)} ne figure${m.del.length>1?"nt":""} plus dans l'export et ser${m.del.length>1?"ont":"a"} supprimé${m.del.length>1?"s":""} :\n\n${m.del.slice(0,25).map(x=>`• ${x.nom} · ${emLab(x)} · ${fdate(x.deb)}`).join("\n")}${m.del.length>25?`\n… et ${m.del.length-25} autre(s)`:""}\n\nOK = supprimer, Annuler = les garder.`))m=emMerge(z?[]:D.prets||[],L,false);
+  D.prets=m.L;D.source={...D.source,pretsDate:emAuj(),pretsQuand:new Date().toISOString(),pretsPar:LOGIN};store.set("am.data",D);refresh();
+  await pushData("Prêt d'objets",`${m.add} ajoutée(s), ${m.maj} mise(s) à jour, ${m.del.length} supprimée(s)${m.del.length?" : "+m.del.slice(0,10).map(x=>x.nom+" "+emLab(x)+" "+fdate(x.deb)).join(", "):""}`);$("#emTxt").value="";$("#emRepl").checked=false;emLire();$("#emLu").textContent=`✅ ${m.add} ligne(s) ajoutée(s), ${m.maj} mise(s) à jour, ${m.del.length} supprimée(s) car absente(s) de l'export. Total : ${m.L.length}.`}catch(e){$("#emGo").disabled=false;toast("⚠️ Rien n'a été modifié : "+(e.message||e))}});
 /* ===== Onglet Habillement Caserne : atelier de création à deux =====
    Modèles dans la table « habillement » (fonction amicale_habits). Repère de dessin : 600 x 700 par face. */
 const HB_COL=[["Blanc","#ffffff"],["Gris chiné","#b9bec4"],["Anthracite","#43484f"],["Noir","#17181b"],["Marine","#16233f"],["Bleu royal","#1f4fb5"],["Bleu ciel","#8fc1ea"],["Rouge","#c8161d"],["Bordeaux","#6b1524"],["Orange","#ee7420"],["Jaune","#f7c600"],["Jaune fluo","#dcf52a"],["Kaki","#59603f"],["Vert","#1d7a45"],["Sable","#d8c6a3"],["Rose","#ee8fb0"]];
@@ -3907,7 +3913,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-30.4";
+const VERSION="2026-12-30.5";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
