@@ -334,7 +334,13 @@ html[data-vue=mobile] nav#navMain.open a{animation:tlIn .35s cubic-bezier(.2,.9,
 .gd h2#finding::before{transform-origin:50% 50%}.gd h2#finding.gd-roue::before{animation:gdRoue 2.2s cubic-bezier(.2,.75,.25,1.08) both}
 @keyframes gdRoue{0%{transform:rotate(0) scale(1)}12%{transform:rotate(-25deg) scale(1.1)}85%{transform:rotate(1100deg) scale(1.18)}100%{transform:rotate(1080deg) scale(1)}}
 .ro-emo{width:64px!important;text-align:center;font-size:20px!important;padding:4px!important}
-.jx-pop .jt-box button.jt-ok{background:#2e7d32!important;color:#fff!important;animation:none!important;opacity:.9}.jt-passe{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;color:#fff;font-size:14.5px;font-weight:600;cursor:pointer}.jt-passe input{width:20px;height:20px;accent-color:#ffd400;cursor:pointer}.jt-passe[hidden]{display:none}
+.jx-pop .jt-box button.jt-ok{background:#2e7d32!important;color:#fff!important;animation:none!important;opacity:.9}.jx-pop .jt-box button.jt-passe{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:10px 0 0;padding:13px 18px;border-radius:999px;border:3px solid #fff;background:linear-gradient(135deg,#ff8a00,#ff3d77 55%,#a43bff);color:#fff;font-size:16.5px;font-weight:900;letter-spacing:.2px;text-decoration:none;text-shadow:0 1px 2px rgba(0,0,0,.3);overflow:hidden;cursor:pointer;box-shadow:0 0 0 0 rgba(255,61,119,.7),0 6px 18px rgba(0,0,0,.35);animation:jpPulse 1.5s ease-out infinite,jpWig 4.5s ease-in-out infinite}
+.jx-pop .jt-box button.jt-passe::before{content:"";position:absolute;top:-20%;bottom:-20%;width:35%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-20deg);animation:jpShine 2.4s ease-in-out infinite}
+.jt-passe .jp-i{font-size:22px;display:inline-block;animation:jpGo 1s ease-in-out infinite}.jt-passe:hover{filter:brightness(1.1)}.jt-passe[hidden]{display:none!important}
+@keyframes jpPulse{0%{box-shadow:0 0 0 0 rgba(255,61,119,.75),0 6px 18px rgba(0,0,0,.35)}70%{box-shadow:0 0 0 16px rgba(255,61,119,0),0 6px 18px rgba(0,0,0,.35)}100%{box-shadow:0 0 0 0 rgba(255,61,119,0),0 6px 18px rgba(0,0,0,.35)}}
+@keyframes jpWig{0%,84%,100%{transform:none}87%{transform:scale(1.06) rotate(-2deg)}90%{transform:scale(1.06) rotate(2deg)}93%{transform:scale(1.04) rotate(-1deg)}}
+@keyframes jpShine{0%,55%{left:-50%}100%{left:130%}}@keyframes jpGo{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.jx-pop .jt-box button.jt-passe,.jx-pop .jt-box button.jt-passe::before,.jt-passe .jp-i{animation:none}}
 .jt-obl{margin:4px 0 0;font-weight:800;color:#ffd400;text-align:center}
 .mc-new{margin-left:8px;padding:1px 8px;border-radius:999px;background:#d93025;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.03em;vertical-align:2px;animation:mcNew 1.6s ease-in-out infinite}@keyframes mcNew{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}@media (prefers-reduced-motion:reduce){.mc-new{animation:none}}
 .mcal .mc-navs{display:flex;gap:6px;align-items:center}.mc-auj{font-size:12.5px!important;font-weight:700!important}
@@ -3383,7 +3389,7 @@ let JT_ON=false,JT_CUR=null,JT_PASSE=false;const JT_FAIT={code:false,roue:false}
 /* les deux mini-jeux sont obligatoires : on en fait un, puis l'autre s'ouvre tout seul ; « Plus tard » n'apparaît qu'une fois les deux faits */
 function jtMaj(){const d=JT_FAIT;$("#jtCode").classList.toggle("jt-ok",d.code);$("#jtRoue").classList.toggle("jt-ok",d.roue);$("#jtCode").innerHTML=d.code?"✅ Le code à trouver · fait":"🔐 Le code à trouver";$("#jtRoue").innerHTML=d.roue?"✅ La roue de la fortune · faite":"🎡 La roue de la fortune";
  const n=(d.code?1:0)+(d.roue?1:0);$("#jtNon").hidden=n<2;$("#jtNon").textContent=n<2?"Plus tard":"Fermer";let o=$("#jtOblig");if(!o){o=document.createElement("p");o.id="jtOblig";o.className="jt-obl";$("#jtNon").before(o)}o.textContent=n===0?"Les 2 jeux sont à faire : choisis par lequel commencer.":n===1?"Encore un jeu, et c'est fini !":"Bravo, les 2 jeux sont faits !";
- let p=$("#jtPasse");if(!p){p=document.createElement("label");p.id="jtPasse";p.className="jt-passe";p.innerHTML='<input type="checkbox"> Je passe pour cette connexion';$("#jtNon").after(p);p.querySelector("input").addEventListener("change",e=>{if(!e.target.checked)return;JT_PASSE=true;JT_ON=false;$("#jtPop").hidden=true;e.target.checked=false;toast("⏭️ Mini-jeux passés pour cette connexion");logA("Jeux test","Passé pour cette connexion"+DEV_SEP+devLabel())})}p.hidden=n>=2}
+ let p=$("#jtPasse");if(!p){p=document.createElement("button");p.type="button";p.id="jtPasse";p.className="jt-passe";p.innerHTML='<span class="jp-i" aria-hidden="true">⏭️</span><span>Je passe pour cette connexion</span>';$("#jtNon").after(p);p.addEventListener("click",()=>{JT_PASSE=true;JT_ON=false;$("#jtPop").hidden=true;toast("⏭️ Mini-jeux passés pour cette connexion");logA("Jeux test","Passé pour cette connexion"+DEV_SEP+devLabel())})}p.hidden=n>=2}
 function jtOpen(){JT_ON=false;jtMaj();$("#jtPop").hidden=false;$("#jtPop").focus()}
 /* Entrée après la connexion : l'écran se fissure, vole en éclats et le panneau surgit en fondu */
 function jtExplose(){JT_PASSE=false;JT_FAIT.code=JT_FAIT.roue=false;jtOpen();if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -3891,7 +3897,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-29.18";
+const VERSION="2026-12-30.1";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
