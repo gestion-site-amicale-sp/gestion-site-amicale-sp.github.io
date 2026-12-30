@@ -3229,8 +3229,8 @@ function mjxShow(j){try{mjxOnUI()}catch(e){}if(j)MJX=j;if(ACCES==="distrib")MJX=
 $("#mjtCode").addEventListener("click",async()=>{try{const r=await rpc("amicale_jeu_test",{p_token:TOKEN});if(!r||r.erreur||!r.code)return toast("⚠️ "+(r?.erreur||"Test impossible pour le moment"));JT_ON=false;jxOpen(r.code)}catch(e){toast("Connexion impossible, réessaie")}});
 $("#mjtRoue").addEventListener("click",()=>{JT_ON=false;$("#roFr").src=roUrl()+"&test=1";$("#roPop").hidden=false;$("#roPop").focus()});
 /* activer / désactiver les mini-jeux : décoché, la fenêtre ne s'ouvre plus à la connexion (pour tout le monde) */
-function mjxOnUI(){const on=!P.mjOff;$("#mjxOn").checked=on;$("#mjxOnL").classList.toggle("off",!on);$("#mjxOnT").textContent=on?"Mini-jeux activés":"Mini-jeux désactivés";$("#mjxOnS").textContent=on?"La fenêtre des mini-jeux s'ouvre à chaque connexion.":"La fenêtre des mini-jeux ne s'ouvre plus à la connexion. Les jeux restent jouables d'ici."}
-$("#mjxOn").addEventListener("change",e=>{const on=e.target.checked;P.mjOff=!on;store.set("am.params",P);pushParams("Mini-jeux",on?"Fenêtre des mini-jeux activée":"Fenêtre des mini-jeux désactivée");mjxOnUI();if(!on){$("#jtPop").hidden=true}toast(on?"🎮 Mini-jeux activés":"🚫 Mini-jeux désactivés : plus de fenêtre à la connexion")});
+function mjxOnUI(){const on=!P.mjOff;$("#mjxOn").checked=on;$("#mjxOnL").classList.toggle("off",!on);$("#mjxOnT").textContent=on?"Mini-jeux activés":"Mini-jeux désactivés";$("#mjxOnS").textContent=on?"La fenêtre des mini-jeux s'ouvre à chaque connexion, avec le bouton « Joue ta partie du jour ».":"Plus de fenêtre à la connexion ni de bouton « Joue ta partie du jour ». Les jeux restent jouables d'ici."}
+$("#mjxOn").addEventListener("change",e=>{const on=e.target.checked;P.mjOff=!on;store.set("am.params",P);pushParams("Mini-jeux",on?"Fenêtre des mini-jeux activée":"Fenêtre des mini-jeux désactivée");mjxOnUI();if(!on){$("#jtPop").hidden=true;$("#jxFab").hidden=true}else jxMoi();toast(on?"🎮 Mini-jeux activés":"🚫 Mini-jeux désactivés : plus de fenêtre à la connexion")});
 mjxOnUI();addEventListener("hashchange",()=>{if(location.hash==="#minijeux")mjxOnUI()});
 document.querySelector(".mjx-sw").addEventListener("click",e=>{const b=e.target.closest("button[data-j]");if(b)mjxShow(b.dataset.j)});
 /* ===== Jeu du coffre ===== */
@@ -3314,7 +3314,7 @@ $("#v-jeu").addEventListener("click",async e=>{const m=e.target.closest(".jx-men
  else if(confirm("Retirer "+n+" du jeu ? Ses parties restent dans les résultats.")&&await jxDo("retirer",{id}))toast(n+" retiré du jeu")});
 /* Partie du jour : s'affiche après la connexion, une fois les autres fenêtres fermées ; tant qu'elle n'est pas jouée, un bouton reste visible partout */
 let JX_MOI=null,jxT=null;
-async function jxMoi(){try{const r=await rpc("amicale_jeu_moi",{p_token:TOKEN});JX_MOI=r.erreur||!r.code?null:r;$("#jxFab").hidden=!(JX_MOI&&JX_MOI.ouvert&&!JX_MOI.joue);return JX_MOI||{}}catch(e){return null}}
+async function jxMoi(){try{const r=await rpc("amicale_jeu_moi",{p_token:TOKEN});JX_MOI=r.erreur||!r.code?null:r;$("#jxFab").hidden=!!P.mjOff||!(JX_MOI&&JX_MOI.ouvert&&!JX_MOI.joue);return JX_MOI||{}}catch(e){return null}}
 function jxOpen(c){clearInterval(jxT);$("#jxFr").src="jeu.html#"+c;$("#jxPop").hidden=false;$("#jxPop").focus()}
 async function jxClose(){$("#jxPop").hidden=true;$("#jxFr").src="about:blank";if(!$("#v-jeu").hidden)jxLoad();jtRetour();await jxMoi()}
 async function jxApres(){clearInterval(jxT);$("#jxFab").hidden=true;const qui=LOGIN;let n=0;
@@ -3907,7 +3907,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-30.3";
+const VERSION="2026-12-30.4";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
