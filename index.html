@@ -342,6 +342,10 @@ html[data-vue=mobile] nav#navMain.open a{animation:tlIn .35s cubic-bezier(.2,.9,
 @keyframes jpShine{0%,55%{left:-50%}100%{left:130%}}@keyframes jpGo{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){.jx-pop .jt-box button.jt-passe,.jx-pop .jt-box button.jt-passe::before,.jt-passe .jp-i{animation:none}}
 .jt-obl{margin:4px 0 0;font-weight:800;color:#ffd400;text-align:center}
+.mjx-on{display:flex;align-items:center;gap:14px;margin:12px 0;padding:12px 16px;border:2px solid #2e7d32;border-radius:12px;background:#e8f5e9;cursor:pointer}.mjx-on.off{border-color:#c5221f;background:#fce8e6}
+.mjx-on input{position:absolute;opacity:0;width:1px;height:1px}.mjx-sl{position:relative;flex:none;width:56px;height:30px;border-radius:99px;background:#c5221f;transition:background .2s}.mjx-sl::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.mjx-on input:checked+.mjx-sl{background:#2e7d32}.mjx-on input:checked+.mjx-sl::after{transform:translateX(26px)}.mjx-on input:focus-visible+.mjx-sl{outline:3px solid #1a73e8;outline-offset:2px}
+.mjx-tx{display:flex;flex-direction:column}.mjx-tx b{font-size:15.5px}.mjx-tx small{color:#5f6368;font-size:12.5px}
 .mc-new{margin-left:8px;padding:1px 8px;border-radius:999px;background:#d93025;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.03em;vertical-align:2px;animation:mcNew 1.6s ease-in-out infinite}@keyframes mcNew{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}@media (prefers-reduced-motion:reduce){.mc-new{animation:none}}
 .mcal .mc-navs{display:flex;gap:6px;align-items:center}.mc-auj{font-size:12.5px!important;font-weight:700!important}
 .mc-two{display:grid;grid-template-columns:1fr 1fr;gap:28px}.mc-t{display:block;text-align:center;text-transform:capitalize;font-size:15px;margin:2px 0 4px}
@@ -1188,6 +1192,7 @@ html[data-vue=mobile] #v-prets .em-l thead{display:none}html[data-vue=mobile] #v
   <h2>Mini-jeux</h2>
   <p class="lede">Les jeux de l'Amicale, avec leurs résultats, leurs réglages et leurs lots. Choisis le jeu :</p>
   <div class="mjx-sw" role="tablist" aria-label="Choix du mini-jeu"><button type="button" role="tab" data-j="jeu" style="--c:#0f6b78"><span>🔐</span><b>Jeu du coffre</b><small>Le code à 4 chiffres de janvier</small></button><button type="button" role="tab" data-j="roue" style="--c:#c62828"><span>🎡</span><b>Roue de la fortune</b><small>2 essais par jour, lots et gagnants</small></button></div>
+  <label class="mjx-on" id="mjxOnL"><input type="checkbox" id="mjxOn"><span class="mjx-sl" aria-hidden="true"></span><span class="mjx-tx"><b id="mjxOnT">Mini-jeux activés</b><small id="mjxOnS">La fenêtre des mini-jeux s'ouvre à chaque connexion.</small></span></label>
   <div class="mjx-test"><span>🧪 <b>Mode test</b> : joue autant que tu veux, sans limite par jour. Rien n'est compté dans les résultats ni les gagnants.</span><button type="button" id="mjtCode">🔐 Tester le coffre</button><button type="button" id="mjtRoue">🎡 Tester la roue</button></div>
 <div id="v-jeu" class="mjx-sub" hidden>
   <h3 class="mjx-t">Jeu du coffre de janvier</h3>
@@ -2091,6 +2096,7 @@ function ntPopHtml(due,nw){const t=ntToday();let h="";if(due.length)h+=`<div cla
  if(nw.length)h+=`<div class="pop-notes" style="background:#e8f0fe;border-color:#aecbfa"><b>✍️ ${nw.length} nouvelle${nw.length>1?"s":""} note${nw.length>1?"s":""} de ${esc([...new Set(nw.map(x=>nomDe(x.par)))].join(", "))}</b><ul>${nw.slice(0,8).map(x=>`<li>${ntTy(x)[0]} <b>${esc(x.titre)}</b>${x.date?" · "+fdate(x.date):""}</li>`).join("")}</ul></div>`;return h}
 /* ===== Journal des modifications du site ===== */
 const MAJ_SEED=[
+["2026-12-30","Mini-jeux","Interrupteur pour activer ou désactiver la fenêtre des mini-jeux à la connexion"],
 ["2026-12-29","Mini-jeux","Les 2 mini-jeux sont obligatoires à la connexion : le second s'ouvre tout seul après le premier"],
 ["2026-12-29","Mini-jeux","Roue : emoji personnalisable pour chaque case ; nouveau lot Bisous avec pluie de bisous"],
 ["2026-12-29","Tableau de bord","Tableau de bord animé : entrée en cascade, chiffres qui défilent, calendrier qui se dévoile"],
@@ -3219,9 +3225,13 @@ $("#sjPlus").addEventListener("click",()=>{SJ.nb+=100;sjRender()});$("#sjMaj").a
 $("#sjCsv").addEventListener("click",()=>{if(!SJ.F.length)return toast("Aucune partie à télécharger");const q=v=>{v=String(v??"");if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+[["Date","Agent","Jeu","Résultat","Lot gagné"],...sjTri(SJ.F,["n",1],x=>x.n).map(x=>[sjD(x.q),x.n,SJ_J[x.j][1],sjRes(x),sjLot(x)?"Oui":"Non"])].map(r=>r.map(q).join(";")).join("\r\n")],{type:"text/csv"}));a.download="mini-jeux-site-amicale.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)});
 /* ===== Onglet Mini-jeux : choix du jeu ===== */
 let MJX=(()=>{try{return localStorage.getItem("am.mjx")||"jeu"}catch(e){return"jeu"}})();
-function mjxShow(j){if(j)MJX=j;if(ACCES==="distrib")MJX="roue";try{localStorage.setItem("am.mjx",MJX)}catch(e){}document.querySelectorAll(".mjx-sw button").forEach(b=>{const on=b.dataset.j===MJX;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);b.hidden=ACCES==="distrib"&&b.dataset.j==="jeu"});$("#mjtCode").hidden=ACCES==="distrib";$("#v-jeu").hidden=MJX!=="jeu";$("#v-roue").hidden=MJX!=="roue";if(MJX==="jeu")jxLoad();else roLoad()}
+function mjxShow(j){try{mjxOnUI()}catch(e){}if(j)MJX=j;if(ACCES==="distrib")MJX="roue";try{localStorage.setItem("am.mjx",MJX)}catch(e){}document.querySelectorAll(".mjx-sw button").forEach(b=>{const on=b.dataset.j===MJX;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);b.hidden=ACCES==="distrib"&&b.dataset.j==="jeu"});$("#mjtCode").hidden=ACCES==="distrib";$("#v-jeu").hidden=MJX!=="jeu";$("#v-roue").hidden=MJX!=="roue";if(MJX==="jeu")jxLoad();else roLoad()}
 $("#mjtCode").addEventListener("click",async()=>{try{const r=await rpc("amicale_jeu_test",{p_token:TOKEN});if(!r||r.erreur||!r.code)return toast("⚠️ "+(r?.erreur||"Test impossible pour le moment"));JT_ON=false;jxOpen(r.code)}catch(e){toast("Connexion impossible, réessaie")}});
 $("#mjtRoue").addEventListener("click",()=>{JT_ON=false;$("#roFr").src=roUrl()+"&test=1";$("#roPop").hidden=false;$("#roPop").focus()});
+/* activer / désactiver les mini-jeux : décoché, la fenêtre ne s'ouvre plus à la connexion (pour tout le monde) */
+function mjxOnUI(){const on=!P.mjOff;$("#mjxOn").checked=on;$("#mjxOnL").classList.toggle("off",!on);$("#mjxOnT").textContent=on?"Mini-jeux activés":"Mini-jeux désactivés";$("#mjxOnS").textContent=on?"La fenêtre des mini-jeux s'ouvre à chaque connexion.":"La fenêtre des mini-jeux ne s'ouvre plus à la connexion. Les jeux restent jouables d'ici."}
+$("#mjxOn").addEventListener("change",e=>{const on=e.target.checked;P.mjOff=!on;store.set("am.params",P);pushParams("Mini-jeux",on?"Fenêtre des mini-jeux activée":"Fenêtre des mini-jeux désactivée");mjxOnUI();if(!on){$("#jtPop").hidden=true}toast(on?"🎮 Mini-jeux activés":"🚫 Mini-jeux désactivés : plus de fenêtre à la connexion")});
+mjxOnUI();addEventListener("hashchange",()=>{if(location.hash==="#minijeux")mjxOnUI()});
 document.querySelector(".mjx-sw").addEventListener("click",e=>{const b=e.target.closest("button[data-j]");if(b)mjxShow(b.dataset.j)});
 /* ===== Jeu du coffre ===== */
 let JX=null,JXM="res";const JX_URL=new URL("jeu.html",location.href.split(/[?#]/)[0]).href;
@@ -3308,7 +3318,7 @@ async function jxMoi(){try{const r=await rpc("amicale_jeu_moi",{p_token:TOKEN});
 function jxOpen(c){clearInterval(jxT);$("#jxFr").src="jeu.html#"+c;$("#jxPop").hidden=false;$("#jxPop").focus()}
 async function jxClose(){$("#jxPop").hidden=true;$("#jxFr").src="about:blank";if(!$("#v-jeu").hidden)jxLoad();jtRetour();await jxMoi()}
 async function jxApres(){clearInterval(jxT);$("#jxFab").hidden=true;const qui=LOGIN;let n=0;
- jxT=setInterval(()=>{if(!TOKEN||LOGIN!==qui)return clearInterval(jxT);if(++n<2||document.getElementById("xm")||document.querySelector("dialog[open],.wz-fx:not([hidden]),.jx-pop:not([hidden])")||!$("#gate").hidden)return;clearInterval(jxT);jtExplose();logA("Jeux test","Panneau affiché"+DEV_SEP+devLabel())},700);
+ jxT=setInterval(()=>{if(!TOKEN||LOGIN!==qui)return clearInterval(jxT);if(++n<2||document.getElementById("xm")||document.querySelector("dialog[open],.wz-fx:not([hidden]),.jx-pop:not([hidden])")||!$("#gate").hidden)return;clearInterval(jxT);if(P.mjOff)return;jtExplose();logA("Jeux test","Panneau affiché"+DEV_SEP+devLabel())},700);
  for(let i=0,m=null;i<5&&!m;i++){if(i)await new Promise(r=>setTimeout(r,3000));if(!TOKEN||LOGIN!==qui)return;m=await jxMoi()}}
 /* ===== Roue de la fortune (essai) : lots et historique gardés dans ce navigateur, clé am.roue partagée avec roue.html ===== */
 const RO_EX=[["Gros lot",1,2],["Pas cette fois",0,20],["Boisson offerte",1,10],["Presque !",0,20],["Goodies Amicale",1,8],["Dommage",0,20],["Café offert",1,15],["Perdu",0,20]].map(([libelle,g,poids])=>({libelle,gagnant:!!g,poids}));
@@ -3533,8 +3543,8 @@ function agentCost(d){if(isRemb(d))return{du:0,p:0,r:0,par:false};const t=tarif(
 function prReste(l){const ins=new Set(D.general.filter(d=>d.libelle===l&&!isAnnul(d)).map(d=>norm(agentKey(d)))),t=ntToday();
  return(D.od||[]).filter(o=>!/^aatest/i.test(o.nom||"")&&adStC(o.statut)==="ami"&&!(o.sortie&&o.sortie<=t)&&!ins.has(norm(`${o.nom||""} ${o.prenom||""}`.trim()))).sort((a,b)=>(a.nom+" "+a.prenom).localeCompare(b.nom+" "+b.prenom,"fr"))}
 function prResteHtml(l){if(!(D.od||[]).length)return`<p class="nb pr-rest-no">👥 Importe l'export des ouvrants droit (Import de données) pour voir qui n'a pas encore fait cette prestation.</p>`;
- const L=prReste(l),n=L.length;return`<details class="pr-rest"><summary>${n?`👥 Il reste <b>${n}</b> amicaliste${n>1?"s":""} sans étrennes`:"✅ Tous les amicalistes ont fait leurs étrennes"}</summary>${n?`<div class="pr-rest-b"><div class="pr-rest-t"><span class="nb">${n} sur ${int((D.od||[]).filter(o=>!/^aatest/i.test(o.nom||"")&&adStC(o.statut)==="ami"&&!(o.sortie&&o.sortie<=ntToday())).length)} amicalistes n'ont pas encore de dossier « ${esc(l)} ».</span><button type="button" class="ghost pr-rest-cp" data-l="${esc(l)}">📋 Copier la liste</button></div><ol>${L.map(o=>{const st=AD_STL[adStC(o.statut)];return`<li><b>${esc(String(o.nom||"").toUpperCase())}</b> ${esc(o.prenom||"")}<span class="tag" style="background:${st[1]}1a;color:${st[1]}">${st[0]}</span></li>`}).join("")}</ol></div>`:""}</details>`}
-document.addEventListener("click",e=>{const b=e.target.closest(".pr-rest-cp");if(!b)return;const L=prReste(b.dataset.l),t=L.map(o=>`${String(o.nom||"").toUpperCase()} ${o.prenom||""}\t${AD_STL[adStC(o.statut)][0]}`).join("\n");navigator.clipboard?.writeText(t).then(()=>toast(`📋 ${L.length} noms copiés`),()=>toast("Copie impossible"))});
+ const L=prReste(l),n=L.length;return`<details class="pr-rest"><summary>${n?`👥 Il reste <b>${n}</b> amicaliste${n>1?"s":""} sans étrennes`:"✅ Tous les amicalistes ont fait leurs étrennes"}</summary>${n?`<div class="pr-rest-b"><div class="pr-rest-t"><span class="nb">${n} sur ${int((D.od||[]).filter(o=>!/^aatest/i.test(o.nom||"")&&adStC(o.statut)==="ami"&&!(o.sortie&&o.sortie<=ntToday())).length)} amicalistes n'ont pas encore de dossier « ${esc(l)} ».</span><button type="button" class="ghost pr-rest-cp" data-l="${esc(l)}">📋 Copier la liste</button></div><ol>${L.map(o=>`<li><b>${esc(String(o.nom||"").toUpperCase())}</b> ${esc(o.prenom||"")}</li>`).join("")}</ol></div>`:""}</details>`}
+document.addEventListener("click",e=>{const b=e.target.closest(".pr-rest-cp");if(!b)return;const L=prReste(b.dataset.l),t=L.map(o=>`${String(o.nom||"").toUpperCase()} ${o.prenom||""}`.trim()).join("\n");navigator.clipboard?.writeText(t).then(()=>toast(`📋 ${L.length} noms copiés`),()=>toast("Copie impossible"))});
 function agentKey(d){return(String(d.nom||"").trim()+" "+String(d.prenom||"").trim()).trim()}
 /* ===== Onglet Amicalistes ===== */
 const AM={sel:(()=>{try{return localStorage.getItem("am.amSel")||""}catch(e){return""}})(),tout:false,hi:-1,L:[]};
@@ -3897,7 +3907,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-30.1";
+const VERSION="2026-12-30.3";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
