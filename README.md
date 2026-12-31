@@ -60,6 +60,8 @@ Souvenir du jour : la liste `SDJ` de `nouveau-site.html` contient les photos cho
 
 Tableau de bord de l'accueil : les raccourcis possibles sont dans `RAC`, ceux d'origine dans `RDEF`. Le choix de chacun reste sur son appareil. « À ne pas manquer » est calculé d'après `EVTS`, le prochain samedi et le panier.
 
+Boutique : articles et prix dans `ART`, vitrine dans `VTR`. Location : objets et exemplaires dans `CATA` ; le dessin de la fête (`fete()`) et les jauges suivent la liste choisie.
+
 ## Étiquette « Nouveau »
 
 Tout nouvel onglet porte l'étiquette **NOUVEAU** pendant deux semaines. La case **Nouveau** de **Paramétrage → Onglets** l'ajoute ou l'enlève pour tout le monde.
