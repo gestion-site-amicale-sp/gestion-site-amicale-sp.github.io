@@ -50,7 +50,7 @@ Onglet **Habillement Caserne** : atelier pour créer à deux les vêtements de l
 
 ## Nouveau site remasterisé
 
-Onglet **Nouveau site remasterisé** : affiche `nouveau-site.html`, maquette du site de l'Amicale avec le bilan du site actuel. Le contenu se modifie dans les listes en tête du script. Fichier public : n'y mettre ni nom de membre ni photo de personne.
+Onglet **Nouveau site remasterisé** : affiche `nouveau-site.html`, maquette du site de l'Amicale avec le bilan du site actuel. Le contenu se modifie dans les listes en tête du script. Fichier public : les photos et le bilan n'y sont pas, ils sont dans la table Supabase `site_amicale.maquette`, lue uniquement par la fonction `site_maquette_lire` après connexion.
 
 ## Étiquette « Nouveau »
 

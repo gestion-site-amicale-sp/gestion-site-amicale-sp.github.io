@@ -700,6 +700,7 @@ html[data-vue=mobile] #v-prets .em-l thead{display:none}html[data-vue=mobile] #v
 @media(max-width:900px){.hb-w{grid-template-columns:minmax(0,1fr)}.hb-st{position:static}}html[data-vue=mobile] .hb-w{grid-template-columns:minmax(0,1fr)}html[data-vue=mobile] .hb-st{position:static}
 .tb-neu{display:inline-flex;align-items:center;gap:5px;min-height:34px;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer}.tb-neu input{width:18px;height:18px;margin:0}.tb-neu.on{color:#d93025}
 @media(max-width:700px){.tb-neu span{display:none}.tb-neu::after{content:"🆕"}}html[data-vue=mobile] .tb-neu span{display:none}html[data-vue=mobile] .tb-neu::after{content:"🆕"}
+.ns-box{position:relative;height:max(600px,calc(100vh - 150px));border-radius:16px;overflow:hidden;background:#090e18}.ns-box iframe{display:block;width:100%;height:100%;border:0}#nsFull{position:absolute;right:18px;bottom:18px;z-index:2}.ns-box.plein{position:fixed;inset:0;height:100dvh;z-index:9000;border-radius:0}
 .hb-lh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.hb-lh h3{margin-bottom:6px}
 </style>
 <link rel="preload" as="image" href="assets/logo-noel.webp">
@@ -1257,8 +1258,8 @@ html[data-vue=mobile] #v-prets .em-l thead{display:none}html[data-vue=mobile] #v
 <section id="v-nouveau-site" hidden>
   <h2>Nouveau site remasterisé</h2>
   <p class="lede">Maquette du site de l'Amicale en version allégée, et bilan du site actuel : à garder, à améliorer, à supprimer.</p>
-  <p><a href="nouveau-site.html" target="_blank" rel="noopener">Ouvrir en plein écran</a></p>
-  <iframe id="nsFrame" title="Maquette du nouveau site de l'Amicale" style="display:block;width:100%;height:max(560px,calc(100vh - 190px));border:1px solid #dadce0;border-radius:12px;background:#fff"></iframe>
+  <p id="nsMsg" class="nb" role="status"></p>
+  <div id="nsBox" class="ns-box"><button type="button" id="nsFull" aria-pressed="false">Plein écran</button><iframe id="nsFrame" title="Maquette du nouveau site de l'Amicale"></iframe></div>
 </section>
 
 </main>
@@ -2104,6 +2105,7 @@ function ntPopHtml(due,nw){const t=ntToday();let h="";if(due.length)h+=`<div cla
  if(nw.length)h+=`<div class="pop-notes" style="background:#e8f0fe;border-color:#aecbfa"><b>✍️ ${nw.length} nouvelle${nw.length>1?"s":""} note${nw.length>1?"s":""} de ${esc([...new Set(nw.map(x=>nomDe(x.par)))].join(", "))}</b><ul>${nw.slice(0,8).map(x=>`<li>${ntTy(x)[0]} <b>${esc(x.titre)}</b>${x.date?" · "+fdate(x.date):""}</li>`).join("")}</ul></div>`;return h}
 /* ===== Journal des modifications du site ===== */
 const MAJ_SEED=[
+["2026-12-31","Nouveau site remasterisé","Version immersive : photos de l'Amicale, animations, galerie et plein écran. Photos et bilan lisibles seulement après connexion"],
 ["2026-12-31","Nouveau site remasterisé","Nouvel onglet : maquette du site de l'Amicale et bilan du site actuel (à garder, à améliorer, à supprimer)"],
 ["2026-12-30","Prêt d'objets","Import : les prêts qui ne figurent plus dans l'export (de la date de l'import à la dernière location) sont supprimés"],
 ["2026-12-30","Mini-jeux","Interrupteur pour activer ou désactiver la fenêtre des mini-jeux à la connexion"],
@@ -2815,7 +2817,7 @@ function detParamUI(){const c=$("#pShowDet");if(!c)return;c.checked=P.showDetSup
  $("#pDetList").querySelectorAll(".detBack").forEach(b=>b.onclick=()=>{detSupSet(b.dataset.n,false);detParamUI()})}
 function refresh(){annulFix();try{detParamUI()}catch(e){}buildAns();filtersInit();dash();table();coutInit();if(!$("#v-amicalistes").hidden)amRender();if(!$("#v-prets").hidden)emRender();params()}
 const TABS=["tableau-de-bord","prestations","amicalistes","cout-amicaliste","ayants","places","propositions","notes","prets","habits","distributeur","minijeux","jeux-site","nouveau-site","import","parametrage","historique"],TABN={"tableau-de-bord":"Tableau de bord",prestations:"Tableau des prestations",amicalistes:"Amicalistes","cout-amicaliste":"Coût d'un amicaliste",ayants:"Ouvrants droit & ayants droit",places:"Places Boxers",propositions:"Propositions",notes:"Planning",prets:"Prêt d'objets",habits:"Habillement Caserne",distributeur:"Distributeur de boissons",minijeux:"Mini-jeux","jeux-site":"Mini-jeux du site de l'Amicale","nouveau-site":"Nouveau site remasterisé",import:"Import de données",parametrage:"Paramétrage",historique:"Historique"};
-function route(){window.scrollTo(0,0);if(location.hash==="#jeu"||location.hash==="#roue"){MJX=location.hash.slice(1);try{localStorage.setItem("am.mjx",MJX);history.replaceState(null,"","#minijeux")}catch(e){}}if(location.hash==="#planning"){try{history.replaceState(null,"","#notes")}catch(e){}}let t0=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tableau-de-bord";if(ACCES==="distrib"&&!ACC_OK.includes(t0)){t0="tableau-de-bord";try{history.replaceState(null,"","#tableau-de-bord")}catch(e){}}const t=t0;if(t==="parametrage")lgEdRender();if(t==="distributeur")dsLoad();if(t==="minijeux")mjxShow();if(t==="jeux-site")sjLoad();if(t==="nouveau-site"){const f=$("#nsFrame");if(!f.getAttribute("src"))f.src="nouveau-site.html"}if(t==="ayants")adRender();if(t==="amicalistes")amRender();if(t==="import")adImpSrc();if(t==="prets")emRender();if(t==="habits")hbRoute();else if(HB.m)hbSave();tbNeuf(t);if(t==="notes")ntRender();if(TOKEN&&t!==route.last){logA("Consultation",TABN[t]);ping()}route.last=t;if(t==="historique")histo();if(t==="places")plInit();if(t==="propositions")propInit();if(t==="notes"){notesInit();majInit()}for(const id of TABS)$("#v-"+id).hidden=id!==t;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.t===t)&&a.setAttribute("aria-current","page"));try{tabTitles();edScan();edApply()}catch(e){}}
+function route(){window.scrollTo(0,0);if(location.hash==="#jeu"||location.hash==="#roue"){MJX=location.hash.slice(1);try{localStorage.setItem("am.mjx",MJX);history.replaceState(null,"","#minijeux")}catch(e){}}if(location.hash==="#planning"){try{history.replaceState(null,"","#notes")}catch(e){}}let t0=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tableau-de-bord";if(ACCES==="distrib"&&!ACC_OK.includes(t0)){t0="tableau-de-bord";try{history.replaceState(null,"","#tableau-de-bord")}catch(e){}}const t=t0;if(t==="parametrage")lgEdRender();if(t==="distributeur")dsLoad();if(t==="minijeux")mjxShow();if(t==="jeux-site")sjLoad();if(t==="nouveau-site")nsLoad();else nsPlein(false);if(t==="ayants")adRender();if(t==="amicalistes")amRender();if(t==="import")adImpSrc();if(t==="prets")emRender();if(t==="habits")hbRoute();else if(HB.m)hbSave();tbNeuf(t);if(t==="notes")ntRender();if(TOKEN&&t!==route.last){logA("Consultation",TABN[t]);ping()}route.last=t;if(t==="historique")histo();if(t==="places")plInit();if(t==="propositions")propInit();if(t==="notes"){notesInit();majInit()}for(const id of TABS)$("#v-"+id).hidden=id!==t;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.t===t)&&a.setAttribute("aria-current","page"));try{tabTitles();edScan();edApply()}catch(e){}}
 /* ===== Onglet Prêt d'objets : réservations et emprunts =====
    Les lignes sont dans D.prets (base en ligne protégée), jamais dans le dépôt public. */
 const EM={p:"cal",k:"",s:"deb",d:-1};
@@ -3238,6 +3240,15 @@ $("#sjAg").addEventListener("click",e=>{const a=e.target.closest(".sj-ag"),t=e.t
 $("#sjAll").addEventListener("click",e=>{const t=e.target.closest("[data-sp]");if(!t)return;const k=t.dataset.sp;SJ.sP=[k,SJ.sP[0]===k?-SJ.sP[1]:k==="q"?-1:1];sjRender();$(`#sjAll [data-sp="${k}"]`).focus()});
 $("#sjPlus").addEventListener("click",()=>{SJ.nb+=100;sjRender()});$("#sjMaj").addEventListener("click",sjLoad);
 $("#sjCsv").addEventListener("click",()=>{if(!SJ.F.length)return toast("Aucune partie à télécharger");const q=v=>{v=String(v??"");if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+[["Date","Agent","Jeu","Résultat","Lot gagné"],...sjTri(SJ.F,["n",1],x=>x.n).map(x=>[sjD(x.q),x.n,SJ_J[x.j][1],sjRes(x),sjLot(x)?"Oui":"Non"])].map(r=>r.map(q).join(";")).join("\r\n")],{type:"text/csv"}));a.download="mini-jeux-site-amicale.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)});
+/* ===== Onglet Nouveau site remasterisé : la page est publique, ses photos et le bilan viennent de la base (site_maquette_lire) après connexion ===== */
+let NS=null;
+function nsPlein(on){const b=$("#nsBox");if(b.classList.contains("plein")===on)return;b.classList.toggle("plein",on);document.body.style.overflow=on?"hidden":"";$("#nsFull").textContent=on?"Quitter le plein écran":"Plein écran";$("#nsFull").setAttribute("aria-pressed",on)}
+function nsEnvoi(){if(NS)$("#nsFrame").contentWindow?.postMessage({maquette:NS},location.origin)}
+async function nsLoad(){const f=$("#nsFrame");if(!f.getAttribute("src"))f.src="nouveau-site.html";if(NS||!TOKEN)return;
+ try{const r=await rpc("site_maquette_lire",{p_token:TOKEN});if(!r||!r.photos)throw new Error(r?.erreur||"réponse vide");NS=r;$("#nsMsg").textContent="";nsEnvoi()}catch(e){$("#nsMsg").textContent="Les photos n'ont pas pu être chargées. Reviens sur cet onglet pour réessayer."}}
+addEventListener("message",e=>{if(e.origin===location.origin&&e.source===$("#nsFrame").contentWindow&&e.data?.maquettePrete)nsEnvoi()});
+$("#nsFull").addEventListener("click",()=>nsPlein(!$("#nsBox").classList.contains("plein")));
+addEventListener("keydown",e=>{if(e.key==="Escape")nsPlein(false)});
 /* ===== Onglet Mini-jeux : choix du jeu ===== */
 let MJX=(()=>{try{return localStorage.getItem("am.mjx")||"jeu"}catch(e){return"jeu"}})();
 function mjxShow(j){try{mjxOnUI()}catch(e){}if(j)MJX=j;if(ACCES==="distrib")MJX="roue";try{localStorage.setItem("am.mjx",MJX)}catch(e){}document.querySelectorAll(".mjx-sw button").forEach(b=>{const on=b.dataset.j===MJX;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);b.hidden=ACCES==="distrib"&&b.dataset.j==="jeu"});$("#mjtCode").hidden=ACCES==="distrib";$("#v-jeu").hidden=MJX!=="jeu";$("#v-roue").hidden=MJX!=="roue";if(MJX==="jeu")jxLoad();else roLoad()}
