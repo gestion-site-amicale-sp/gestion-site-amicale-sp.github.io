@@ -52,6 +52,8 @@ Onglet **Habillement Caserne** : atelier pour créer à deux les vêtements de l
 
 Onglet **Nouveau site remasterisé** : affiche `nouveau-site.html`, maquette du site de l'Amicale avec le bilan du site actuel. Le contenu se modifie dans les listes en tête du script. Les pages et photos copiées sont chiffrées (AES-256) dans le dossier `m/` ; la clé est dans la base et n'est donnée qu'après connexion. Ne jamais écrire cette clé dans le dépôt. Fichier public : les photos et le bilan n'y sont pas en clair, ils sont dans la table Supabase `site_amicale.maquette`, lue uniquement par la fonction `site_maquette_lire` après connexion.
 
+Boutique et location : le panier et la réservation sont des listes gardées sur l'appareil, à valider sur le vrai site. L'appli envoie à la maquette les disponibilités de Prêt d'objets (objet, exemplaire, dates), jamais le nom de l'emprunteur.
+
 ## Étiquette « Nouveau »
 
 Tout nouvel onglet porte l'étiquette **NOUVEAU** pendant deux semaines. La case **Nouveau** de **Paramétrage → Onglets** l'ajoute ou l'enlève pour tout le monde.

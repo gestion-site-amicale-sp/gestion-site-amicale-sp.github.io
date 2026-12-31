@@ -2105,6 +2105,7 @@ function ntPopHtml(due,nw){const t=ntToday();let h="";if(due.length)h+=`<div cla
  if(nw.length)h+=`<div class="pop-notes" style="background:#e8f0fe;border-color:#aecbfa"><b>✍️ ${nw.length} nouvelle${nw.length>1?"s":""} note${nw.length>1?"s":""} de ${esc([...new Set(nw.map(x=>nomDe(x.par)))].join(", "))}</b><ul>${nw.slice(0,8).map(x=>`<li>${ntTy(x)[0]} <b>${esc(x.titre)}</b>${x.date?" · "+fdate(x.date):""}</li>`).join("")}</ul></div>`;return h}
 /* ===== Journal des modifications du site ===== */
 const MAJ_SEED=[
+["2026-12-31","Nouveau site remasterisé","Boutique refaite (fiches, tailles, favoris, panier) et location avec calendrier de disponibilité, branchée sur Prêt d'objets sans les noms"],
 ["2026-12-31","Nouveau site remasterisé","Nouvelle architecture en 5 espaces ; nouvelles rubriques : calendrier, À quoi ai-je droit, frise, engins, jeu de mémoire, numéros utiles"],
 ["2026-12-31","Nouveau site remasterisé","Toutes les pages du site et les 20 albums avec miniatures, recherche, affiches et portraits du bureau ; fichiers chiffrés, lisibles seulement après connexion"],
 ["2026-12-31","Nouveau site remasterisé","Nouveau thème clair, carrousels 3D, compteurs et boutons animés ; la page n'est plus gardée en mémoire par le téléphone"],
@@ -3246,7 +3247,9 @@ $("#sjCsv").addEventListener("click",()=>{if(!SJ.F.length)return toast("Aucune p
 /* ===== Onglet Nouveau site remasterisé : la page est publique, ses photos et le bilan viennent de la base (site_maquette_lire) après connexion ===== */
 let NS=null;
 function nsPlein(on){const b=$("#nsBox");if(b.classList.contains("plein")===on)return;b.classList.toggle("plein",on);document.body.style.overflow=on?"hidden":"";$("#nsFrame").contentWindow?.postMessage({plein:on},location.origin)}
-function nsEnvoi(){if(NS)$("#nsFrame").contentWindow?.postMessage({maquette:NS},location.origin)}
+/* location : objet, exemplaire et dates seulement, jamais le nom de l'emprunteur ; un prêt non rendu occupe l'objet jusqu'à aujourd'hui au moins */
+const nsPrets=()=>(D.prets||[]).filter(x=>x.objet&&x.deb).map(x=>{const f=emEnd(x),a=emAuj();return{o:x.objet,ex:x.ex||1,d:x.deb,f:x.k==="e"&&!x.fin&&f<a?a:f}});
+function nsEnvoi(){if(NS)$("#nsFrame").contentWindow?.postMessage({maquette:NS,prets:nsPrets()},location.origin)}
 async function nsLoad(){const f=$("#nsFrame");if(!f.getAttribute("src"))f.src="nouveau-site.html?v="+Date.now();if(NS)return nsEnvoi();if(!TOKEN)return;
  try{const r=await rpc("site_maquette_lire",{p_token:TOKEN});if(!r||!r.photos)throw new Error(r?.erreur||"réponse vide");NS=r;$("#nsMsg").textContent="";nsEnvoi()}catch(e){$("#nsMsg").textContent="Les photos n'ont pas pu être chargées. Reviens sur cet onglet pour réessayer."}}
 addEventListener("message",e=>{if(e.origin===location.origin&&e.source===$("#nsFrame").contentWindow&&e.data){if(e.data.maquettePrete)nsEnvoi();if(e.data.pleinDemande)nsPlein(!$("#nsBox").classList.contains("plein"))}});
