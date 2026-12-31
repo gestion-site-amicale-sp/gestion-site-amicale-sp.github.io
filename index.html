@@ -2105,6 +2105,7 @@ function ntPopHtml(due,nw){const t=ntToday();let h="";if(due.length)h+=`<div cla
  if(nw.length)h+=`<div class="pop-notes" style="background:#e8f0fe;border-color:#aecbfa"><b>✍️ ${nw.length} nouvelle${nw.length>1?"s":""} note${nw.length>1?"s":""} de ${esc([...new Set(nw.map(x=>nomDe(x.par)))].join(", "))}</b><ul>${nw.slice(0,8).map(x=>`<li>${ntTy(x)[0]} <b>${esc(x.titre)}</b>${x.date?" · "+fdate(x.date):""}</li>`).join("")}</ul></div>`;return h}
 /* ===== Journal des modifications du site ===== */
 const MAJ_SEED=[
+["2026-12-31","Nouveau site remasterisé","Nouvelle architecture en 5 espaces ; nouvelles rubriques : calendrier, À quoi ai-je droit, frise, engins, jeu de mémoire, numéros utiles"],
 ["2026-12-31","Nouveau site remasterisé","Toutes les pages du site et les 20 albums avec miniatures, recherche, affiches et portraits du bureau ; fichiers chiffrés, lisibles seulement après connexion"],
 ["2026-12-31","Nouveau site remasterisé","Nouveau thème clair, carrousels 3D, compteurs et boutons animés ; la page n'est plus gardée en mémoire par le téléphone"],
 ["2026-12-31","Nouveau site remasterisé","Version immersive : photos de l'Amicale, animations, galerie et plein écran. Photos et bilan lisibles seulement après connexion"],
