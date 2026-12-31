@@ -10,169 +10,119 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Nouveau site remasterisé · Amicale des Sapeurs-Pompiers de Cadillac-Béguey</title>
 <style>
-:root{--n0:#090e18;--n1:#111929;--n2:#1a2438;--tr:#2b3852;--tx:#f3f5fa;--dx:#aab5ca;--ro:#e2231a;--ro2:#b81510;--ja:#e6f02c;--ti:"Barlow Condensed","Oswald","Arial Narrow",sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:dark}
-body{margin:0;background:var(--n0);color:var(--tx);font:17px/1.55 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
-[hidden]{display:none!important}h1,h2,h3,p{margin:0}a{color:inherit}img{display:block;max-width:100%}
-h1,h2,.gros{font-family:var(--ti);font-weight:700;line-height:1;letter-spacing:-.005em;text-wrap:balance}
-h1{font-size:clamp(44px,8vw,96px)}h2{font-size:clamp(32px,4.6vw,52px)}h3{font:700 24px/1.1 var(--ti)}
-button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--ja);outline-offset:3px}
-.w{max-width:1240px;margin:0 auto;padding:0 22px}
-.saut{position:absolute;left:-9999px}.saut:focus{left:8px;top:8px;background:#fff;color:#000;padding:10px;z-index:99}
-.chev{height:8px;background:repeating-linear-gradient(115deg,var(--ro) 0 22px,var(--ja) 22px 44px);background-size:48.55px 100%;animation:chev 3.5s linear infinite}
-@keyframes chev{to{background-position:48.55px 0}}
+:root{--f:#eef1f6;--c:#fff;--e:#14213d;--e2:#233457;--d:#56627c;--t:#dbe1eb;--r:#d0271d;--r2:#a91b13;--or:#f2b53c;--ti:"Barlow Condensed","Oswald","Arial Narrow",sans-serif;--ez:cubic-bezier(.2,.85,.25,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--f);color:var(--e);font:17px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+[hidden]{display:none!important}h1,h2,h3,p{margin:0}a{color:inherit}img{display:block;max-width:100%}button,input{font:inherit;color:inherit}
+h1,h2,.n{font-family:var(--ti);font-weight:700;line-height:1.02;text-wrap:balance}h1{font-size:clamp(42px,6.5vw,76px)}h2{font-size:clamp(30px,4vw,44px)}h3{font:700 23px/1.12 var(--ti)}.n{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+.w{max-width:1200px;margin:0 auto;padding:0 22px}.saut{position:absolute;left:-9999px}.saut:focus{left:8px;top:8px;background:#fff;padding:10px;z-index:99}
 
-.tete{position:sticky;top:0;z-index:30;background:rgba(9,14,24,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.tete .w{display:flex;align-items:center;gap:16px;min-height:72px}
-.marque{display:flex;gap:12px;align-items:center;text-decoration:none;font:700 19px/1.05 var(--ti)}
-.marque img{width:50px;height:50px;border-radius:50%;background:#fff;object-fit:contain}
-.menu{margin-left:auto;display:flex;gap:2px}
-.menu a{position:relative;text-decoration:none;font-weight:600;font-size:16px;padding:12px 12px;white-space:nowrap}
-.menu a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:3px;background:var(--ja);transform:scaleX(0);transform-origin:left;transition:transform .3s}
-.menu a:hover::after,.menu a[aria-current]::after{transform:none}
-.bil{border:1px solid var(--tr);background:var(--n2);border-radius:8px;padding:10px 15px;font-weight:600;font-size:15px;cursor:pointer;min-height:44px}
-.bil[aria-pressed=true]{background:var(--ja);color:#10140a;border-color:var(--ja)}
-.burger{display:none}
+.tete{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.93);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:3px solid var(--r)}
+.tete .w{display:flex;align-items:center;gap:10px;min-height:68px}
+.marque{display:flex;gap:11px;align-items:center;text-decoration:none;font:700 18px/1.05 var(--ti);margin-right:auto}.marque img{width:46px;height:46px;object-fit:contain;border-radius:50%}
+.menu{display:flex;position:relative}.menu a{padding:12px;text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap;position:relative;z-index:1;transition:color .25s}.menu a[aria-current]{color:#fff}
+.gl{position:absolute;left:0;top:4px;bottom:4px;width:0;border-radius:9px;background:var(--e);transition:transform .45s var(--ez),width .45s var(--ez)}
+.ib{display:grid;place-items:center;min-width:46px;min-height:46px;border:0;border-radius:10px;background:var(--f);cursor:pointer;font-weight:600;padding:0 13px;transition:background .2s,transform .15s}.ib:hover{background:var(--t)}.ib:active{transform:scale(.92)}.ib[aria-pressed=true]{background:var(--e);color:#fff}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-.vue{padding-bottom:90px}.sec{padding-top:84px;display:grid;gap:26px}.sec>*{min-width:0}
-.st{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}.st a{font-weight:600;color:var(--ja);text-underline-offset:4px;padding:8px 0}
-.b{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:11px 24px;border-radius:8px;border:0;background:var(--ro);color:#fff;text-decoration:none;font-weight:700;cursor:pointer;transition:background .2s,transform .2s}
-.b:hover{background:var(--ro2);transform:translateY(-2px)}.b.s{background:rgba(255,255,255,.14);backdrop-filter:blur(8px)}.b.s:hover{background:rgba(255,255,255,.24)}
+/* boutons : un reflet passe, la flèche avance, l'appui s'enfonce */
+.b{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 22px;border:0;border-radius:11px;background:var(--r);color:#fff;text-decoration:none;font-weight:700;cursor:pointer;transition:background .2s,transform .18s var(--ez),box-shadow .25s;box-shadow:0 6px 16px rgba(208,39,29,.24)}
+.b::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);transform:translateX(-110%)}.b:hover::before{transform:translateX(110%);transition:transform .7s}
+.b::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:2.5px 2.5px 0 0;transform:rotate(45deg);transition:transform .3s var(--ez)}.b:hover::after{transform:translateX(5px) rotate(45deg)}.b:hover{background:var(--r2)}.b:active{transform:scale(.95)}
+.b.s{background:#fff;color:var(--e);box-shadow:0 3px 12px rgba(20,33,61,.12)}.b.s:hover{background:#f7f9fc}.b.x::after{display:none}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}.s .rip,.ac .rip{background:rgba(20,33,61,.12)}@keyframes rip{to{transform:scale(1);opacity:0}}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 
-/* ouverture */
-.hero{position:relative;min-height:min(760px,calc(100svh - 80px));display:flex;align-items:end;overflow:hidden;background:linear-gradient(140deg,#1b2947,#42121a)}
-.dia{position:absolute;inset:0}.dia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s}
-.dia img.on{opacity:1;animation:zoom 9s ease-out both}@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--n0) 2%,rgba(9,14,24,.72) 38%,rgba(9,14,24,.12) 78%)}
-.giro{position:absolute;z-index:1;width:150vmax;height:150vmax;left:78%;top:-12%;margin:-75vmax;background:conic-gradient(from 0deg,transparent 0 40deg,rgba(38,110,255,.5) 62deg,transparent 84deg 220deg,rgba(38,110,255,.28) 242deg,transparent 264deg);mix-blend-mode:screen;animation:tour 9s linear infinite;pointer-events:none}
-@keyframes tour{to{transform:rotate(1turn)}}
-.hero .w{position:relative;z-index:2;width:100%;padding-top:140px;padding-bottom:54px;display:grid;grid-template-columns:1.5fr minmax(290px,1fr);gap:44px;align-items:end}
-.hero h1 span{display:block;overflow:hidden}.hero h1 i{display:block;font-style:normal;animation:monte .9s cubic-bezier(.2,.8,.2,1) both}.hero h1 span:nth-child(2) i{animation-delay:.12s}
-@keyframes monte{from{transform:translateY(105%)}}
-.hero .txt p{font-size:20px;margin:18px 0 26px;max-width:42ch;color:#dfe5f1}
-.proch{background:rgba(17,25,41,.66);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:22px;display:grid;gap:14px}
-.proch .gros{font-size:32px}.proch p{color:#d6ddeb}
-.cpt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.cpt div{background:rgba(0,0,0,.35);border-radius:8px;text-align:center;padding:9px 2px;font-size:13px;color:var(--dx)}.cpt b{display:block;font:700 34px/1 var(--ti);color:var(--ja);font-variant-numeric:tabular-nums}
+.vue{padding:34px 0 80px}.vue.va .w>*{animation:entre .55s var(--ez) both}.vue.va .w>*:nth-child(2){animation-delay:.07s}.vue.va .w>*:nth-child(n+3){animation-delay:.13s}@keyframes entre{from{opacity:0;transform:translateY(22px)}}
+.sec{padding-top:60px;display:grid;gap:22px}.sec>*{min-width:0}.st{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap}.titre{display:grid;gap:10px}.lead{font-size:19px;color:var(--d);max-width:58ch}.note{font-size:15px;color:var(--d);max-width:75ch}
 
-/* tuiles photo */
-.tu{position:relative;display:flex;flex-direction:column;justify-content:end;gap:4px;min-height:230px;padding:20px;border-radius:14px;overflow:hidden;text-decoration:none;background:linear-gradient(150deg,var(--n2),#3a1720);isolation:isolate;border:0;text-align:left;width:100%;cursor:pointer}
-.tu img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.tu::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(6,10,18,.93),rgba(6,10,18,.45) 48%,rgba(6,10,18,.05))}
-.tu::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:repeating-linear-gradient(115deg,var(--ro) 0 14px,var(--ja) 14px 28px);transform:scaleX(0);transform-origin:left;transition:transform .45s}
-.tu:hover img{transform:scale(1.07)}.tu:hover::after,.tu:focus-visible::after{transform:none}
-.tu .d{color:#d5dcea;font-size:16px}
-.bento{display:grid;gap:14px;grid-template-columns:repeat(4,1fr);grid-auto-rows:250px}.bento .tu{min-height:0}.bento .x2{grid-column:span 2}.bento .y2{grid-row:span 2}.bento .y2 h3{font-size:40px}
-.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
-.evs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.evs .tu{min-height:400px;cursor:default}.jour{position:absolute;left:18px;top:18px;background:var(--ja);color:#10140a;border-radius:8px;padding:8px 13px;font:700 18px/1 var(--ti);text-align:center}.jour b{display:block;font-size:38px;line-height:.95}
-.evs .b{margin-top:12px;align-self:start}.evs em{font-style:normal;color:var(--ja);font-weight:600}
-.bd{background:var(--ja);color:#10140a}.bd .w{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}.bd b{font:700 26px/1.1 var(--ti);display:block}
-.c{background:var(--n1);border:1px solid var(--tr);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px;text-decoration:none;transition:border-color .2s,transform .2s}a.c:hover{border-color:var(--ja);transform:translateY(-3px)}.c p,.c .d{color:var(--dx);font-size:16px}.c .gros{font-size:44px;color:var(--ja)}.c .b{margin-top:auto;align-self:start}
-.lig{list-style:none;margin:0;padding:0}.lig li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 4px;border-top:1px solid var(--tr);transition:padding .25s,background .25s}.lig li:hover{padding-left:14px;background:var(--n1)}.lig b{font:700 22px/1.15 var(--ti);display:block}.lig .q{color:var(--dx);font-size:15px}.lig a{color:var(--ja);font-weight:600;padding:8px 0;white-space:nowrap}
-.fi{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.f{min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--tr);background:none;font-weight:600;cursor:pointer}.f:hover{border-color:var(--ja)}.f[aria-pressed=true]{background:var(--ja);border-color:var(--ja);color:#10140a}
-input[type=search]{min-height:44px;flex:1 1 200px;max-width:300px;border-radius:8px;border:1px solid #52617f;background:var(--n1);padding:8px 14px}input::placeholder{color:var(--dx)}
-.pt{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.art{background:var(--n1);border-radius:14px;overflow:hidden}.art .ph{position:relative;aspect-ratio:1;overflow:hidden;background:var(--n2);display:grid;place-items:center;color:var(--dx);font-size:15px}.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}.art:hover img{transform:scale(1.08)}.art .t{padding:14px 16px 18px}.art .t b{color:var(--ja);font:700 24px/1.2 var(--ti)}
-.objet{background:#fff;color:#10140a;border-radius:14px;padding:16px;text-decoration:none;display:grid;gap:10px;grid-template-rows:170px auto;transition:transform .3s}.objet:hover{transform:translateY(-5px)}.objet img{width:100%;height:170px;object-fit:contain;transition:transform .5s}.objet:hover img{transform:scale(1.06) rotate(-2deg)}
-.mur{columns:3 280px;column-gap:14px}.mur button{display:block;width:100%;padding:0;border:0;background:var(--n2);border-radius:12px;overflow:hidden;margin:0 0 14px;cursor:zoom-in;break-inside:avoid}.mur img{width:100%;transition:transform .7s}.mur button:hover img{transform:scale(1.05)}
-.lead{font-size:20px;color:var(--dx);max-width:56ch}.note{color:var(--dx);font-size:15px;max-width:75ch}.titre{padding-top:64px;display:grid;gap:14px}
-dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:rgba(5,8,14,.96);color:#fff}dialog img{width:100%;height:100%;object-fit:contain;padding:64px 12px 76px}.dc{position:absolute;z-index:2}.dc.x{right:16px;top:12px}.dc.p{left:16px;bottom:14px}.dc.n{right:16px;bottom:14px}
-.pied{background:var(--n1);color:var(--dx)}.pied .w{padding-top:34px;padding-bottom:34px;display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}.pied a{margin-right:18px;display:inline-block;padding:6px 0}
+/* scène : carrousel en profondeur */
+.scene{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(155deg,#22365e,#101b33 60%);color:#fff;isolation:isolate}
+.amb{position:absolute;inset:-60px;z-index:-1;background-size:cover;background-position:center;filter:blur(46px) saturate(1.2);opacity:.42;transition:opacity .6s}
+.scene::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 105%,rgba(16,27,51,.95),rgba(16,27,51,.35) 70%)}
+.sc-t{padding:34px 34px 0;display:grid;gap:8px}.sc-t p{color:#d3dbea;font-size:18px}
+.car{position:relative;height:clamp(300px,42vw,470px);perspective:1300px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:-6px}.car.tire{cursor:grabbing}
+.car .p{position:absolute;left:50%;top:50%;width:min(66%,600px);aspect-ratio:3/2;margin:0;border-radius:18px;overflow:hidden;background:linear-gradient(150deg,#35507f,#1a2a4a);box-shadow:0 26px 50px rgba(0,0,0,.42);will-change:transform;backface-visibility:hidden}
+.car .p img{width:100%;height:100%;object-fit:cover;pointer-events:none}.car .p::after{content:"";position:absolute;inset:0;background:#0d1730;opacity:var(--o,0)}
+.date{position:absolute;left:14px;top:14px;background:#fff;color:var(--e);border-radius:11px;padding:8px 13px;text-align:center;font:700 16px/1 var(--ti)}.date b{display:block;font-size:34px;line-height:.95;color:var(--r)}
+.leg{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:0 34px 30px;min-height:120px}.leg h2{font-size:clamp(28px,3.6vw,40px)}.leg p{color:#d3dbea}.leg .tx{animation:entre .45s var(--ez)}
+.cde{display:flex;align-items:center;gap:10px}.cde button{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .18s,color .2s}.cde button:hover{background:#fff;color:var(--e)}.cde button:active{transform:scale(.88)}
+.pos{font:700 22px/1 var(--ti);min-width:74px;text-align:center}.pos i{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.25);margin-top:8px;overflow:hidden}.pos i::after{content:"";display:block;height:100%;width:100%;background:var(--or);transform:scaleX(var(--k,0));transform-origin:left;transition:transform .4s var(--ez)}
 
-.chif{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;color:var(--dx)}.chif b{display:block;font:700 68px/1 var(--ti);color:var(--ja);font-variant-numeric:tabular-nums}
-.bl{list-style:none;margin:0;padding:0}.bl li{display:grid;grid-template-columns:104px 1fr auto;gap:18px;padding:18px 0;border-top:1px solid var(--tr);align-items:start}.bl p{color:var(--dx);margin-top:5px;max-width:78ch}.bl a{color:var(--ja);font-weight:600;white-space:nowrap}
-.tag{font-size:14px;font-weight:700;border-radius:6px;padding:4px 0;text-align:center;background:var(--n2)}.tag.u{background:var(--ro);color:#fff}.tag.i{background:#ffb238;color:#1d1200}.tag.ok{background:#3ddc84;color:#04210f}
+/* compte à rebours et chiffres */
+.cr{background:var(--c);border-radius:22px;padding:26px 30px;display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center;box-shadow:0 8px 28px rgba(20,33,61,.07)}
+.ann{display:grid;grid-template-columns:repeat(4,auto);gap:14px}.an{position:relative;width:104px;height:104px;display:grid;place-content:center;text-align:center;font-size:14px;color:var(--d)}.an svg,.jg svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+circle{fill:none;stroke-width:7;stroke:var(--t)}circle+circle{stroke:var(--r);stroke-linecap:round;transition:stroke-dashoffset .8s var(--ez)}.an .n{font-size:36px;color:var(--e);overflow:hidden;display:block;height:36px}.roule{animation:roule .38s var(--ez)}@keyframes roule{from{transform:translateY(-70%);opacity:0}}.an .n span{display:block}
+.chi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.ch{background:var(--c);border-radius:18px;padding:24px;box-shadow:0 8px 28px rgba(20,33,61,.07);color:var(--d);display:grid;gap:4px}.ch .n{font-size:clamp(46px,6vw,70px);color:var(--e)}.ch:first-child{background:var(--r);color:#fff}.ch:first-child .n{color:#fff}
 
-/* apparition au défilement : visible par défaut, animée seulement si le script tourne */
-.js .rv{opacity:0;transform:translateY(34px)}.js .rv.vu{opacity:1;transform:none;transition:opacity .7s var(--dl,0s),transform .8s cubic-bezier(.2,.8,.2,1) var(--dl,0s)}
-@media(max-width:1020px){
- .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--n1);flex-direction:column;padding:10px 20px 20px}.menu.on{display:flex}.menu a{font:700 28px/1.2 var(--ti);padding:12px 0}.menu a::after{display:none}.menu a[aria-current]{color:var(--ja)}
- .burger{display:block;order:3}.bil{margin-left:auto}.hero .w{grid-template-columns:1fr;gap:26px;padding-top:180px}.bento{grid-template-columns:1fr 1fr}
-}
-@media(max-width:620px){.marque span{display:none}.w{padding:0 16px}.sec{padding-top:62px}.bento{grid-auto-rows:190px;gap:10px}.bento .y2{grid-row:auto}.bento .y2 h3{font-size:30px}.evs .tu{min-height:340px}.pt{grid-template-columns:1fr 1fr;gap:10px}.bl li{grid-template-columns:1fr;gap:8px}.tag{justify-self:start;padding:4px 12px}.tu{padding:16px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.giro{display:none}.js .rv{opacity:1;transform:none}}
+/* raccourcis */
+.acs{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}.ac{position:relative;overflow:hidden;display:flex;gap:16px;align-items:center;background:var(--c);border-radius:18px;padding:20px;text-decoration:none;box-shadow:0 8px 28px rgba(20,33,61,.07);transition:transform .3s var(--ez),box-shadow .3s}.ac:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(20,33,61,.14)}.ac:active{transform:scale(.97)}
+.ac .ic{width:56px;height:56px;border-radius:15px;display:grid;place-items:center;background:var(--f);color:var(--r);transition:background .3s,color .3s,transform .45s var(--ez);flex:none}.ac:hover .ic{background:var(--r);color:#fff;transform:rotate(-8deg) scale(1.08)}.ac .d,.c .d{color:var(--d);font-size:16px;display:block}
+
+/* bande qui glisse au doigt */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,310px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 16px;margin:0 -4px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}.rail>*{scroll-snap-align:start}
+.fl{display:flex;gap:8px}
+.tu{position:relative;overflow:hidden;border-radius:18px;min-height:270px;display:flex;flex-direction:column;justify-content:end;padding:20px;color:#fff;text-decoration:none;isolation:isolate;background:linear-gradient(150deg,#35507f,#1a2a4a)}.tu img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s var(--ez)}.tu:hover img{transform:scale(1.07)}.tu::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(13,23,48,.9),rgba(13,23,48,.3) 55%,transparent)}.tu .d{color:#e2e8f3;font-size:16px}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.c{background:var(--c);border-radius:18px;padding:22px;box-shadow:0 8px 28px rgba(20,33,61,.07);display:flex;flex-direction:column;gap:7px;text-decoration:none;transition:transform .3s var(--ez)}a.c:hover{transform:translateY(-4px)}.c .n{font-size:46px;color:var(--r)}.c .b{margin-top:auto;align-self:start}
+.ev{display:grid;grid-template-columns:150px 1fr auto;gap:22px;align-items:center;background:var(--c);border-radius:18px;overflow:hidden;box-shadow:0 8px 28px rgba(20,33,61,.07);padding-right:22px}.ev .im{position:relative;height:150px;background:linear-gradient(150deg,#35507f,#1a2a4a)}.ev .im img{width:100%;height:100%;object-fit:cover}.ev .date{left:10px;top:10px}.ev p{color:var(--d)}.ev em{font-style:normal;font-weight:600;color:var(--r2)}.pile{display:grid;gap:14px}
+.lig{list-style:none;margin:0;padding:4px 22px;background:var(--c);border-radius:18px;box-shadow:0 8px 28px rgba(20,33,61,.07)}.lig li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--t)}.lig li:first-child{border:0}.lig b{font:700 21px/1.15 var(--ti);display:block}.lig .q{color:var(--d);font-size:15px}.lig a{color:var(--r2);font-weight:700;padding:8px 0;white-space:nowrap}
+.bar{display:grid;grid-template-columns:170px 1fr 48px;gap:14px;align-items:center;padding:9px 0}.bar i{height:16px;border-radius:8px;background:var(--f);overflow:hidden}.bar i::after{content:"";display:block;height:100%;border-radius:8px;background:var(--r);width:var(--v);transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ez)}.vu .bar i::after,.bar.vu i::after{transform:none}.bar .n{font-size:26px;text-align:right}
+.fi{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.f{min-height:46px;padding:8px 17px;border-radius:11px;border:0;background:var(--c);font-weight:600;cursor:pointer;transition:background .25s,color .25s,transform .15s}.f:active{transform:scale(.93)}.f[aria-pressed=true]{background:var(--e);color:#fff}
+input[type=search]{min-height:46px;flex:1 1 200px;max-width:300px;border-radius:11px;border:1.5px solid #8c98b0;background:#fff;padding:8px 14px}input::placeholder{color:var(--d)}
+.pt{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}.art{background:var(--c);border-radius:18px;overflow:hidden;box-shadow:0 8px 28px rgba(20,33,61,.07);animation:entre .45s var(--ez) both}.art .ph{position:relative;aspect-ratio:1;overflow:hidden;background:#e3e8f1;display:grid;place-items:center;color:var(--d);font-size:15px}.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ez)}.art:hover img{transform:scale(1.08)}.art .t{padding:13px 16px 17px}.art .n{font-size:25px;color:var(--r)}
+.ob{text-align:center;background:#fff}.ob img{height:160px;width:100%;object-fit:contain;transition:transform .5s var(--ez)}.ob:hover img{transform:scale(1.08) rotate(-2deg)}
+.jgs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.jg{background:var(--c);border-radius:18px;padding:20px;text-align:center;color:var(--d);box-shadow:0 8px 28px rgba(20,33,61,.07)}.jg div{position:relative;width:130px;height:130px;margin:0 auto 10px;display:grid;place-content:center}.jg .n{font-size:42px;color:var(--e)}
+.bl{list-style:none;margin:0;padding:4px 24px;background:var(--c);border-radius:18px;box-shadow:0 8px 28px rgba(20,33,61,.07)}.bl li{display:grid;grid-template-columns:100px 1fr auto;gap:18px;padding:17px 0;border-top:1px solid var(--t);align-items:start}.bl li:first-child{border:0}.bl p{color:var(--d);margin-top:4px;max-width:78ch}.bl a{color:var(--r2);font-weight:700;white-space:nowrap}.tag{font-size:14px;font-weight:700;border-radius:8px;padding:4px 0;text-align:center;background:#e4e9f2}.tag.u{background:var(--r);color:#fff}.tag.i{background:#ffe2a8;color:#5b3a00}.tag.ok{background:#cdeedd;color:#0b4a2b}
+.pied{color:var(--d);font-size:15px;padding:0 0 34px}.pied .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.pied a{margin-right:16px}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#101b33;color:#fff}dialog::backdrop{background:#101b33}dialog img{width:100%;height:100%;object-fit:contain;padding:70px 10px 90px;animation:entre .35s var(--ez)}.dc{position:absolute;z-index:2}
+.js .rv{opacity:0;transform:translateY(26px)}.js .rv.vu{opacity:1;transform:none;transition:opacity .6s var(--dl,0s),transform .7s var(--ez) var(--dl,0s)}
+.onglets{display:none}
+@media(max-width:980px){.menu{display:none}.acs{grid-template-columns:1fr 1fr}.chi,.jgs{grid-template-columns:1fr 1fr}.cr{grid-template-columns:1fr}.vue{padding-bottom:120px}.pied{padding-bottom:110px}
+ .onglets{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--t);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}.onglets a,.onglets button{border:0;background:none;display:grid;justify-items:center;gap:2px;text-decoration:none;font-size:13px;font-weight:600;color:var(--d);padding:6px 2px;cursor:pointer}.onglets span{display:grid;place-items:center;width:54px;height:32px;border-radius:16px;transition:background .3s,color .3s,transform .35s var(--ez)}.onglets [aria-current]{color:var(--e)}.onglets [aria-current] span{background:var(--r);color:#fff;transform:translateY(-2px)}.onglets a:active span,.onglets button:active span{transform:scale(.86)}
+ .plus{position:fixed;left:10px;right:10px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:39;background:#fff;border-radius:20px;padding:12px;box-shadow:0 14px 50px rgba(20,33,61,.3);display:grid;grid-template-columns:1fr 1fr;gap:8px;animation:entre .3s var(--ez)}.plus a{padding:15px;border-radius:12px;background:var(--f);text-decoration:none;font-weight:700;text-align:center}}
+@media(min-width:981px){.plus{display:none}}
+@media(max-width:620px){.w{padding:0 14px}.vue{padding-top:18px}.marque span{font-size:16px}.scene{border-radius:18px}.sc-t{padding:24px 20px 0}.car{height:260px}.car .p{width:78%}.leg{grid-template-columns:1fr;padding:0 20px 24px}.cde{justify-content:space-between}.ann{gap:6px;grid-template-columns:repeat(4,1fr)}.an{width:auto;height:auto;aspect-ratio:1;font-size:12px}.an .n{font-size:26px;height:27px}.cr{padding:20px 16px}.acs{gap:10px}.ac{flex-direction:column;align-items:start;padding:16px;gap:12px}.ac .d{font-size:15px}.chi,.jgs,.pt{gap:10px}.ch{padding:18px}.ev{grid-template-columns:104px 1fr;gap:14px;padding-right:14px}.ev .im{height:100%;min-height:150px}.ev .b{grid-column:1/-1;margin:0 0 14px 14px}.pt{grid-template-columns:1fr 1fr}.bar{grid-template-columns:104px 1fr 34px;gap:10px}.bl{padding:4px 16px}.bl li{grid-template-columns:1fr;gap:8px}.tag{justify-self:start;padding:4px 12px}.sec{padding-top:44px}.jg div{width:104px;height:104px}.date{padding:6px 10px}.date b{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <a class="saut" href="#contenu" id="saut">Aller au contenu</a>
-<header class="tete"><div class="w">
- <a class="marque" href="#accueil" aria-label="Accueil"><img src="https://www.amicalesapeurspompierscadillacbeguey.com/upload/bandeau/logo_amicale.PNG" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='assets/logo-amicale.webp'"><span>Amicale des Sapeurs-Pompiers<br>Cadillac-Béguey</span></a>
- <nav class="menu" id="menu" aria-label="Menu principal"><a href="#agenda">Agenda</a><a href="#avantages">Avantages</a><a href="#boutique">Boutique</a><a href="#location">Location</a><a href="#amicale">L'Amicale</a><a href="#photos">Photos</a><a href="#contact">Contact</a></nav>
- <button type="button" class="bil" id="mBilan" aria-pressed="false">Bilan</button>
- <button type="button" class="bil burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
-</div><div class="chev" aria-hidden="true"></div></header>
-
+<header class="tete"><div class="w"><a class="marque" href="#accueil" aria-label="Accueil"><img src="https://www.amicalesapeurspompierscadillacbeguey.com/upload/bandeau/logo_amicale.PNG" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='assets/logo-amicale.webp'"><span>Amicale des Sapeurs-Pompiers<br>Cadillac-Béguey</span></a>
+<nav class="menu" id="menu" aria-label="Menu principal"><i class="gl" aria-hidden="true"></i><a href="#agenda">Agenda</a><a href="#avantages">Avantages</a><a href="#boutique">Boutique</a><a href="#location">Location</a><a href="#amicale">L'Amicale</a><a href="#photos">Photos</a><a href="#contact">Contact</a><a href="#bilan">Bilan</a></nav>
+<button type="button" class="ib" id="plein" aria-label="Plein écran" aria-pressed="false" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></header>
 <main id="contenu" tabindex="-1">
-<section class="vue" id="v-accueil">
- <div class="hero"><div class="dia" id="dia" aria-hidden="true"></div><div class="giro" aria-hidden="true"></div>
-  <div class="w"><div class="txt"><h1><span><i>Toute l'année,</i></span><span><i>on se retrouve.</i></span></h1><p>Sorties, repas, avantages et souvenirs des sapeurs-pompiers de Cadillac-Béguey.</p><div class="btns"><a class="b" href="#agenda">Voir l'agenda</a><a class="b s" data-p="1653">Repas du samedi</a></div></div>
-  <div class="proch" id="proch"></div></div></div>
- <div class="bd" id="etrennes" hidden><div class="w"><div><b>Étrennes : choisissez votre cadeau</b>Trois cadeaux au choix, jusqu'au 31 décembre à 17 h.</div><a class="b" data-p="1649">Je choisis</a></div></div>
- <div class="w"><div class="sec"><h2 class="rv">On y va ensemble</h2><div class="evs" data-avenir></div></div>
- <div class="sec"><h2 class="rv">Tout est là</h2><div class="bento">
-  <a class="tu x2 y2 rv" href="#photos"><img data-m="tenue" data-w="1024"><h3>Nos plus belles photos</h3><span class="d">Manœuvres, sorties et fêtes</span></a>
-  <a class="tu rv" href="#boutique"><img data-m="tee"><h3>Boutique</h3><span class="d">Dès 1 €</span></a>
-  <a class="tu rv" href="#location"><img data-m="table"><h3>Location</h3><span class="d">Vaisselle, barnums, son</span></a>
-  <a class="tu x2 rv" href="#avantages"><img data-m="ski" data-w="1024"><h3>Vos avantages</h3><span class="d">Chèques cadeaux, sport, culture, vacances</span></a></div></div></div>
-</section>
-
-<section class="vue" id="v-agenda" hidden><div class="w">
- <div class="titre"><h1>Agenda</h1><p class="lead">Les prochains rendez-vous, et le souvenir des précédents.</p></div>
- <div class="sec"><h2>À venir</h2><div class="evs" data-avenir></div></div>
- <div class="sec"><h2 class="rv">Chaque samedi</h2><div class="g"><div class="c rv"><span class="gros">Offert</span><h3>Petit-déjeuner du matin</h3><p>Pour les amicalistes. 2 € pour les autres.</p></div><div class="c rv"><span class="gros">Offert</span><h3>Repas du midi</h3><p>Pour les amicalistes. 8 € pour les autres.</p></div><a class="tu rv" data-p="1653"><img data-m="lance2"><h3>Je m'inscris</h3><span class="d">Les 4 prochains samedis sont ouverts</span></a></div></div>
- <div class="sec"><div class="st"><h2>Souvenirs</h2><div class="fi" id="annees"></div></div><ul class="lig" id="passes"></ul></div>
+<section class="vue" id="v-accueil"><div class="w">
+ <div class="scene" id="scA"><div class="amb"></div><div class="sc-t"><h1>Toute l'année, on se retrouve</h1><p>Sorties, repas, avantages et souvenirs de l'Amicale.</p></div><div class="car" tabindex="0" role="region" aria-roledescription="carrousel" aria-label="Photos, flèches gauche et droite pour naviguer"></div><div class="leg"><div class="lt"></div><div class="cde"><button type="button" class="av" aria-label="Photo précédente"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="pos n"></span><button type="button" class="ap" aria-label="Photo suivante"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
+ <div class="sec" style="padding-top:18px"><div class="cr" id="cr"></div></div>
+ <div class="sec"><h2 class="rv">Accès direct</h2><div class="acs"><a class="ac rv" data-p="1653"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M4 3v5a3 3 0 006 0V3M7 11v10M17 3c-2 1-3 4-3 7h3zM17 3v18"/></svg></span><span><h3>Repas du samedi</h3><span class="d">Je m’inscris</span></span></a><a class="ac rv" href="#avantages"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9S10 3 7.500 4.500 9 9 12 9zM12 9s2-6 4.500-4.500S15 9 12 9z"/></svg></span><span><h3>Chèques cadeaux</h3><span class="d">Mes avantages</span></span></a><a class="ac rv" href="#boutique"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8 8a4 4 0 018 0"/></svg></span><span><h3>Boutique</h3><span class="d">Vêtements et goodies</span></span></a><a class="ac rv" href="#location"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/></svg></span><span><h3>Location</h3><span class="d">Barnums, tables, son</span></span></a><a class="ac rv" href="#agenda"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v5M16 2v5"/></svg></span><span><h3>Agenda</h3><span class="d">Prochaines sorties</span></span></a><a class="ac rv" data-p="1509"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.500c1 1 1 2 1 3h6c0-1 0-2 1-3A6 6 0 0012 3z"/></svg></span><span><h3>Une idée ?</h3><span class="d">Le bureau la lit</span></span></a></div></div>
+ <div class="sec"><h2 class="rv">L'Amicale en chiffres</h2><div class="chi" id="chi"></div></div>
+ <div class="sec"><div class="st"><h2>À la boutique</h2><div class="fl"><button type="button" class="ib" data-rail="rB" data-s="-1" aria-label="Reculer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="ib" data-rail="rB" data-s="1" aria-label="Avancer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="rail" id="rB"></div></div>
 </div></section>
-
-<section class="vue" id="v-avantages" hidden><div class="w">
- <div class="titre"><h1>Avantages</h1><p class="lead">Ce que l'Amicale vous offre, et les offres à prix remisé.</p></div>
- <div class="sec"><h2>Chèques cadeaux</h2><div class="g" id="cheques"></div><p class="note">Les indemnités sont des indemnités horaires de base officier.</p></div>
- <div class="sec"><h2 class="rv">Offres remisées</h2><div class="g">
-  <a class="tu rv" data-p="1454"><img data-m="ski"><h3>Vacances et séjours</h3><span class="d">Voyages, campings, hôtels, vols</span></a>
-  <a class="tu rv" data-p="1453"><img data-m="glace2"><h3>Sport</h3><span class="d">Remboursement, clubs, matchs</span></a>
-  <a class="tu rv" data-p="1452"><img data-m="balade"><h3>Culture et loisirs</h3><span class="d">Cinéma, parcs, spectacles, plein air</span></a>
-  <a class="tu rv" data-p="1477"><img data-m="cabane"><h3>Achats groupés</h3><span class="d">Prochaines offres bientôt</span></a></div></div>
-</div></section>
-
-<section class="vue" id="v-boutique" hidden><div class="w">
- <div class="titre"><h1>Boutique</h1><p class="lead">Chaque achat soutient les activités de l'Amicale.</p><div class="btns"><a class="b" data-p="1651">Commander sur le site</a></div></div>
- <div class="sec" style="padding-top:44px"><div class="fi"><span id="cats" class="fi"></span><input type="search" id="cherche" placeholder="Chercher un article" aria-label="Chercher un article"></div><p class="note" id="nb" role="status"></p><div class="pt" id="articles"></div></div>
-</div></section>
-
-<section class="vue" id="v-location" hidden><div class="w">
- <div class="titre"><h1>Location</h1><p class="lead">Du matériel pour vos fêtes et vos repas.</p><div class="btns"><a class="b" data-p="1655">Voir les disponibilités</a></div></div>
- <div class="sec" style="padding-top:44px"><div class="g" id="loc"></div></div>
-</div></section>
-
-<section class="vue" id="v-amicale" hidden><div class="w">
- <div class="titre"><h1>L'Amicale</h1><p class="lead">Les sapeurs-pompiers de Cadillac-Béguey, réunis autour de sorties, de repas et de moments partagés.</p></div>
- <div class="sec"><div class="bento"><a class="tu x2 y2 rv" data-p="1447"><img data-m="equipe" data-w="1024"><h3>Le bureau et les membres</h3><span class="d">Qui fait quoi, et le règlement intérieur</span></a><a class="tu x2 rv" data-p="1448"><img data-m="defile" data-w="1024"><h3>Les comptes rendus</h3><span class="d">Dernier en ligne : 19 octobre 2026</span></a><a class="tu x2 rv" data-p="1487"><img data-m="nuit" data-w="1024"><h3>L'appli mobile</h3><span class="d">Agenda, avantages et notifications</span></a></div></div>
- <div class="sec"><h2 class="rv">7 commissions</h2><div class="g" id="comm"></div></div>
-</div></section>
-
-<section class="vue" id="v-photos" hidden><div class="w">
- <div class="titre"><h1>Photos</h1><p class="lead">Touchez une photo pour l'agrandir.</p></div>
- <div class="sec" style="padding-top:44px"><div class="mur" id="mur"></div></div>
- <div class="sec"><h2 class="rv">Tous les albums</h2><ul class="lig" id="albums"></ul></div>
-</div></section>
-
-<section class="vue" id="v-contact" hidden><div class="w">
- <div class="titre"><h1>Contact</h1><p class="lead">Une question ou une idée : le bureau vous répond.</p></div>
- <div class="sec"><div class="g"><a class="tu rv" data-p="1486"><img data-m="fourgon"><h3>Écrire au bureau</h3><span class="d">Avec le formulaire du site</span></a><a class="tu rv" data-p="1509"><img data-m="fete"><h3>Boîte à idées</h3><span class="d">Une sortie, un repas, une amélioration</span></a>
- <div class="c rv"><h3>Nous suivre</h3><p><a href="https://www.facebook.com/share/1AwH9AAp4h/" target="_blank" rel="noopener">Facebook</a><br><a href="https://www.instagram.com/amicale.cadillac_beguey" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.udsp33.fr/" target="_blank" rel="noopener">UDSP 33</a><br><a href="https://www.pompiers33.fr/" target="_blank" rel="noopener">SDIS 33</a></p><a class="b" href="mailto:sapeurs.amicale@orange.fr" target="_top">Envoyer un e-mail</a></div></div></div>
-</div></section>
-
-<section class="vue" id="v-bilan" hidden><div class="w">
- <div class="titre"><h1>Bilan du site actuel</h1><p class="lead">Relevé le 31 décembre 2026 avec un compte administrateur.</p></div>
- <p class="lead" id="bVide" style="padding-top:30px">Connectez-vous à l'appli pour lire le bilan.</p>
- <div id="bPlein" hidden><div class="sec"><div class="chif"><div><b data-n="197">197</b>pages au total</div><div><b data-n="136">136</b>pages publiées</div><div><b data-n="60">60</b>en construction</div><div><b data-n="28">28</b>photos sur l'accueil</div></div></div>
- <div class="sec"><h2>À améliorer</h2><ul class="bl" id="bAm"></ul></div>
- <div class="sec"><h2>À supprimer</h2><p class="note">Dépubliez d'abord, puis supprimez après quelques semaines si personne ne réclame la page. Les pages « d'après le titre » n'ont pas été ouvertes : à vérifier avant.</p><ul class="bl" id="bSu"></ul></div>
- <div class="sec"><h2>À garder</h2><ul class="bl" id="bOk"></ul></div>
- <div class="sec"><h2>Ce que change cette version</h2><ul class="bl" id="bCh"></ul></div></div>
-</div></section>
+<section class="vue" id="v-agenda" hidden><div class="w"><div class="titre"><h1>Agenda</h1><p class="lead">Les prochains rendez-vous, et le souvenir des précédents.</p></div>
+ <div class="sec"><h2>À venir</h2><div class="pile" id="avenir"></div></div>
+ <div class="sec"><h2>Chaque samedi</h2><div class="g"><div class="c rv"><span class="n">0 €</span><h3>Petit-déjeuner du matin</h3><span class="d">Pour les amicalistes. 2 € pour les autres.</span></div><div class="c rv"><span class="n">0 €</span><h3>Repas du midi</h3><span class="d">Pour les amicalistes. 8 € pour les autres.</span></div><div class="c rv"><span class="n"><span data-n="4">4</span> samedis</span><h3>ouverts à l'inscription</h3><a class="b" data-p="1653">Choisir le mien</a></div></div></div>
+ <div class="sec"><div class="st"><h2>Souvenirs</h2><div class="fi" id="annees"></div></div><ul class="lig" id="passes"></ul></div></div></section>
+<section class="vue" id="v-avantages" hidden><div class="w"><div class="titre"><h1>Avantages</h1><p class="lead">Ce que l'Amicale vous offre, et les offres à prix remisé.</p></div>
+ <div class="sec"><h2>Chèques cadeaux, en indemnités</h2><div class="c" id="bars"></div><p class="note">Une indemnité correspond à une indemnité horaire de base officier.</p></div>
+ <div class="sec"><div class="g" id="cheques"></div></div>
+ <div class="sec"><div class="st"><h2>Offres remisées</h2><div class="fl"><button type="button" class="ib" data-rail="rO" data-s="-1" aria-label="Reculer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="ib" data-rail="rO" data-s="1" aria-label="Avancer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="rail" id="rO"><a class="tu" data-p="1454"><img data-m="ski" data-w="1024"><h3>Vacances et séjours</h3><span class="d">Voyages, campings, hôtels, vols</span></a><a class="tu" data-p="1453"><img data-m="glace2" data-w="1024"><h3>Sport</h3><span class="d">Remboursement, clubs, matchs</span></a><a class="tu" data-p="1452"><img data-m="balade" data-w="1024"><h3>Culture et loisirs</h3><span class="d">Cinéma, parcs, spectacles</span></a><a class="tu" data-p="1477"><img data-m="cabane" data-w="1024"><h3>Achats groupés</h3><span class="d">Prochaines offres bientôt</span></a></div></div></div></section>
+<section class="vue" id="v-boutique" hidden><div class="w"><div class="st"><div class="titre"><h1>Boutique</h1><p class="lead">Chaque achat soutient les activités de l'Amicale.</p></div><a class="b" data-p="1651">Commander</a></div>
+ <div class="sec" style="padding-top:28px"><div class="fi"><span id="cats" class="fi"></span><input type="search" id="cherche" placeholder="Chercher un article" aria-label="Chercher un article"></div><p class="note" id="nb" role="status"></p><div class="pt" id="articles"></div></div></div></section>
+<section class="vue" id="v-location" hidden><div class="w"><div class="st"><div class="titre"><h1>Location</h1><p class="lead">Du matériel pour vos fêtes et vos repas.</p></div><a class="b" data-p="1655">Réserver</a></div><div class="sec" style="padding-top:28px"><div class="g" id="loc"></div></div></div></section>
+<section class="vue" id="v-amicale" hidden><div class="w"><div class="titre"><h1>L'Amicale</h1><p class="lead">Les sapeurs-pompiers de Cadillac-Béguey, réunis autour de sorties, de repas et de moments partagés.</p></div>
+ <div class="sec" style="padding-top:28px"><div class="g"><a class="tu" data-p="1447"><img data-m="equipe" data-w="1024"><h3>Le bureau et les membres</h3><span class="d">Qui fait quoi, et le règlement</span></a><a class="tu" data-p="1448"><img data-m="defile" data-w="1024"><h3>Les comptes rendus</h3><span class="d">Dernier en ligne : 19 octobre 2026</span></a><a class="tu" data-p="1487"><img data-m="nuit" data-w="1024"><h3>L'appli mobile</h3><span class="d">Agenda, avantages, notifications</span></a></div></div>
+ <div class="sec"><h2>Les commissions, en membres</h2><div class="c" id="comm"></div></div></div></section>
+<section class="vue" id="v-photos" hidden><div class="w"><div class="scene" id="scP"><div class="amb"></div><div class="sc-t"><h1>Photos</h1><p>Faites glisser, puis touchez la photo du milieu pour l'agrandir.</p></div><div class="car" tabindex="0" role="region" aria-roledescription="carrousel" aria-label="Photos, flèches gauche et droite pour naviguer"></div><div class="leg"><div class="lt"></div><div class="cde"><button type="button" class="av" aria-label="Photo précédente"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="pos n"></span><button type="button" class="ap" aria-label="Photo suivante"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div><div class="sec"><h2>Tous les albums</h2><ul class="lig" id="albums"></ul></div></div></section>
+<section class="vue" id="v-contact" hidden><div class="w"><div class="titre"><h1>Contact</h1><p class="lead">Une question ou une idée : le bureau vous répond.</p></div><div class="sec" style="padding-top:28px"><div class="g"><div class="c"><h3>Écrire au bureau</h3><span class="d">Avec le formulaire du site.</span><a class="b" data-p="1486">Écrire</a></div><div class="c"><h3>Envoyer un e-mail</h3><span class="d">sapeurs.amicale@orange.fr</span><a class="b" href="mailto:sapeurs.amicale@orange.fr" target="_top">Ouvrir ma messagerie</a></div><div class="c"><h3>Boîte à idées</h3><span class="d">Une sortie, un repas, une amélioration.</span><a class="b" data-p="1509">Proposer</a></div></div></div>
+ <div class="sec"><h2>Nous suivre</h2><div class="btns"><a class="b s" href="https://www.facebook.com/share/1AwH9AAp4h/" target="_blank" rel="noopener">Facebook</a><a class="b s" href="https://www.instagram.com/amicale.cadillac_beguey" target="_blank" rel="noopener">Instagram</a><a class="b s" href="https://www.udsp33.fr/" target="_blank" rel="noopener">UDSP 33</a><a class="b s" href="https://www.pompiers33.fr/" target="_blank" rel="noopener">SDIS 33</a></div></div></div></section>
+<section class="vue" id="v-bilan" hidden><div class="w"><div class="titre"><h1>Bilan du site actuel</h1><p class="lead">Relevé le 31 décembre 2026 avec un compte administrateur.</p></div><p class="lead" id="bVide" style="padding-top:26px">Connectez-vous à l'appli pour lire le bilan.</p>
+ <div id="bPlein" hidden><div class="sec" style="padding-top:28px"><div class="jgs" id="jgs"></div></div><div class="sec"><h2>À améliorer</h2><ul class="bl" id="bAm"></ul></div><div class="sec"><h2>À supprimer</h2><p class="note">Dépubliez d'abord, puis supprimez après quelques semaines si personne ne réclame la page. Les pages « d'après le titre » n'ont pas été ouvertes : à vérifier avant.</p><ul class="bl" id="bSu"></ul></div><div class="sec"><h2>À garder</h2><ul class="bl" id="bOk"></ul></div><div class="sec"><h2>Ce que change cette version</h2><ul class="bl" id="bCh"></ul></div></div></div></section>
 </main>
-<footer class="pied"><div class="chev" aria-hidden="true"></div><div class="w"><span>Maquette : les liens ouvrent les vraies pages du site actuel.</span><span><a data-u="mentions-legales">Mentions légales</a><a data-u="politique-de-confidentialite-des-donnees">Confidentialité</a></span></div></footer>
-<dialog id="zoom" aria-label="Photo en grand"><button type="button" class="b s dc x">Fermer</button><img alt=""><button type="button" class="b s dc p">Précédente</button><button type="button" class="b s dc n">Suivante</button></dialog>
+<footer class="pied"><div class="w"><span>Maquette : les boutons ouvrent les vraies pages du site actuel.</span><span><a data-u="mentions-legales">Mentions légales</a><a data-u="politique-de-confidentialite-des-donnees">Confidentialité</a></span></div></footer>
+<nav class="onglets" id="onglets" aria-label="Navigation"><a href="#accueil"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg></span>Accueil</a><a href="#agenda"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v5M16 2v5"/></svg></span>Agenda</a><a href="#boutique"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8 8a4 4 0 018 0"/></svg></span>Boutique</a><a href="#photos"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 17l5-5 4 4 3-3 6 5"/><circle cx="16" cy="9" r="1.6" style="stroke-width:2;stroke:currentColor"/></svg></span>Photos</a><button type="button" id="bPlus" aria-expanded="false"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>Plus</button></nav>
+<div class="plus" id="plus" hidden><a href="#avantages">Avantages</a><a href="#location">Location</a><a href="#amicale">L'Amicale</a><a href="#contact">Contact</a><a href="#bilan">Bilan</a></div>
+<dialog id="zoom" aria-label="Photo en grand"><button type="button" class="b s x dc" style="right:14px;top:10px">Fermer</button><img alt=""><button type="button" class="b s x dc zp" style="left:14px;bottom:18px">Précédente</button><button type="button" class="b s x dc zn" style="right:14px;bottom:18px">Suivante</button></dialog>
 
 <script>
 /* Photos et bilan : jamais dans ce fichier public. L'appli les lit dans la base après connexion et les transmet ici. */
@@ -206,7 +156,7 @@ const ART=[["Tee-shirt sport",12,V,"tshirt.PNG"],["Tee-shirt rouge",12,V,"2198bd
 
 
 const LOC=[["Barnums","e760c36de9180ee1e179547799a87081.jpg"],["Tables et chaises","663aef87fc6f239eaae1977c386a1d16.jpg"],["Verres et pichets","995ce450ba8123763330ff57488eb112.png"],["Cuisine et service","8482856bf3cc692d5d4265beb5afbfb6.jpg"],["Garder au frais","40db734a2838582a6486015d82770395.jpg"],["Son","c6139f50a71ecdebe4537e578575da43.jpg"],["Assiettes et couverts",""]];
-const MUR=["nuit","equipe","helico","ski","lance","glace","piste","tenue","crue","cheque","fourgon","defile","rose","fete","samu","quatre","lance2","route","ancienne","voeux"],HERO=["equipe","nuit","piste","helico"];
+const MUR=["nuit","equipe","helico","ski","lance","glace","piste","tenue","crue","cheque","fourgon","defile","rose","fete","samu","quatre","lance2","route","ancienne","voeux"];
 const NOMP={nuit:"Départ de nuit, gyrophares allumés",equipe:"L'équipe sur le camion feux de forêt",helico:"Hélicoptère de secours",ski:"Le groupe au ski",lance:"Manœuvre avec lances",glace:"La patinoire un soir de match",piste:"Camions feux de forêt en manœuvre",tenue:"Équipe en tenue devant un fourgon",crue:"La Garonne en crue vue du ciel",cheque:"Remise de chèque",fourgon:"Fourgon de secours",defile:"Cérémonie sur la place",rose:"Octobre Rose",fete:"Soirée de l'Amicale",samu:"Intervention avec le SAMU",quatre:"La 4L du Trophy",lance2:"Pompier à la lance",route:"Route inondée",ancienne:"L'ancienne caserne",voeux:"Photo de groupe à la cérémonie"};
 
 /* ===== Affichage ===== */
@@ -215,58 +165,82 @@ const url=(k,w)=>M?.photos?.[k]?`${S}/upload/_ressources/media/cache/${w||540}w/
 /* taille allégée d'abord, original si elle n'existe pas, sinon le fond dégradé reste */
 function pose(i,k,w){const u=url(k,w);if(!u)return;i.referrerPolicy="no-referrer";i.onerror=()=>{i.onerror=()=>i.style.display="none";i.src=S+"/upload/"+M.photos[k]};i.src=u}
 const now=new Date(),iso=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10),D=d=>new Date(d+"T12:00:00"),fd=(d,o)=>D(d).toLocaleDateString("fr-FR",o);
-const av=EVTS.filter(e=>(e.f||e.d)>=iso).sort((a,b)=>a.d<b.d?-1:1),clos=e=>e.clos&&e.clos<iso;
-$$("[data-avenir]").forEach(z=>z.innerHTML=av.map(e=>`<article class="tu rv"><img data-m="${e.m}" data-w="1024"><div class="jour"><b>${fd(e.d,{day:"2-digit"})}</b>${fd(e.d,{month:"short"})}</div><h3 style="font-size:32px">${esc(e.t)}</h3><span class="d">${esc(e.x)}</span>${!e.p?"<em>Inscription bientôt ouverte</em>":clos(e)?"<em>Date limite d'inscription dépassée</em>":""}${e.p?`<a class="b${clos(e)?" s":""}" href="${U(e.p)}" target="_blank" rel="noopener">${clos(e)?"Voir la page":"Je m'inscris"}</a>`:""}</article>`).join("")||`<p class="note">Aucun évènement annoncé pour le moment.</p>`);
-{const e=av.find(e=>new Date(e.d+"T"+e.h)>now);$("#proch").innerHTML=e?`<p>Prochain rendez-vous</p><div class="gros">${esc(e.t)}</div><div class="cpt" role="timer" aria-label="Temps restant">${["jours","heures","min","s"].map(u=>`<div><b>0</b>${u}</div>`).join("")}</div>`:`<div class="gros">Prochaines dates bientôt</div>`;
- if(e){const but=new Date(e.d+"T"+e.h),B=$$("#proch .cpt b"),t=()=>{const s=Math.max(0,(but-new Date())/1e3|0);[s/86400|0,s%86400/3600|0,s%3600/60|0,s%60].forEach((v,i)=>B[i].textContent=String(v).padStart(2,"0"))};t();setInterval(t,1000)}}
-$("#etrennes").hidden=now>=new Date("2026-12-31T17:00:00+01:00");
+const av=EVTS.filter(e=>(e.f||e.d)>=iso).sort((a,b)=>a.d<b.d?-1:1),clos=e=>e.clos&&e.clos<iso,etat=e=>!e.p?"<em>Inscription bientôt ouverte</em>":clos(e)?"<em>Date limite d'inscription dépassée</em>":"";
+$("#avenir").innerHTML=av.map(e=>`<article class="ev rv"><div class="im"><img data-m="${e.m}"><div class="date"><b>${fd(e.d,{day:"2-digit"})}</b>${fd(e.d,{month:"short"})}</div></div><div><h3>${esc(e.t)}</h3><p>${esc(e.x)}</p>${etat(e)}</div>${e.p?`<a class="b${clos(e)?" s":""}" href="${U(e.p)}" target="_blank" rel="noopener">${clos(e)?"Voir":"Je m'inscris"}</a>`:""}</article>`).join("")||`<p class="note">Aucun évènement annoncé pour le moment.</p>`;
+/* compte à rebours : 4 anneaux */
+{const e=av.find(e=>new Date(e.d+"T"+e.h)>now),R=2*Math.PI*44,z=$("#cr");if(!e)z.innerHTML="<h2>Prochaines dates bientôt</h2>";else{
+ z.innerHTML=`<div><p class="note">Prochain rendez-vous</p><h2>${esc(e.t)}</h2><p class="note">${esc(fd(e.d,{weekday:"long",day:"numeric",month:"long"}))}</p></div><div class="ann" role="timer" aria-label="Temps restant">${["jours","heures","min","sec"].map(u=>`<div class="an"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="44" stroke-dasharray="${R}" stroke-dashoffset="${R}"/></svg><span class="n"><span>0</span></span>${u}</div>`).join("")}</div>`;
+ const but=new Date(e.d+"T"+e.h),A=$$(".an",z).map(a=>({n:$$(".n span",a)[0],c:$$("circle",a)[1],v:-1})),M4=[30,24,60,60],tic=()=>{if(document.hidden)return;const s=Math.max(0,(but-new Date())/1e3|0);[s/86400|0,s%86400/3600|0,s%3600/60|0,s%60].forEach((v,i)=>{const a=A[i];if(a.v===v)return;a.v=v;a.n.textContent=String(v).padStart(2,"0");a.n.classList.remove("roule");void a.n.offsetWidth;a.n.classList.add("roule");a.c.style.strokeDashoffset=R*(1-Math.min(1,v/M4[i]))})};setTimeout(tic,60);setInterval(tic,1000)}}
 const TP=[...EVTS.filter(e=>(e.f||e.d)<iso).map(e=>[e.d,e.t,e.p]),...PASSES].sort((a,b)=>a[0]<b[0]?1:-1),ANS=[...new Set(TP.map(p=>p[0].slice(0,4)))];
 function pas(a){$("#annees").innerHTML=ANS.map(y=>`<button type="button" class="f" aria-pressed="${y===a}">${y}</button>`).join("");$$("#annees .f").forEach(b=>b.onclick=()=>pas(b.textContent));
  $("#passes").innerHTML=TP.filter(p=>p[0].startsWith(a)).map(([d,t,p,k])=>`<li><div><b>${esc(t)}</b><span class="q">${fd(d,{day:"numeric",month:"long",year:"numeric"})}</span></div>${p?ext(p,k==="Photos"?"Voir les photos":"Voir la page"):k?`<span class="q">${k}</span>`:""}</li>`).join("")}
 pas(ANS[0]);
-$("#cheques").innerHTML=CHEQ.map(([t,v,x,p])=>{const m=v.match(/^(\d+(?: à \d+)?(?: €)?)(.*)/);return`<a class="c rv" href="${U(p)}" target="_blank" rel="noopener"><span class="gros">${m?m[1]:"Sur mesure"}</span><h3>${t}</h3><span class="d">${m?m[2].trim().replace(/^./,c=>c.toUpperCase()):v}. ${x}</span></a>`}).join("");
-$("#comm").innerHTML=COMM.map(([n,k])=>`<div class="c rv"><span class="gros">${k}</span><h3>${n}</h3><span class="d">membres</span></div>`).join("");
-$("#loc").innerHTML=LOC.map(([n,i])=>`<a class="objet rv" href="${U(1655)}" target="_blank" rel="noopener"><img ${i?`src="${S}/gestion/upload/images/${i}" referrerpolicy="no-referrer"`:'data-m="table"'} alt="" loading="lazy" onerror="this.style.visibility='hidden'"><h3>${n}</h3></a>`).join("");
+const barre=(t,v,m)=>`<div class="bar rv"><span>${t}</span><i style="--v:${100*v/m}%"></i><span class="n" data-n="${v}">${v}</span></div>`;
+$("#bars").innerHTML=[["Médaille bronze",5],["Médaille argent",10],["Naissance",10],["Mariage ou PACS",20],["Médaille d'or",20],["Grand or",30]].map(([t,v])=>barre(t,v,30)).join("");
+$("#comm").innerHTML=COMM.map(([n,k])=>barre(n,k,7)).join("");
+$("#cheques").innerHTML=CHEQ.map(([t,v,x,p])=>`<a class="c rv" href="${U(p)}" target="_blank" rel="noopener"><h3>${t}</h3><span class="d"><b>${v}.</b> ${x}</span></a>`).join("");
+$("#loc").innerHTML=LOC.map(([n,i])=>`<a class="c ob rv" href="${U(1655)}" target="_blank" rel="noopener"><img ${i?`src="${S}/gestion/upload/images/${i}" referrerpolicy="no-referrer"`:'data-m="table"'} alt="" loading="lazy" onerror="this.style.visibility='hidden'"><h3>${n}</h3></a>`).join("");
+const an=ANS[0],nEv=TP.filter(p=>p[0].startsWith(an)&&p[3]!=="Annulé").length;
+$("#chi").innerHTML=[[645,"photos dans les albums"],[nEv,"rendez-vous en "+an],[ART.length,"articles en boutique"],[COMM.length,"commissions actives"]].map(([v,t])=>`<div class="ch rv"><span class="n" data-n="${v}">${v}</span>${t}</div>`).join("");
+const vign=([n,p,c,i],k)=>`<div class="art" style="animation-delay:${Math.min(k||0,10)*.04}s"><div class="ph">${i?`<img src="${S+G+i}" alt="${esc(n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='Photo sur le site'">`:c===B?"Boisson":"Photo à venir"}</div><div class="t"><h3>${esc(n)}</h3><span class="n">${p?p.toLocaleString("fr-FR",{style:"currency",currency:"EUR"}):"Sur demande"}</span></div></div>`;
+$("#rB").innerHTML=ART.filter(a=>a[3]).slice(0,12).map(vign).join("");
 $("#albums").innerHTML=ALB.map(([t,d,p])=>`<li><div><b>${esc(t)}</b><span class="q">${d}</span></div>${ext(p,"Voir l'album")}</li>`).join("");
 let cat="Tout";const plat=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function arts(){const q=plat($("#cherche").value.trim()),L=ART.filter(a=>(cat==="Tout"||a[2]===cat)&&plat(a[0]).includes(q));
  $("#cats").innerHTML=["Tout",V,R,E,O,B].map(c=>`<button type="button" class="f" aria-pressed="${c===cat}">${c}</button>`).join("");$$("#cats .f").forEach(b=>b.onclick=()=>{cat=b.textContent;arts()});
  $("#nb").textContent=L.length?L.length+(L.length>1?" articles":" article"):"Aucun article ne correspond. Essayez un mot plus court.";
- $("#articles").innerHTML=L.map(([n,p,c,i])=>`<div class="art"><div class="ph">${i?`<img src="${S+G+i}" alt="${esc(n)}" loading="lazy" referrerpolicy="no-referrer">`:c===B?"Boisson":"Photo à venir"}</div><div class="t"><h3>${esc(n)}</h3><b>${p?p.toLocaleString("fr-FR",{style:"currency",currency:"EUR"}):"Prix sur demande"}</b></div></div>`).join("");
- $$("#articles img").forEach(m=>m.onerror=()=>{m.parentNode.textContent="Photo sur le site"})}
+ $("#articles").innerHTML=L.map(vign).join("")}
 $("#cherche").oninput=arts;arts();
 
-/* galerie en grand */
+/* carrousel en profondeur : suit le doigt, garde l'élan, s'aligne */
+function carrousel(id,L,opt={}){const z=$(id),C=$$(".car",z)[0],lt=$$(".lt",z)[0],pos=$$(".pos",z)[0],amb=$$(".amb",z)[0],n=L.length;let x=0,but=0,raf=0,cur=-1,tire=null,auto=0,touche=false;
+ C.innerHTML=L.map((o,i)=>`<figure class="p" data-i="${i}"><img alt="${esc(o.alt||o.t)}" draggable="false">${o.d?`<div class="date"><b>${fd(o.d,{day:"2-digit"})}</b>${fd(o.d,{month:"short"})}</div>`:""}</figure>`).join("");const P=$$(".p",C);
+ const ec=i=>{let d=(i-x)%n;if(d>n/2)d-=n;if(d<-n/2)d+=n;return d};
+ function dess(){P.forEach((p,i)=>{const d=ec(i),a=Math.abs(d);if(a>2.6){p.style.visibility="hidden";return}p.style.visibility="";const s=Math.sign(d),m=Math.min(a,1);p.style.transform=`translate(-50%,-50%) translateX(${s*(m*58+Math.max(0,a-1)*26)}%) translateZ(${-m*230-Math.max(0,a-1)*130}px) rotateY(${-s*m*38}deg)`;p.style.zIndex=100-Math.round(a*10);p.style.setProperty("--o",Math.min(.62,a*.36));if(a<2.6&&M&&!p._ok){p._ok=1;pose(p.firstChild,L[i].m,1024)}});
+  const k=((Math.round(x)%n)+n)%n;if(k!==cur){cur=k;const o=L[k];lt.innerHTML=`<div class="tx"><h2>${esc(o.t)}</h2>${o.x?`<p>${esc(o.x)}</p>`:""}${o.h||""}</div>`;pos.innerHTML=`${String(k+1).padStart(2,"0")} / ${String(n).padStart(2,"0")}<i style="--k:${(k+1)/n}"></i>`;if(M)amb.style.backgroundImage=`url("${url(o.m,540)}")`}}
+ function boucle(){raf=0;const d=but-x;if(Math.abs(d)<.002){x=but;dess();return}x+=d*(CALME?1:.13);dess();raf=requestAnimationFrame(boucle)}
+ const va=v=>{but=v;if(!raf)raf=requestAnimationFrame(boucle)},stop=()=>{touche=true;clearInterval(auto)};
+ C.onpointerdown=e=>{if(e.button)return;stop();tire={x0:e.clientX,p0:x,t:performance.now(),lx:e.clientX,v:0,m:0}};
+ addEventListener("pointermove",e=>{if(!tire)return;const dx=e.clientX-tire.x0,t=performance.now();if(Math.abs(dx)>6&&!tire.m){tire.m=1;C.classList.add("tire");try{C.setPointerCapture(e.pointerId)}catch(_){}}if(!tire.m)return;tire.v=.7*tire.v+.3*(e.clientX-tire.lx)/Math.max(1,t-tire.t);tire.lx=e.clientX;tire.t=t;va(tire.p0-dx/(C.clientWidth*.42))});
+ const fin=e=>{if(!tire)return;const t=tire;tire=null;C.classList.remove("tire");if(t.m)return va(Math.round(but-t.v*1.1));if(e.type==="pointercancel")return;const f=document.elementFromPoint(e.clientX,e.clientY)?.closest(".p");if(!f||!C.contains(f))return;const d=Math.round(ec(+f.dataset.i));d?va(Math.round(x)+d):opt.clic?.(cur)};
+ addEventListener("pointerup",fin);addEventListener("pointercancel",fin);
+ C.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();stop();va(Math.round(but)+d)}else if(e.key==="Enter")opt.clic?.(cur)};
+ $$(".av",z)[0].onclick=()=>{stop();va(Math.round(but)-1)};$$(".ap",z)[0].onclick=()=>{stop();va(Math.round(but)+1)};
+ if(!CALME)auto=setInterval(()=>{if(!document.hidden&&C.offsetParent&&!touche)va(Math.round(but)+1)},5500);
+ dess();return()=>{cur=-1;P.forEach(p=>p._ok=0);dess()}}
+const lien=e=>etat(e)+(e.p?`<p><a class="b s" style="margin-top:10px" href="${U(e.p)}" target="_blank" rel="noopener">${clos(e)?"Voir la page":"Je m'inscris"}</a></p>`:"");
 const Z=$("#zoom"),zi=$("#zoom img");let zk=0;
-function zm(k){zk=(k+MUR.length)%MUR.length;zi.style.display="";pose(zi,MUR[zk],1920);zi.alt=NOMP[MUR[zk]]}
-$("#zoom .x").onclick=()=>Z.close();$("#zoom .p").onclick=()=>zm(zk-1);$("#zoom .n").onclick=()=>zm(zk+1);
-Z.onclick=e=>{if(e.target===Z)Z.close()};Z.onkeydown=e=>{if(e.key==="ArrowLeft")zm(zk-1);if(e.key==="ArrowRight")zm(zk+1)};
+function zm(k){zk=(k+MUR.length)%MUR.length;zi.style.display="";zi.style.animation="none";void zi.offsetWidth;zi.style.animation="";pose(zi,MUR[zk],1920);zi.alt=NOMP[MUR[zk]]}
+$("#zoom .dc").onclick=()=>Z.close();$("#zoom .zp").onclick=()=>zm(zk-1);$("#zoom .zn").onclick=()=>zm(zk+1);
+Z.onkeydown=e=>{if(e.key==="ArrowLeft")zm(zk-1);if(e.key==="ArrowRight")zm(zk+1)};let zx=0;Z.ontouchstart=e=>zx=e.touches[0].clientX;Z.ontouchend=e=>{const d=e.changedTouches[0].clientX-zx;if(Math.abs(d)>50)zm(zk+(d<0?1:-1))};
+const majCar=[carrousel("#scA",[...av.map(e=>({t:e.t,x:e.x,d:e.d,m:e.m,h:lien(e)})),...["equipe","nuit","piste","helico","tenue"].map(k=>({t:NOMP[k],m:k,h:'<p><a class="b s" style="margin-top:10px" href="#photos">Toutes les photos</a></p>'}))]),carrousel("#scP",MUR.map(k=>({t:NOMP[k],m:k})),{clic:k=>{zm(k);Z.showModal()}})];
+$$("[data-rail]").forEach(b=>b.onclick=()=>{const r=$("#"+b.dataset.rail),bout=r.scrollLeft+r.clientWidth>r.scrollWidth-8;r.scrollTo({left:b.dataset.s>0&&bout?0:r.scrollLeft+b.dataset.s*(r.firstElementChild.offsetWidth+14)*Math.max(1,Math.floor(r.clientWidth/330)),behavior:CALME?"auto":"smooth"})});
+/* onde au toucher */
+addEventListener("pointerdown",e=>{const b=e.target.closest?.(".b,.ac");if(!b||CALME)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,s=document.createElement("i");s.className="rip";s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.append(s);setTimeout(()=>s.remove(),650)});
 
 /* apparitions et compteurs */
-const io=new IntersectionObserver(L=>L.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;io.unobserve(e);if(e.dataset.n&&!CALME){const n=+e.dataset.n,t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/1100);e.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}else e.classList.add("vu")}),{threshold:.12});
+const io=new IntersectionObserver(L=>L.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;io.unobserve(e);if(e.dataset.n&&!CALME){const n=+e.dataset.n,t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/1100);e.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}else e.classList.add("vu");$$("[data-o]",e).forEach(c=>c.style.strokeDashoffset=c.dataset.o)}),{threshold:.12});
 function guette(){$$(".rv:not(.vu),[data-n]").forEach(e=>{if(e._g)return;e._g=1;const p=e.parentElement;if(e.classList.contains("rv"))e.style.setProperty("--dl",Math.min(5,[...p.children].indexOf(e))*.08+"s");io.observe(e)})}
 
 /* photos et bilan reçus de l'appli */
-let tour=null;
-function habille(){if(!M)return;
- $$("img[data-m]").forEach(i=>{i.alt="";i.loading="lazy";pose(i,i.dataset.m,i.dataset.w)});
- $("#dia").innerHTML="";HERO.forEach((k,n)=>{const i=new Image;i.alt="";if(!n)i.className="on";$("#dia").append(i);if(!n||!CALME)setTimeout(()=>pose(i,k,1920),n*1500)});
- clearInterval(tour);if(!CALME)tour=setInterval(()=>{const L=$$("#dia img"),a=L.findIndex(i=>i.classList.contains("on"));for(let s=1;s<L.length;s++){const b=L[(a+s)%L.length];if(b.complete&&b.naturalWidth){L[a].classList.remove("on");b.classList.add("on");break}}},6500);
- $("#mur").innerHTML=MUR.map((k,n)=>`<button type="button" data-k="${n}" aria-label="Agrandir : ${esc(NOMP[k])}"><img alt="${esc(NOMP[k])}" loading="lazy"></button>`).join("");
- $$("#mur button").forEach(b=>{pose(b.firstChild,MUR[b.dataset.k],540);b.onclick=()=>{zm(+b.dataset.k);Z.showModal()}});
- const b=M.bilan;if(b){const T={u:"Urgent",i:"Important",n:"À prévoir",ok:"Bon"},bl=(id,L,tag)=>$(id).innerHTML=L.map(([k,t,x,p])=>`<li><span class="tag ${k}">${tag||T[k]}</span><div><h3>${esc(t)}</h3><p>${esc(x)}</p></div>${p?ext(p,"Voir la page"):""}</li>`).join("");
+function habille(){if(!M)return;$$("img[data-m]").forEach(i=>{i.alt="";i.loading="lazy";pose(i,i.dataset.m,i.dataset.w)});majCar.forEach(f=>f());
+ const b=M.bilan;if(b){const R=2*Math.PI*44,tot=b.AM.length+b.SU.length+b.OK.length;$("#jgs").innerHTML=[[136,197,"pages publiées sur 197"],[60,197,"pages en construction"],[b.AM.length,tot,"points à améliorer sur "+tot],[b.OK.length,tot,"points réussis sur "+tot]].map(([v,m,t])=>`<div class="jg rv"><div><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="44" stroke-dasharray="${R}" stroke-dashoffset="${R}" data-o="${R*(1-v/m)}"/></svg><span class="n" data-n="${v}">${v}</span></div>${t}</div>`).join("");
+  const T={u:"Urgent",i:"Important",n:"À prévoir",ok:"Bon"},bl=(id,L,tag)=>$(id).innerHTML=L.map(([k,t,x,p])=>`<li><span class="tag ${k}">${tag||T[k]}</span><div><h3>${esc(t)}</h3><p>${esc(x)}</p></div>${p?ext(p,"Voir la page"):""}</li>`).join("");
   bl("#bAm",b.AM);bl("#bSu",b.SU);bl("#bOk",b.OK);bl("#bCh",b.CH,"Nouveau");$("#bVide").hidden=true;$("#bPlein").hidden=false}
  guette()}
-addEventListener("message",e=>{if(e.origin===location.origin&&e.source===parent&&e.data?.maquette){M=e.data.maquette;habille()}});
-if(parent!==window)parent.postMessage({maquettePrete:1},location.origin);
+addEventListener("message",e=>{if(e.origin!==location.origin||e.source!==parent)return;if(e.data?.maquette){M=e.data.maquette;habille()}if("plein" in(e.data||{}))$("#plein").setAttribute("aria-pressed",e.data.plein)});
+if(parent!==window){parent.postMessage({maquettePrete:1},location.origin);$("#plein").hidden=false;$("#plein").onclick=()=>parent.postMessage({pleinDemande:1},location.origin)}
 
 const VUES=["accueil","agenda","avantages","boutique","location","amicale","photos","contact","bilan"];
-function va(){const h=location.hash.slice(1),v=VUES.includes(h)?h:"accueil",f=()=>{VUES.forEach(x=>$("#v-"+x).hidden=x!==v);
- $("#mBilan").setAttribute("aria-pressed",v==="bilan");$$("#menu a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
- $("#menu").classList.remove("on");$("#burger").setAttribute("aria-expanded",false);scrollTo({top:0,behavior:"instant"});guette()};
- va.ok&&document.startViewTransition&&!CALME?document.startViewTransition(f):f();va.ok=1}
-$("#burger").onclick=()=>$("#burger").setAttribute("aria-expanded",$("#menu").classList.toggle("on"));
-$("#mBilan").onclick=()=>location.hash=location.hash==="#bilan"?"accueil":"bilan";
+let prem=1;
+function plus(on){$("#plus").hidden=!on;$("#bPlus").setAttribute("aria-expanded",on)}
+function va(){const h=location.hash.slice(1),v=VUES.includes(h)?h:"accueil";VUES.forEach(x=>{const e=$("#v-"+x);e.hidden=x!==v;e.classList.toggle("va",x===v&&!prem)});prem=0;
+ let act=null;$$("#menu a,#onglets a,#plus a").forEach(a=>{const o=a.getAttribute("href")==="#"+v;o?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");if(o&&a.closest("#menu"))act=a});
+ $$("#onglets a[aria-current]").length?$("#bPlus").removeAttribute("aria-current"):$("#bPlus").setAttribute("aria-current","true");
+ const g=$(".gl");g.style.width=act?act.offsetWidth+"px":0;if(act)g.style.transform=`translateX(${act.offsetLeft}px)`;
+ plus(false);scrollTo({top:0,behavior:"instant"});guette()}
+$("#bPlus").onclick=()=>plus($("#plus").hidden);addEventListener("click",e=>{if(!e.target.closest("#plus,#bPlus"))plus(false)});
+document.fonts?.ready.then(()=>{const a=$("#menu a[aria-current]"),g=$(".gl");if(a){g.style.width=a.offsetWidth+"px";g.style.transform=`translateX(${a.offsetLeft}px)`}});
 $("#saut").onclick=e=>{e.preventDefault();$("#contenu").focus()};
 addEventListener("hashchange",va);va();habille();
 </script>
