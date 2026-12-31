@@ -58,6 +58,8 @@ Accueil : le décor suit la date et l'heure de l'appareil. Saisons et dates part
 
 Souvenir du jour : la liste `SDJ` de `nouveau-site.html` contient les photos choisies (album:photo), une par jour, en boucle. Le jour anniversaire d'un album passe avant.
 
+Tableau de bord de l'accueil : les raccourcis possibles sont dans `RAC`, ceux d'origine dans `RDEF`. Le choix de chacun reste sur son appareil. « À ne pas manquer » est calculé d'après `EVTS`, le prochain samedi et le panier.
+
 ## Étiquette « Nouveau »
 
 Tout nouvel onglet porte l'étiquette **NOUVEAU** pendant deux semaines. La case **Nouveau** de **Paramétrage → Onglets** l'ajoute ou l'enlève pour tout le monde.
