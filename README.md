@@ -56,6 +56,8 @@ Boutique et location : le panier et la réservation sont des listes gardées sur
 
 Accueil : le décor suit la date et l'heure de l'appareil. Saisons et dates particulières (réveillon, Sainte-Barbe, Octobre Rose…) se règlent dans les listes `SAI` et `MOM` de `nouveau-site.html`.
 
+Souvenir du jour : la liste `SDJ` de `nouveau-site.html` contient les photos choisies (album:photo), une par jour, en boucle. Le jour anniversaire d'un album passe avant.
+
 ## Étiquette « Nouveau »
 
 Tout nouvel onglet porte l'étiquette **NOUVEAU** pendant deux semaines. La case **Nouveau** de **Paramétrage → Onglets** l'ajoute ou l'enlève pour tout le monde.

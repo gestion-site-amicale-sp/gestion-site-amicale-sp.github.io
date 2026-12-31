@@ -2105,6 +2105,7 @@ function ntPopHtml(due,nw){const t=ntToday();let h="";if(due.length)h+=`<div cla
  if(nw.length)h+=`<div class="pop-notes" style="background:#e8f0fe;border-color:#aecbfa"><b>✍️ ${nw.length} nouvelle${nw.length>1?"s":""} note${nw.length>1?"s":""} de ${esc([...new Set(nw.map(x=>nomDe(x.par)))].join(", "))}</b><ul>${nw.slice(0,8).map(x=>`<li>${ntTy(x)[0]} <b>${esc(x.titre)}</b>${x.date?" · "+fdate(x.date):""}</li>`).join("")}</ul></div>`;return h}
 /* ===== Journal des modifications du site ===== */
 const MAJ_SEED=[
+["2026-12-31","Nouveau site remasterisé","Un souvenir par jour à l'accueil, avec les sept derniers jours et les anniversaires d'albums"],
 ["2026-12-31","Nouveau site remasterisé","Cadeau de Noël corrigé : 50 € par enfant jusqu'à 14 ans"],
 ["2026-12-31","Nouveau site remasterisé","Accueil animé qui suit la saison, l'heure et les fêtes ; souvenirs de la saison ; compte à rebours du réveillon"],
 ["2026-12-31","Nouveau site remasterisé","Boutique refaite (fiches, tailles, favoris, panier) et location avec calendrier de disponibilité, branchée sur Prêt d'objets sans les noms"],
