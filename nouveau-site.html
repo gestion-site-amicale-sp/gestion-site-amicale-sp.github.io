@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Maquette du site remasterisé de l'Amicale des Sapeurs-Pompiers de Cadillac-Béguey, avec le bilan du site actuel.">
+<link rel="icon" href="assets/icon-192.png">
+<title>Nouveau site remasterisé · Amicale des Sapeurs-Pompiers de Cadillac-Béguey</title>
+<style>
+:root{--nuit:#1c2b4a;--nuit2:#2c4068;--rouge:#c62828;--rouge2:#a11d1d;--fond:#f4f5f8;--carte:#fff;--texte:#1d2536;--doux:#566078;--trait:#dde1ea;--vert:#1b7a4b;--orange:#a85a00;--titre:"Fjalla One","Oswald","Arial Narrow",Impact,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+[hidden]{display:none!important}
+a{color:var(--nuit2)}
+img{max-width:100%;display:block}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--titre);font-weight:400;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:clamp(24px,3.4vw,32px);color:var(--nuit)}h3{font-size:17px;line-height:1.3}
+:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+.w{max-width:1120px;margin:0 auto;padding:0 18px}
+.saut{position:absolute;left:-9999px}.saut:focus{left:8px;top:8px;background:#fff;padding:10px;z-index:99}
+
+/* bascule maquette / bilan */
+.mode{background:#0f1930;color:#cfd6e6;font-size:14px}
+.mode .w{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.seg{display:flex;gap:4px;background:#26345a;border-radius:9px;padding:3px}
+.seg button{border:0;background:none;color:#fff;font:600 14px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--nuit)}
+
+/* en-tête */
+.tete{background:var(--nuit);color:#fff;border-bottom:3px solid var(--rouge);position:sticky;top:0;z-index:20}
+.tete .w{display:flex;align-items:center;gap:18px;min-height:66px}
+.marque{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-weight:700;line-height:1.2;font-size:15px}
+.marque img{width:48px;height:48px;border-radius:50%;background:#fff;object-fit:contain}
+.menu{display:flex;gap:2px;margin-left:auto}
+.menu a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:11px 12px;border-radius:8px;white-space:nowrap}
+.menu a:hover{background:var(--nuit2)}.menu a[aria-current]{background:var(--rouge)}
+.burger{display:none;margin-left:auto;background:var(--nuit2);color:#fff;border:0;border-radius:8px;font:600 15px inherit;font-family:inherit;padding:11px 15px;cursor:pointer}
+
+/* blocs */
+main{padding:28px 0 56px}
+.vue{display:grid;gap:36px}
+.vue>*{min-width:0}
+.intro{display:grid;gap:8px;max-width:68ch}.intro p{color:var(--doux);font-size:17px}
+.intro h1{color:var(--nuit)}
+.haut{background:var(--nuit);color:#fff;border-radius:16px;padding:clamp(24px,4vw,42px);display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center}
+.haut p{color:#d5dcec;font-size:18px;margin-top:12px;max-width:46ch}
+.haut .btns{margin-top:22px}
+.proch{background:#fff;color:var(--texte);border-radius:12px;padding:20px;display:grid;gap:12px}
+.proch small{color:var(--rouge);font-weight:700}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:9px;background:var(--rouge);color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:15px;font-family:inherit}
+.b:hover{background:var(--rouge2)}
+.b.s{background:#fff;color:var(--nuit);box-shadow:inset 0 0 0 1.5px var(--nuit)}.b.s:hover{background:#e9edf5}
+.bandeau{background:#fff4d9;border:1px solid #ecd08a;border-radius:12px;padding:16px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sec{display:grid;gap:16px}.sec-t{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.c{background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+a.c:hover{border-color:var(--nuit2);box-shadow:0 4px 14px rgba(28,43,74,.1)}
+.c p,.c span.d{color:var(--doux);font-size:15px}.c .val{color:var(--rouge);font-weight:700}.c .b{margin-top:auto}
+.c h3+p{margin-bottom:8px}
+.ev{display:grid;grid-template-columns:66px 1fr auto;gap:18px;align-items:center;background:#fff;border:1px solid var(--trait);border-radius:12px;padding:16px 18px}
+.jour{background:var(--nuit);color:#fff;border-radius:10px;text-align:center;padding:8px 4px;line-height:1.1;font-size:13px;font-weight:600}.jour b{display:block;font:400 27px/1.1 var(--titre)}
+.ev p{color:var(--doux);font-size:15px}.ev em{font-style:normal;color:var(--orange);font-weight:600}
+.evs{display:grid;gap:10px}
+.lig{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--trait);border-radius:12px}
+.lig li{display:flex;gap:14px;justify-content:space-between;align-items:center;padding:12px 18px;border-top:1px solid var(--trait)}.lig li:first-child{border:0}
+.lig .q{color:var(--doux);font-size:14px;display:block}
+.lig a{white-space:nowrap;font-weight:600;padding:8px 0}
+.lig .an{color:var(--rouge);font-size:14px;font-weight:600}
+.filtres{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.f{min-height:42px;padding:8px 15px;border-radius:21px;border:1px solid var(--trait);background:#fff;font:600 14px inherit;font-family:inherit;color:var(--nuit);cursor:pointer}
+.f[aria-pressed=true]{background:var(--nuit);color:#fff;border-color:var(--nuit)}
+input[type=search]{min-height:42px;border:1px solid #aab2c4;border-radius:9px;padding:8px 13px;font:16px inherit;font-family:inherit;flex:1 1 200px;max-width:300px;background:#fff;color:inherit}
+.art{padding:0;overflow:hidden;gap:0}.art .ph{aspect-ratio:4/3;background:#e8ebf2;display:grid;place-items:center;color:var(--doux);font-size:14px}.art .ph img{width:100%;height:100%;object-fit:cover}
+.art div.t{padding:13px 15px;display:grid;gap:2px}.art b.prix{color:var(--rouge);font-size:17px;font-variant-numeric:tabular-nums}
+.g.pt{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.note{color:var(--doux);font-size:14px;max-width:75ch}
+.pied{background:var(--nuit);color:#d5dcec;padding:30px 0;font-size:15px}.pied .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.pied a{color:#fff;margin-right:16px;display:inline-block;padding:5px 0}
+
+/* bilan */
+.chif{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));background:#fff;border:1px solid var(--trait);border-radius:12px}
+.chif div{padding:16px 20px;color:var(--doux);font-size:14px}.chif b{display:block;font:400 32px/1.1 var(--titre);color:var(--nuit)}
+.bl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bl li{background:#fff;border:1px solid var(--trait);border-radius:12px;padding:15px 18px;display:grid;grid-template-columns:98px 1fr auto;gap:16px;align-items:start}
+.bl p{color:var(--doux);font-size:15px;margin-top:3px;max-width:76ch}.bl p b{color:var(--texte)}
+.tag{font-size:13px;font-weight:700;border-radius:6px;padding:4px 0;text-align:center}
+.tag.u{background:#fde3e1;color:#9c1c14}.tag.i{background:#ffeccf;color:#8a4a00}.tag.n{background:#e6eaf3;color:#33415f}.tag.ok{background:#dbf1e4;color:#125c37}
+.bl a{font-weight:600;white-space:nowrap;font-size:15px}
+@media(max-width:900px){
+ .burger{display:block}.menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--nuit);flex-direction:column;padding:8px 14px 16px;margin:0;border-bottom:3px solid var(--rouge)}.menu.on{display:flex}.menu a{padding:14px 12px}
+ .haut{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ .ev{grid-template-columns:58px 1fr;gap:14px}.ev .b{grid-column:1/-1}
+ .bl li{grid-template-columns:1fr;gap:8px}.tag{justify-self:start;padding:4px 10px}
+ .g.pt{grid-template-columns:1fr 1fr;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="saut" href="#contenu" id="saut">Aller au contenu</a>
+<div class="mode"><div class="w"><span>Maquette : les boutons ouvrent les vraies pages du site actuel.</span>
+ <div class="seg" role="group" aria-label="Affichage"><button type="button" id="mSite" aria-pressed="true">Le nouveau site</button><button type="button" id="mBilan" aria-pressed="false">Le bilan</button></div></div></div>
+
+<header class="tete" id="tete"><div class="w">
+ <a class="marque" href="#accueil"><img src="https://www.amicalesapeurspompierscadillacbeguey.com/upload/bandeau/logo_amicale.PNG" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='assets/logo-amicale.webp'"><span>Amicale des Sapeurs-Pompiers<br>de Cadillac-Béguey</span></a>
+ <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+ <nav class="menu" id="menu" aria-label="Menu principal"><a href="#agenda">Agenda</a><a href="#avantages">Avantages</a><a href="#boutique">Boutique</a><a href="#location">Location</a><a href="#amicale">L'Amicale</a><a href="#photos">Photos</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="contenu" tabindex="-1"><div class="w">
+
+<section class="vue" id="v-accueil">
+ <div class="haut"><div><h1>Sorties, repas et avantages de l'Amicale</h1><p>Inscrivez-vous, commandez et retrouvez vos avantages au même endroit.</p>
+  <div class="btns"><a class="b" href="#agenda">Voir l'agenda</a><a class="b s" data-p="1653">Repas et petit-déj du samedi</a></div></div>
+  <div class="proch" id="proch"></div></div>
+ <div class="bandeau" id="etrennes" hidden><div><h3>Étrennes des amicalistes et vétérans</h3><p>Un cadeau à choisir parmi trois, jusqu'au 31 décembre à 17 h.</p></div><a class="b" data-p="1649">Choisir mon cadeau</a></div>
+ <div class="sec"><h2>Accès rapide</h2><div class="g">
+  <a class="c" data-p="1653"><h3>Repas manœuvre et petit-déj</h3><span class="d">Chaque samedi, offert aux amicalistes</span></a>
+  <a class="c" data-p="1466"><h3>Mes chèques cadeaux</h3><span class="d">Noël, naissance, mariage, médaille, retraite</span></a>
+  <a class="c" href="#boutique"><h3>Boutique</h3><span class="d">Vêtements, écussons, goodies et thés</span></a>
+  <a class="c" href="#location"><h3>Location d'objets</h3><span class="d">Barnums, tables, vaisselle, son</span></a>
+ </div></div>
+ <div class="sec"><div class="sec-t"><h2>À venir</h2><a href="#agenda">Tout l'agenda</a></div><div class="evs" data-avenir></div></div>
+</section>
+
+<section class="vue" id="v-agenda" hidden>
+ <div class="intro"><h1>Agenda</h1><p>Les prochains rendez-vous et le souvenir des précédents.</p></div>
+ <div class="sec"><h2>À venir</h2><div class="evs" data-avenir></div></div>
+ <div class="sec"><h2>Chaque samedi</h2><div class="g">
+  <div class="c"><h3>Petit-déjeuner du matin</h3><p>Offert aux amicalistes, 2 € pour les autres.</p></div>
+  <div class="c"><h3>Repas du midi</h3><p>Offert aux amicalistes, 8 € pour les autres.</p></div>
+  <div class="c"><h3>S'inscrire</h3><p>Seuls les 4 prochains samedis sont ouverts.</p><a class="b" data-p="1653">Choisir mon samedi</a></div></div></div>
+ <div class="sec"><div class="sec-t"><h2>Évènements passés</h2><div class="filtres" id="annees"></div></div><ul class="lig" id="passes"></ul></div>
+</section>
+
+<section class="vue" id="v-avantages" hidden>
+ <div class="intro"><h1>Avantages</h1><p>Ce que l'Amicale vous offre, et les offres à prix remisé.</p></div>
+ <div class="sec"><h2>Chèques cadeaux de l'Amicale</h2><div class="g" id="cheques"></div><p class="note">Les indemnités sont des indemnités horaires de base officier.</p></div>
+ <div class="sec"><h2>Offres remisées</h2><div class="g">
+  <a class="c" data-p="1452"><h3>Culture et loisirs</h3><span class="d">Cinéma, parcs, spectacles, musées, plein air</span></a>
+  <a class="c" data-p="1453"><h3>Sport</h3><span class="d">Demande de remboursement, clubs, matchs, bien-être</span></a>
+  <a class="c" data-p="1454"><h3>Vacances et séjours</h3><span class="d">Voyages, campings, hôtels, vols</span></a>
+  <a class="c" data-p="1477"><h3>Achats groupés</h3><span class="d">Les prochaines offres arrivent bientôt</span></a></div></div>
+</section>
+
+<section class="vue" id="v-boutique" hidden>
+ <div class="intro"><h1>Boutique</h1><p>Chaque achat soutient les activités de l'Amicale.</p></div>
+ <div class="sec"><div class="filtres"><span id="cats" class="filtres"></span><input type="search" id="cherche" placeholder="Chercher un article" aria-label="Chercher un article"></div>
+ <p class="note" id="nb" role="status"></p><div class="g pt" id="articles"></div></div>
+ <div class="bandeau"><p>Le choix de la taille et la commande se font sur la boutique du site.</p><a class="b" data-p="1651">Commander</a></div>
+</section>
+
+<section class="vue" id="v-location" hidden>
+ <div class="intro"><h1>Location d'objets</h1><p>Choisissez une famille de matériel, puis réservez sur le site.</p></div>
+ <div class="g" id="loc"></div><div class="btns"><a class="b" data-p="1655">Voir les disponibilités et réserver</a></div>
+</section>
+
+<section class="vue" id="v-amicale" hidden>
+ <div class="intro"><h1>L'Amicale</h1><p>L'Amicale réunit les sapeurs-pompiers de Cadillac-Béguey autour de sorties, de repas et de moments partagés.</p></div>
+ <div class="sec"><h2>Bureau et vie de l'association</h2><div class="g">
+  <a class="c" data-p="1447"><h3>Le bureau et les membres</h3><span class="d">Qui fait quoi, et le règlement intérieur</span></a>
+  <a class="c" data-p="1448"><h3>Les comptes rendus</h3><span class="d">Dernier en ligne : réunion du 19 octobre 2026</span></a>
+  <a class="c" data-p="1487"><h3>L'appli mobile</h3><span class="d">Agenda, avantages et notifications</span></a></div></div>
+ <div class="sec"><h2>Les 7 commissions</h2><ul class="lig" id="comm"></ul></div>
+</section>
+
+<section class="vue" id="v-photos" hidden>
+ <div class="intro"><h1>Photos</h1><p>Les moments forts de l'Amicale, album par album.</p></div>
+ <ul class="lig" id="albums"></ul>
+</section>
+
+<section class="vue" id="v-contact" hidden>
+ <div class="intro"><h1>Contact</h1><p>Une question ou une idée : le bureau vous répond.</p></div>
+ <div class="g">
+  <div class="c"><h3>Écrire au bureau</h3><p>Par le formulaire du site ou par e-mail.</p><div class="btns" style="margin-top:auto"><a class="b" data-p="1486">Formulaire</a><a class="b s" href="mailto:sapeurs.amicale@orange.fr" target="_top">E-mail</a></div></div>
+  <div class="c"><h3>Boîte à idées</h3><p>Une sortie, un repas, une amélioration ? Chaque idée est étudiée en réunion.</p><a class="b" data-p="1509">Proposer une idée</a></div>
+  <div class="c"><h3>Réseaux et partenaires</h3><p><a href="https://www.facebook.com/share/1AwH9AAp4h/" target="_blank" rel="noopener">Facebook</a><br><a href="https://www.instagram.com/amicale.cadillac_beguey" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.udsp33.fr/" target="_blank" rel="noopener">UDSP 33</a><br><a href="https://www.pompiers33.fr/" target="_blank" rel="noopener">SDIS 33</a></p></div></div>
+</section>
+
+<section class="vue" id="v-bilan" hidden>
+ <div class="intro"><h1>Bilan du site actuel</h1><p>Relevé le 31 décembre 2026, avec un compte administrateur, sans rien modifier sur le site.</p></div>
+ <div class="chif"><div><b>197</b>pages dans l'administration</div><div><b>136</b>pages publiées</div><div><b>60</b>pages en construction</div><div><b>28</b>photos chargées sur l'accueil</div></div>
+ <div class="sec"><h2>À améliorer</h2><ul class="bl" id="bAm"></ul></div>
+ <div class="sec"><h2>À supprimer</h2><p class="note">Dépubliez d'abord, puis supprimez après quelques semaines si personne ne réclame la page. Les pages « d'après le titre » n'ont pas été ouvertes : à vérifier avant.</p><ul class="bl" id="bSu"></ul></div>
+ <div class="sec"><h2>À garder</h2><ul class="bl" id="bOk"></ul></div>
+ <div class="sec"><h2>Ce que change la version remasterisée</h2><ul class="bl" id="bCh"></ul></div>
+</section>
+
+</div></main>
+<footer class="pied"><div class="w"><span>Amicale des Sapeurs-Pompiers de Cadillac-Béguey</span><span><a data-u="mentions-legales">Mentions légales</a><a data-u="politique-de-confidentialite-des-donnees">Confidentialité</a><a href="#contact">Contact</a></span></div></footer>
+
+<script>
+const S="https://www.amicalesapeurspompierscadillacbeguey.com",U=n=>S+"/com/page/"+n,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ext=(n,t)=>`<a href="${U(n)}" target="_blank" rel="noopener">${t}</a>`;
+$$("[data-p]").forEach(a=>{a.href=U(a.dataset.p);a.target="_blank";a.rel="noopener"});
+$$("[data-u]").forEach(a=>{a.href=S+"/com/"+a.dataset.u;a.target="_blank";a.rel="noopener"});
+
+/* ===== Contenu à mettre à jour ===== */
+/* un évènement passe tout seul dans « passés » le lendemain de sa date de fin ; clos = dernier jour d'inscription */
+const EVTS=[
+ {d:"2027-01-08",f:"2027-01-10",t:"Sortie ski au Pas de la Case",x:"Week-end de 3 jours, du 8 au 10 janvier. De 130 € à 180 €.",p:1644,clos:"2026-11-01"},
+ {d:"2027-01-29",t:"Boxers de Bordeaux – Ducs d'Angers",x:"Patinoire Mériadeck, Bordeaux. Adulte 15 €, enfant 10 €.",p:1638,clos:"2026-12-28"},
+ {d:"2027-01-30",t:"Cérémonie des vœux",x:"17 h 30 au centre de secours, suivie d'un apéritif dînatoire. Inscription obligatoire.",p:1603}
+];
+const PASSES=[
+ ["2026-12-22","Match Boxers – Dragons de Rouen",1656,"Photos"],["2026-12-19","Le Noël des enfants",1660,"Photos"],["2026-11-01","Musée des Pompiers du Monde, Langon",1640],["2026-10-18","Marche solidaire Octobre Rose, Paillet",1635],["2026-09-27","Randonnée et auberge espagnole",1633],["2026-09-11","Défi sportif",0,"Annulé"],["2026-08-25","Afterwork à la Cabane de Tabanac",1630],["2026-08-22","Sortie jet-ski à Arcachon",1631],["2026-07-19","Repas à La Cabane à Huîtres, Bordeaux",1627],["2026-06-28","Sortie vélo sur le canal latéral",1626],["2026-06-13","Congrès de l'Union départementale",0,"Annulé"],["2026-06-06","Repas de l'Amicale",1621],["2026-05-03","Journée famille canoë et pique-nique",0],["2026-02-28","Manœuvre FDF",1608,"Photos"],["2026-02-26","Assemblée générale",0],["2026-01-30","Cérémonie des vœux",0],
+ ["2025-12-20","Arbre de Noël",1473],["2025-11-16","Décoration de Noël de la caserne",1589],["2025-10-12","Marche Octobre Rose, Rions",1598,"Photos"],["2025-07-11","Album du 11 juillet",1550,"Photos"],["2025-05-22","After work",1554,"Photos"],["2025-04-28","Cérémonie d'intégration",1556,"Photos"],["2025-04-05","PSSP",1557,"Photos"],["2025-03-01","Manœuvre de mars",1558,"Photos"]];
+const CHEQ=[["Noël","50 € pour les 12 à 14 ans","Un cadeau de 0 à 11 ans, et un chèque selon vos ventes de calendriers.",1467],["Naissance ou adoption","10 indemnités","Envoyez vos documents en ligne.",1468],["Mariage ou PACS","20 indemnités","Envoyez votre justificatif en ligne.",1469],["Médaille","5 à 30 indemnités","Bronze 5, argent 10, or 20, grand or 30.",1503],["Retraite","Selon votre historique","Visible dans votre fiche.",1470]];
+const COMM=[["Loisirs",5],["Arbre de Noël",5],["Calendrier",4],["Sport",7],["Intendance",5],["Mémoire",6],["Évènementiel",5]];
+const LOC=["Assiettes et couverts","Verres et pichets","Tables et chaises","Cuisine et service","Garder au frais","Barnums","Son"];
+const ALB=[["Match Boxers – Dragons de Rouen","22/12/2026",1656],["Noël des enfants 2026","19/12/2026",1660],["Manœuvre FDF 2026","28/02/2026",1608],["Inondations 2026","Février 2026",1607],["Octobre Rose 2025","Octobre 2025",1598],["11 juillet 2025","11/07/2025",1550],["Festival ODP","Juin 2025",1553],["After work","22/05/2025",1554],["Manœuvre de mai","Mai 2025",1555],["Cérémonie d'intégration","28/04/2025",1556],["PSSP","05/04/2025",1557],["Manœuvre de mars","01/03/2025",1558],["Journée des familles","2025",1551],["ICP 2025","2025",1552],["Départ 4L Trophy","2025",1560],["Sainte Barbe","2025",1559],["Présentation de la plaque","2025",1561],["Calendrier 2025","2025",1587],["Ancienne caserne","2017",1586],["Caserne","",1582]];
+const G="/upload/galeries/19/",V="Vêtements",R="Octobre Rose",E="Écussons",O="Goodies",B="Boissons chaudes";
+const ART=[["Tee-shirt sport",12,V,"tshirt.PNG"],["Tee-shirt rouge",12,V,"2198bdee-1725-4e7b-b42b-e93a2d7f41a9.JPG"],["Tee-shirt Mini Pompier",12,V,"ef7d18a6-f4af-4824-96f6-77a5e9e580d0.JPG"],["Tee-shirt Staff",15,V,"5abd564e-ea63-40cb-bae4-a585c5925731.JPG"],["Short sport",0,V,"short.PNG"],["Sweat",30,V],["Survêtement",30,V],["Casquette",10,V,"83c489e2-67fc-4879-b5a9-682e441d5aab.JPG"],["Foulard",5,V,"509908cf-5bfa-459d-a699-1f391d108aa6.JPG"],
+ ["Tee-shirt Octobre Rose",15,R,"2.png"],["Tour de cou Octobre Rose",10,R,"5.png"],["Verre pliable Ecocup",8,R,"8.png"],["Double décimètre Girls Fire",5,R,"6.png"],["Porte-clé jeton et décapsuleur",4,R,"4.png"],["Magnet Girls Fire Vignes",3,R,"3.png"],["Magnet Girls Fire Flammes",3,R,"7.png"],
+ ["Écusson Gironde",5,E,"IMG_8234.jpeg"],["Écusson Feu de forêt",3,E,"IMG_8233.jpeg"],["Médaille",1,E,"f6bb5a87-4fd4-491b-bd77-ca6bb005c547.JPG"],["Autocollant Cadillac-Béguey",1.5,E,"493543008_1350812935973155_5092198502349784724_n.jpg"],["Autocollant UD",1.5,E],
+ ["Magnet bois Cadillac-Béguey",2,O,"1.png"],["Porte-gants",6,O,"WhatsApp_Image_2025-10-29_at_17.03.22.jpeg"],["Stylo bois gravé",4,O,"a8c66fd5-098c-4d0a-aa1d-783970d7f6b5.JPG"],["Stylo 4 couleurs",3,O,"IMG_7109_2.jpeg"],["Porte-clé",3,O],["Aimant",2,O],["Étui de gourde",3,O],["Bouchon de gourde",2,O],["Batterie externe",30,O],
+ ...["Breakfast","Darjeeling","Earl Grey","Ceylan OP","vert Gunpowder","Soleil vert","vert menthe","fruits rouges","coquelicot","vanille","jasmin","mélange oriental","jaune lemon","vert Bali","blanc passion fleurs"].map(n=>["Thé "+n+", 24 sachets",8.22,B]),["Café en grains, 1 kg",19.31,B],["Chocolat Suchard, 1 kg",9.79,B]];
+
+/* ===== Bilan ===== [étiquette, titre, texte, page] */
+const AM=[
+ ["u","Location : aucun objet ne s'affiche","Les catégories testées (assiettes, tables) et la liste simple répondent « aucun résultat ». Vérifiez que les objets sont bien publiés et ouverts aux amicalistes.",1655],
+ ["u","Vœux du 30 janvier 2027 absents de l'agenda","La page existe, mais elle n'est reliée qu'aux vœux 2026, dans les évènements passés. L'inscription est demandée avant la mi-janvier.",1603],
+ ["u","Adhésion : la période 2026 finit le 31 décembre","« Tous les services » ouvre toujours l'adhésion 2026. La page Adhésion 2027 est encore en construction.",1614],
+ ["u","Page de l'appli mobile à vérifier","L'accueil y renvoie, mais l'administration l'indique en construction : les amicalistes ne la voient peut-être pas. Le texte parle aussi de « votre CSE » et contient une faute (« Téléchargez-là »).",1487],
+ ["i","Inscriptions sans date claire","Ski : deux dates limites différentes (30 septembre et 1er novembre), toutes deux dépassées. Match du 29 janvier : l'accueil annonçait une fin au 28 décembre, la page ne le dit pas. Les deux boutons d'inscription sont toujours là.",1644],
+ ["i","Accueil trop chargé","Compte à rebours, fenêtre d'annonce, diaporama, 28 photos, agenda, neige et feux d'artifice. Environ 10 Mo d'images au total. Gardez 4 photos et une seule annonce à la fois."],
+ ["i","Deux liens mènent au mauvais endroit","Le menu « Location d'objets » passe par une page relais (1565) au lieu d'ouvrir la 1655. Sur l'accueil, « Boutique de l'Amicale » ouvre l'ancienne boutique (1547) au lieu de la 1651."],
+ ["i","Voyages & séjours presque vide","La page, mise en avant dans le diaporama, ne propose que Carrefour Voyages et la croisière de mai 2026, terminée.",1456],
+ ["i","Octobre Rose 2025 : texte de remplissage visible","« Lorem ipsum dolores » apparaît sous le titre.",1474],
+ ["n","Boutique : 8 articles sans vraie photo","Sweat, survêtement, autocollant UD, porte-clé, aimant, étui, bouchon de gourde et batterie affichent le logo. Le short n'a pas de prix.",1651],
+ ["n","Noms à harmoniser","Le même lieu s'écrit « Pas de La Caze » et « Pas de la Case ». Sur « Qui sommes-nous ? », plusieurs membres ont deux orthographes. Octobre Rose 2026 dit « le CSE » au lieu de « l'Amicale ».",1447],
+ ["n","Plan du site incomplet","Il n'affiche que les 6 rubriques du menu, sans leurs pages."],
+ ["n","Lecture par les moteurs et lecteurs d'écran","L'accueil n'indique pas sa langue, n'a pas de description et compte 9 titres principaux au lieu d'un seul."]];
+const SU=[
+ ["i","Ancienne boutique (1547)","Remplacée par la nouvelle, page 1651.",1547],
+ ["i","Page relais de location (1565)","Inutile une fois le menu corrigé.",1565],
+ ["i","Ancienne inscription manœuvre / ménage (1562)","Remplacée par la version 2027. Corrigez d'abord le lien dans « Tous les services ».",1562],
+ ["i","« Évènements à venir » (1650)","Double l'agenda, avec 10 mois vides sur 12.",1650],
+ ["i","Croisière 2026 (1457)","Voyage terminé en mai, le bouton « Je paie » est toujours là.",1457],
+ ["i","Étrennes 2026 (1649)","À retirer après le 31 décembre à 17 h, avec la fenêtre d'annonce et la première image du diaporama.",1649],
+ ["n","Boutons « Je m'inscris » des sorties passées","12 pages d'évènements terminés en ont encore un. Gardez la page, retirez le bouton."],
+ ["n","Pages d'essai, d'après le titre","TEST (1606), Style titre (1494), Aperçu accueil mini-jeux (1659), « Pas de la case alban modifications » (1593)."],
+ ["n","Anciennes offres, d'après le titre","Concours de pronostics de football 2026 (1615), Cadeaux de Noël 2025 (1602), Canard gras (1597), Chocolats (1478), Parfums (1479), Bali (1459), Costa Rica (1460), Merzouga (1563)."],
+ ["n","Doublons, d'après le titre","SAV Meyclub (1506 et 1618), Liens utiles (1567), Prêt d'objet (1485), Agenda des évènements (1625), PSSP (1577), Octobre Rose (1599)."]];
+const OK=[
+ ["ok","Boutique (1651)","Commande en 3 étapes, filtres, panier, bon de commande prérempli.",1651],
+ ["ok","Repas manœuvre et petit-déj (1653)","Prix et règles compris en quelques secondes.",1653],
+ ["ok","Agenda (1449)","Évènements à venir, calendrier et souvenirs classés par année.",1449],
+ ["ok","Avantages et chèques cadeaux","Pages courtes, toutes construites pareil, avec un retour en bas.",1450],
+ ["ok","Photothèque (1510)","20 albums datés, avec une recherche.",1510],
+ ["ok","Comptes rendus (1448)","Classés par année.",1448],
+ ["ok","Boîte à idées (1509)","Explique ce que devient l'idée envoyée.",1509],
+ ["ok","Accès rapide de l'accueil","Les 5 actions les plus utiles en un clic."]];
+const CH=[
+ ["n","Un seul niveau de menu","7 entrées directes au lieu de 6 menus à dérouler. « Services » disparaît : son contenu est rangé là où on le cherche."],
+ ["n","L'agenda se range tout seul","Un évènement terminé passe dans les souvenirs, et une inscription fermée s'affiche comme telle."],
+ ["n","Un accueil court","Le prochain rendez-vous, 4 accès rapides, les évènements à venir."],
+ ["n","Téléphone et accessibilité","Gros boutons, un seul titre principal par page, aucune animation de fond."]];
+
+/* ===== Affichage ===== */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const now=new Date(),iso=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10),D=d=>new Date(d+"T12:00:00"),fd=(d,o)=>D(d).toLocaleDateString("fr-FR",o);
+const av=EVTS.filter(e=>(e.f||e.d)>=iso).sort((a,b)=>a.d<b.d?-1:1),clos=e=>e.clos&&e.clos<iso;
+$$("[data-avenir]").forEach(z=>z.innerHTML=av.map(e=>`<article class="ev"><div class="jour"><b>${fd(e.d,{day:"2-digit"})}</b>${fd(e.d,{month:"short"})}</div><div><h3>${esc(e.t)}</h3><p>${esc(e.x)}${clos(e)?" <em>Date limite d'inscription dépassée.</em>":""}</p></div><a class="b${clos(e)?" s":""}" href="${U(e.p)}" target="_blank" rel="noopener">${clos(e)?"Voir la page":"S'inscrire"}</a></article>`).join("")||`<p class="note">Aucun évènement annoncé pour le moment.</p>`);
+{const e=av[0];$("#proch").innerHTML=e?`<small>Prochain rendez-vous</small><h2>${esc(e.t)}</h2><div>${esc(fd(e.d,{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</div><a class="b" href="${U(e.p)}" target="_blank" rel="noopener">Voir le détail</a>`:`<h2>Prochaines dates bientôt</h2><a class="b" href="#contact">Proposer une sortie</a>`}
+$("#etrennes").hidden=now>=new Date("2026-12-31T17:00:00+01:00");
+const tousPasses=[...EVTS.filter(e=>(e.f||e.d)<iso).map(e=>[e.d,e.t,e.p]),...PASSES].sort((a,b)=>a[0]<b[0]?1:-1),ANS=[...new Set(tousPasses.map(p=>p[0].slice(0,4)))];
+function pas(a){$("#annees").innerHTML=ANS.map(y=>`<button type="button" class="f" aria-pressed="${y===a}">${y}</button>`).join("");$$("#annees .f").forEach(b=>b.onclick=()=>pas(b.textContent));
+ $("#passes").innerHTML=tousPasses.filter(p=>p[0].startsWith(a)).map(([d,t,p,k])=>`<li><div>${esc(t)}<span class="q">${fd(d,{day:"numeric",month:"long",year:"numeric"})}</span></div>${p?ext(p,k==="Photos"?"Voir les photos":"Voir la page"):k?`<span class="an">${k}</span>`:""}</li>`).join("")}
+pas(ANS[0]);
+$("#cheques").innerHTML=CHEQ.map(([t,v,x,p])=>`<a class="c" href="${U(p)}" target="_blank" rel="noopener"><h3>${t}</h3><span class="val">${v}</span><span class="d">${x}</span></a>`).join("");
+$("#comm").innerHTML=COMM.map(([n,k])=>`<li><div>${n}</div><span class="q">${k} membres</span></li>`).join("");
+$("#loc").innerHTML=LOC.map(n=>`<a class="c" href="${U(1655)}" target="_blank" rel="noopener"><h3>${n}</h3></a>`).join("");
+$("#albums").innerHTML=ALB.map(([t,d,p])=>`<li><div>${esc(t)}<span class="q">${d}</span></div>${ext(p,"Voir l'album")}</li>`).join("");
+let cat="Tout";const plat=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function arts(){const q=plat($("#cherche").value.trim()),L=ART.filter(a=>(cat==="Tout"||a[2]===cat)&&plat(a[0]).includes(q));
+ $("#cats").innerHTML=["Tout",V,R,E,O,B].map(c=>`<button type="button" class="f" aria-pressed="${c===cat}">${c}</button>`).join("");$$("#cats .f").forEach(b=>b.onclick=()=>{cat=b.textContent;arts()});
+ $("#nb").textContent=L.length?L.length+(L.length>1?" articles":" article"):"Aucun article ne correspond. Essayez un mot plus court.";
+ $("#articles").innerHTML=L.map(([n,p,c,i])=>`<div class="c art"><div class="ph">${i?`<img src="${S+G+i}" alt="${esc(n)}" loading="lazy" referrerpolicy="no-referrer">`:c===B?"Boisson":"Photo à venir"}</div><div class="t"><h3>${esc(n)}</h3><b class="prix">${p?p.toLocaleString("fr-FR",{style:"currency",currency:"EUR"}):"Prix sur demande"}</b></div></div>`).join("");
+ $$("#articles img").forEach(m=>m.onerror=()=>{m.parentNode.textContent="Photo sur le site"})}
+$("#cherche").oninput=arts;arts();
+const TAG={u:"Urgent",i:"Important",n:"À prévoir",ok:"Bon"},bl=(id,L,tag)=>$(id).innerHTML=L.map(([k,t,x,p])=>`<li><span class="tag ${k}">${tag||TAG[k]}</span><div><h3>${esc(t)}</h3><p>${esc(x)}</p></div>${p?ext(p,"Voir la page"):""}</li>`).join("");
+bl("#bAm",AM);bl("#bSu",SU);bl("#bOk",OK);bl("#bCh",CH,"Nouveau");
+
+const VUES=["accueil","agenda","avantages","boutique","location","amicale","photos","contact","bilan"];
+function va(){const h=location.hash.slice(1),v=VUES.includes(h)?h:"accueil",bil=v==="bilan";VUES.forEach(x=>$("#v-"+x).hidden=x!==v);
+ $("#tete").hidden=bil;$("#mSite").setAttribute("aria-pressed",!bil);$("#mBilan").setAttribute("aria-pressed",bil);
+ $$("#menu a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ $("#menu").classList.remove("on");$("#burger").setAttribute("aria-expanded",false);scrollTo(0,0)}
+$("#burger").onclick=()=>$("#burger").setAttribute("aria-expanded",$("#menu").classList.toggle("on"));
+$("#mSite").onclick=()=>location.hash="accueil";$("#mBilan").onclick=()=>location.hash="bilan";
+$("#saut").onclick=e=>{e.preventDefault();$("#contenu").focus()};
+addEventListener("hashchange",va);va();
+</script>
+</body>
+</html>

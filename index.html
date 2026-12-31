@@ -725,6 +725,7 @@ html[data-vue=mobile] #v-prets .em-l thead{display:none}html[data-vue=mobile] #v
     <a href="#distributeur" data-t="distributeur" style="--c:#6d4c41"><i aria-hidden="true"></i>Distributeur</a>
     <a href="#minijeux" data-t="minijeux" style="--c:#0f6b78"><i aria-hidden="true"></i>Mini-jeux</a>
     <a href="#jeux-site" data-t="jeux-site" style="--c:#ad1457"><i aria-hidden="true"></i>Mini-jeux du site</a>
+    <a href="#nouveau-site" data-t="nouveau-site" style="--c:#c62828"><i aria-hidden="true"></i>Nouveau site remasterisé</a>
     <a href="#import" data-t="import" style="--c:#e07b00"><i aria-hidden="true"></i>Import de données</a>
     <a href="#parametrage" data-t="parametrage" style="--c:#7b3fb0"><i aria-hidden="true"></i>Paramétrage</a>
     <a href="#historique" data-t="historique" style="--c:#00838f"><i aria-hidden="true"></i>Historique</a>
@@ -1253,6 +1254,13 @@ html[data-vue=mobile] #v-prets .em-l thead{display:none}html[data-vue=mobile] #v
   <h3 class="ro-h">📊 Statistiques</h3><div class="sj-st" id="sjSt"></div>
 </section>
 
+<section id="v-nouveau-site" hidden>
+  <h2>Nouveau site remasterisé</h2>
+  <p class="lede">Maquette du site de l'Amicale en version allégée, et bilan du site actuel : à garder, à améliorer, à supprimer.</p>
+  <p><a href="nouveau-site.html" target="_blank" rel="noopener">Ouvrir en plein écran</a></p>
+  <iframe id="nsFrame" title="Maquette du nouveau site de l'Amicale" style="display:block;width:100%;height:max(560px,calc(100vh - 190px));border:1px solid #dadce0;border-radius:12px;background:#fff"></iframe>
+</section>
+
 </main>
 <div class="gate lg-wait" id="gate">
   <form id="fLogin" autocomplete="on">
@@ -1420,7 +1428,7 @@ function dNavRender(){const el=$("#dNav");if(!el)return;const T=[...document.que
   notes:()=>{const L=ntAFaire(),r=L.filter(x=>x.date&&x.date<t).length;return[int(L.length),"tâche"+(L.length>1?"s":"")+" à faire",r?`${r} en retard`:"rien en retard"]},
   prets:()=>{const a=emAuj(),c=E.filter(x=>x.deb<=a&&emEnd(x)>=a).length,r=emGroup(E.filter(x=>x.k==="e"&&emStat(x)[0]==="retard"&&!x.fin)).length;return[int(c),"objet"+(c>1?"s sortis":" sorti"),r?`⏰ ${r} en retard`:"aucun retard"]},
   habits:()=>[HB.L?.length?int(HB.L.length):"👕","modèle"+((HB.L?.length||0)>1?"s":"")+" de tenue","déclinaisons & PDF"],
-  distributeur:()=>["🥤","distributeur","stocks & ventes"],minijeux:()=>["🎰","mini-jeux","coffre & roue"],"jeux-site":()=>["🚒","jeux du site","résultats par agent"],
+  distributeur:()=>["🥤","distributeur","stocks & ventes"],minijeux:()=>["🎰","mini-jeux","coffre & roue"],"jeux-site":()=>["🚒","jeux du site","résultats par agent"],"nouveau-site":()=>["🌐","nouveau site","maquette & bilan"],
   import:()=>{const d=S.date||S.generalDate||"";return["📥","import de données",d?"dernier : "+fdate(d):"mettre à jour"]},
   parametrage:()=>["⚙️","paramétrage","comptes & réglages"],historique:()=>["🕘","historique","qui a fait quoi"]};
  el.innerHTML=T.map(a=>{const k=a.dataset.t,c=a.style.getPropertyValue("--c")||"#5f6368",lab=(()=>{const c=a.cloneNode(true);c.querySelectorAll("span,i").forEach(x=>x.remove());return c.textContent.replace(/NOUVEAU/g,"").trim()})(),[v,u,sub]=q(info[k]||(()=>["→","",""]),["→","",""]);
@@ -2096,6 +2104,7 @@ function ntPopHtml(due,nw){const t=ntToday();let h="";if(due.length)h+=`<div cla
  if(nw.length)h+=`<div class="pop-notes" style="background:#e8f0fe;border-color:#aecbfa"><b>✍️ ${nw.length} nouvelle${nw.length>1?"s":""} note${nw.length>1?"s":""} de ${esc([...new Set(nw.map(x=>nomDe(x.par)))].join(", "))}</b><ul>${nw.slice(0,8).map(x=>`<li>${ntTy(x)[0]} <b>${esc(x.titre)}</b>${x.date?" · "+fdate(x.date):""}</li>`).join("")}</ul></div>`;return h}
 /* ===== Journal des modifications du site ===== */
 const MAJ_SEED=[
+["2026-12-31","Nouveau site remasterisé","Nouvel onglet : maquette du site de l'Amicale et bilan du site actuel (à garder, à améliorer, à supprimer)"],
 ["2026-12-30","Prêt d'objets","Import : les prêts qui ne figurent plus dans l'export (de la date de l'import à la dernière location) sont supprimés"],
 ["2026-12-30","Mini-jeux","Interrupteur pour activer ou désactiver la fenêtre des mini-jeux à la connexion"],
 ["2026-12-29","Mini-jeux","Les 2 mini-jeux sont obligatoires à la connexion : le second s'ouvre tout seul après le premier"],
@@ -2805,8 +2814,8 @@ let ANNUL={n:0,m:0};
 function detParamUI(){const c=$("#pShowDet");if(!c)return;c.checked=P.showDetSup??true;const L=Object.entries(P.dettesSup||{});$("#pDetList").innerHTML=L.length?`<div class="nb" style="margin-bottom:6px">${L.length} dette${L.length>1?"s":""} supprimée${L.length>1?"s":""} à la main · ${eur(L.reduce((t,[,v])=>t+(+v.montant||0),0))}</div><table class="gd-t" style="width:auto"><thead><tr><th>Agent</th><th>Prestation</th><th>Montant</th><th>Supprimée par</th><th></th></tr></thead><tbody>${L.map(([n,v])=>`<tr><td style="text-align:left">${esc(v.nom||"")} <span class="nb">n° ${esc(n)}</span></td><td style="text-align:left">${esc(v.lib||"")}</td><td><s>${eur(+v.montant||0)}</s></td><td>${esc(nomDe(v.par||""))} · ${new Date(v.le).toLocaleDateString("fr-FR")}</td><td><button type="button" class="ghost detBack" data-n="${esc(n)}" style="min-height:30px;padding:0 10px">Remettre</button></td></tr>`).join("")}</tbody></table>`:`<div class="nb">Aucune dette supprimée à la main.</div>`;
  $("#pDetList").querySelectorAll(".detBack").forEach(b=>b.onclick=()=>{detSupSet(b.dataset.n,false);detParamUI()})}
 function refresh(){annulFix();try{detParamUI()}catch(e){}buildAns();filtersInit();dash();table();coutInit();if(!$("#v-amicalistes").hidden)amRender();if(!$("#v-prets").hidden)emRender();params()}
-const TABS=["tableau-de-bord","prestations","amicalistes","cout-amicaliste","ayants","places","propositions","notes","prets","habits","distributeur","minijeux","jeux-site","import","parametrage","historique"],TABN={"tableau-de-bord":"Tableau de bord",prestations:"Tableau des prestations",amicalistes:"Amicalistes","cout-amicaliste":"Coût d'un amicaliste",ayants:"Ouvrants droit & ayants droit",places:"Places Boxers",propositions:"Propositions",notes:"Planning",prets:"Prêt d'objets",habits:"Habillement Caserne",distributeur:"Distributeur de boissons",minijeux:"Mini-jeux","jeux-site":"Mini-jeux du site de l'Amicale",import:"Import de données",parametrage:"Paramétrage",historique:"Historique"};
-function route(){window.scrollTo(0,0);if(location.hash==="#jeu"||location.hash==="#roue"){MJX=location.hash.slice(1);try{localStorage.setItem("am.mjx",MJX);history.replaceState(null,"","#minijeux")}catch(e){}}if(location.hash==="#planning"){try{history.replaceState(null,"","#notes")}catch(e){}}let t0=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tableau-de-bord";if(ACCES==="distrib"&&!ACC_OK.includes(t0)){t0="tableau-de-bord";try{history.replaceState(null,"","#tableau-de-bord")}catch(e){}}const t=t0;if(t==="parametrage")lgEdRender();if(t==="distributeur")dsLoad();if(t==="minijeux")mjxShow();if(t==="jeux-site")sjLoad();if(t==="ayants")adRender();if(t==="amicalistes")amRender();if(t==="import")adImpSrc();if(t==="prets")emRender();if(t==="habits")hbRoute();else if(HB.m)hbSave();tbNeuf(t);if(t==="notes")ntRender();if(TOKEN&&t!==route.last){logA("Consultation",TABN[t]);ping()}route.last=t;if(t==="historique")histo();if(t==="places")plInit();if(t==="propositions")propInit();if(t==="notes"){notesInit();majInit()}for(const id of TABS)$("#v-"+id).hidden=id!==t;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.t===t)&&a.setAttribute("aria-current","page"));try{tabTitles();edScan();edApply()}catch(e){}}
+const TABS=["tableau-de-bord","prestations","amicalistes","cout-amicaliste","ayants","places","propositions","notes","prets","habits","distributeur","minijeux","jeux-site","nouveau-site","import","parametrage","historique"],TABN={"tableau-de-bord":"Tableau de bord",prestations:"Tableau des prestations",amicalistes:"Amicalistes","cout-amicaliste":"Coût d'un amicaliste",ayants:"Ouvrants droit & ayants droit",places:"Places Boxers",propositions:"Propositions",notes:"Planning",prets:"Prêt d'objets",habits:"Habillement Caserne",distributeur:"Distributeur de boissons",minijeux:"Mini-jeux","jeux-site":"Mini-jeux du site de l'Amicale","nouveau-site":"Nouveau site remasterisé",import:"Import de données",parametrage:"Paramétrage",historique:"Historique"};
+function route(){window.scrollTo(0,0);if(location.hash==="#jeu"||location.hash==="#roue"){MJX=location.hash.slice(1);try{localStorage.setItem("am.mjx",MJX);history.replaceState(null,"","#minijeux")}catch(e){}}if(location.hash==="#planning"){try{history.replaceState(null,"","#notes")}catch(e){}}let t0=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tableau-de-bord";if(ACCES==="distrib"&&!ACC_OK.includes(t0)){t0="tableau-de-bord";try{history.replaceState(null,"","#tableau-de-bord")}catch(e){}}const t=t0;if(t==="parametrage")lgEdRender();if(t==="distributeur")dsLoad();if(t==="minijeux")mjxShow();if(t==="jeux-site")sjLoad();if(t==="nouveau-site"){const f=$("#nsFrame");if(!f.getAttribute("src"))f.src="nouveau-site.html"}if(t==="ayants")adRender();if(t==="amicalistes")amRender();if(t==="import")adImpSrc();if(t==="prets")emRender();if(t==="habits")hbRoute();else if(HB.m)hbSave();tbNeuf(t);if(t==="notes")ntRender();if(TOKEN&&t!==route.last){logA("Consultation",TABN[t]);ping()}route.last=t;if(t==="historique")histo();if(t==="places")plInit();if(t==="propositions")propInit();if(t==="notes"){notesInit();majInit()}for(const id of TABS)$("#v-"+id).hidden=id!==t;document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.t===t)&&a.setAttribute("aria-current","page"));try{tabTitles();edScan();edApply()}catch(e){}}
 /* ===== Onglet Prêt d'objets : réservations et emprunts =====
    Les lignes sont dans D.prets (base en ligne protégée), jamais dans le dépôt public. */
 const EM={p:"cal",k:"",s:"deb",d:-1};

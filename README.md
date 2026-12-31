@@ -48,6 +48,10 @@ Onglet **Prêt d'objets** : qui a réservé ou emprunté quoi, quand et combien 
 
 Onglet **Habillement Caserne** : atelier pour créer à deux les vêtements de l'Amicale (T-shirt, short, sweat, jogging). Coupe, matière, couleurs, logos, textes, remarques, double validation, prix et quantités, fiche de production en PDF. Les modèles sont dans la table Supabase `habillement`, lue et écrite uniquement par la fonction `amicale_habits` après connexion.
 
+## Nouveau site remasterisé
+
+Onglet **Nouveau site remasterisé** : affiche `nouveau-site.html`, maquette du site de l'Amicale avec le bilan du site actuel. Le contenu se modifie dans les listes en tête du script. Fichier public : n'y mettre ni nom de membre ni photo de personne.
+
 ## Étiquette « Nouveau »
 
 Tout nouvel onglet porte l'étiquette **NOUVEAU** pendant deux semaines. La case **Nouveau** de **Paramétrage → Onglets** l'ajoute ou l'enlève pour tout le monde.
