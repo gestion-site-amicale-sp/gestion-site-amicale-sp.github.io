@@ -202,7 +202,7 @@ function carrousel(id,L,opt={}){const z=$(id),C=$$(".car",z)[0],lt=$$(".lt",z)[0
  const va=v=>{but=v;if(!raf)raf=requestAnimationFrame(boucle)},stop=()=>{touche=true;clearInterval(auto)};
  C.onpointerdown=e=>{if(e.button)return;stop();tire={x0:e.clientX,p0:x,t:performance.now(),lx:e.clientX,v:0,m:0}};
  addEventListener("pointermove",e=>{if(!tire)return;const dx=e.clientX-tire.x0,t=performance.now();if(Math.abs(dx)>6&&!tire.m){tire.m=1;C.classList.add("tire");try{C.setPointerCapture(e.pointerId)}catch(_){}}if(!tire.m)return;tire.v=.7*tire.v+.3*(e.clientX-tire.lx)/Math.max(1,t-tire.t);tire.lx=e.clientX;tire.t=t;va(tire.p0-dx/(C.clientWidth*.42))});
- const fin=e=>{if(!tire)return;const t=tire;tire=null;C.classList.remove("tire");if(t.m)return va(Math.round(but-t.v*1.1));if(e.type==="pointercancel")return;const f=document.elementFromPoint(e.clientX,e.clientY)?.closest(".p");if(!f||!C.contains(f))return;const d=Math.round(ec(+f.dataset.i));d?va(Math.round(x)+d):opt.clic?.(cur)};
+ const fin=e=>{if(!tire)return;const t=tire;tire=null;C.classList.remove("tire");if(t.m)return va(Math.round(but-Math.max(-3,Math.min(3,t.v*1.1))));if(e.type==="pointercancel")return;const f=document.elementFromPoint(e.clientX,e.clientY)?.closest(".p");if(!f||!C.contains(f))return;const d=Math.round(ec(+f.dataset.i));d?va(Math.round(x)+d):opt.clic?.(cur)};
  addEventListener("pointerup",fin);addEventListener("pointercancel",fin);
  C.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();stop();va(Math.round(but)+d)}else if(e.key==="Enter")opt.clic?.(cur)};
  $$(".av",z)[0].onclick=()=>{stop();va(Math.round(but)-1)};$$(".ap",z)[0].onclick=()=>{stop();va(Math.round(but)+1)};
