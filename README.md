@@ -56,6 +56,8 @@ Boutique et location : le panier et la réservation sont des listes gardées sur
 
 Accueil : le décor suit la date et l'heure de l'appareil. Saisons et dates particulières (réveillon, Sainte-Barbe, Octobre Rose…) se règlent dans les listes `SAI` et `MOM` de `nouveau-site.html`.
 
+Ouverture du Nouvel An : bloc `#ouv`. Elle se joue à chaque visite le 1er janvier, puis une fois par jour jusqu'au 15, et revient chaque année avec le bon millésime.
+
 Souvenir du jour : la liste `SDJ` de `nouveau-site.html` contient les photos choisies (album:photo), une par jour, en boucle. Le jour anniversaire d'un album passe avant.
 
 Tableau de bord de l'accueil : les raccourcis possibles sont dans `RAC`, ceux d'origine dans `RDEF`. Le choix de chacun reste sur son appareil. « À ne pas manquer » est calculé d'après `EVTS`, le prochain samedi et le panier.
