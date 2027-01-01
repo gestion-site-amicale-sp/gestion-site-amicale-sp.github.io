@@ -3584,7 +3584,7 @@ function gate(mode,msg,cls){gateMode=mode;$("#gate").hidden=false;$("#gate").cla
  $("#gTxt").textContent={login:LG.sous||LG_DEF.sous,define:"Première connexion : choisis ton mot de passe personnel.",change:"Change ton mot de passe."}[mode];
  $("#gBtn").textContent=mode==="login"?(LG.btn||LG_DEF.btn):"Enregistrer le mot de passe";const g=$("#gMsg");g.textContent=msg||"";g.className="msg "+(cls||"e");(mode==="change"?$("#gPass"):mode==="define"?$("#gNew"):$("#gLogin")).focus()}
 async function load(){sync("Chargement…");try{const r=await rpc("amicale_lire",{p_token:TOKEN});if(r.erreur){TOKEN=null;store.set("am.token",null);store.set("am.data",null);gate("login","Ta session a expiré, reconnecte-toi.");return}
- LOGIN=r.login;ACCES=r.acces||null;applyAcces();showMe();$("#whoName").textContent="Connecté : "+nomDe(LOGIN);$("#gate").hidden=true;if(XM_FRESH)try{fwEntree()}catch(e){}
+ LOGIN=r.login;ACCES=r.acces||null;applyAcces();showMe();$("#whoName").textContent="Connecté : "+nomDe(LOGIN);$("#gate").hidden=true;try{const k="am.fw."+LOGIN+"."+new Date().getFullYear()+"."+new Date().getMonth();if(XM_FRESH||!localStorage.getItem(k)){localStorage.setItem(k,"1");fwEntree()}}catch(e){}
  if(r.parametres)P=Object.assign(structuredClone(DEF),r.parametres,{views:r.parametres.views||{}});store.set("am.params",P);params();majNoms();xmasIntro(XM_FRESH);XM_FRESH=false;loadProfils();checkAnnonce();jxApres();wzApresLogin();devLogin();wzPost({type:"connexion"}).catch(()=>{});
  D=r.contenu&&r.contenu.general?r.contenu:{general:[],participant:[],reponses:[],fiches:{},source:{}};D.reponses=D.reponses||[];D.fiches=D.fiches||{};D.participant=D.participant||[];
  if(r.maj)D.source={...D.source,maj:r.maj,par:r.par};store.set("am.data",D);
@@ -4032,7 +4032,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2027-01-01.2";
+const VERSION="2027-01-01.3";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
