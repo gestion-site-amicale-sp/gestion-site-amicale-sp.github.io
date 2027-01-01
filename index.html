@@ -2105,6 +2105,7 @@ function ntPopHtml(due,nw){const t=ntToday();let h="";if(due.length)h+=`<div cla
  if(nw.length)h+=`<div class="pop-notes" style="background:#e8f0fe;border-color:#aecbfa"><b>✍️ ${nw.length} nouvelle${nw.length>1?"s":""} note${nw.length>1?"s":""} de ${esc([...new Set(nw.map(x=>nomDe(x.par)))].join(", "))}</b><ul>${nw.slice(0,8).map(x=>`<li>${ntTy(x)[0]} <b>${esc(x.titre)}</b>${x.date?" · "+fdate(x.date):""}</li>`).join("")}</ul></div>`;return h}
 /* ===== Journal des modifications du site ===== */
 const MAJ_SEED=[
+["2027-01-01","Nouveau site remasterisé","Randonnée du 27 septembre et sortie vélo du 28 juin 2026 marquées « Annulé »"],
 ["2026-12-31","Nouveau site remasterisé","Sainte-Barbe 2027 : à la caserne, repas gratuit avec conjoint, inscription jusqu'au 22 janvier. Les pages modifiées s'affichent sans attendre"],
 ["2026-12-31","Nouveau site remasterisé","Vœux du 30 janvier remplacés par la Sainte-Barbe 2027 : samedi 6 février à 17 h, cérémonie avec les autorités puis repas"],
 ["2026-12-31","Nouveau site remasterisé","Boutique en rayons avec vitrine et ajout direct ; location avec fête dessinée, jauges par invité et planning de trois semaines"],
