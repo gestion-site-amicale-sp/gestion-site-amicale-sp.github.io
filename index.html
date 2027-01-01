@@ -2184,6 +2184,7 @@ function ntPopHtml(due,nw){const t=ntToday();let h="";if(due.length)h+=`<div cla
  if(nw.length)h+=`<div class="pop-notes" style="background:#e8f0fe;border-color:#aecbfa"><b>✍️ ${nw.length} nouvelle${nw.length>1?"s":""} note${nw.length>1?"s":""} de ${esc([...new Set(nw.map(x=>nomDe(x.par)))].join(", "))}</b><ul>${nw.slice(0,8).map(x=>`<li>${ntTy(x)[0]} <b>${esc(x.titre)}</b>${x.date?" · "+fdate(x.date):""}</li>`).join("")}</ul></div>`;return h}
 /* ===== Journal des modifications du site ===== */
 const MAJ_SEED=[
+["2027-01-01","Nouveau site remasterisé","Gros bouton « Passer en plein écran » après l'animation, et une couleur par rubrique dans le bandeau et les pages"],
 ["2027-01-01","Nouveau site remasterisé","Nouvelle présentation : cinq univers, grand menu, fil d'Ariane, arborescence dessinée, évènements de vie, questions fréquentes, pied de page complet"],
 ["2027-01-01","Nouveau site remasterisé","Onglet « Toutes les pages » réparé et refait : vignettes, thèmes, recherche dans le contenu"],
 ["2027-01-01","Nouveau site remasterisé","Organigramme du bureau, commissions refaites, raccourcis vers toutes les pages, photothèque avec diaporama à neuf animations"],
