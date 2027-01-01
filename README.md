@@ -62,6 +62,8 @@ Bureau et commissions : les noms, rôles et rangs sont dans les pages chiffrées
 
 Raccourcis de toutes les pages : groupes dans `GRP` ; une page qui n'y est pas apparaît d'elle-même dans « Pages passées ». Photothèque : animations dans `trans()`, photos écartées du diaporama dans `HORS`.
 
+Arborescence : cinq univers décrits dans `UNI` (image, phrase, page d'entrée), pages dans `GRP`. Le grand menu, l'explorateur de l'accueil, le fil d'Ariane, le pied de page et l'arbre se construisent à partir de ces deux listes. Police : Archivo (licence OFL, `assets/archivo-licence.txt`).
+
 Souvenir du jour : la liste `SDJ` de `nouveau-site.html` contient les photos choisies (album:photo), une par jour, en boucle. Le jour anniversaire d'un album passe avant.
 
 Tableau de bord de l'accueil : les raccourcis possibles sont dans `RAC`, ceux d'origine dans `RDEF`. Le choix de chacun reste sur son appareil. « À ne pas manquer » est calculé d'après `EVTS`, le prochain samedi et le panier.
