@@ -346,6 +346,38 @@ html[data-vue=mobile] nav#navMain.open a{animation:tlIn .35s cubic-bezier(.2,.9,
 .mjx-on input{position:absolute;opacity:0;width:1px;height:1px}.mjx-sl{position:relative;flex:none;width:56px;height:30px;border-radius:99px;background:#c5221f;transition:background .2s}.mjx-sl::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
 .mjx-on input:checked+.mjx-sl{background:#2e7d32}.mjx-on input:checked+.mjx-sl::after{transform:translateX(26px)}.mjx-on input:focus-visible+.mjx-sl{outline:3px solid #1a73e8;outline-offset:2px}
 .mjx-tx{display:flex;flex-direction:column}.mjx-tx b{font-size:15.5px}.mjx-tx small{color:#5f6368;font-size:12.5px}
+/* === page de connexion : thème du mois === */
+.gate.lg-auto{overflow:hidden;align-content:center;gap:14px;grid-auto-flow:row}
+.gate.lg-auto::before,.gate.lg-auto::after{content:none!important}
+.gate.lg-m1{background:radial-gradient(ellipse at 50% -10%,rgba(120,150,255,.45),transparent 55%),radial-gradient(ellipse at 80% 110%,rgba(212,160,23,.35),transparent 55%),linear-gradient(180deg,#040820 0%,#0b1747 55%,#1b2a6b 100%)!important;--lg-main:#f3c64a}
+.gate.lg-m2{background:radial-gradient(ellipse at 50% 0%,rgba(255,120,160,.45),transparent 55%),linear-gradient(170deg,#4a0a1e,#9b1238 55%,#e0436b)!important;--lg-main:#ff5d8f}
+.gate.lg-m3{background:radial-gradient(ellipse at 30% 0%,rgba(255,230,120,.4),transparent 55%),linear-gradient(170deg,#0f3b2e,#2e7d4f 55%,#9ad08a)!important;--lg-main:#3fa45f}
+.gate.lg-m4{background:radial-gradient(ellipse at 70% 0%,rgba(255,255,255,.5),transparent 55%),linear-gradient(170deg,#6a4c93,#c98bb9 55%,#f6d6a8)!important;--lg-main:#8e5bc2}
+.gate.lg-m5{background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.55),transparent 55%),linear-gradient(170deg,#1f5a3a,#4fa06b 55%,#d9f2c9)!important;--lg-main:#2f8a52}
+.gate.lg-m6{background:radial-gradient(ellipse at 80% 0%,rgba(255,240,150,.6),transparent 55%),linear-gradient(170deg,#ff7a18,#ffb347 55%,#ffe29a)!important;--lg-main:#e8590c}
+.gate.lg-m7{background:radial-gradient(ellipse at 50% -10%,rgba(80,120,255,.4),transparent 55%),linear-gradient(180deg,#050a2a,#0e1c5a 55%,#24305f)!important;--lg-main:#e8243c}
+.gate.lg-m8{background:radial-gradient(ellipse at 50% 0%,rgba(255,255,200,.55),transparent 55%),linear-gradient(180deg,#0a8fb5,#35c4d6 55%,#f3dfae)!important;--lg-main:#0a7ea1}
+.gate.lg-m9{background:radial-gradient(ellipse at 30% 0%,rgba(255,210,120,.45),transparent 55%),linear-gradient(170deg,#5b2a0e,#b5651d 55%,#e8b36a)!important;--lg-main:#c0661d}
+.gate.lg-m10{background:radial-gradient(ellipse at 50% 110%,rgba(255,120,0,.55),transparent 55%),linear-gradient(180deg,#120718,#2d0f3a 55%,#4a1c0c)!important;--lg-main:#ff7a00}
+.gate.lg-m11{background:radial-gradient(ellipse at 50% 0%,rgba(255,200,140,.35),transparent 55%),linear-gradient(170deg,#2b1a10,#6b3a1f 55%,#a0673a)!important;--lg-main:#c8793c}
+.gate.lg-auto form{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:22px!important;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 24px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)!important;padding:26px 26px 22px!important;animation:lgIn .8s cubic-bezier(.2,.8,.2,1) both .15s}
+.gate.lg-auto input{border-radius:12px!important;min-height:46px;font-size:16px!important}
+.gate.lg-auto #gBtn{border-radius:999px!important;min-height:50px;font-size:17px;font-weight:900;letter-spacing:.02em;background:linear-gradient(135deg,color-mix(in srgb,var(--lg-main) 80%,#fff),var(--lg-main) 50%,color-mix(in srgb,var(--lg-main) 75%,#000))!important;border:0!important;box-shadow:0 8px 22px color-mix(in srgb,var(--lg-main) 45%,transparent);color:#1b1300!important;transition:transform .15s,box-shadow .15s}
+.gate.lg-m2 #gBtn,.gate.lg-m3 #gBtn,.gate.lg-m4 #gBtn,.gate.lg-m5 #gBtn,.gate.lg-m6 #gBtn,.gate.lg-m7 #gBtn,.gate.lg-m8 #gBtn,.gate.lg-m9 #gBtn,.gate.lg-m10 #gBtn,.gate.lg-m11 #gBtn{color:#fff!important}
+.gate.lg-auto #gBtn:hover{transform:translateY(-2px);box-shadow:0 12px 28px color-mix(in srgb,var(--lg-main) 55%,transparent)}
+.gate.lg-auto .lg-title{color:#fff!important}
+@keyframes lgIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.lg-deco{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}.lg-deco span{position:absolute;top:-40px;opacity:.75;animation:lgFall linear infinite;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+@keyframes lgFall{0%{transform:translate(0,-40px) rotate(0)}100%{transform:translate(var(--dx),110vh) rotate(360deg)}}
+.lg-fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.lg-ban{position:relative;z-index:2;text-align:center;color:#fff;line-height:1;animation:lgIn .9s cubic-bezier(.2,.8,.2,1) both}
+.lg-ban-k{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.9;margin-bottom:8px}
+.lg-ban-t{font-family:"Great Vibes","Brush Script MT","Segoe Script",cursive;font-size:clamp(46px,9vw,84px);font-weight:400;background:linear-gradient(100deg,#fff6d5,#f3c64a 30%,#fff 50%,#e0a81e 70%,#fff6d5);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lgShim 3.5s linear infinite;filter:drop-shadow(0 4px 14px rgba(243,198,74,.45));padding:0 8px}
+.lg-ban-y{display:flex;justify-content:center;gap:4px;margin-top:2px}.lg-ban-y span{display:inline-block;font-size:clamp(48px,10vw,92px);font-weight:900;letter-spacing:.02em;color:#fff;text-shadow:0 0 18px rgba(255,214,90,.8),0 0 40px rgba(255,170,40,.5),0 4px 0 #b7860b;animation:lgYr .9s cubic-bezier(.2,.9,.3,1.4) both,lgGlow 2.4s ease-in-out infinite;animation-delay:calc(.35s + var(--i)*.12s),calc(1.4s + var(--i)*.2s)}
+.lg-ban-s{margin-top:10px;font-size:15px;font-weight:600;opacity:.92}
+@keyframes lgShim{to{background-position:-200% 0}}@keyframes lgYr{from{opacity:0;transform:translateY(-60px) scale(.3) rotate(-20deg)}to{opacity:1;transform:none}}@keyframes lgGlow{0%,100%{text-shadow:0 0 18px rgba(255,214,90,.8),0 0 40px rgba(255,170,40,.5),0 4px 0 #b7860b}50%{text-shadow:0 0 28px rgba(255,236,150,1),0 0 70px rgba(255,190,60,.8),0 4px 0 #b7860b}}
+@media (max-height:720px){.lg-ban-k,.lg-ban-s{display:none}.lg-ban-t{font-size:44px}.lg-ban-y span{font-size:46px}}
+@media (prefers-reduced-motion:reduce){.lg-deco span,.lg-ban-t,.lg-ban-y span,.gate.lg-auto form,.lg-ban{animation:none}}
 .mc-new{margin-left:8px;padding:1px 8px;border-radius:999px;background:#d93025;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.03em;vertical-align:2px;animation:mcNew 1.6s ease-in-out infinite}@keyframes mcNew{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}@media (prefers-reduced-motion:reduce){.mc-new{animation:none}}
 .mcal .mc-navs{display:flex;gap:6px;align-items:center}.mc-auj{font-size:12.5px!important;font-weight:700!important}
 .mc-two{display:grid;grid-template-columns:1fr 1fr;gap:28px}.mc-t{display:block;text-align:center;text-transform:capitalize;font-size:15px;margin:2px 0 4px}
@@ -1287,6 +1319,33 @@ var c=null;try{c=JSON.parse(localStorage.getItem("am.login")||"null")}catch(e){}
 try{fetch("https://zvrwiafminlzofoxsumf.supabase.co/rest/v1/rpc/amicale_login_style",{method:"POST",headers:{apikey:"sb_publishable_KubiLJhcR8LWM_li0DGDtQ_YwBkDvgc","Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(r){if(r&&r.login&&typeof r.login==="object"){window.__LGR=r;try{localStorage.setItem("am.login",JSON.stringify(r.login))}catch(e){}ap(r.login)}else g.classList.remove("lg-wait")})["catch"](function(){g.classList.remove("lg-wait")})}catch(e){}
 setTimeout(function(){g.classList.remove("lg-wait")},3000)})();
 </script>
+<script>
+/* Page de connexion : thème automatique selon le mois, bandeau « Bonne année » et feux d'artifice en janvier (et le 14 juillet) */
+(function(){var g=document.getElementById("gate");if(!g)return;var n=new Date(),m=n.getMonth()+1,d=n.getDate(),y=n.getFullYear();if(m===12)return;
+var T={1:{nom:"janvier",e:["❄️","✨","⭐","❄️","🥂","✨"],fw:d<=15},2:{nom:"fevrier",e:["❤️","💕","🔥","⭐","💖"]},3:{nom:"mars",e:["🌸","🌱","🌼","🍃"]},4:{nom:"avril",e:["🥚","🐣","🌷","🐰","🍫"]},5:{nom:"mai",e:["🌿","🤍","🌼","🐝"]},6:{nom:"juin",e:["☀️","🌻","🍹","🎶"]},
+ 7:{nom:"juillet",e:["🎆","✨","⭐","☀️"],fw:d>=13&&d<=15},8:{nom:"aout",e:["🌊","🐚","☀️","🏖️"]},9:{nom:"septembre",e:["🍂","🍇","📚","🍁"]},10:{nom:"octobre",e:["🎃","🍁","🦇","🍂"]},11:{nom:"novembre",e:["🍁","🍂","🌰","🍄"]}}[m];
+function fix(){var c=g.classList,want=["lg-auto","lg-glass","lg-c","lg-m"+m];var bad=["lg-noel","lg-th-noel","lg-th-neige","lg-th-braises","lg-th-fetes","lg-th-bulles"];var ch=false;want.forEach(function(k){if(!c.contains(k)){c.add(k);ch=true}});bad.forEach(function(k){if(c.contains(k)){c.remove(k);ch=true}});return ch}
+fix();new MutationObserver(function(){fix()}).observe(g,{attributes:true,attributeFilter:["class"]});
+var f=g.querySelector("form");
+/* bandeau du mois */
+var b=document.createElement("div");b.className="lg-ban";b.setAttribute("aria-hidden",m===1?"false":"true");
+b.innerHTML=m===1?'<div class="lg-ban-k">✨ L\'Amicale vous souhaite une ✨</div><div class="lg-ban-t">Bonne année</div><div class="lg-ban-y">'+String(y).split("").map(function(x,i){return'<span style="--i:'+i+'">'+x+'</span>'}).join("")+'</div><div class="lg-ban-s">Santé, bonheur et belles interventions à toute l\'équipe 🚒</div>':'';
+if(m===1)f.parentNode.insertBefore(b,f);
+var cd=document.getElementById("lgCd");if(cd&&m===1){cd.style.display="none"}
+/* décor flottant */
+var dz=document.createElement("div");dz.className="lg-deco";dz.setAttribute("aria-hidden","true");var H="";for(var k=0;k<22;k++){H+='<span style="left:'+(Math.random()*100).toFixed(1)+'%;font-size:'+(14+Math.random()*22).toFixed(0)+'px;animation-duration:'+(9+Math.random()*12).toFixed(1)+'s;animation-delay:-'+(Math.random()*20).toFixed(1)+'s;--dx:'+((Math.random()-.5)*120).toFixed(0)+'px">'+T.e[k%T.e.length]+'</span>'}dz.innerHTML=H;g.insertBefore(dz,g.firstChild);
+/* feux d'artifice */
+if(!T.fw||matchMedia("(prefers-reduced-motion:reduce)").matches)return;var cv=document.createElement("canvas");cv.className="lg-fw";cv.setAttribute("aria-hidden","true");g.insertBefore(cv,g.firstChild);
+var x=cv.getContext("2d"),W,Hh,r=Math.min(devicePixelRatio||1,2),P=[],R=[],t0=0,C=m===7?["#ffffff","#1e5bd8","#e8243c"]:["#ffd54a","#ff6b6b","#7ce0ff","#ffffff","#c38bff","#7dffb0","#ffa24a"];
+function rs(){W=innerWidth;Hh=innerHeight;cv.width=W*r;cv.height=Hh*r;x.setTransform(r,0,0,r,0,0)}rs();addEventListener("resize",rs);
+function fus(){R.push({x:W*(.12+Math.random()*.76),y:Hh,vx:(Math.random()-.5)*1.2,vy:-(7+Math.random()*3.5)*(Hh/800),c:C[Math.random()*C.length|0],ty:Hh*(.12+Math.random()*.35)})}
+function boom(o){var n=60+Math.random()*50|0,c2=C[Math.random()*C.length|0],sp=2+Math.random()*2.5;for(var i=0;i<n;i++){var a=Math.PI*2*i/n,v=sp*(.55+Math.random()*.6);P.push({x:o.x,y:o.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:Math.random()<.5?o.c:c2,s:1.6+Math.random()*1.6})}}
+(function lp(t){if(g.hidden||!document.body.contains(g)){requestAnimationFrame(lp);return}if(t-t0>520+Math.random()*700){t0=t;fus();if(Math.random()<.35)fus()}
+ x.globalCompositeOperation="destination-out";x.fillStyle="rgba(0,0,0,.22)";x.fillRect(0,0,W,Hh);x.globalCompositeOperation="lighter";
+ for(var i=R.length-1;i>=0;i--){var o=R[i];o.x+=o.vx;o.y+=o.vy;o.vy+=.06;x.fillStyle=o.c;x.beginPath();x.arc(o.x,o.y,2.2,0,7);x.fill();if(o.y<=o.ty||o.vy>=0){boom(o);R.splice(i,1)}}
+ for(var j=P.length-1;j>=0;j--){var q=P[j];q.x+=q.vx;q.y+=q.vy;q.vy+=.035;q.vx*=.985;q.vy*=.985;q.l-=.011;if(q.l<=0){P.splice(j,1);continue}x.globalAlpha=Math.max(0,q.l);x.fillStyle=q.c;x.beginPath();x.arc(q.x,q.y,q.s,0,7);x.fill()}x.globalAlpha=1;
+ requestAnimationFrame(lp)})(0)})();
+</script>
 
 <div class="wz-inv" id="wzInv" hidden><span class="wz-ic">📳</span><div><b>Recevoir un Wizz à chaque mise à jour de la base ?</b><p id="wzInvTxt"></p><div class="wz-bt"><button type="button" id="wzInvOn">Activer</button><button type="button" class="ghost" id="wzInvNon">Plus tard</button></div></div></div>
 <div class="wz-fx" id="wzFx" hidden><div class="wz-card" role="alertdialog" aria-labelledby="wzFxT"><div class="wz-big">📳</div><h3 id="wzFxT">Wizz !</h3><p id="wzFxB"></p><div class="wz-bt" style="justify-content:center"><button type="button" id="wzFxVoir">Voir les nouveautés</button><button type="button" class="ghost" id="wzFxOk">Vu !</button></div></div></div>
@@ -2105,6 +2164,7 @@ function ntPopHtml(due,nw){const t=ntToday();let h="";if(due.length)h+=`<div cla
  if(nw.length)h+=`<div class="pop-notes" style="background:#e8f0fe;border-color:#aecbfa"><b>✍️ ${nw.length} nouvelle${nw.length>1?"s":""} note${nw.length>1?"s":""} de ${esc([...new Set(nw.map(x=>nomDe(x.par)))].join(", "))}</b><ul>${nw.slice(0,8).map(x=>`<li>${ntTy(x)[0]} <b>${esc(x.titre)}</b>${x.date?" · "+fdate(x.date):""}</li>`).join("")}</ul></div>`;return h}
 /* ===== Journal des modifications du site ===== */
 const MAJ_SEED=[
+["2027-01-01","Connexion","Nouvelle page de connexion : thème du mois, « Bonne année 2027 » et feux d'artifice en janvier"],
 ["2027-01-01","Nouveau site remasterisé","Ouverture animée « Bonne année 2027 » et décor du Nouvel An, jusqu'au 15 janvier"],
 ["2027-01-01","Nouveau site remasterisé","Randonnée du 27 septembre et sortie vélo du 28 juin 2026 marquées « Annulé »"],
 ["2026-12-31","Nouveau site remasterisé","Sainte-Barbe 2027 : à la caserne, repas gratuit avec conjoint, inscription jusqu'au 22 janvier. Les pages modifiées s'affichent sans attendre"],
@@ -3947,7 +4007,7 @@ $("#cCsv").addEventListener("click",async()=>{const rk=window.__rank||[],q=v=>{v
 const VUE_K="am.vue";function applyVue(){const c=store.get(VUE_K);const v=c||(innerWidth<760?"mobile":"pc");document.documentElement.dataset.vue=v;$("#vuePc").setAttribute("aria-pressed",v==="pc");$("#vueMob").setAttribute("aria-pressed",v==="mobile")}
 for(const b of document.querySelectorAll(".vue button"))b.addEventListener("click",()=>{store.set(VUE_K,b.dataset.vue);applyVue();dash();window.scrollTo(0,0)});
 addEventListener("resize",()=>{if(!store.get(VUE_K))applyVue()});applyVue();
-const VERSION="2026-12-30.5";
+const VERSION="2027-01-01.1";
 async function checkVersion(){try{const h=await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const VERSION="([^"]+)"/);if(m&&m[1]!==VERSION)$("#upd").hidden=false}catch(e){}}
 $("#updBtn").addEventListener("click",()=>location.reload());
 checkVersion();setInterval(checkVersion,300000);
